@@ -1,0 +1,6 @@
+{
+ "masquer_niveaux": ["rdc"],
+ "masquer_noeuds": ["ext"],
+ "references": ["n1-porte-terrasse--vantail", "n2-porte-entree", "n2-escalier", "n1-salle-eau--miroir", "n2-salle-bain--miroir"],
+ "_note": "Extérieur gardé du village (façade d'après photos) ; rez-de-chaussée non affiché : garage fermé. « references » : identifiants utilisés par le village, vérifiés à chaque mise à jour."
+}

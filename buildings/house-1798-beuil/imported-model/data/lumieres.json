@@ -1,0 +1,1058 @@
+{
+ "_genere": "Fichier GÉNÉRÉ par pipeline/donnees.py. Ne pas éditer.",
+ "_doc": "Sources lumineuses utilisées pour le précalcul",
+ "schema": "lumieres/1.0.0",
+ "unites": "puissance : watts Blender avant facteur (area ×0,55, spot ×1,1, point ×0,55) ; couleur linéaire",
+ "interieures": [
+  {
+   "id": "lum-rdc-luminaire-1-1",
+   "objet": "rdc-luminaire-1",
+   "type": "area",
+   "position": [
+    7.4,
+    2.2,
+    2.59
+   ],
+   "puissance": 44,
+   "couleur": [
+    1,
+    0.88,
+    0.74
+   ],
+   "taille": [
+    1.4,
+    0.12
+   ]
+  },
+  {
+   "id": "lum-rdc-luminaire-2-1",
+   "objet": "rdc-luminaire-2",
+   "type": "area",
+   "position": [
+    7.4,
+    5.0,
+    2.59
+   ],
+   "puissance": 30,
+   "couleur": [
+    1,
+    0.88,
+    0.74
+   ],
+   "taille": [
+    1.2,
+    0.12
+   ]
+  },
+  {
+   "id": "lum-rdc-luminaire-3-1",
+   "objet": "rdc-luminaire-3",
+   "type": "area",
+   "position": [
+    2.8,
+    2.0,
+    2.59
+   ],
+   "puissance": 38,
+   "couleur": [
+    1,
+    0.88,
+    0.74
+   ],
+   "taille": [
+    1.2,
+    0.12
+   ]
+  },
+  {
+   "id": "lum-rdc-luminaire-4-1",
+   "objet": "rdc-luminaire-4",
+   "type": "area",
+   "position": [
+    2.8,
+    5.2,
+    2.59
+   ],
+   "puissance": 32,
+   "couleur": [
+    1,
+    0.88,
+    0.74
+   ],
+   "taille": [
+    1.2,
+    0.12
+   ]
+  },
+  {
+   "id": "lum-n1-salle-eau--miroir-1",
+   "objet": "n1-salle-eau--miroir",
+   "type": "area",
+   "position": [
+    2.21,
+    6.4,
+    4.97
+   ],
+   "puissance": 9,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": [
+    1,
+    0.04
+   ]
+  },
+  {
+   "id": "lum-n1-salle-eau--spots-1",
+   "objet": "n1-salle-eau--spots",
+   "type": "spot",
+   "position": [
+    2.21,
+    5.4,
+    5.53
+   ],
+   "puissance": 9,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n1-salle-eau--spots-2",
+   "objet": "n1-salle-eau--spots",
+   "type": "spot",
+   "position": [
+    1.01,
+    5.4,
+    5.53
+   ],
+   "puissance": 9,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n1-spot-salle-eau-1-1",
+   "objet": "n1-spot-salle-eau-1",
+   "type": "spot",
+   "position": [
+    2.7,
+    4.3,
+    5.53
+   ],
+   "puissance": 16,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n1-spot-salle-eau-2-1",
+   "objet": "n1-spot-salle-eau-2",
+   "type": "spot",
+   "position": [
+    3.2,
+    5.6,
+    5.53
+   ],
+   "puissance": 12,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n1-lampadaire-1",
+   "objet": "n1-lampadaire",
+   "type": "point",
+   "position": [
+    6.05,
+    0.8,
+    4.38
+   ],
+   "puissance": 16,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.08
+  },
+  {
+   "id": "lum-n1-suspension-1-1",
+   "objet": "n1-suspension-1",
+   "type": "point",
+   "position": [
+    7.56,
+    1.98,
+    4.49
+   ],
+   "puissance": 26,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n1-suspension-2-1",
+   "objet": "n1-suspension-2",
+   "type": "point",
+   "position": [
+    8.4,
+    1.98,
+    4.49
+   ],
+   "puissance": 26,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n1-cuisine--etageres-1",
+   "objet": "n1-cuisine--etageres",
+   "type": "area",
+   "position": [
+    7.9837,
+    6.39,
+    4.33
+   ],
+   "puissance": 2.8874999999999984,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": [
+    0.5174999999999996,
+    0.03
+   ]
+  },
+  {
+   "id": "lum-n1-cuisine--etageres-2",
+   "objet": "n1-cuisine--etageres",
+   "type": "area",
+   "position": [
+    9.1612,
+    6.39,
+    4.33
+   ],
+   "puissance": 2.887499999999994,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": [
+    0.5174999999999987,
+    0.03
+   ]
+  },
+  {
+   "id": "lum-n1-buffet-lumiere-1",
+   "objet": "n1-buffet-lumiere",
+   "type": "area",
+   "position": [
+    7.215,
+    4.41,
+    4.3
+   ],
+   "puissance": 6,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": [
+    0.03,
+    1.2
+   ]
+  },
+  {
+   "id": "lum-n1-spot-410-300-1",
+   "objet": "n1-spot-410-300",
+   "type": "spot",
+   "position": [
+    4.1,
+    3.0,
+    5.53
+   ],
+   "puissance": 10,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n1-spot-560-300-1",
+   "objet": "n1-spot-560-300",
+   "type": "spot",
+   "position": [
+    5.6,
+    3.0,
+    5.53
+   ],
+   "puissance": 10,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n1-spot-460-95-1",
+   "objet": "n1-spot-460-95",
+   "type": "spot",
+   "position": [
+    4.6,
+    0.95,
+    5.53
+   ],
+   "puissance": 10,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n1-spot-730-305-1",
+   "objet": "n1-spot-730-305",
+   "type": "spot",
+   "position": [
+    7.3,
+    3.05,
+    5.53
+   ],
+   "puissance": 10,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n1-spot-870-310-1",
+   "objet": "n1-spot-870-310",
+   "type": "spot",
+   "position": [
+    8.7,
+    3.1,
+    5.53
+   ],
+   "puissance": 10,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n1-spot-800-95-1",
+   "objet": "n1-spot-800-95",
+   "type": "spot",
+   "position": [
+    8.0,
+    0.95,
+    5.53
+   ],
+   "puissance": 10,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n1-spot-830-460-1",
+   "objet": "n1-spot-830-460",
+   "type": "spot",
+   "position": [
+    8.3,
+    4.6,
+    5.53
+   ],
+   "puissance": 10,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n1-spot-860-550-1",
+   "objet": "n1-spot-860-550",
+   "type": "spot",
+   "position": [
+    8.6,
+    5.5,
+    5.53
+   ],
+   "puissance": 10,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n1-spot-410-395-1",
+   "objet": "n1-spot-410-395",
+   "type": "spot",
+   "position": [
+    4.1,
+    3.95,
+    5.53
+   ],
+   "puissance": 10,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n1-ch1-chevet-sud--lampe-1",
+   "objet": "n1-ch1-chevet-sud--lampe",
+   "type": "point",
+   "position": [
+    0.78,
+    0.93,
+    3.63
+   ],
+   "puissance": 7,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.06
+  },
+  {
+   "id": "lum-n1-ch1-chevet-nord--lampe-1",
+   "objet": "n1-ch1-chevet-nord--lampe",
+   "type": "point",
+   "position": [
+    0.78,
+    2.8,
+    3.63
+   ],
+   "puissance": 7,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.06
+  },
+  {
+   "id": "lum-n1-ch1-spot-1-1",
+   "objet": "n1-ch1-spot-1",
+   "type": "spot",
+   "position": [
+    2.9,
+    0.95,
+    5.53
+   ],
+   "puissance": 8,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n1-ch1-spot-2-1",
+   "objet": "n1-ch1-spot-2",
+   "type": "spot",
+   "position": [
+    2.9,
+    2.6,
+    5.53
+   ],
+   "puissance": 8,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n1-ch2-chevet--lampe-1",
+   "objet": "n1-ch2-chevet--lampe",
+   "type": "point",
+   "position": [
+    6.76,
+    4.8,
+    3.63
+   ],
+   "puissance": 7,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.06
+  },
+  {
+   "id": "lum-n1-ch2-spot-530-1",
+   "objet": "n1-ch2-spot-530",
+   "type": "spot",
+   "position": [
+    5.3,
+    4.4,
+    5.53
+   ],
+   "puissance": 19,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n1-ch2-spot-470-1",
+   "objet": "n1-ch2-spot-470",
+   "type": "spot",
+   "position": [
+    4.7,
+    5.6,
+    5.53
+   ],
+   "puissance": 19,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n1-ch2-spot-600-1",
+   "objet": "n1-ch2-spot-600",
+   "type": "spot",
+   "position": [
+    6.0,
+    5.9,
+    5.53
+   ],
+   "puissance": 19,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n2-salle-bain--miroir-1",
+   "objet": "n2-salle-bain--miroir",
+   "type": "area",
+   "position": [
+    4.25,
+    6.4,
+    7.87
+   ],
+   "puissance": 9,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": [
+    1,
+    0.04
+   ]
+  },
+  {
+   "id": "lum-n2-salle-bain--spots-1",
+   "objet": "n2-salle-bain--spots",
+   "type": "spot",
+   "position": [
+    4.25,
+    5.4,
+    8.45
+   ],
+   "puissance": 9,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n2-salle-bain--spots-2",
+   "objet": "n2-salle-bain--spots",
+   "type": "spot",
+   "position": [
+    3.26,
+    5.4,
+    8.45
+   ],
+   "puissance": 9,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n2-lampadaire-1",
+   "objet": "n2-lampadaire",
+   "type": "point",
+   "position": [
+    0.85,
+    0.8,
+    7.28
+   ],
+   "puissance": 16,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.08
+  },
+  {
+   "id": "lum-n2-cuisine--etageres-1",
+   "objet": "n2-cuisine--etageres",
+   "type": "area",
+   "position": [
+    9.34,
+    4.1,
+    7.23
+   ],
+   "puissance": 2.6000000000000023,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": [
+    0.03,
+    0.46000000000000046
+   ]
+  },
+  {
+   "id": "lum-n2-cuisine--etageres-2",
+   "objet": "n2-cuisine--etageres",
+   "type": "area",
+   "position": [
+    9.34,
+    2.97,
+    7.23
+   ],
+   "puissance": 2.7000000000000024,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": [
+    0.03,
+    0.4800000000000005
+   ]
+  },
+  {
+   "id": "lum-n2-suspension-1-1",
+   "objet": "n2-suspension-1",
+   "type": "point",
+   "position": [
+    7.18,
+    1.93,
+    7.37
+   ],
+   "puissance": 22,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n2-suspension-2-1",
+   "objet": "n2-suspension-2",
+   "type": "point",
+   "position": [
+    8.18,
+    1.93,
+    7.37
+   ],
+   "puissance": 22,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n2-spot-190-95-1",
+   "objet": "n2-spot-190-95",
+   "type": "spot",
+   "position": [
+    1.9,
+    0.95,
+    8.45
+   ],
+   "puissance": 10,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n2-spot-320-290-1",
+   "objet": "n2-spot-320-290",
+   "type": "spot",
+   "position": [
+    3.2,
+    2.9,
+    8.45
+   ],
+   "puissance": 10,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n2-spot-520-250-1",
+   "objet": "n2-spot-520-250",
+   "type": "spot",
+   "position": [
+    5.2,
+    2.5,
+    8.45
+   ],
+   "puissance": 10,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n2-spot-720-310-1",
+   "objet": "n2-spot-720-310",
+   "type": "spot",
+   "position": [
+    7.2,
+    3.1,
+    8.45
+   ],
+   "puissance": 10,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n2-spot-830-340-1",
+   "objet": "n2-spot-830-340",
+   "type": "spot",
+   "position": [
+    8.3,
+    3.4,
+    8.45
+   ],
+   "puissance": 10,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n2-spot-820-490-1",
+   "objet": "n2-spot-820-490",
+   "type": "spot",
+   "position": [
+    8.2,
+    4.9,
+    8.45
+   ],
+   "puissance": 10,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n2-spot-700-560-1",
+   "objet": "n2-spot-700-560",
+   "type": "spot",
+   "position": [
+    7.0,
+    5.6,
+    8.45
+   ],
+   "puissance": 10,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n2-spot-160-460-1",
+   "objet": "n2-spot-160-460",
+   "type": "spot",
+   "position": [
+    1.6,
+    4.6,
+    8.45
+   ],
+   "puissance": 10,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-n2-spot-160-580-1",
+   "objet": "n2-spot-160-580",
+   "type": "spot",
+   "position": [
+    1.6,
+    5.8,
+    8.45
+   ],
+   "puissance": 10,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.05
+  },
+  {
+   "id": "lum-combles-ch1-chevet-sud--lampe-1",
+   "objet": "combles-ch1-chevet-sud--lampe",
+   "type": "point",
+   "position": [
+    5.36,
+    0.9,
+    9.45
+   ],
+   "puissance": 7,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.06
+  },
+  {
+   "id": "lum-combles-ch1-chevet-nord--lampe-1",
+   "objet": "combles-ch1-chevet-nord--lampe",
+   "type": "point",
+   "position": [
+    5.36,
+    3.05,
+    9.45
+   ],
+   "puissance": 7,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.06
+  },
+  {
+   "id": "lum-combles-ch2-chevet-ouest--lampe-1",
+   "objet": "combles-ch2-chevet-ouest--lampe",
+   "type": "point",
+   "position": [
+    5.89,
+    0.78,
+    9.45
+   ],
+   "puissance": 7,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.06
+  },
+  {
+   "id": "lum-combles-ch2-chevet-est--lampe-1",
+   "objet": "combles-ch2-chevet-est--lampe",
+   "type": "point",
+   "position": [
+    7.76,
+    0.78,
+    9.45
+   ],
+   "puissance": 7,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.06
+  },
+  {
+   "id": "lum-combles-ch2-luminaire-1-1",
+   "objet": "combles-ch2-luminaire-1",
+   "type": "point",
+   "position": [
+    6.45,
+    1.2,
+    10.7155
+   ],
+   "puissance": 16,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.06
+  },
+  {
+   "id": "lum-combles-ch2-luminaire-2-1",
+   "objet": "combles-ch2-luminaire-2",
+   "type": "point",
+   "position": [
+    6.45,
+    2.75,
+    10.7155
+   ],
+   "puissance": 16,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.06
+  },
+  {
+   "id": "lum-combles-luminaire-faitage-1-1",
+   "objet": "combles-luminaire-faitage-1",
+   "type": "point",
+   "position": [
+    5.0,
+    1.5,
+    11.27
+   ],
+   "puissance": 20,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.06
+  },
+  {
+   "id": "lum-combles-luminaire-faitage-2-1",
+   "objet": "combles-luminaire-faitage-2",
+   "type": "point",
+   "position": [
+    5.0,
+    2.9,
+    11.27
+   ],
+   "puissance": 20,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.06
+  },
+  {
+   "id": "lum-combles-luminaire-faitage-3-1",
+   "objet": "combles-luminaire-faitage-3",
+   "type": "point",
+   "position": [
+    5.0,
+    4.9,
+    11.27
+   ],
+   "puissance": 20,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.06
+  },
+  {
+   "id": "lum-combles-luminaire-faitage-4-1",
+   "objet": "combles-luminaire-faitage-4",
+   "type": "point",
+   "position": [
+    5.0,
+    6.0,
+    11.27
+   ],
+   "puissance": 20,
+   "couleur": [
+    1,
+    0.86,
+    0.7
+   ],
+   "taille": 0.06
+  }
+ ],
+ "naturelle": {
+  "soleil": {
+   "energie": 9,
+   "hauteur_deg": 33,
+   "azimut_depuis_sud_vers_est_deg": 22,
+   "couleur": [
+    1,
+    0.93,
+    0.82
+   ]
+  },
+  "ciel": "assets/hdri/lago_disola_2k.hdr, normalisé, intensité 1,15"
+ },
+ "propre_au_rendu": "Exposition et courbe AgX de l’application : voir standalone/src/app.js"
+}

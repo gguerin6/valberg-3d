@@ -1,0 +1,2040 @@
+{
+ "_genere": "Fichier GÉNÉRÉ par pipeline/donnees.py. Ne pas éditer.",
+ "_doc": "Surfaces praticables, obstacles (boîtes [x0,y0,x1,y1,z0,z1]), portes et points de vue",
+ "schema": "navigation/1.0.0",
+ "agent_origine": {
+  "rayon": 0.2,
+  "hauteur_yeux": 1.62,
+  "hauteur_testee": 1.5,
+  "marche_franchissable": 0.36,
+  "note": "Réglages de l’artefact, à remplacer par ceux du personnage du village"
+ },
+ "surfaces": [
+  {
+   "objet": "ext-balcon",
+   "niveau": "ext",
+   "rect": [
+    0.0,
+    -1.05,
+    10.0,
+    0.56
+   ],
+   "z": 2.82,
+   "type": "plat"
+  },
+  {
+   "objet": "ext-terrasse",
+   "niveau": "ext",
+   "rect": [
+    9.43,
+    0.0,
+    15.35,
+    5.7
+   ],
+   "z": 2.75,
+   "type": "plat"
+  },
+  {
+   "objet": "rdc-sol",
+   "niveau": "rdc",
+   "rect": [
+    0.3,
+    0.2,
+    9.7,
+    6.6
+   ],
+   "z": 0,
+   "type": "plat"
+  },
+  {
+   "objet": "n1-sol-parquet",
+   "niveau": "n1",
+   "rect": [
+    0.55,
+    0.2,
+    9.98,
+    6.5
+   ],
+   "z": 2.9,
+   "type": "plat"
+  },
+  {
+   "objet": "n2-sol-parquet",
+   "niveau": "n2",
+   "rect": [
+    0.55,
+    0.2,
+    9.45,
+    6.5
+   ],
+   "z": 5.8,
+   "type": "plat"
+  },
+  {
+   "objet": "n2-escalier",
+   "niveau": "n2",
+   "rect": [
+    3.68,
+    3.59,
+    7.02,
+    4.52
+   ],
+   "z": 5.8,
+   "type": "rampe",
+   "z_arrivee": 8.72,
+   "direction": [
+    -1,
+    0,
+    0
+   ],
+   "note": "z = z0 + (z1-z0)·(x1-x)/(x1-x0) ; remplace les marches pour la marche"
+  },
+  {
+   "objet": "combles-sol",
+   "niveau": "combles",
+   "rect": [
+    0.95,
+    0.55,
+    9.05,
+    3.62
+   ],
+   "z": 8.72,
+   "type": "plat"
+  },
+  {
+   "objet": "combles-sol",
+   "niveau": "combles",
+   "rect": [
+    0.95,
+    3.62,
+    3.7,
+    6.5
+   ],
+   "z": 8.72,
+   "type": "plat"
+  },
+  {
+   "objet": "combles-sol",
+   "niveau": "combles",
+   "rect": [
+    6.34,
+    3.62,
+    9.05,
+    6.5
+   ],
+   "z": 8.72,
+   "type": "plat"
+  },
+  {
+   "objet": "combles-sol",
+   "niveau": "combles",
+   "rect": [
+    3.7,
+    4.5,
+    6.34,
+    6.5
+   ],
+   "z": 8.72,
+   "type": "plat"
+  },
+  {
+   "objet": "n2-seuil-entree",
+   "niveau": "n2",
+   "rect": [
+    7.25,
+    6.45,
+    8.25,
+    7.05
+   ],
+   "z": 5.8,
+   "type": "plat",
+   "complement": true,
+   "note": "Épaisseur du mur nord, absente du sol de l’artefact"
+  }
+ ],
+ "obstacles": [
+  {
+   "objet": "ext-balcon",
+   "niveau": "ext",
+   "boite": [
+    0.0,
+    -1.15,
+    10.0,
+    -0.93,
+    2.5,
+    3.8
+   ],
+   "classe": "exterieur"
+  },
+  {
+   "objet": "ext-balcon",
+   "niveau": "ext",
+   "boite": [
+    -0.2,
+    -1.05,
+    0.1,
+    0.0,
+    2.5,
+    3.8
+   ],
+   "classe": "exterieur"
+  },
+  {
+   "objet": "ext-balcon",
+   "niveau": "ext",
+   "boite": [
+    9.9,
+    -1.05,
+    10.1,
+    0.0,
+    2.5,
+    3.8
+   ],
+   "classe": "exterieur"
+  },
+  {
+   "objet": "ext-terrasse-garde-corps",
+   "niveau": "ext",
+   "boite": [
+    10.0,
+    -0.1,
+    15.35,
+    0.14,
+    2.35,
+    3.75
+   ],
+   "classe": "garde-corps"
+  },
+  {
+   "objet": "ext-terrasse-garde-corps",
+   "niveau": "ext",
+   "boite": [
+    15.21,
+    0.0,
+    15.45,
+    5.7,
+    2.35,
+    3.75
+   ],
+   "classe": "garde-corps"
+  },
+  {
+   "objet": "ext-terrasse-garde-corps",
+   "niveau": "ext",
+   "boite": [
+    10.0,
+    5.56,
+    15.35,
+    5.8,
+    2.35,
+    3.75
+   ],
+   "classe": "garde-corps"
+  },
+  {
+   "objet": "ext-table-terrasse",
+   "niveau": "ext",
+   "boite": [
+    12.1,
+    1.85,
+    13.9,
+    3.65,
+    2.75,
+    3.55
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "rdc-mur-sud",
+   "niveau": "rdc",
+   "boite": [
+    0.0,
+    0.0,
+    6.83,
+    0.45,
+    0.0,
+    2.65
+   ],
+   "classe": "mur-exterieur"
+  },
+  {
+   "objet": "rdc-mur-sud",
+   "niveau": "rdc",
+   "boite": [
+    8.8,
+    0.0,
+    10.0,
+    0.45,
+    0.0,
+    2.65
+   ],
+   "classe": "mur-exterieur"
+  },
+  {
+   "objet": "rdc-mur-nord",
+   "niveau": "rdc",
+   "boite": [
+    0.0,
+    6.6,
+    10.0,
+    7.05,
+    0.0,
+    2.65
+   ],
+   "classe": "mur-exterieur"
+  },
+  {
+   "objet": "rdc-mur-ouest",
+   "niveau": "rdc",
+   "boite": [
+    0.0,
+    0.45,
+    0.45,
+    6.6,
+    0.0,
+    2.65
+   ],
+   "classe": "mur-exterieur"
+  },
+  {
+   "objet": "rdc-mur-est",
+   "niveau": "rdc",
+   "boite": [
+    9.55,
+    0.45,
+    10.0,
+    6.6,
+    0.0,
+    2.65
+   ],
+   "classe": "mur-exterieur"
+  },
+  {
+   "objet": "rdc-cloison-garage",
+   "niveau": "rdc",
+   "boite": [
+    5.3,
+    0.45,
+    5.4,
+    3.9,
+    0.0,
+    2.65
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "rdc-cloison-garage",
+   "niveau": "rdc",
+   "boite": [
+    5.3,
+    4.8,
+    5.4,
+    6.6,
+    0.0,
+    2.65
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "rdc-cloison-technique",
+   "niveau": "rdc",
+   "boite": [
+    0.45,
+    3.55,
+    3.4,
+    3.65,
+    0.0,
+    2.65
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "rdc-cloison-technique",
+   "niveau": "rdc",
+   "boite": [
+    4.3,
+    3.55,
+    5.3,
+    3.65,
+    0.0,
+    2.65
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "rdc-porte-garage",
+   "niveau": "rdc",
+   "boite": [
+    6.8,
+    0.05,
+    8.85,
+    0.2,
+    0.0,
+    2.3
+   ],
+   "classe": "porte"
+  },
+  {
+   "objet": "rdc-etagere-metal-1",
+   "niveau": "rdc",
+   "boite": [
+    9.05,
+    1.08,
+    9.55,
+    2.12,
+    0.0,
+    2.4
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "rdc-etagere-metal-2",
+   "niveau": "rdc",
+   "boite": [
+    9.05,
+    2.18,
+    9.55,
+    3.22,
+    0.0,
+    2.4
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "rdc-etabli",
+   "niveau": "rdc",
+   "boite": [
+    1.2,
+    3.0,
+    3.2,
+    3.55,
+    0.0,
+    1.0
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "rdc-banc",
+   "niveau": "rdc",
+   "boite": [
+    0.45,
+    0.8,
+    0.95,
+    2.6,
+    0.0,
+    0.5
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "rdc-ballon-eau-1",
+   "niveau": "rdc",
+   "boite": [
+    0.65,
+    5.9,
+    1.25,
+    6.6,
+    0.0,
+    2.4
+   ],
+   "classe": "equipement"
+  },
+  {
+   "objet": "rdc-ballon-eau-2",
+   "niveau": "rdc",
+   "boite": [
+    1.45,
+    5.9,
+    2.05,
+    6.6,
+    0.0,
+    2.4
+   ],
+   "classe": "equipement"
+  },
+  {
+   "objet": "rdc-lave-linge",
+   "niveau": "rdc",
+   "boite": [
+    4.0,
+    5.98,
+    4.6,
+    6.6,
+    0.0,
+    0.9
+   ],
+   "classe": "electromenager"
+  },
+  {
+   "objet": "n1-mur-sud",
+   "niveau": "n1",
+   "boite": [
+    0.0,
+    0.0,
+    1.65,
+    0.55,
+    2.9,
+    5.55
+   ],
+   "classe": "mur-exterieur"
+  },
+  {
+   "objet": "n1-mur-sud",
+   "niveau": "n1",
+   "boite": [
+    2.67,
+    0.0,
+    4.47,
+    0.55,
+    2.9,
+    5.55
+   ],
+   "classe": "mur-exterieur"
+  },
+  {
+   "objet": "n1-mur-sud",
+   "niveau": "n1",
+   "boite": [
+    5.49,
+    0.0,
+    7.19,
+    0.55,
+    2.9,
+    5.55
+   ],
+   "classe": "mur-exterieur"
+  },
+  {
+   "objet": "n1-mur-sud",
+   "niveau": "n1",
+   "boite": [
+    8.21,
+    0.0,
+    10.0,
+    0.55,
+    2.9,
+    5.55
+   ],
+   "classe": "mur-exterieur"
+  },
+  {
+   "objet": "n1-mur-nord",
+   "niveau": "n1",
+   "boite": [
+    0.0,
+    6.5,
+    10.0,
+    7.05,
+    2.9,
+    5.55
+   ],
+   "classe": "mur-exterieur"
+  },
+  {
+   "objet": "n1-mur-ouest",
+   "niveau": "n1",
+   "boite": [
+    0.0,
+    0.55,
+    0.55,
+    6.5,
+    2.9,
+    5.55
+   ],
+   "classe": "mur-exterieur"
+  },
+  {
+   "objet": "n1-mur-est",
+   "niveau": "n1",
+   "boite": [
+    9.45,
+    0.55,
+    10.0,
+    3.72,
+    2.9,
+    5.55
+   ],
+   "classe": "mur-exterieur"
+  },
+  {
+   "objet": "n1-mur-est",
+   "niveau": "n1",
+   "boite": [
+    9.45,
+    4.8,
+    10.0,
+    5.6,
+    2.9,
+    5.55
+   ],
+   "classe": "mur-exterieur"
+  },
+  {
+   "objet": "n1-mur-est",
+   "niveau": "n1",
+   "boite": [
+    9.45,
+    6.3,
+    10.0,
+    6.5,
+    2.9,
+    5.55
+   ],
+   "classe": "mur-exterieur"
+  },
+  {
+   "objet": "n1-cloison-chambre1",
+   "niveau": "n1",
+   "boite": [
+    3.55,
+    0.55,
+    3.64,
+    2.8,
+    2.9,
+    5.55
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "n1-cloison-chambre1",
+   "niveau": "n1",
+   "boite": [
+    3.55,
+    3.5,
+    3.64,
+    3.68,
+    2.9,
+    5.55
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "n1-cloison-chambre1",
+   "niveau": "n1",
+   "boite": [
+    3.55,
+    4.38,
+    3.64,
+    6.5,
+    2.9,
+    5.55
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "n1-cloison-salle-eau",
+   "niveau": "n1",
+   "boite": [
+    0.55,
+    3.57,
+    3.55,
+    3.66,
+    2.9,
+    5.55
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "n1-cloison-chambre2-sud",
+   "niveau": "n1",
+   "boite": [
+    4.54,
+    3.41,
+    7.09,
+    3.5,
+    2.9,
+    5.55
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "n1-cloison-degagement",
+   "niveau": "n1",
+   "boite": [
+    4.54,
+    3.5,
+    4.63,
+    3.62,
+    2.9,
+    5.55
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "n1-cloison-degagement",
+   "niveau": "n1",
+   "boite": [
+    4.54,
+    4.32,
+    4.63,
+    4.42,
+    2.9,
+    5.55
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "n1-cloison-alcove",
+   "niveau": "n1",
+   "boite": [
+    3.64,
+    4.42,
+    4.63,
+    4.51,
+    2.9,
+    5.55
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "n1-cloison-cuisine",
+   "niveau": "n1",
+   "boite": [
+    7.0,
+    3.5,
+    7.09,
+    6.5,
+    2.9,
+    5.55
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "n1-salle-eau--meuble-vasque",
+   "niveau": "n1",
+   "boite": [
+    1.62,
+    6.02,
+    2.8,
+    6.5,
+    2.9,
+    5.3
+   ],
+   "classe": "sanitaire"
+  },
+  {
+   "objet": "n1-salle-eau--douche",
+   "niveau": "n1",
+   "boite": [
+    1.44,
+    5.1,
+    1.5,
+    6.5,
+    2.9,
+    4.9
+   ],
+   "classe": "sanitaire"
+  },
+  {
+   "objet": "n1-salle-eau--wc",
+   "niveau": "n1",
+   "boite": [
+    0.55,
+    4.2,
+    1.18,
+    4.6,
+    2.9,
+    5.3
+   ],
+   "classe": "sanitaire"
+  },
+  {
+   "objet": "n1-lave-linge",
+   "niveau": "n1",
+   "boite": [
+    2.9,
+    5.88,
+    3.5,
+    6.5,
+    2.9,
+    3.8
+   ],
+   "classe": "electromenager"
+  },
+  {
+   "objet": "n1-table-basse",
+   "niveau": "n1",
+   "boite": [
+    4.87,
+    1.12,
+    5.37,
+    2.08,
+    2.9,
+    3.4
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "n1-claustra",
+   "niveau": "n1",
+   "boite": [
+    6.4,
+    1.0,
+    6.45,
+    2.62,
+    2.9,
+    5.3
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "n1-meuble-tv",
+   "niveau": "n1",
+   "boite": [
+    5.93,
+    1.05,
+    6.4,
+    2.57,
+    2.9,
+    3.4
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "n1-plante",
+   "niveau": "n1",
+   "boite": [
+    8.85,
+    0.62,
+    9.3,
+    1.05,
+    2.9,
+    3.8
+   ],
+   "classe": "decoration"
+  },
+  {
+   "objet": "n1-lampadaire",
+   "niveau": "n1",
+   "boite": [
+    5.9,
+    0.65,
+    6.2,
+    0.95,
+    2.9,
+    5.3
+   ],
+   "classe": "eclairage"
+  },
+  {
+   "objet": "n1-table-repas--plateau",
+   "niveau": "n1",
+   "boite": [
+    7.18,
+    1.53,
+    8.78,
+    2.43,
+    2.9,
+    3.7
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "n1-cuisine",
+   "niveau": "n1",
+   "boite": [
+    7.095,
+    5.88,
+    9.45,
+    6.5,
+    2.9,
+    5.55
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "n1-buffet-cuisine",
+   "niveau": "n1",
+   "boite": [
+    7.0,
+    3.69,
+    7.52,
+    5.13,
+    2.9,
+    3.9
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "n1-banc-entree",
+   "niveau": "n1",
+   "boite": [
+    9.03,
+    4.94,
+    9.45,
+    5.54,
+    2.9,
+    3.4
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "n1-ch1-lit",
+   "niveau": "n1",
+   "boite": [
+    0.55,
+    1.16,
+    2.65,
+    2.6,
+    2.9,
+    3.5
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "n1-ch1-penderie",
+   "niveau": "n1",
+   "boite": [
+    0.55,
+    3.0,
+    2.62,
+    3.57,
+    2.9,
+    5.3
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "n1-ch2-lit",
+   "niveau": "n1",
+   "boite": [
+    4.9,
+    5.07,
+    7.0,
+    6.5,
+    2.9,
+    3.5
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "n1-ch2-penderie",
+   "niveau": "n1",
+   "boite": [
+    3.64,
+    4.55,
+    4.24,
+    6.46,
+    2.9,
+    5.3
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "n1-ch2-bureau",
+   "niveau": "n1",
+   "boite": [
+    5.35,
+    3.5,
+    6.45,
+    3.98,
+    2.9,
+    3.7
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "n2-mur-sud",
+   "niveau": "n2",
+   "boite": [
+    0.0,
+    0.0,
+    10.0,
+    0.55,
+    5.8,
+    8.47
+   ],
+   "classe": "mur-exterieur"
+  },
+  {
+   "objet": "n2-mur-nord",
+   "niveau": "n2",
+   "boite": [
+    0.0,
+    6.5,
+    7.25,
+    7.05,
+    5.8,
+    8.47
+   ],
+   "classe": "mur-exterieur"
+  },
+  {
+   "objet": "n2-mur-nord",
+   "niveau": "n2",
+   "boite": [
+    9.05,
+    6.5,
+    10.0,
+    7.05,
+    5.8,
+    8.47
+   ],
+   "classe": "mur-exterieur"
+  },
+  {
+   "objet": "n2-mur-ouest",
+   "niveau": "n2",
+   "boite": [
+    0.0,
+    0.55,
+    0.55,
+    6.5,
+    5.8,
+    8.47
+   ],
+   "classe": "mur-exterieur"
+  },
+  {
+   "objet": "n2-mur-est",
+   "niveau": "n2",
+   "boite": [
+    9.45,
+    0.55,
+    10.0,
+    6.5,
+    5.8,
+    8.47
+   ],
+   "classe": "mur-exterieur"
+  },
+  {
+   "objet": "n2-cloison-cellier-sud",
+   "niveau": "n2",
+   "boite": [
+    0.55,
+    3.51,
+    1.7,
+    3.6,
+    5.8,
+    8.47
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "n2-cloison-cellier-sud",
+   "niveau": "n2",
+   "boite": [
+    2.42,
+    3.51,
+    2.8,
+    3.6,
+    5.8,
+    8.47
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "n2-cloison-cellier-est",
+   "niveau": "n2",
+   "boite": [
+    2.71,
+    3.6,
+    2.8,
+    6.5,
+    5.8,
+    8.47
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "n2-cloison-salle-bain-sud",
+   "niveau": "n2",
+   "boite": [
+    2.8,
+    4.5,
+    6.03,
+    4.59,
+    5.8,
+    8.47
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "n2-cloison-salle-bain-est",
+   "niveau": "n2",
+   "boite": [
+    5.94,
+    4.59,
+    6.03,
+    4.68,
+    5.8,
+    8.47
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "n2-cloison-salle-bain-est",
+   "niveau": "n2",
+   "boite": [
+    5.94,
+    5.38,
+    6.03,
+    6.5,
+    5.8,
+    8.47
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "n2-salle-bain--meuble-vasque",
+   "niveau": "n2",
+   "boite": [
+    3.76,
+    6.02,
+    4.74,
+    6.5,
+    5.8,
+    8.2
+   ],
+   "classe": "sanitaire"
+  },
+  {
+   "objet": "n2-salle-bain--douche",
+   "niveau": "n2",
+   "boite": [
+    3.69,
+    5.45,
+    3.75,
+    6.5,
+    5.8,
+    7.8
+   ],
+   "classe": "sanitaire"
+  },
+  {
+   "objet": "n2-salle-bain--wc",
+   "niveau": "n2",
+   "boite": [
+    4.08,
+    4.59,
+    4.48,
+    5.22,
+    5.8,
+    8.2
+   ],
+   "classe": "sanitaire"
+  },
+  {
+   "objet": "n2-escalier-claire-voie",
+   "niveau": "n2",
+   "boite": [
+    3.7,
+    3.55,
+    6.65,
+    3.64,
+    5.8,
+    8.62
+   ],
+   "classe": "garde-corps"
+  },
+  {
+   "objet": "n2-table-basse",
+   "niveau": "n2",
+   "boite": [
+    1.95,
+    1.55,
+    2.75,
+    2.35,
+    5.8,
+    6.3
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "n2-fauteuil",
+   "niveau": "n2",
+   "boite": [
+    3.52,
+    2.05,
+    4.32,
+    2.79,
+    5.8,
+    6.6
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "n2-banquette",
+   "niveau": "n2",
+   "boite": [
+    3.2,
+    0.55,
+    6.42,
+    1.01,
+    5.8,
+    6.3
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "n2-placard-escalier-1",
+   "niveau": "n2",
+   "boite": [
+    3.7,
+    3.54,
+    5.54,
+    4.49,
+    5.8,
+    6.8
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "n2-lampadaire",
+   "niveau": "n2",
+   "boite": [
+    0.65,
+    0.6,
+    1.05,
+    0.95,
+    5.8,
+    8.2
+   ],
+   "classe": "eclairage"
+  },
+  {
+   "objet": "n2-meuble-bas",
+   "niveau": "n2",
+   "boite": [
+    0.55,
+    3.1,
+    1.5,
+    3.51,
+    5.8,
+    6.2
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "n2-plante",
+   "niveau": "n2",
+   "boite": [
+    8.92,
+    0.68,
+    9.32,
+    1.08,
+    5.8,
+    8.2
+   ],
+   "classe": "decoration"
+  },
+  {
+   "objet": "n2-cuisine",
+   "niveau": "n2",
+   "boite": [
+    8.83,
+    2.7,
+    9.45,
+    6.1,
+    5.8,
+    8.47
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "n2-table-repas--plateau",
+   "niveau": "n2",
+   "boite": [
+    6.68,
+    1.48,
+    8.68,
+    2.38,
+    5.8,
+    6.6
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "n2-banc-entree",
+   "niveau": "n2",
+   "boite": [
+    6.03,
+    5.55,
+    6.4,
+    6.5,
+    5.8,
+    6.3
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "n2-lave-linge",
+   "niveau": "n2",
+   "boite": [
+    0.62,
+    5.88,
+    1.22,
+    6.5,
+    5.8,
+    6.7
+   ],
+   "classe": "electromenager"
+  },
+  {
+   "objet": "n2-cellier-armoire",
+   "niveau": "n2",
+   "boite": [
+    0.55,
+    3.7,
+    1.15,
+    5.6,
+    5.8,
+    8.2
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "combles-pignon-nord",
+   "niveau": "combles",
+   "boite": [
+    0.0,
+    6.48,
+    10.0,
+    7.05,
+    8.72,
+    11.55
+   ],
+   "classe": "mur-exterieur"
+  },
+  {
+   "objet": "combles-pignon-sud",
+   "niveau": "combles",
+   "boite": [
+    0.0,
+    0.0,
+    10.0,
+    0.57,
+    8.72,
+    11.55
+   ],
+   "classe": "mur-exterieur"
+  },
+  {
+   "objet": "combles-pied-droit-ouest",
+   "niveau": "combles",
+   "boite": [
+    0.0,
+    0.0,
+    1.0,
+    7.05,
+    8.72,
+    11.55
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "combles-pied-droit-est",
+   "niveau": "combles",
+   "boite": [
+    9.0,
+    0.0,
+    10.0,
+    7.05,
+    8.72,
+    11.55
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "combles-cloison-chambres",
+   "niveau": "combles",
+   "boite": [
+    0.95,
+    3.53,
+    2.9,
+    3.62,
+    8.72,
+    11.55
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "combles-cloison-chambres",
+   "niveau": "combles",
+   "boite": [
+    3.6,
+    3.53,
+    6.42,
+    3.62,
+    8.72,
+    11.55
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "combles-cloison-chambres",
+   "niveau": "combles",
+   "boite": [
+    7.05,
+    3.53,
+    9.05,
+    3.62,
+    8.72,
+    11.55
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "combles-cloison-entre-chambres",
+   "niveau": "combles",
+   "boite": [
+    5.6,
+    0.55,
+    5.69,
+    3.62,
+    8.72,
+    11.55
+   ],
+   "classe": "cloison"
+  },
+  {
+   "objet": "combles-garde-corps",
+   "niveau": "combles",
+   "boite": [
+    3.7,
+    4.5,
+    6.42,
+    4.58,
+    8.72,
+    9.72
+   ],
+   "classe": "garde-corps"
+  },
+  {
+   "objet": "combles-garde-corps",
+   "niveau": "combles",
+   "boite": [
+    6.34,
+    3.54,
+    6.42,
+    4.58,
+    8.72,
+    9.72
+   ],
+   "classe": "garde-corps"
+  },
+  {
+   "objet": "combles-ch1-lit",
+   "niveau": "combles",
+   "boite": [
+    3.45,
+    1.13,
+    5.6,
+    2.77,
+    8.72,
+    9.32
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "combles-ch1-bureau",
+   "niveau": "combles",
+   "boite": [
+    1.0,
+    0.75,
+    1.55,
+    2.05,
+    8.72,
+    9.52
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "combles-ch2-lit-140",
+   "niveau": "combles",
+   "boite": [
+    6.05,
+    0.55,
+    7.55,
+    2.66,
+    8.72,
+    9.32
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "combles-ch2-lit-90",
+   "niveau": "combles",
+   "boite": [
+    8.06,
+    1.12,
+    9.05,
+    3.12,
+    8.72,
+    9.62
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "combles-mezz-matelas",
+   "niveau": "combles",
+   "boite": [
+    0.95,
+    4.6,
+    2.25,
+    6.4,
+    8.72,
+    9.22
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "combles-mezz-bibliotheque-1",
+   "niveau": "combles",
+   "boite": [
+    4.55,
+    6.1,
+    5.63,
+    6.5,
+    8.72,
+    11.12
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "combles-mezz-bibliotheque-2",
+   "niveau": "combles",
+   "boite": [
+    5.62,
+    6.1,
+    6.7,
+    6.5,
+    8.72,
+    11.12
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "combles-mezz-bureau",
+   "niveau": "combles",
+   "boite": [
+    7.3,
+    5.88,
+    8.7,
+    6.5,
+    8.72,
+    9.52
+   ],
+   "classe": "mobilier"
+  },
+  {
+   "objet": "n2-baie-nord-fixe",
+   "niveau": "n2",
+   "boite": [
+    8.25,
+    6.75,
+    9.05,
+    6.85,
+    5.8,
+    8.1
+   ],
+   "classe": "fenetre",
+   "complement": true
+  },
+  {
+   "objet": "n1-fenetre-est",
+   "niveau": "n1",
+   "boite": [
+    9.76,
+    5.6,
+    9.88,
+    6.3,
+    2.9,
+    4.97
+   ],
+   "classe": "fenetre",
+   "complement": true
+  },
+  {
+   "objet": "n1-canape",
+   "niveau": "n1",
+   "boite": [
+    3.68,
+    0.6,
+    4.6,
+    2.6,
+    2.9,
+    3.5
+   ],
+   "classe": "mobilier",
+   "complement": true
+  },
+  {
+   "objet": "n2-canape",
+   "niveau": "n2",
+   "boite": [
+    0.59,
+    0.85,
+    1.51,
+    3.05,
+    5.8,
+    6.4
+   ],
+   "classe": "mobilier",
+   "complement": true
+  }
+ ],
+ "portes": [
+  {
+   "objet": "rdc-porte-garage-atelier--vantail",
+   "interaction": "int-rdc-porte-garage-atelier--vantail",
+   "boite": [
+    5.3,
+    3.9,
+    5.4,
+    4.8,
+    0.0,
+    2.02
+   ],
+   "etat_par_defaut": "ouvert"
+  },
+  {
+   "objet": "rdc-porte-atelier-technique--vantail",
+   "interaction": "int-rdc-porte-atelier-technique--vantail",
+   "boite": [
+    3.4,
+    3.55,
+    4.3,
+    3.65,
+    0.0,
+    2.02
+   ],
+   "etat_par_defaut": "ouvert"
+  },
+  {
+   "objet": "n1-porte-fenetre-1--vantail-1",
+   "interaction": "int-n1-porte-fenetre-1--vantail-1",
+   "boite": [
+    1.65,
+    0.18,
+    2.67,
+    0.34,
+    2.9,
+    5.15
+   ],
+   "etat_par_defaut": "ferme"
+  },
+  {
+   "objet": "n1-porte-fenetre-2--vantail-1",
+   "interaction": "int-n1-porte-fenetre-2--vantail-1",
+   "boite": [
+    4.47,
+    0.18,
+    5.49,
+    0.34,
+    2.9,
+    5.15
+   ],
+   "etat_par_defaut": "ferme"
+  },
+  {
+   "objet": "n1-porte-fenetre-3--vantail-1",
+   "interaction": "int-n1-porte-fenetre-3--vantail-1",
+   "boite": [
+    7.19,
+    0.18,
+    8.21,
+    0.34,
+    2.9,
+    5.15
+   ],
+   "etat_par_defaut": "ferme"
+  },
+  {
+   "objet": "n1-porte-terrasse--vantail",
+   "interaction": "int-n1-porte-terrasse--vantail",
+   "boite": [
+    9.66,
+    3.72,
+    9.82,
+    4.8,
+    2.9,
+    4.95
+   ],
+   "etat_par_defaut": "ferme"
+  },
+  {
+   "objet": "n1-porte-chambre1--vantail",
+   "interaction": "int-n1-porte-chambre1--vantail",
+   "boite": [
+    3.545,
+    2.8,
+    3.645,
+    3.5,
+    2.9,
+    4.94
+   ],
+   "etat_par_defaut": "ouvert"
+  },
+  {
+   "objet": "n1-porte-salle-eau--vantail",
+   "interaction": "int-n1-porte-salle-eau--vantail",
+   "boite": [
+    3.545,
+    3.68,
+    3.645,
+    4.38,
+    2.9,
+    4.94
+   ],
+   "etat_par_defaut": "ouvert"
+  },
+  {
+   "objet": "n1-porte-chambre2--vantail",
+   "interaction": "int-n1-porte-chambre2--vantail",
+   "boite": [
+    4.535,
+    3.62,
+    4.635,
+    4.32,
+    2.9,
+    4.94
+   ],
+   "etat_par_defaut": "ouvert"
+  },
+  {
+   "objet": "n2-porte-cellier--vantail",
+   "interaction": "int-n2-porte-cellier--vantail",
+   "boite": [
+    1.7,
+    3.505,
+    2.42,
+    3.605,
+    5.8,
+    7.84
+   ],
+   "etat_par_defaut": "ouvert"
+  },
+  {
+   "objet": "n2-porte-salle-bain--vantail",
+   "interaction": "int-n2-porte-salle-bain--vantail",
+   "boite": [
+    5.935,
+    4.68,
+    6.035,
+    5.38,
+    5.8,
+    7.84
+   ],
+   "etat_par_defaut": "ouvert"
+  },
+  {
+   "objet": "combles-porte-chambre1--vantail",
+   "interaction": "int-combles-porte-chambre1--vantail",
+   "boite": [
+    2.9,
+    3.525,
+    3.6,
+    3.625,
+    8.72,
+    10.62
+   ],
+   "etat_par_defaut": "ouvert"
+  },
+  {
+   "objet": "combles-porte-chambre2--vantail",
+   "interaction": "int-combles-porte-chambre2--vantail",
+   "boite": [
+    6.42,
+    3.525,
+    7.05,
+    3.625,
+    8.72,
+    10.62
+   ],
+   "etat_par_defaut": "ferme"
+  },
+  {
+   "objet": "n2-porte-entree",
+   "interaction": "int-n2-porte-entree",
+   "boite": [
+    7.25,
+    6.75,
+    8.25,
+    6.85,
+    5.8,
+    8.1
+   ],
+   "etat_par_defaut": "ferme"
+  }
+ ],
+ "hauteur_libre": {
+  "rdc": 2.65,
+  "n1": 2.65,
+  "n2": 2.67,
+  "combles": "11.55 - abs(x-5)*0.41 - 8.72 ; debout (1,75 m) pour x entre 2,37 et 7,63"
+ },
+ "points_apparition": [
+  {
+   "id": "vue-rdc-1",
+   "nom": "Garage",
+   "niveau": "rdc",
+   "position": [
+    6.0,
+    1.2,
+    0.0
+   ],
+   "regarde": [
+    8.2,
+    6.0,
+    1.0
+   ]
+  },
+  {
+   "id": "vue-rdc-2",
+   "nom": "Atelier",
+   "niveau": "rdc",
+   "position": [
+    4.6,
+    0.95,
+    0.0
+   ],
+   "regarde": [
+    2.0,
+    3.2,
+    1.0
+   ]
+  },
+  {
+   "id": "vue-n1-1",
+   "nom": "Séjour",
+   "niveau": "n1",
+   "position": [
+    5.95,
+    2.98,
+    2.9
+   ],
+   "regarde": [
+    3.95,
+    0.95,
+    3.85
+   ]
+  },
+  {
+   "id": "vue-n1-2",
+   "nom": "Coin repas",
+   "niveau": "n1",
+   "position": [
+    6.75,
+    3.05,
+    2.9
+   ],
+   "regarde": [
+    8.7,
+    1.2,
+    3.85
+   ]
+  },
+  {
+   "id": "vue-n1-3",
+   "nom": "Cuisine",
+   "niveau": "n1",
+   "position": [
+    8.0,
+    3.0,
+    2.9
+   ],
+   "regarde": [
+    8.1,
+    6.3,
+    3.9
+   ]
+  },
+  {
+   "id": "vue-n1-4",
+   "nom": "Chambre 1",
+   "niveau": "n1",
+   "position": [
+    3.2,
+    0.9,
+    2.9
+   ],
+   "regarde": [
+    0.8,
+    2.4,
+    3.8
+   ]
+  },
+  {
+   "id": "vue-n1-5",
+   "nom": "Chambre 2",
+   "niveau": "n1",
+   "position": [
+    4.85,
+    3.8,
+    2.9
+   ],
+   "regarde": [
+    6.4,
+    6.1,
+    3.75
+   ]
+  },
+  {
+   "id": "vue-n1-6",
+   "nom": "Salle d’eau",
+   "niveau": "n1",
+   "position": [
+    3.25,
+    4.72,
+    2.9
+   ],
+   "regarde": [
+    1.3,
+    6.1,
+    3.9
+   ]
+  },
+  {
+   "id": "vue-n1-7",
+   "nom": "Terrasse",
+   "niveau": "n1",
+   "position": [
+    10.6,
+    0.8,
+    2.65
+   ],
+   "regarde": [
+    13.6,
+    3.4,
+    3.8
+   ]
+  },
+  {
+   "id": "vue-n2-1",
+   "nom": "Salon",
+   "niveau": "n2",
+   "position": [
+    5.9,
+    3.0,
+    5.8
+   ],
+   "regarde": [
+    1.8,
+    1.5,
+    6.6
+   ]
+  },
+  {
+   "id": "vue-n2-2",
+   "nom": "Banquette et placards",
+   "niveau": "n2",
+   "position": [
+    2.95,
+    2.95,
+    5.8
+   ],
+   "regarde": [
+    6.3,
+    1.9,
+    6.6
+   ]
+  },
+  {
+   "id": "vue-n2-3",
+   "nom": "Cuisine et repas",
+   "niveau": "n2",
+   "position": [
+    5.75,
+    2.75,
+    5.8
+   ],
+   "regarde": [
+    9.2,
+    2.6,
+    6.75
+   ]
+  },
+  {
+   "id": "vue-n2-4",
+   "nom": "Entrée nord",
+   "niveau": "n2",
+   "position": [
+    7.75,
+    2.95,
+    5.8
+   ],
+   "regarde": [
+    7.6,
+    6.6,
+    6.95
+   ]
+  },
+  {
+   "id": "vue-n2-5",
+   "nom": "Salle de bain",
+   "niveau": "n2",
+   "position": [
+    5.55,
+    4.9,
+    5.8
+   ],
+   "regarde": [
+    3.7,
+    6.4,
+    6.8
+   ]
+  },
+  {
+   "id": "vue-combles-1",
+   "nom": "Chambre 1",
+   "niveau": "combles",
+   "position": [
+    2.45,
+    0.95,
+    8.72
+   ],
+   "regarde": [
+    5.0,
+    2.5,
+    9.57
+   ]
+  },
+  {
+   "id": "vue-combles-2",
+   "nom": "Chambre 2, 3 couchages",
+   "niveau": "combles",
+   "position": [
+    5.95,
+    3.2,
+    8.72
+   ],
+   "regarde": [
+    7.75,
+    1.35,
+    9.32
+   ]
+  },
+  {
+   "id": "vue-combles-3",
+   "nom": "Mezzanine",
+   "niveau": "combles",
+   "position": [
+    7.3,
+    4.95,
+    8.72
+   ],
+   "regarde": [
+    2.0,
+    5.7,
+    9.42
+   ]
+  }
+ ],
+ "liaisons": {
+  "_doc": "Il n’existe AUCUNE liaison intérieure entre le garage, le logement 1 et le logement 2 : c’est voulu (logements séparés).",
+  "liaisons": [
+   {
+    "de": "n2",
+    "vers": "combles",
+    "par": "n2-escalier"
+   }
+  ]
+ },
+ "zones_inaccessibles": [
+  "volume derrière les pieds-droits des combles (x < 0,95 et x > 9,05)",
+  "garages voisins sous la terrasse",
+  "abri en tôle"
+ ]
+}

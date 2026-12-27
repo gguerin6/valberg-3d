@@ -1,0 +1,77 @@
+{
+ "_genere": "Fichier GÉNÉRÉ par pipeline/donnees.py. Ne pas éditer.",
+ "_doc": "Niveaux, altitudes et pièces",
+ "schema": "niveaux/1.0.0",
+ "niveaux": [
+  {
+   "id": "rdc",
+   "nom": "Rez-de-chaussée : garage, atelier, technique",
+   "z_sol": 0.0,
+   "z_plafond": 2.65,
+   "hauteur_sous_plafond": 2.65,
+   "surface_interieure_m2": null,
+   "pieces": [
+    "rdc-garage",
+    "rdc-atelier",
+    "rdc-technique"
+   ],
+   "provenance": "hypothese",
+   "precision_m": null,
+   "note": "Sol du garage : vue de rue + LiDAR. Plafond supposé."
+  },
+  {
+   "id": "n1",
+   "nom": "1er étage : logement 1",
+   "z_sol": 2.9,
+   "z_plafond": 5.55,
+   "hauteur_sous_plafond": 2.65,
+   "surface_interieure_m2": 52.95,
+   "pieces": [
+    "n1-sejour-cuisine",
+    "n1-chambre1",
+    "n1-chambre2",
+    "n1-salle-eau"
+   ],
+   "provenance": "photographie",
+   "precision_m": 0.2,
+   "note": "Sol déduit du balcon ; plafond et épaisseur de dalle supposés"
+  },
+  {
+   "id": "n2",
+   "nom": "2e étage : logement 2",
+   "z_sol": 5.8,
+   "z_plafond": 8.47,
+   "hauteur_sous_plafond": 2.67,
+   "surface_interieure_m2": 52.95,
+   "pieces": [
+    "n2-sejour-cuisine",
+    "n2-entree",
+    "n2-salle-bain",
+    "n2-cellier"
+   ],
+   "provenance": "photographie",
+   "precision_m": 0.2,
+   "note": "Sol déduit de la porte nord et des fenêtres ; dalle supposée 25 cm"
+  },
+  {
+   "id": "combles",
+   "nom": "Combles : logement 2",
+   "z_sol": 8.72,
+   "z_plafond": null,
+   "hauteur_sous_plafond": {
+    "formule": "11.55 - abs(x-5)*0.41 - 8.72",
+    "max": 2.83,
+    "min": 1.17
+   },
+   "surface_interieure_m2": null,
+   "pieces": [
+    "combles-chambre1",
+    "combles-chambre2",
+    "combles-mezzanine"
+   ],
+   "provenance": "calcul",
+   "precision_m": 0.3,
+   "note": "Sous rampants : hauteur libre = 11,55 − |x−5|×0,41 − 8,72"
+  }
+ ]
+}

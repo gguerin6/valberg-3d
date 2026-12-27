@@ -1,0 +1,45 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "house-1798-beuil/integration/1.0.0",
+ "type": "object",
+ "required": [
+  "schema",
+  "couches",
+  "profils",
+  "entrees",
+  "interactions_proposees",
+  "collisions_complementaires",
+  "surfaces_complementaires"
+ ],
+ "properties": {
+  "entrees": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "nom",
+     "porte",
+     "niveau",
+     "statut",
+     "seuil",
+     "direction_entree"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-{1,2}[a-z0-9]+)*$"
+     },
+     "seuil": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     }
+    }
+   }
+  }
+ }
+}

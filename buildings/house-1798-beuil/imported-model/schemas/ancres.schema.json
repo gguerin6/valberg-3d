@@ -1,0 +1,52 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "house-1798-beuil/ancres/1.0.0",
+ "type": "object",
+ "required": [
+  "ancres"
+ ],
+ "properties": {
+  "ancres": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "nom",
+     "position",
+     "orientation",
+     "niveau",
+     "precision_m",
+     "confiance",
+     "provenance",
+     "connu"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-{1,2}[a-z0-9]+)*$"
+     },
+     "position": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "orientation": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "connu": {
+      "type": "boolean"
+     }
+    }
+   }
+  }
+ }
+}

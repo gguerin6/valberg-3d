@@ -1,0 +1,27 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "house-1798-beuil/placement/1.0.0",
+ "type": "object",
+ "required": [
+  "batiment",
+  "position",
+  "rotation_y_deg",
+  "echelle"
+ ],
+ "properties": {
+  "position": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   },
+   "minItems": 3,
+   "maxItems": 3
+  },
+  "rotation_y_deg": {
+   "type": "number"
+  },
+  "echelle": {
+   "type": "number"
+  }
+ }
+}

@@ -1,0 +1,376 @@
+{
+ "_doc": "FICHIER DE RÉFÉRENCE. Cotes d'architecture en mètres, lues par core/model/house.py et plan.py. Repère : x ouest→est, y sud→nord, z vers le haut, origine à l'angle sud-ouest de la maçonnerie, z=0 au sol du garage. Voir docs/conventions.md.",
+ "schema": "building/1.0.0",
+ "id": "house-1798-beuil",
+ "nom": "Maison du 1798 route des Launes, Beuil (bâtiment ouest)",
+ "enveloppe": {
+  "largeur": 10.0,
+  "profondeur": 7.05,
+  "epaisseur_murs": 0.55,
+  "faitage_x": 5.0,
+  "faitage_z_interieur": 11.55,
+  "pente_toit": 0.41
+ },
+ "enveloppe_info": {
+  "largeur": {
+   "provenance": "photographie",
+   "precision_m": 0.3,
+   "note": "Vues de rue calées sur le LiDAR, recoupées avec le cadastre"
+  },
+  "profondeur": {
+   "provenance": "photographie",
+   "precision_m": 0.3,
+   "note": "Idem. 10,0 × 7,05 m de maçonnerie = 56 m² intérieurs avec des murs de 45 cm"
+  },
+  "epaisseur_murs": {
+   "provenance": "hypothese",
+   "precision_m": 0.1,
+   "note": "45 cm de pierre + 10 cm d’isolant. Non mesuré. Avec 45 cm de pierre seule on retrouve les 56 m² annoncés par Guillaume ; il reste 53 m² une fois l’isolant posé"
+  },
+  "surface_utile_par_etage_m2": {
+   "valeur": 56,
+   "provenance": "utilisateur",
+   "note": "« les 2 étages principaux font 56 m2 de surface chacun »"
+  },
+  "faitage_z_interieur": {
+   "provenance": "calcul",
+   "precision_m": 0.3,
+   "note": "Faîtage extérieur LiDAR ≈ 1562,1 m (11,90 m) moins 35 cm de toiture supposés"
+  },
+  "pente_toit": {
+   "provenance": "lidar",
+   "precision_m": 0.03,
+   "note": "Tangente de la pente (≈ 22°)"
+  },
+  "faitage_exterieur_z": {
+   "valeur": 11.9,
+   "provenance": "lidar",
+   "precision_m": 0.2
+  },
+  "debord_toit": {
+   "valeur": 1.0,
+   "provenance": "lidar",
+   "precision_m": 0.2,
+   "note": "Rives est et ouest, et au sud ; 0,75 m au nord"
+  }
+ },
+ "niveaux": {
+  "rdc": {
+   "nom": "Rez-de-chaussée : garage, atelier, technique",
+   "code": "G",
+   "sol": 0.0,
+   "plafond": 2.65,
+   "provenance": "hypothese",
+   "note": "Sol du garage : vue de rue + LiDAR. Plafond supposé."
+  },
+  "n1": {
+   "nom": "1er étage : logement 1",
+   "code": "A",
+   "sol": 2.9,
+   "plafond": 5.55,
+   "provenance": "photographie",
+   "precision_m": 0.2,
+   "note": "Sol déduit du balcon ; plafond et épaisseur de dalle supposés"
+  },
+  "n2": {
+   "nom": "2e étage : logement 2",
+   "code": "B",
+   "sol": 5.8,
+   "plafond": 8.47,
+   "provenance": "photographie",
+   "precision_m": 0.2,
+   "note": "Sol déduit de la porte nord et des fenêtres ; dalle supposée 25 cm"
+  },
+  "combles": {
+   "nom": "Combles : logement 2",
+   "code": "C",
+   "sol": 8.72,
+   "plafond": null,
+   "provenance": "calcul",
+   "precision_m": 0.3,
+   "note": "Sous rampants : hauteur libre = 11,55 − |x−5|×0,41 − 8,72"
+  }
+ },
+ "ouvertures": {
+  "rdc-porte-garage": {
+   "nom": "Porte du garage",
+   "niveau": "rdc",
+   "mur": "sud",
+   "rect": [
+    6.83,
+    8.8,
+    0,
+    2.3
+   ],
+   "provenance": "photographie",
+   "precision_m": 0.2,
+   "confiance": "moyenne"
+  },
+  "n1-porte-fenetre-1": {
+   "nom": "Porte-fenêtre ouest",
+   "niveau": "n1",
+   "mur": "sud",
+   "rect": [
+    1.65,
+    2.67,
+    2.9,
+    5.15
+   ],
+   "provenance": "photographie",
+   "precision_m": 0.15,
+   "confiance": "bonne"
+  },
+  "n1-porte-fenetre-2": {
+   "nom": "Porte-fenêtre centrale",
+   "niveau": "n1",
+   "mur": "sud",
+   "rect": [
+    4.47,
+    5.49,
+    2.9,
+    5.15
+   ],
+   "provenance": "photographie",
+   "precision_m": 0.15,
+   "confiance": "bonne"
+  },
+  "n1-porte-fenetre-3": {
+   "nom": "Porte-fenêtre est",
+   "niveau": "n1",
+   "mur": "sud",
+   "rect": [
+    7.19,
+    8.21,
+    2.9,
+    5.15
+   ],
+   "provenance": "photographie",
+   "precision_m": 0.15,
+   "confiance": "bonne"
+  },
+  "n1-porte-terrasse": {
+   "nom": "Porte sur la terrasse",
+   "niveau": "n1",
+   "mur": "est",
+   "rect": [
+    3.72,
+    4.8,
+    2.9,
+    4.95
+   ],
+   "provenance": "photographie",
+   "precision_m": 0.25,
+   "confiance": "moyenne"
+  },
+  "n1-fenetre-est": {
+   "nom": "Châssis est",
+   "niveau": "n1",
+   "mur": "est",
+   "rect": [
+    5.6,
+    6.3,
+    2.9,
+    4.97
+   ],
+   "provenance": "photographie",
+   "precision_m": 0.25,
+   "confiance": "moyenne",
+   "note": "Allège pleine jusqu’à 3,86 m dans le projet"
+  },
+  "n1-fenetre-nord": {
+   "nom": "Petite fenêtre nord",
+   "niveau": "n1",
+   "mur": "nord",
+   "rect": [
+    4.4,
+    5.2,
+    4.62,
+    5.32
+   ],
+   "provenance": "hypothese",
+   "precision_m": 0.5,
+   "confiance": "faible",
+   "note": "Existence signalée par Guillaume ; position et taille SUPPOSÉES, photo attendue"
+  },
+  "n2-fenetre-sud-1": {
+   "nom": "Fenêtre sud ouest",
+   "niveau": "n2",
+   "mur": "sud",
+   "rect": [
+    1.6,
+    2.72,
+    6.92,
+    8.05
+   ],
+   "provenance": "photographie",
+   "precision_m": 0.15,
+   "confiance": "bonne"
+  },
+  "n2-fenetre-sud-2": {
+   "nom": "Fenêtre sud centrale",
+   "niveau": "n2",
+   "mur": "sud",
+   "rect": [
+    4.37,
+    5.49,
+    6.92,
+    8.05
+   ],
+   "provenance": "photographie",
+   "precision_m": 0.15,
+   "confiance": "bonne"
+  },
+  "n2-fenetre-sud-3": {
+   "nom": "Fenêtre sud est",
+   "niveau": "n2",
+   "mur": "sud",
+   "rect": [
+    7.14,
+    8.26,
+    6.92,
+    8.05
+   ],
+   "provenance": "photographie",
+   "precision_m": 0.15,
+   "confiance": "bonne"
+  },
+  "n2-fenetre-est": {
+   "nom": "Fenêtre est",
+   "niveau": "n2",
+   "mur": "est",
+   "rect": [
+    4.4,
+    5.4,
+    6.78,
+    7.98
+   ],
+   "provenance": "photographie",
+   "precision_m": 0.25,
+   "confiance": "moyenne"
+  },
+  "n2-fenetre-nord": {
+   "nom": "Fenêtre nord",
+   "niveau": "n2",
+   "mur": "nord",
+   "rect": [
+    4.8,
+    5.7,
+    6.86,
+    8.08
+   ],
+   "provenance": "photographie",
+   "precision_m": 0.25,
+   "confiance": "moyenne"
+  },
+  "n2-baie-nord": {
+   "nom": "Baie nord avec porte d’entrée",
+   "niveau": "n2",
+   "mur": "nord",
+   "rect": [
+    7.25,
+    9.05,
+    5.8,
+    8.1
+   ],
+   "provenance": "photographie",
+   "precision_m": 0.25,
+   "confiance": "moyenne",
+   "note": "La partie ouest (1 m) est la porte d’entrée du logement 2, le reste est fixe"
+  },
+  "combles-lucarne": {
+   "nom": "Lucarne du pignon sud",
+   "niveau": "combles",
+   "mur": "sud",
+   "rect": [
+    4.6,
+    5.15,
+    9.7,
+    10.4
+   ],
+   "provenance": "photographie",
+   "precision_m": 0.2,
+   "confiance": "bonne"
+  },
+  "combles-fenetre-toit-1": {
+   "nom": "Fenêtres de toit sud (une par versant)",
+   "niveau": "combles",
+   "mur": "toiture",
+   "rect": [
+    1.35,
+    2.45,
+    1.75,
+    2.6
+   ],
+   "provenance": "proposition_claude",
+   "precision_m": null,
+   "confiance": "projet",
+   "convention": "[y0, y1, distance horizontale au faîtage min, max] ; à créer, n’existe pas aujourd’hui"
+  },
+  "combles-fenetre-toit-2": {
+   "nom": "Fenêtres de toit nord (une par versant)",
+   "niveau": "combles",
+   "mur": "toiture",
+   "rect": [
+    4.95,
+    6.05,
+    1.75,
+    2.6
+   ],
+   "provenance": "proposition_claude",
+   "precision_m": null,
+   "confiance": "projet",
+   "convention": "[y0, y1, distance horizontale au faîtage min, max] ; à créer, n’existe pas aujourd’hui"
+  }
+ },
+ "ouvertures_convention": "rect = [début, fin, z bas, z haut] en mètres absolus ; début/fin suivant x pour les murs sud et nord, suivant y pour les murs est et ouest",
+ "plan": {
+  "_doc": "Positions des cloisons et de l’escalier du projet (propositions de Claude, sauf mention).",
+  "n1": {
+   "cloison_chambre1_x": [
+    3.55,
+    3.64
+   ],
+   "degagement_x": 4.54,
+   "degagement_y": 4.42,
+   "cloison_chambre2_x": 7.0
+  },
+  "escalier": {
+   "hauteurs": 16,
+   "giron": 0.22,
+   "depart_x": 7.0,
+   "y0": 3.64,
+   "y1": 4.49,
+   "largeur": 0.85,
+   "tremie_x_est": 6.34,
+   "tremie_y_nord": 4.5,
+   "note": "Montée d’est en ouest, 16 hauteurs de 18,25 cm. La trémie existe (« un trou carré au milieu de la dalle », Guillaume) ; sa taille n’est pas connue : 2,64 × 0,88 m supposés"
+  },
+  "combles": {
+   "pied_droit_ouest_x": 0.95,
+   "pied_droit_est_x": 9.05,
+   "cloison_chambres_x": 5.6,
+   "porte_chambre1_x": [
+    2.9,
+    3.6
+   ],
+   "porte_chambre2_x": [
+    6.42,
+    7.05
+   ],
+   "hauteur_portes": 1.9
+  }
+ },
+ "georeference": {
+  "provenance": "lidar + cadastre + vues de rue",
+  "precision_m": 0.4,
+  "confiance": "bonne",
+  "systeme": "Lambert 93 (EPSG:2154)",
+  "origine_est": 1017667.42,
+  "origine_nord": 6340438.264,
+  "origine_altitude": 1550.2,
+  "altimetrie": "altitude du LiDAR HD IGN (NGF-IGN69)",
+  "rotation_deg": 2.0617,
+  "rotation_note": "Angle de l’axe x de la maison par rapport à l’axe Est du quadrillage Lambert 93, sens trigonométrique",
+  "lien_cadastre": "commune 06016 ; mur ouest à environ 0,4–1,6 m de la limite de parcelle (précision ≈ 1 m)"
+ }
+}

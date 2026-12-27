@@ -1,0 +1,29 @@
+window.ERR=[];addEventListener('error',e=>ERR.push(e.message));window.__stop=1;{const v=window.__v,S=v.ski;
+window.VU=(ang,d,h,ty=1,fov=40)=>{const m=S.man,a=S.yaw+ang,c=v.cam;c.fov=fov;c.near=.05;c.updateProjectionMatrix();c.up.set(0,1,0);c.position.set(m.position.x+Math.sin(a)*d,m.position.y+h,m.position.z+Math.cos(a)*d);c.lookAt(m.position.x,m.position.y+ty,m.position.z);c.updateMatrixWorld();v.post.render()};
+window.AV=(n,dt=.033)=>{for(let i=0;i<n;i++)S.step(dt)};window.IM=()=>v.frame(performance.now(),.016);
+window.PL=(n,m)=>{document.getElementById('plc')?.remove();const c=document.createElement('canvas');c.id='plc';c.width=1200;c.height=900;c.style.cssText='position:fixed;inset:0;z-index:99;width:100vw;height:100vh';document.body.append(c);window.PC={c,g:c.getContext('2d'),n,m,i:0}};
+window.CL=t=>{const{c,g,n,m,i}=PC,w=c.width/n,h=c.height/m,s=v.ren.domElement,k=Math.max(w/s.width,h/s.height),sw=w/k,sh=h/k;g.drawImage(s,(s.width-sw)/2,(s.height-sh)/2,sw,sh,(i%n)*w,(i/n|0)*h,w-2,h-2);g.fillStyle='#fff';g.font='16px Arial';g.fillText(t,(i%n)*w+6,(i/n|0)*h+18);PC.i++};
+window.RZ=()=>{for(const k in S.K)S.K[k]=0}}
+window.PV=async()=>{const v=__v;for(let i=0;i<200&&v.MAI.et!==2;i++){if(!v.MAI.et)v.MAI.charge();await new Promise(r=>setTimeout(r,100))}};
+// vue libre (coordonnées village) ou repère maison
+window.VL=(a,b,f=55)=>{const v=__v,c=v.cam;c.fov=f;c.near=.05;c.updateProjectionMatrix();c.up.set(0,1,0);c.position.set(...a);c.lookAt(...b);c.updateMatrixWorld();v.MAI.maj(.016,c);v.post.render()};
+window.VH=(p,dir,f=70)=>{const M=__v.MAI,V=(x,y,z)=>M.G.localToWorld(__v.cam.position.clone().set(x,y,z)),a=V(...p),b=V(p[0]+dir[0],p[1]+dir[1],p[2]+dir[2]);VL(a.toArray(),b.toArray(),f)};
+window.EX=k=>{};
+window.C6=async(l,n=3,m=2)=>{const v=__v,C=await(await fetch('_c.json')).json();if(n)PL(n,m);for(const k of l){const c=C.find(q=>q[0]===k+'.jpg');VH(c[1],c[2]);for(let i=0;i<60;i++)v.MAI.maj(.05,v.cam);VH(c[1],c[2]);CL(k)}};
+window.VV=(p,d,t,f=60)=>{const v=__v;VH(p,d,f);for(let i=0;i<40;i++)v.MAI.maj(.05,v.cam);VH(p,d,f);CL(t)};
+window.VE=(a,b,t,f=50)=>{const v=__v;VL(a,b,f);for(let i=0;i<40;i++)v.MAI.maj(.05,v.cam);VL(a,b,f);CL(t)};
+window.GO=async()=>{for(let i=0;i<200&&!window.__v;i++)await new Promise(r=>setTimeout(r,200));window.__stop=1;__v.ski.promene(1500,-1003,3.14);await PV()};
+// chronologie d'une marche : cibles en repère maison ; renvoie où l'on arrive
+window.MA=(pts,max=400)=>{const S=__v.ski,M=__v.MAI,K=S.K,J=[];for(const[x,y,ac]of pts){const w=M.monde(x,y);let n=0,b=1e9;K.u=1;while(n++<max){const dx=w[0]-S.x,dz=w[1]-S.z,d=Math.hypot(dx,dz);if(d<.22)break;S.yaw=Math.atan2(dx,dz);S.cap=null;S.step(.033);M.maj(.033,__v.cam)}K.u=0;for(let i=0;i<8;i++)S.step(.033);const l=M.local(S.x,S.z);if(ac){M.maj(.01,__v.cam);M.action();for(let i=0;i<20;i++){S.step(.033);M.maj(.033,__v.cam)}}J.push([+l[0].toFixed(2),+l[1].toFixed(2),+(S.y-1550.2).toFixed(2),n>=max?'BLOQUE':'ok',S.piece||''])}return J};
+window.TOUT=()=>{const v=__v,S=v.ski,M=v.MAI,R={};const f=a=>a.map(x=>x.join(' '));let w=M.monde(12,3);
+S.promene(w[0],w[1],-1.5);R.n1=f(MA([[10.6,4.26,1],[9.1,4.2],[5.5,2.9],[4.1,3.2],[4.2,3.9],[5.2,4.3],[4.1,3.9],[4,3.15],[3.2,3.12],[4,3.15],[4.05,4],[2.3,4.3],[4.05,4],[4.1,3.2],[5.5,2.9],[9,4.2],[10.8,4.26]]));
+S.promene(1500.2,-1024,0);R.n2=f(MA([[7.75,7.9,1],[7.75,6.2],[7.4,4.05],[5,4.05],[3.2,4.1],[3.2,5.4],[5,5.4],[6.9,5.4],[6.74,4,1],[6.74,3.1],[6.74,4],[6.9,5.4],[5,5.4],[3.2,5.4],[3.2,4.1],[3.25,3.1],[3.25,4.05],[5,4.05],[7.4,4.05],[6.5,5.03],[5.4,5.03],[6.5,5.03],[7.4,4],[2.2,3.3],[2.06,4.4],[2.1,3.2],[7.5,4],[7.75,6.2],[7.75,8]]));
+const P=[[1.5,3.2,2.9],[6,2,2.9],[8.3,5,2.9],[1.8,4.6,2.9],[5.2,4.3,2.9],[8,3,5.8],[4.5,2.4,5.8],[7.5,5.4,5.8],[4.4,5.2,5.8],[1.6,4.6,5.8],[3.2,5.6,8.72],[4.6,3.1,8.72],[6.9,3,8.72],[7.2,5.2,8.72]];let fuite=[],n=0;M.po.forEach((p,i)=>{p.v=0});for(let i=0;i<20;i++)M.maj(.05,v.cam);
+for(const p of P)for(let k=0;k<16;k++){w=M.monde(p[0],p[1]);S.x=w[0];S.z=w[1];S.y=1550.2+p[2]+.02;S.vx=S.vz=S.vy=0;S.air=0;S.yaw=k*Math.PI/8;S.cap=null;S.K.u=S.K.t=1;for(let i=0;i<110;i++)S.step(.04);S.K.u=S.K.t=0;const l=M.local(S.x,S.z);n++;if(l[0]<.3||l[0]>9.7||l[1]<.3||l[1]>6.8||S.y-1550.2<(p[2]>8?5.7:p[2]-.3))fuite.push([p.join('/'),k,l.map(x=>x.toFixed(2)).join(),(S.y-1550.2).toFixed(2)].join(' '))}R.essais=n;R.fuite=fuite;return R};
+window.PA=()=>new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>r();c.port2.postMessage(0)});
+window.PV=async()=>{const M=__v.MAI,t=performance.now();if(!M.et)M.charge();while(M.et!==2&&performance.now()-t<20000)await PA()};
+window.FR=(n,dt=.033)=>{for(let i=0;i<n;i++)__v.frame(performance.now(),dt)};
+window.VA=(x,y,z,yaw)=>{const S=__v.ski,w=__v.MAI.monde(x,y);S.x=w[0];S.z=w[1];S.y=1550.2+z;S.vx=S.vz=S.vy=0;S.air=0;S.yaw=yaw;S.cap=null;S.K.u=0};
+window.GO=async()=>{while(!window.__v||!__v.ski)await new Promise(r=>setTimeout(r,200));window.__stop=1;__v.ski.promene(1500,-1003,3.14);await PV()};
+window.PERF=async(pts)=>{const v=__v,S=v.ski,gl=v.ren.getContext(),b=new Uint8Array(4),R={};window.__stop=1;v.ren.setPixelRatio(1.25);for(const[n,x,z,y]of pts){S.promene(x,z,y);if(v.MAI){FR(1);if(v.MAI.et)await PV()}for(let i=0;i<12;i++)v.frame(performance.now(),.016);const a=[];v.ren.info.autoReset=false;v.ren.info.reset();v.frame(performance.now(),.016);const c=v.ren.info.render.calls,t3=v.ren.info.render.triangles;v.ren.info.autoReset=true;for(let i=0;i<50;i++){const t=performance.now();v.frame(t,.016);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,b);a.push(performance.now()-t)}a.sort((x,y)=>x-y);R[n]=[+a[25].toFixed(1),+a[45].toFixed(1),c,+(t3/1e6).toFixed(2)].join(' / ')}R.px=[innerWidth,innerHeight,v.ren.getPixelRatio()].join();R.mem=v.ren.info.memory.geometries+' '+v.ren.info.memory.textures;return R};
+window.PTS=[['devant',1496,-998,3.14],['cour',1503,-1006,3.6],['nord',1500,-1025,0],['launes',1600,-985,3]];

@@ -1,0 +1,134 @@
+{
+ "_genere": "Fichier GÉNÉRÉ par pipeline/donnees.py. Ne pas éditer.",
+ "_doc": "Escaliers",
+ "schema": "escaliers/1.0.0",
+ "escaliers": [
+  {
+   "id": "n2-escalier",
+   "nom": "Escalier droit du 2e aux combles",
+   "de": "n2",
+   "vers": "combles",
+   "hauteurs": 16,
+   "hauteur_marche": 0.1825,
+   "giron": 0.22,
+   "largeur": 0.85,
+   "depart": [
+    7.0,
+    4.065,
+    5.8
+   ],
+   "arrivee": [
+    3.7,
+    4.065,
+    8.72
+   ],
+   "direction": [
+    -1,
+    0,
+    0
+   ],
+   "pente_deg": 39.7,
+   "tremie": [
+    3.7,
+    3.62,
+    6.34,
+    4.5
+   ],
+   "echappee_min_m": 1.95,
+   "marches": [
+    {
+     "n": 1,
+     "x0": 6.78,
+     "x1": 7.0,
+     "z": 5.9825
+    },
+    {
+     "n": 2,
+     "x0": 6.56,
+     "x1": 6.78,
+     "z": 6.165
+    },
+    {
+     "n": 3,
+     "x0": 6.34,
+     "x1": 6.56,
+     "z": 6.3475
+    },
+    {
+     "n": 4,
+     "x0": 6.12,
+     "x1": 6.34,
+     "z": 6.53
+    },
+    {
+     "n": 5,
+     "x0": 5.9,
+     "x1": 6.12,
+     "z": 6.7125
+    },
+    {
+     "n": 6,
+     "x0": 5.68,
+     "x1": 5.9,
+     "z": 6.895
+    },
+    {
+     "n": 7,
+     "x0": 5.46,
+     "x1": 5.68,
+     "z": 7.0775
+    },
+    {
+     "n": 8,
+     "x0": 5.24,
+     "x1": 5.46,
+     "z": 7.26
+    },
+    {
+     "n": 9,
+     "x0": 5.02,
+     "x1": 5.24,
+     "z": 7.4425
+    },
+    {
+     "n": 10,
+     "x0": 4.8,
+     "x1": 5.02,
+     "z": 7.625
+    },
+    {
+     "n": 11,
+     "x0": 4.58,
+     "x1": 4.8,
+     "z": 7.8075
+    },
+    {
+     "n": 12,
+     "x0": 4.36,
+     "x1": 4.58,
+     "z": 7.99
+    },
+    {
+     "n": 13,
+     "x0": 4.14,
+     "x1": 4.36,
+     "z": 8.1725
+    },
+    {
+     "n": 14,
+     "x0": 3.92,
+     "x1": 4.14,
+     "z": 8.355
+    },
+    {
+     "n": 15,
+     "x0": 3.7,
+     "x1": 3.92,
+     "z": 8.5375
+    }
+   ],
+   "note": "Montée d’est en ouest, 16 hauteurs de 18,25 cm. La trémie existe (« un trou carré au milieu de la dalle », Guillaume) ; sa taille n’est pas connue : 2,64 × 0,88 m supposés"
+  }
+ ],
+ "inexistants": "Aucun escalier intérieur entre rez-de-chaussée, 1er et 2e : accès par l’extérieur."
+}

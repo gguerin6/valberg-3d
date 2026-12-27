@@ -1,0 +1,2712 @@
+{
+ "_doc": "FICHIER DE RÉFÉRENCE. Registre cumulatif : un identifiant n’est jamais effacé ni réattribué. Il est opaque : le préfixe rappelle son lieu d’origine, pas forcément l’actuel.",
+ "schema": "identifiers/1.0.0",
+ "identifiants": {
+  "anc-angle-ne": {
+   "type": "ancre",
+   "nom": "Angle nord-est de la maçonnerie, à z=0",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-angle-no": {
+   "type": "ancre",
+   "nom": "Angle nord-ouest de la maçonnerie, à z=0",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-angle-se": {
+   "type": "ancre",
+   "nom": "Angle sud-est de la maçonnerie, à z=0",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-angle-so": {
+   "type": "ancre",
+   "nom": "Angle sud-ouest de la maçonnerie, à z=0",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-ent-n1-balcon-1": {
+   "type": "ancre",
+   "nom": "Seuil : Balcon par la porte-fenêtre ouest",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-ent-n1-balcon-2": {
+   "type": "ancre",
+   "nom": "Seuil : Balcon par la porte-fenêtre centrale",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-ent-n1-balcon-3": {
+   "type": "ancre",
+   "nom": "Seuil : Balcon par la porte-fenêtre est",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-ent-n1-terrasse": {
+   "type": "ancre",
+   "nom": "Seuil : Entrée du logement 1, par la terrasse est",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-ent-n2-nord": {
+   "type": "ancre",
+   "nom": "Seuil : Entrée du logement 2, au nord",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-ent-rdc-garage": {
+   "type": "ancre",
+   "nom": "Seuil : Garage, côté rue",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-faitage-nord": {
+   "type": "ancre",
+   "nom": "Extrémité nord du faîtage extérieur",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-faitage-sud": {
+   "type": "ancre",
+   "nom": "Extrémité sud du faîtage extérieur",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-origine": {
+   "type": "ancre",
+   "nom": "Origine : angle sud-ouest de la maçonnerie, sol du garage",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-ouv-combles-lucarne": {
+   "type": "ancre",
+   "nom": "Centre de baie au nu extérieur : Lucarne du pignon sud",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-ouv-n1-fenetre-est": {
+   "type": "ancre",
+   "nom": "Centre de baie au nu extérieur : Châssis est",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-ouv-n1-fenetre-nord": {
+   "type": "ancre",
+   "nom": "Centre de baie au nu extérieur : Petite fenêtre nord",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-ouv-n1-porte-fenetre-1": {
+   "type": "ancre",
+   "nom": "Centre de baie au nu extérieur : Porte-fenêtre ouest",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-ouv-n1-porte-fenetre-2": {
+   "type": "ancre",
+   "nom": "Centre de baie au nu extérieur : Porte-fenêtre centrale",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-ouv-n1-porte-fenetre-3": {
+   "type": "ancre",
+   "nom": "Centre de baie au nu extérieur : Porte-fenêtre est",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-ouv-n1-porte-terrasse": {
+   "type": "ancre",
+   "nom": "Centre de baie au nu extérieur : Porte sur la terrasse",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-ouv-n2-baie-nord": {
+   "type": "ancre",
+   "nom": "Centre de baie au nu extérieur : Baie nord avec porte d’entrée",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-ouv-n2-fenetre-est": {
+   "type": "ancre",
+   "nom": "Centre de baie au nu extérieur : Fenêtre est",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-ouv-n2-fenetre-nord": {
+   "type": "ancre",
+   "nom": "Centre de baie au nu extérieur : Fenêtre nord",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-ouv-n2-fenetre-sud-1": {
+   "type": "ancre",
+   "nom": "Centre de baie au nu extérieur : Fenêtre sud ouest",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-ouv-n2-fenetre-sud-2": {
+   "type": "ancre",
+   "nom": "Centre de baie au nu extérieur : Fenêtre sud centrale",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-ouv-n2-fenetre-sud-3": {
+   "type": "ancre",
+   "nom": "Centre de baie au nu extérieur : Fenêtre sud est",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-ouv-rdc-porte-garage": {
+   "type": "ancre",
+   "nom": "Centre de baie au nu extérieur : Porte du garage",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-sol-combles": {
+   "type": "ancre",
+   "nom": "Sol fini, Combles : logement 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-sol-n1": {
+   "type": "ancre",
+   "nom": "Sol fini, 1er étage : logement 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-sol-n2": {
+   "type": "ancre",
+   "nom": "Sol fini, 2e étage : logement 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-sol-rdc": {
+   "type": "ancre",
+   "nom": "Sol fini, Rez-de-chaussée : garage, atelier, technique",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-terrain-nord": {
+   "type": "ancre",
+   "nom": "Terrain au pied de la porte nord",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-terrasse-est": {
+   "type": "ancre",
+   "nom": "Angle sud-ouest du dessus de la terrasse est",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles": {
+   "type": "niveau",
+   "nom": "Combles : logement 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch1-bureau": {
+   "type": "objet",
+   "nom": "Bureau",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch1-chaise": {
+   "type": "objet",
+   "nom": "Chaise de bureau",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch1-chevet-nord": {
+   "type": "objet",
+   "nom": "Chevet nord",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch1-chevet-nord--lampe": {
+   "type": "objet",
+   "nom": "Chevet nord : lampe de chevet",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch1-chevet-sud": {
+   "type": "objet",
+   "nom": "Chevet sud",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch1-chevet-sud--lampe": {
+   "type": "objet",
+   "nom": "Chevet sud : lampe de chevet",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch1-lampe-bureau": {
+   "type": "objet",
+   "nom": "Lampe de bureau",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch1-lit": {
+   "type": "objet",
+   "nom": "Lit 160 de la chambre 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch1-tableau-est": {
+   "type": "objet",
+   "nom": "Tableau",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch1-tableau-sud": {
+   "type": "objet",
+   "nom": "Tableau",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch1-tapis": {
+   "type": "objet",
+   "nom": "Tapis",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch1-vase": {
+   "type": "objet",
+   "nom": "Vase",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch2-chevet-est": {
+   "type": "objet",
+   "nom": "Chevet est",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch2-chevet-est--lampe": {
+   "type": "objet",
+   "nom": "Chevet est : lampe de chevet",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch2-chevet-ouest": {
+   "type": "objet",
+   "nom": "Chevet ouest",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch2-chevet-ouest--lampe": {
+   "type": "objet",
+   "nom": "Chevet ouest : lampe de chevet",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch2-etageres": {
+   "type": "objet",
+   "nom": "Étagères",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch2-lit-140": {
+   "type": "objet",
+   "nom": "Lit 140 de la chambre 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch2-lit-90": {
+   "type": "objet",
+   "nom": "Lit 90 de la chambre 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch2-luminaire-1": {
+   "type": "objet",
+   "nom": "Luminaire 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch2-luminaire-2": {
+   "type": "objet",
+   "nom": "Luminaire 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch2-objets": {
+   "type": "objet",
+   "nom": "Vase, plante et livres",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch2-pateres": {
+   "type": "objet",
+   "nom": "Patères",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch2-tableau": {
+   "type": "objet",
+   "nom": "Tableau",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch2-tapis": {
+   "type": "objet",
+   "nom": "Tapis",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-chambre1": {
+   "type": "piece",
+   "nom": "Chambre 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-chambre2": {
+   "type": "piece",
+   "nom": "Chambre 2, 3 couchages",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-cloison-chambres": {
+   "type": "objet",
+   "nom": "Cloison des chambres",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-cloison-entre-chambres": {
+   "type": "objet",
+   "nom": "Cloison entre les chambres",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-fenetre-toit-1": {
+   "type": "baie",
+   "nom": "combles-fenetre-toit-1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-fenetre-toit-1-est": {
+   "type": "objet",
+   "nom": "Fenêtre de toit est 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-fenetre-toit-1-ouest": {
+   "type": "objet",
+   "nom": "Fenêtre de toit ouest 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-fenetre-toit-2": {
+   "type": "baie",
+   "nom": "combles-fenetre-toit-2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-fenetre-toit-2-est": {
+   "type": "objet",
+   "nom": "Fenêtre de toit est 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-fenetre-toit-2-ouest": {
+   "type": "objet",
+   "nom": "Fenêtre de toit ouest 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-garde-corps": {
+   "type": "objet",
+   "nom": "Garde-corps de la trémie",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-lucarne": {
+   "type": "objet",
+   "nom": "Lucarne",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-luminaire-faitage-1": {
+   "type": "objet",
+   "nom": "Luminaire de faîtage 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-luminaire-faitage-2": {
+   "type": "objet",
+   "nom": "Luminaire de faîtage 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-luminaire-faitage-3": {
+   "type": "objet",
+   "nom": "Luminaire de faîtage 3",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-luminaire-faitage-4": {
+   "type": "objet",
+   "nom": "Luminaire de faîtage 4",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-mezz-bibliotheque-1": {
+   "type": "objet",
+   "nom": "Bibliothèque 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-mezz-bibliotheque-2": {
+   "type": "objet",
+   "nom": "Bibliothèque 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-mezz-bureau": {
+   "type": "objet",
+   "nom": "Bureau de la mezzanine",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-mezz-chaise": {
+   "type": "objet",
+   "nom": "Chaise de bureau",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-mezz-lampe-bureau": {
+   "type": "objet",
+   "nom": "Lampe de bureau",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-mezz-livres": {
+   "type": "objet",
+   "nom": "Livres",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-mezz-matelas": {
+   "type": "objet",
+   "nom": "Grand matelas de sol et coussins",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-mezz-plante": {
+   "type": "objet",
+   "nom": "Plante",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-mezz-tapis": {
+   "type": "objet",
+   "nom": "Tapis",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-mezzanine": {
+   "type": "piece",
+   "nom": "Mezzanine",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-panne-est": {
+   "type": "objet",
+   "nom": "Panne est",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-panne-faitiere": {
+   "type": "objet",
+   "nom": "Panne faîtière",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-panne-ouest": {
+   "type": "objet",
+   "nom": "Panne ouest",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-pied-droit-est": {
+   "type": "objet",
+   "nom": "Pied-droit est et placards sous pente",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-pied-droit-ouest": {
+   "type": "objet",
+   "nom": "Pied-droit ouest et placards sous pente",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-pignon-nord": {
+   "type": "objet",
+   "nom": "Pignon nord, face intérieure",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-pignon-sud": {
+   "type": "objet",
+   "nom": "Pignon sud, face intérieure",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-porte-chambre1": {
+   "type": "objet",
+   "nom": "Porte de la chambre 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-porte-chambre1--vantail": {
+   "type": "objet",
+   "nom": "Porte de la chambre 1 : vantail",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-porte-chambre2": {
+   "type": "objet",
+   "nom": "Porte de la chambre 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-porte-chambre2--vantail": {
+   "type": "objet",
+   "nom": "Porte de la chambre 2 : vantail",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-rampant-est": {
+   "type": "objet",
+   "nom": "Rampant est en lambris",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-rampant-ouest": {
+   "type": "objet",
+   "nom": "Rampant ouest en lambris",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-sol": {
+   "type": "objet",
+   "nom": "Parquet des combles",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles_cloison": {
+   "type": "couche",
+   "nom": "combles_cloison",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles_decoration": {
+   "type": "couche",
+   "nom": "combles_decoration",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles_eclairage": {
+   "type": "couche",
+   "nom": "combles_eclairage",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles_fenetre": {
+   "type": "couche",
+   "nom": "combles_fenetre",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles_garde-corps": {
+   "type": "couche",
+   "nom": "combles_garde-corps",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles_mobilier": {
+   "type": "couche",
+   "nom": "combles_mobilier",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles_mur-exterieur": {
+   "type": "couche",
+   "nom": "combles_mur-exterieur",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles_plafond": {
+   "type": "couche",
+   "nom": "combles_plafond",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles_porte": {
+   "type": "couche",
+   "nom": "combles_porte",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles_sol": {
+   "type": "couche",
+   "nom": "combles_sol",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles_structure": {
+   "type": "couche",
+   "nom": "combles_structure",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ent-n1-balcon-1": {
+   "type": "entree",
+   "nom": "Balcon par la porte-fenêtre ouest",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ent-n1-balcon-2": {
+   "type": "entree",
+   "nom": "Balcon par la porte-fenêtre centrale",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ent-n1-balcon-3": {
+   "type": "entree",
+   "nom": "Balcon par la porte-fenêtre est",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ent-n1-terrasse": {
+   "type": "entree",
+   "nom": "Entrée du logement 1, par la terrasse est",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ent-n2-nord": {
+   "type": "entree",
+   "nom": "Entrée du logement 2, au nord",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ent-rdc-garage": {
+   "type": "entree",
+   "nom": "Garage, côté rue",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-abri-tole": {
+   "type": "objet",
+   "nom": "Abri en tôle",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-balcon": {
+   "type": "objet",
+   "nom": "Balcon bois du 1er étage",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-bucher": {
+   "type": "objet",
+   "nom": "Bûcher adossé au nord",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-cheminees": {
+   "type": "objet",
+   "nom": "Souches de cheminée",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-facade-est": {
+   "type": "objet",
+   "nom": "Façade est",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-facade-nord": {
+   "type": "objet",
+   "nom": "Façade nord et pignon",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-facade-ouest": {
+   "type": "objet",
+   "nom": "Façade ouest",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-facade-sud": {
+   "type": "objet",
+   "nom": "Façade sud",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-garages-voisins": {
+   "type": "objet",
+   "nom": "Garages sous la terrasse",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-linteaux-n2": {
+   "type": "objet",
+   "nom": "Linteaux béton du 2e étage",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-pignon-sud": {
+   "type": "objet",
+   "nom": "Pignon sud en bardage",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-table-terrasse": {
+   "type": "objet",
+   "nom": "Table et bancs de la terrasse",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-terrain-nord": {
+   "type": "objet",
+   "nom": "Sol enneigé au nord",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-terrain-sud": {
+   "type": "objet",
+   "nom": "Sol enneigé de démonstration",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-terrasse": {
+   "type": "objet",
+   "nom": "Terrasse est",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-terrasse-est": {
+   "type": "piece",
+   "nom": "Terrasse",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-terrasse-garde-corps": {
+   "type": "objet",
+   "nom": "Garde-corps de la terrasse",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-toiture": {
+   "type": "objet",
+   "nom": "Toiture bac acier",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-volets-1": {
+   "type": "objet",
+   "nom": "Volets de la porte-fenêtre 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-volets-2": {
+   "type": "objet",
+   "nom": "Volets de la porte-fenêtre 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-volets-3": {
+   "type": "objet",
+   "nom": "Volets de la porte-fenêtre 3",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext_exterieur": {
+   "type": "couche",
+   "nom": "ext_exterieur",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext_facade": {
+   "type": "couche",
+   "nom": "ext_facade",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext_garde-corps": {
+   "type": "couche",
+   "nom": "ext_garde-corps",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext_menuiserie": {
+   "type": "couche",
+   "nom": "ext_menuiserie",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext_mobilier": {
+   "type": "couche",
+   "nom": "ext_mobilier",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext_terrain": {
+   "type": "couche",
+   "nom": "ext_terrain",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext_toiture": {
+   "type": "couche",
+   "nom": "ext_toiture",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "house-1798-beuil": {
+   "type": "batiment",
+   "nom": "Maison",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "int-combles-porte-chambre1--vantail": {
+   "type": "interaction",
+   "nom": "combles-porte-chambre1--vantail",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "int-combles-porte-chambre2--vantail": {
+   "type": "interaction",
+   "nom": "combles-porte-chambre2--vantail",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "int-n1-porte-chambre1--vantail": {
+   "type": "interaction",
+   "nom": "n1-porte-chambre1--vantail",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "int-n1-porte-chambre2--vantail": {
+   "type": "interaction",
+   "nom": "n1-porte-chambre2--vantail",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "int-n1-porte-fenetre-1--vantail-1": {
+   "type": "interaction",
+   "nom": "n1-porte-fenetre-1--vantail-1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "int-n1-porte-fenetre-1--vantail-2": {
+   "type": "interaction",
+   "nom": "n1-porte-fenetre-1--vantail-2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "int-n1-porte-fenetre-2--vantail-1": {
+   "type": "interaction",
+   "nom": "n1-porte-fenetre-2--vantail-1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "int-n1-porte-fenetre-2--vantail-2": {
+   "type": "interaction",
+   "nom": "n1-porte-fenetre-2--vantail-2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "int-n1-porte-fenetre-3--vantail-1": {
+   "type": "interaction",
+   "nom": "n1-porte-fenetre-3--vantail-1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "int-n1-porte-fenetre-3--vantail-2": {
+   "type": "interaction",
+   "nom": "n1-porte-fenetre-3--vantail-2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "int-n1-porte-salle-eau--vantail": {
+   "type": "interaction",
+   "nom": "n1-porte-salle-eau--vantail",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "int-n1-porte-terrasse--vantail": {
+   "type": "interaction",
+   "nom": "n1-porte-terrasse--vantail",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "int-n2-porte-cellier--vantail": {
+   "type": "interaction",
+   "nom": "n2-porte-cellier--vantail",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "int-n2-porte-entree": {
+   "type": "interaction",
+   "nom": "n2-porte-entree",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "int-n2-porte-salle-bain--vantail": {
+   "type": "interaction",
+   "nom": "n2-porte-salle-bain--vantail",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "int-rdc-porte-atelier-technique--vantail": {
+   "type": "interaction",
+   "nom": "rdc-porte-atelier-technique--vantail",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "int-rdc-porte-garage-atelier--vantail": {
+   "type": "interaction",
+   "nom": "rdc-porte-garage-atelier--vantail",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1": {
+   "type": "niveau",
+   "nom": "1er étage : logement 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-banc-entree": {
+   "type": "objet",
+   "nom": "Banc d’entrée",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-buanderie": {
+   "type": "objet",
+   "nom": "Plan et étagères de buanderie",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-buffet-cuisine": {
+   "type": "objet",
+   "nom": "Buffet de cuisine",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-buffet-lumiere": {
+   "type": "objet",
+   "nom": "Bandeau lumineux du buffet",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-buffet-objets": {
+   "type": "objet",
+   "nom": "Objets du buffet",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-canape": {
+   "type": "objet",
+   "nom": "Canapé",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch1-chevet-nord": {
+   "type": "objet",
+   "nom": "Chevet nord",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch1-chevet-nord--lampe": {
+   "type": "objet",
+   "nom": "Chevet nord : lampe de chevet",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch1-chevet-sud": {
+   "type": "objet",
+   "nom": "Chevet sud",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch1-chevet-sud--lampe": {
+   "type": "objet",
+   "nom": "Chevet sud : lampe de chevet",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch1-lit": {
+   "type": "objet",
+   "nom": "Lit 140 de la chambre 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch1-penderie": {
+   "type": "objet",
+   "nom": "Penderie de la chambre 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch1-spot-1": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch1-spot-2": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch1-tableau": {
+   "type": "objet",
+   "nom": "Tableau",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch1-tapis": {
+   "type": "objet",
+   "nom": "Tapis",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-bureau": {
+   "type": "objet",
+   "nom": "Bureau",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-chaise": {
+   "type": "objet",
+   "nom": "Chaise de bureau",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-chevet": {
+   "type": "objet",
+   "nom": "Chevet",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-chevet--lampe": {
+   "type": "objet",
+   "nom": "Chevet : lampe de chevet",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-etagere": {
+   "type": "objet",
+   "nom": "Étagère et livres",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-lampe-bureau": {
+   "type": "objet",
+   "nom": "Lampe de bureau",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-lit": {
+   "type": "objet",
+   "nom": "Lit 140 de la chambre 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-penderie": {
+   "type": "objet",
+   "nom": "Penderie de la chambre 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-spot-470": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-spot-530": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-spot-600": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-tableau": {
+   "type": "objet",
+   "nom": "Tableau",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-tapis": {
+   "type": "objet",
+   "nom": "Tapis",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-vase": {
+   "type": "objet",
+   "nom": "Vase",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-chambre1": {
+   "type": "piece",
+   "nom": "Chambre 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-chambre2": {
+   "type": "piece",
+   "nom": "Chambre 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-claustra": {
+   "type": "objet",
+   "nom": "Claustra chêne",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cloison-alcove": {
+   "type": "objet",
+   "nom": "Cloison de l’alcôve penderie",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cloison-chambre1": {
+   "type": "objet",
+   "nom": "Cloison chambre 1 et salle d’eau",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cloison-chambre2-sud": {
+   "type": "objet",
+   "nom": "Cloison sud de la chambre 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cloison-cuisine": {
+   "type": "objet",
+   "nom": "Cloison chambre 2 / cuisine",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cloison-degagement": {
+   "type": "objet",
+   "nom": "Cloison du dégagement, porte chambre 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cloison-salle-eau": {
+   "type": "objet",
+   "nom": "Cloison chambre 1 / salle d’eau",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cuisine": {
+   "type": "objet",
+   "nom": "Cuisine",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cuisine--colonne-froid": {
+   "type": "objet",
+   "nom": "Cuisine : colonne réfrigérateur intégré",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cuisine--credence": {
+   "type": "objet",
+   "nom": "Cuisine : crédence",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cuisine--etageres": {
+   "type": "objet",
+   "nom": "Cuisine : étagères et bandeau lumineux",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cuisine--evier": {
+   "type": "objet",
+   "nom": "Cuisine : évier et mitigeur",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cuisine--four": {
+   "type": "objet",
+   "nom": "Cuisine : four encastré",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cuisine--hotte": {
+   "type": "objet",
+   "nom": "Cuisine : hotte",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cuisine--meubles-bas": {
+   "type": "objet",
+   "nom": "Cuisine : meubles bas",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cuisine--objets": {
+   "type": "objet",
+   "nom": "Cuisine : vaisselle, plantes et objets posés",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cuisine--plan-de-travail": {
+   "type": "objet",
+   "nom": "Cuisine : plan de travail",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cuisine--plaque": {
+   "type": "objet",
+   "nom": "Cuisine : plaque de cuisson",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ecran": {
+   "type": "objet",
+   "nom": "Écran",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-fenetre-est": {
+   "type": "objet",
+   "nom": "Fenêtre est",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-fenetre-nord": {
+   "type": "objet",
+   "nom": "Petite fenêtre nord",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-lampadaire": {
+   "type": "objet",
+   "nom": "Lampadaire",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-lave-linge": {
+   "type": "objet",
+   "nom": "Lave-linge",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-meuble-tv": {
+   "type": "objet",
+   "nom": "Meuble bas",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-mur-est": {
+   "type": "objet",
+   "nom": "Mur est, face intérieure",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-mur-nord": {
+   "type": "objet",
+   "nom": "Mur nord, face intérieure",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-mur-ouest": {
+   "type": "objet",
+   "nom": "Mur ouest, face intérieure",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-mur-sud": {
+   "type": "objet",
+   "nom": "Mur sud, face intérieure",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-objets-table-basse": {
+   "type": "objet",
+   "nom": "Objets de la table basse",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-plafond": {
+   "type": "objet",
+   "nom": "Plafond du 1er",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-plante": {
+   "type": "objet",
+   "nom": "Plante",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-plante-table": {
+   "type": "objet",
+   "nom": "Plante de table",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-porte-chambre1": {
+   "type": "objet",
+   "nom": "Porte de la chambre 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-porte-chambre1--vantail": {
+   "type": "objet",
+   "nom": "Porte de la chambre 1 : vantail",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-porte-chambre2": {
+   "type": "objet",
+   "nom": "Porte de la chambre 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-porte-chambre2--vantail": {
+   "type": "objet",
+   "nom": "Porte de la chambre 2 : vantail",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-porte-fenetre-1": {
+   "type": "objet",
+   "nom": "Porte-fenêtre sud 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-porte-fenetre-1--vantail-1": {
+   "type": "objet",
+   "nom": "Porte-fenêtre sud 1 : vantail 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-porte-fenetre-1--vantail-2": {
+   "type": "objet",
+   "nom": "Porte-fenêtre sud 1 : vantail 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-porte-fenetre-2": {
+   "type": "objet",
+   "nom": "Porte-fenêtre sud 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-porte-fenetre-2--vantail-1": {
+   "type": "objet",
+   "nom": "Porte-fenêtre sud 2 : vantail 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-porte-fenetre-2--vantail-2": {
+   "type": "objet",
+   "nom": "Porte-fenêtre sud 2 : vantail 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-porte-fenetre-3": {
+   "type": "objet",
+   "nom": "Porte-fenêtre sud 3",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-porte-fenetre-3--vantail-1": {
+   "type": "objet",
+   "nom": "Porte-fenêtre sud 3 : vantail 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-porte-fenetre-3--vantail-2": {
+   "type": "objet",
+   "nom": "Porte-fenêtre sud 3 : vantail 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-porte-salle-eau": {
+   "type": "objet",
+   "nom": "Porte de la salle d’eau",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-porte-salle-eau--vantail": {
+   "type": "objet",
+   "nom": "Porte de la salle d’eau : vantail",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-porte-terrasse": {
+   "type": "objet",
+   "nom": "Porte d’entrée du logement 1, sur la terrasse",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-porte-terrasse--vantail": {
+   "type": "objet",
+   "nom": "Porte d’entrée du logement 1, sur la terrasse : vantail",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-rideaux-1": {
+   "type": "objet",
+   "nom": "Rideaux de la porte-fenêtre 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-rideaux-2": {
+   "type": "objet",
+   "nom": "Rideaux de la porte-fenêtre 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-rideaux-3": {
+   "type": "objet",
+   "nom": "Rideaux de la porte-fenêtre 3",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-salle-eau": {
+   "type": "objet",
+   "nom": "Équipement de la salle d’eau",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-salle-eau--douche": {
+   "type": "objet",
+   "nom": "Équipement de la salle d’eau : douche",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-salle-eau--meuble-vasque": {
+   "type": "objet",
+   "nom": "Équipement de la salle d’eau : meuble vasque",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-salle-eau--miroir": {
+   "type": "objet",
+   "nom": "Équipement de la salle d’eau : miroir éclairé",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-salle-eau--objets": {
+   "type": "objet",
+   "nom": "Équipement de la salle d’eau : objets de toilette",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-salle-eau--seche-serviettes": {
+   "type": "objet",
+   "nom": "Équipement de la salle d’eau : sèche-serviettes électrique",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-salle-eau--spots": {
+   "type": "objet",
+   "nom": "Équipement de la salle d’eau : spots",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-salle-eau--wc": {
+   "type": "objet",
+   "nom": "Équipement de la salle d’eau : WC suspendu",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-sejour-cuisine": {
+   "type": "piece",
+   "nom": "Séjour, cuisine",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-sol-entree": {
+   "type": "objet",
+   "nom": "Carrelage de l’entrée",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-sol-parquet": {
+   "type": "objet",
+   "nom": "Parquet du 1er",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-sol-salle-eau": {
+   "type": "objet",
+   "nom": "Carrelage de la salle d’eau",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-410-300": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-410-395": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-460-95": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-560-300": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-730-305": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-800-95": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-830-460": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-860-550": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-870-310": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-salle-eau-1": {
+   "type": "objet",
+   "nom": "Spot salle d’eau 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-salle-eau-2": {
+   "type": "objet",
+   "nom": "Spot buanderie",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-suspension-1": {
+   "type": "objet",
+   "nom": "Suspension 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-suspension-2": {
+   "type": "objet",
+   "nom": "Suspension 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-table-basse": {
+   "type": "objet",
+   "nom": "Table basse",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-table-repas": {
+   "type": "objet",
+   "nom": "Table de repas et chaises",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-table-repas--chaise-ne": {
+   "type": "objet",
+   "nom": "Table de repas et chaises : chaise",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-table-repas--chaise-no": {
+   "type": "objet",
+   "nom": "Table de repas et chaises : chaise",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-table-repas--chaise-se": {
+   "type": "objet",
+   "nom": "Table de repas et chaises : chaise",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-table-repas--chaise-so": {
+   "type": "objet",
+   "nom": "Table de repas et chaises : chaise",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-table-repas--plateau": {
+   "type": "objet",
+   "nom": "Table de repas et chaises : table",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-table-repas--vase": {
+   "type": "objet",
+   "nom": "Table de repas et chaises : vase",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-tableau-repas": {
+   "type": "objet",
+   "nom": "Tableau du coin repas",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-tableau-salon": {
+   "type": "objet",
+   "nom": "Tableau du salon",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-tapis-salon": {
+   "type": "objet",
+   "nom": "Tapis du salon",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-vase-meuble-tv": {
+   "type": "objet",
+   "nom": "Vase",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1_cloison": {
+   "type": "couche",
+   "nom": "n1_cloison",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1_decoration": {
+   "type": "couche",
+   "nom": "n1_decoration",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1_eclairage": {
+   "type": "couche",
+   "nom": "n1_eclairage",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1_electromenager": {
+   "type": "couche",
+   "nom": "n1_electromenager",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1_equipement": {
+   "type": "couche",
+   "nom": "n1_equipement",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1_fenetre": {
+   "type": "couche",
+   "nom": "n1_fenetre",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1_mobilier": {
+   "type": "couche",
+   "nom": "n1_mobilier",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1_mur-exterieur": {
+   "type": "couche",
+   "nom": "n1_mur-exterieur",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1_plafond": {
+   "type": "couche",
+   "nom": "n1_plafond",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1_porte": {
+   "type": "couche",
+   "nom": "n1_porte",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1_sanitaire": {
+   "type": "couche",
+   "nom": "n1_sanitaire",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1_sol": {
+   "type": "couche",
+   "nom": "n1_sol",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2": {
+   "type": "niveau",
+   "nom": "2e étage : logement 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-baie-nord": {
+   "type": "baie",
+   "nom": "n2-baie-nord",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-baie-nord-fixe": {
+   "type": "objet",
+   "nom": "Châssis fixe de la baie nord",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-banc-entree": {
+   "type": "objet",
+   "nom": "Banc d’entrée",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-banquette": {
+   "type": "objet",
+   "nom": "Banquette-coffre sous les fenêtres",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-banquette-objets": {
+   "type": "objet",
+   "nom": "Livres et vase de la banquette",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-bol": {
+   "type": "objet",
+   "nom": "Bol",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-canape": {
+   "type": "objet",
+   "nom": "Canapé",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-cellier": {
+   "type": "piece",
+   "nom": "Cellier",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-cellier-armoire": {
+   "type": "objet",
+   "nom": "Armoire du cellier",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-cellier-etageres": {
+   "type": "objet",
+   "nom": "Étagères du cellier",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-cloison-cellier-est": {
+   "type": "objet",
+   "nom": "Cloison cellier / salle de bain",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-cloison-cellier-sud": {
+   "type": "objet",
+   "nom": "Cloison sud du cellier",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-cloison-salle-bain-est": {
+   "type": "objet",
+   "nom": "Cloison salle de bain / entrée",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-cloison-salle-bain-sud": {
+   "type": "objet",
+   "nom": "Cloison sud de la salle de bain",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-cuisine": {
+   "type": "objet",
+   "nom": "Cuisine",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-cuisine--colonne-froid": {
+   "type": "objet",
+   "nom": "Cuisine : colonne réfrigérateur intégré",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-cuisine--credence": {
+   "type": "objet",
+   "nom": "Cuisine : crédence",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-cuisine--etageres": {
+   "type": "objet",
+   "nom": "Cuisine : étagères et bandeau lumineux",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-cuisine--evier": {
+   "type": "objet",
+   "nom": "Cuisine : évier et mitigeur",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-cuisine--four": {
+   "type": "objet",
+   "nom": "Cuisine : four encastré",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-cuisine--hotte": {
+   "type": "objet",
+   "nom": "Cuisine : hotte",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-cuisine--meubles-bas": {
+   "type": "objet",
+   "nom": "Cuisine : meubles bas",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-cuisine--objets": {
+   "type": "objet",
+   "nom": "Cuisine : vaisselle, plantes et objets posés",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-cuisine--plan-de-travail": {
+   "type": "objet",
+   "nom": "Cuisine : plan de travail",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-cuisine--plaque": {
+   "type": "objet",
+   "nom": "Cuisine : plaque de cuisson",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-entree": {
+   "type": "piece",
+   "nom": "Entrée",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-escalier": {
+   "type": "objet",
+   "nom": "Escalier vers les combles",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-escalier-claire-voie": {
+   "type": "objet",
+   "nom": "Claire-voie et garde-corps de l’escalier",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-fauteuil": {
+   "type": "objet",
+   "nom": "Fauteuil",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-fenetre-est": {
+   "type": "objet",
+   "nom": "Fenêtre est",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-fenetre-nord": {
+   "type": "objet",
+   "nom": "Fenêtre nord",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-fenetre-sud-1": {
+   "type": "objet",
+   "nom": "Fenêtre sud 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-fenetre-sud-2": {
+   "type": "objet",
+   "nom": "Fenêtre sud 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-fenetre-sud-3": {
+   "type": "objet",
+   "nom": "Fenêtre sud 3",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-lampadaire": {
+   "type": "objet",
+   "nom": "Lampadaire",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-lave-linge": {
+   "type": "objet",
+   "nom": "Lave-linge",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-meuble-bas": {
+   "type": "objet",
+   "nom": "Meuble bas",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-mur-est": {
+   "type": "objet",
+   "nom": "Mur est, face intérieure",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-mur-nord": {
+   "type": "objet",
+   "nom": "Mur nord, face intérieure",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-mur-ouest": {
+   "type": "objet",
+   "nom": "Mur ouest, face intérieure",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-mur-sud": {
+   "type": "objet",
+   "nom": "Mur sud, face intérieure",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-pateres": {
+   "type": "objet",
+   "nom": "Patères",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-placard-escalier-1": {
+   "type": "objet",
+   "nom": "Placard sous l’escalier 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-placard-escalier-2": {
+   "type": "objet",
+   "nom": "Placard sous l’escalier 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-placard-escalier-3": {
+   "type": "objet",
+   "nom": "Placard sous l’escalier 3",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-plafond": {
+   "type": "objet",
+   "nom": "Plafond du 2e",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-plante": {
+   "type": "objet",
+   "nom": "Plante",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-porte-cellier": {
+   "type": "objet",
+   "nom": "Porte du cellier",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-porte-cellier--vantail": {
+   "type": "objet",
+   "nom": "Porte du cellier : vantail",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-porte-entree": {
+   "type": "objet",
+   "nom": "Porte d’entrée du logement 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-porte-salle-bain": {
+   "type": "objet",
+   "nom": "Porte de la salle de bain",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-porte-salle-bain--vantail": {
+   "type": "objet",
+   "nom": "Porte de la salle de bain : vantail",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-rideaux-1": {
+   "type": "objet",
+   "nom": "Rideaux de la fenêtre sud 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-rideaux-3": {
+   "type": "objet",
+   "nom": "Rideaux de la fenêtre sud 3",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-salle-bain": {
+   "type": "objet",
+   "nom": "Équipement de la salle de bain",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-salle-bain--douche": {
+   "type": "objet",
+   "nom": "Équipement de la salle de bain : douche",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-salle-bain--meuble-vasque": {
+   "type": "objet",
+   "nom": "Équipement de la salle de bain : meuble vasque",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-salle-bain--miroir": {
+   "type": "objet",
+   "nom": "Équipement de la salle de bain : miroir éclairé",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-salle-bain--objets": {
+   "type": "objet",
+   "nom": "Équipement de la salle de bain : objets de toilette",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-salle-bain--seche-serviettes": {
+   "type": "objet",
+   "nom": "Équipement de la salle de bain : sèche-serviettes électrique",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-salle-bain--spots": {
+   "type": "objet",
+   "nom": "Équipement de la salle de bain : spots",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-salle-bain--wc": {
+   "type": "objet",
+   "nom": "Équipement de la salle de bain : WC suspendu",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-sejour-cuisine": {
+   "type": "piece",
+   "nom": "Séjour, cuisine",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-seuil-entree": {
+   "type": "objet",
+   "nom": "Seuil de l’entrée nord",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-sol-cellier": {
+   "type": "objet",
+   "nom": "Carrelage du cellier",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-sol-entree": {
+   "type": "objet",
+   "nom": "Carrelage de l’entrée",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-sol-parquet": {
+   "type": "objet",
+   "nom": "Parquet du 2e",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-sol-salle-bain": {
+   "type": "objet",
+   "nom": "Carrelage de la salle de bain",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-spot-160-460": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-spot-160-580": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-spot-190-95": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-spot-320-290": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-spot-520-250": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-spot-700-560": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-spot-720-310": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-spot-820-490": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-spot-830-340": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-suspension-1": {
+   "type": "objet",
+   "nom": "Suspension 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-suspension-2": {
+   "type": "objet",
+   "nom": "Suspension 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-table-basse": {
+   "type": "objet",
+   "nom": "Table basse ronde",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-table-repas": {
+   "type": "objet",
+   "nom": "Table de repas pour 6",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-table-repas--chaise-n": {
+   "type": "objet",
+   "nom": "Table de repas pour 6 : chaise",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-table-repas--chaise-ne": {
+   "type": "objet",
+   "nom": "Table de repas pour 6 : chaise",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-table-repas--chaise-no": {
+   "type": "objet",
+   "nom": "Table de repas pour 6 : chaise",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-table-repas--chaise-s": {
+   "type": "objet",
+   "nom": "Table de repas pour 6 : chaise",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-table-repas--chaise-se": {
+   "type": "objet",
+   "nom": "Table de repas pour 6 : chaise",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-table-repas--chaise-so": {
+   "type": "objet",
+   "nom": "Table de repas pour 6 : chaise",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-table-repas--plateau": {
+   "type": "objet",
+   "nom": "Table de repas pour 6 : table",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-table-repas--vase": {
+   "type": "objet",
+   "nom": "Table de repas pour 6 : vase",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-tableau-repas": {
+   "type": "objet",
+   "nom": "Tableau du coin repas",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-tableau-salon": {
+   "type": "objet",
+   "nom": "Tableau du salon",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-tapis-salon": {
+   "type": "objet",
+   "nom": "Tapis du salon",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-tremie": {
+   "type": "objet",
+   "nom": "Habillage de la trémie",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-vases-meuble-bas": {
+   "type": "objet",
+   "nom": "Vases",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2_cloison": {
+   "type": "couche",
+   "nom": "n2_cloison",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2_decoration": {
+   "type": "couche",
+   "nom": "n2_decoration",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2_eclairage": {
+   "type": "couche",
+   "nom": "n2_eclairage",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2_electromenager": {
+   "type": "couche",
+   "nom": "n2_electromenager",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2_escalier": {
+   "type": "couche",
+   "nom": "n2_escalier",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2_fenetre": {
+   "type": "couche",
+   "nom": "n2_fenetre",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2_garde-corps": {
+   "type": "couche",
+   "nom": "n2_garde-corps",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2_mobilier": {
+   "type": "couche",
+   "nom": "n2_mobilier",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2_mur-exterieur": {
+   "type": "couche",
+   "nom": "n2_mur-exterieur",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2_plafond": {
+   "type": "couche",
+   "nom": "n2_plafond",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2_porte": {
+   "type": "couche",
+   "nom": "n2_porte",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2_sanitaire": {
+   "type": "couche",
+   "nom": "n2_sanitaire",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2_sol": {
+   "type": "couche",
+   "nom": "n2_sol",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc": {
+   "type": "niveau",
+   "nom": "Rez-de-chaussée : garage, atelier, technique",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-atelier": {
+   "type": "piece",
+   "nom": "Atelier",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-ballon-eau-1": {
+   "type": "objet",
+   "nom": "Ballon d’eau chaude 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-ballon-eau-2": {
+   "type": "objet",
+   "nom": "Ballon d’eau chaude 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-banc": {
+   "type": "objet",
+   "nom": "Banc de l’atelier",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-caisse-bois": {
+   "type": "objet",
+   "nom": "Caisse en bois",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-caisse-outils": {
+   "type": "objet",
+   "nom": "Caisse à outils",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-cartons": {
+   "type": "objet",
+   "nom": "Cartons",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-cloison-garage": {
+   "type": "objet",
+   "nom": "Cloison du garage",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-cloison-technique": {
+   "type": "objet",
+   "nom": "Cloison du local technique",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-coffret-technique-1": {
+   "type": "objet",
+   "nom": "Coffret technique 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-coffret-technique-2": {
+   "type": "objet",
+   "nom": "Coffret technique 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-etabli": {
+   "type": "objet",
+   "nom": "Établi",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-etagere-metal-1": {
+   "type": "objet",
+   "nom": "Étagère métallique 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-etagere-metal-2": {
+   "type": "objet",
+   "nom": "Étagère métallique 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-garage": {
+   "type": "piece",
+   "nom": "Garage",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-lanterne": {
+   "type": "objet",
+   "nom": "Lanterne",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-lave-linge": {
+   "type": "objet",
+   "nom": "Lave-linge du local technique",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-luminaire-1": {
+   "type": "objet",
+   "nom": "Réglette lumineuse 1",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-luminaire-2": {
+   "type": "objet",
+   "nom": "Réglette lumineuse 2",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-luminaire-3": {
+   "type": "objet",
+   "nom": "Réglette lumineuse 3",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-luminaire-4": {
+   "type": "objet",
+   "nom": "Réglette lumineuse 4",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-mur-est": {
+   "type": "objet",
+   "nom": "Mur est, face intérieure",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-mur-nord": {
+   "type": "objet",
+   "nom": "Mur nord, face intérieure",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-mur-ouest": {
+   "type": "objet",
+   "nom": "Mur ouest, face intérieure",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-mur-sud": {
+   "type": "objet",
+   "nom": "Mur sud, face intérieure",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-panier": {
+   "type": "objet",
+   "nom": "Panier",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-panneau-outils": {
+   "type": "objet",
+   "nom": "Panneau à outils",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-plafond": {
+   "type": "objet",
+   "nom": "Plafond",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-porte-atelier-technique": {
+   "type": "objet",
+   "nom": "Porte atelier / technique",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-porte-atelier-technique--vantail": {
+   "type": "objet",
+   "nom": "Porte atelier / technique : vantail",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-porte-garage": {
+   "type": "objet",
+   "nom": "Porte du garage",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-porte-garage-atelier": {
+   "type": "objet",
+   "nom": "Porte garage / technique",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-porte-garage-atelier--vantail": {
+   "type": "objet",
+   "nom": "Porte garage / technique : vantail",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-ratelier-skis": {
+   "type": "objet",
+   "nom": "Râtelier et skis",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-sol": {
+   "type": "objet",
+   "nom": "Sol béton",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-technique": {
+   "type": "piece",
+   "nom": "Technique",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc_cloison": {
+   "type": "couche",
+   "nom": "rdc_cloison",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc_decoration": {
+   "type": "couche",
+   "nom": "rdc_decoration",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc_eclairage": {
+   "type": "couche",
+   "nom": "rdc_eclairage",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc_electromenager": {
+   "type": "couche",
+   "nom": "rdc_electromenager",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc_equipement": {
+   "type": "couche",
+   "nom": "rdc_equipement",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc_mobilier": {
+   "type": "couche",
+   "nom": "rdc_mobilier",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc_mur-exterieur": {
+   "type": "couche",
+   "nom": "rdc_mur-exterieur",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc_plafond": {
+   "type": "couche",
+   "nom": "rdc_plafond",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc_porte": {
+   "type": "couche",
+   "nom": "rdc_porte",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc_sol": {
+   "type": "couche",
+   "nom": "rdc_sol",
+   "depuis": "1.0.0",
+   "statut": "actif"
+  }
+ }
+}

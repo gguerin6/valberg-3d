@@ -1,0 +1,11 @@
+{
+ "batiment": "house-1798-beuil",
+ "position": [
+  1491.18,
+  1550.2,
+  -1010.9973
+ ],
+ "rotation_y_deg": -1.203,
+ "echelle": 1,
+ "_note": "Origine (angle sud-ouest, sol du garage) calée sur la façade sud du village, pas sur le GPS (70 cm d'écart). Repère village : x est, y altitude, z sud, en mètres."
+}

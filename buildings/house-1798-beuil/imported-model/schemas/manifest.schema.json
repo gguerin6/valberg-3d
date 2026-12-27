@@ -1,0 +1,68 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "house-1798-beuil/manifest/1.0.0",
+ "type": "object",
+ "required": [
+  "schema",
+  "type_archive",
+  "batiment",
+  "version_modele",
+  "version_schema",
+  "version_contrat",
+  "date_publication",
+  "revision_modele",
+  "fichiers",
+  "empreinte_globale",
+  "capacites",
+  "limitations",
+  "validations"
+ ],
+ "properties": {
+  "type_archive": {
+   "type": "string",
+   "enum": [
+    "source",
+    "integration"
+   ]
+  },
+  "batiment": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-{1,2}[a-z0-9]+)*$"
+  },
+  "version_modele": {
+   "type": "string",
+   "pattern": "^\\d+\\.\\d+\\.\\d+$"
+  },
+  "version_schema": {
+   "type": "string",
+   "pattern": "^\\d+\\.\\d+\\.\\d+$"
+  },
+  "version_contrat": {
+   "type": "string",
+   "pattern": "^\\d+\\.\\d+\\.\\d+$"
+  },
+  "fichiers": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "chemin",
+     "taille",
+     "sha256"
+    ],
+    "properties": {
+     "chemin": {
+      "type": "string"
+     },
+     "taille": {
+      "type": "number"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     }
+    }
+   }
+  }
+ }
+}

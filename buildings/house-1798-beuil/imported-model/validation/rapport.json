@@ -1,0 +1,109 @@
+{
+ "version": "1.0.0",
+ "automatiques_executes": [
+  {
+   "controle": "Schémas JSON",
+   "resultat": "reussi",
+   "detail": "12 fichiers"
+  },
+  {
+   "controle": "Identifiants permanents",
+   "resultat": "reussi",
+   "detail": "451 actifs"
+  },
+  {
+   "controle": "Référentiel spatial et ancres",
+   "resultat": "reussi",
+   "detail": "origine et angles cohérents"
+  },
+  {
+   "controle": "Dimensions",
+   "resultat": "reussi",
+   "detail": "marche 18.25 cm, surface utile 52.95 m² par étage (56 annoncés)"
+  },
+  {
+   "controle": "Objets et pièces",
+   "resultat": "reussi",
+   "detail": "321 objets, 15 pièces toutes meublées"
+  },
+  {
+   "controle": "Références aux assets",
+   "resultat": "reussi",
+   "detail": "39 sources présentes"
+  },
+  {
+   "controle": "Lumière précalculée accordée à la géométrie",
+   "resultat": "reussi",
+   "detail": "24 maillages éclairés"
+  },
+  {
+   "controle": "Fichiers GLB",
+   "resultat": "reussi",
+   "detail": "house 380 nœuds, house-collisions 139 nœuds, house-navmesh 8 nœuds"
+  },
+  {
+   "controle": "Validateur glTF Khronos",
+   "resultat": "reussi",
+   "detail": "house-collisions.glb : 0 erreur, 0 avertissement, 1608 triangles, 134 lots ; house-navmesh.glb : 0 erreur, 0 avertissement, 369 triangles, 7 lots ; house.glb : 0 erreur, 0 avertissement, 578154 triangles, 631 lots"
+  },
+  {
+   "controle": "Parcours de navigation (rayon 20 cm)",
+   "resultat": "reussi",
+   "detail": "14 pièces atteintes depuis leurs entrées, logements bien séparés"
+  }
+ ],
+ "a_executer_dans_le_village": {
+  "_doc": "Contrôles à faire dans le projet du village. Aucun n'a été exécuté : le village n'était pas accessible.",
+  "statut": "non_execute",
+  "tests": [
+   {
+    "id": "alignement-enveloppe",
+    "critere": "Les 4 angles (anc-angle-*) tombent à moins de 30 cm de ceux de la maison du village ; aucun mur intérieur ne dépasse dehors"
+   },
+   {
+    "id": "alignement-baies",
+    "critere": "Chaque anc-ouv-* tombe dans la baie correspondante"
+   },
+   {
+    "id": "terrain",
+    "critere": "Le terrain passe sous anc-terrain-nord et n'entre dans aucun étage"
+   },
+   {
+    "id": "seuils",
+    "critere": "Entrée et sortie par ent-n1-terrasse et ent-n2-nord sans saut ni chute"
+   },
+   {
+    "id": "circulation",
+    "critere": "Toutes les pièces du logement atteintes à pied, puis retour au village"
+   },
+   {
+    "id": "escalier",
+    "critere": "Montée et descente n2-escalier sans blocage"
+   },
+   {
+    "id": "collisions",
+    "critere": "Aucun mur traversable ; portes bloquantes fermées, franchissables ouvertes"
+   },
+   {
+    "id": "interactions",
+    "critere": "Les 17 interactions répondent, les vantaux liés bougent ensemble"
+   },
+   {
+    "id": "eclairage",
+    "critere": "Pièces ni noires ni surexposées dans chaque état jour/nuit du village"
+   },
+   {
+    "id": "vue-exterieure",
+    "critere": "Le village est visible par les fenêtres ; aucun scintillement de surfaces confondues"
+   },
+   {
+    "id": "performances",
+    "critere": "Images par seconde mesurées avant et après, dehors et dedans ; mémoire libérée en s'éloignant"
+   },
+   {
+    "id": "non-regression",
+    "critere": "Le reste du village est inchangé"
+   }
+  ]
+ }
+}

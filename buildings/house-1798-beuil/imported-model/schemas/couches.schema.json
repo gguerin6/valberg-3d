@@ -1,0 +1,28 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "house-1798-beuil/couches/1.0.0",
+ "type": "object",
+ "required": [
+  "couches",
+  "profils"
+ ],
+ "properties": {
+  "couches": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "noeuds"
+    ],
+    "properties": {
+     "noeuds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ }
+}

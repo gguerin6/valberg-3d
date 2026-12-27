@@ -1,0 +1,761 @@
+{
+ "_genere": "Fichier GÉNÉRÉ par pipeline/donnees.py. Ne pas éditer.",
+ "_doc": "Points d’ancrage. orientation = normale sortante. connu=false : point proposé pour faciliter l’intégration",
+ "schema": "ancres/1.0.0",
+ "ancres": [
+  {
+   "id": "anc-origine",
+   "nom": "Origine : angle sud-ouest de la maçonnerie, sol du garage",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "rdc",
+   "precision_m": 0.3,
+   "confiance": "bonne",
+   "provenance": "photographie+lidar",
+   "connu": true
+  },
+  {
+   "id": "anc-angle-so",
+   "nom": "Angle sud-ouest de la maçonnerie, à z=0",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "rdc",
+   "precision_m": 0.3,
+   "confiance": "bonne",
+   "provenance": "photographie+lidar+cadastre",
+   "connu": true
+  },
+  {
+   "id": "anc-angle-se",
+   "nom": "Angle sud-est de la maçonnerie, à z=0",
+   "position": [
+    10.0,
+    0.0,
+    0.0
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "rdc",
+   "precision_m": 0.3,
+   "confiance": "bonne",
+   "provenance": "photographie+lidar+cadastre",
+   "connu": true
+  },
+  {
+   "id": "anc-angle-ne",
+   "nom": "Angle nord-est de la maçonnerie, à z=0",
+   "position": [
+    10.0,
+    7.05,
+    0.0
+   ],
+   "orientation": [
+    0,
+    1,
+    0
+   ],
+   "niveau": "rdc",
+   "precision_m": 0.3,
+   "confiance": "bonne",
+   "provenance": "photographie+lidar+cadastre",
+   "connu": true
+  },
+  {
+   "id": "anc-angle-no",
+   "nom": "Angle nord-ouest de la maçonnerie, à z=0",
+   "position": [
+    0.0,
+    7.05,
+    0.0
+   ],
+   "orientation": [
+    0,
+    1,
+    0
+   ],
+   "niveau": "rdc",
+   "precision_m": 0.3,
+   "confiance": "bonne",
+   "provenance": "photographie+lidar+cadastre",
+   "connu": true
+  },
+  {
+   "id": "anc-faitage-sud",
+   "nom": "Extrémité sud du faîtage extérieur",
+   "position": [
+    5.0,
+    -1.0,
+    11.9
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "combles",
+   "precision_m": 0.2,
+   "confiance": "bonne",
+   "provenance": "lidar",
+   "connu": true
+  },
+  {
+   "id": "anc-faitage-nord",
+   "nom": "Extrémité nord du faîtage extérieur",
+   "position": [
+    5.0,
+    7.8,
+    11.9
+   ],
+   "orientation": [
+    0,
+    1,
+    0
+   ],
+   "niveau": "combles",
+   "precision_m": 0.2,
+   "confiance": "bonne",
+   "provenance": "lidar",
+   "connu": true
+  },
+  {
+   "id": "anc-sol-rdc",
+   "nom": "Sol fini, Rez-de-chaussée : garage, atelier, technique",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "orientation": [
+    0,
+    0,
+    1
+   ],
+   "niveau": "rdc",
+   "precision_m": 0.2,
+   "confiance": "moyenne",
+   "provenance": "hypothese",
+   "connu": true
+  },
+  {
+   "id": "anc-sol-n1",
+   "nom": "Sol fini, 1er étage : logement 1",
+   "position": [
+    0.0,
+    0.0,
+    2.9
+   ],
+   "orientation": [
+    0,
+    0,
+    1
+   ],
+   "niveau": "n1",
+   "precision_m": 0.2,
+   "confiance": "moyenne",
+   "provenance": "photographie",
+   "connu": true
+  },
+  {
+   "id": "anc-sol-n2",
+   "nom": "Sol fini, 2e étage : logement 2",
+   "position": [
+    0.0,
+    0.0,
+    5.8
+   ],
+   "orientation": [
+    0,
+    0,
+    1
+   ],
+   "niveau": "n2",
+   "precision_m": 0.2,
+   "confiance": "moyenne",
+   "provenance": "photographie",
+   "connu": true
+  },
+  {
+   "id": "anc-sol-combles",
+   "nom": "Sol fini, Combles : logement 2",
+   "position": [
+    0.0,
+    0.0,
+    8.72
+   ],
+   "orientation": [
+    0,
+    0,
+    1
+   ],
+   "niveau": "combles",
+   "precision_m": 0.3,
+   "confiance": "hypothese",
+   "provenance": "calcul",
+   "connu": false
+  },
+  {
+   "id": "anc-ouv-rdc-porte-garage",
+   "nom": "Centre de baie au nu extérieur : Porte du garage",
+   "position": [
+    7.815,
+    0.0,
+    1.15
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "rdc",
+   "precision_m": 0.2,
+   "confiance": "moyenne",
+   "provenance": "photographie",
+   "dimensions": {
+    "largeur": 1.97,
+    "hauteur": 2.3,
+    "z_bas": 0,
+    "z_haut": 2.3
+   },
+   "connu": true,
+   "contrainte": "La baie extérieure du village doit s’aligner sur ce rectangle"
+  },
+  {
+   "id": "anc-ouv-n1-porte-fenetre-1",
+   "nom": "Centre de baie au nu extérieur : Porte-fenêtre ouest",
+   "position": [
+    2.16,
+    0.0,
+    4.025
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "n1",
+   "precision_m": 0.15,
+   "confiance": "bonne",
+   "provenance": "photographie",
+   "dimensions": {
+    "largeur": 1.02,
+    "hauteur": 2.25,
+    "z_bas": 2.9,
+    "z_haut": 5.15
+   },
+   "connu": true,
+   "contrainte": "La baie extérieure du village doit s’aligner sur ce rectangle"
+  },
+  {
+   "id": "anc-ouv-n1-porte-fenetre-2",
+   "nom": "Centre de baie au nu extérieur : Porte-fenêtre centrale",
+   "position": [
+    4.98,
+    0.0,
+    4.025
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "n1",
+   "precision_m": 0.15,
+   "confiance": "bonne",
+   "provenance": "photographie",
+   "dimensions": {
+    "largeur": 1.02,
+    "hauteur": 2.25,
+    "z_bas": 2.9,
+    "z_haut": 5.15
+   },
+   "connu": true,
+   "contrainte": "La baie extérieure du village doit s’aligner sur ce rectangle"
+  },
+  {
+   "id": "anc-ouv-n1-porte-fenetre-3",
+   "nom": "Centre de baie au nu extérieur : Porte-fenêtre est",
+   "position": [
+    7.7,
+    0.0,
+    4.025
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "n1",
+   "precision_m": 0.15,
+   "confiance": "bonne",
+   "provenance": "photographie",
+   "dimensions": {
+    "largeur": 1.02,
+    "hauteur": 2.25,
+    "z_bas": 2.9,
+    "z_haut": 5.15
+   },
+   "connu": true,
+   "contrainte": "La baie extérieure du village doit s’aligner sur ce rectangle"
+  },
+  {
+   "id": "anc-ouv-n1-porte-terrasse",
+   "nom": "Centre de baie au nu extérieur : Porte sur la terrasse",
+   "position": [
+    10.0,
+    4.26,
+    3.925
+   ],
+   "orientation": [
+    1,
+    0,
+    0
+   ],
+   "niveau": "n1",
+   "precision_m": 0.25,
+   "confiance": "moyenne",
+   "provenance": "photographie",
+   "dimensions": {
+    "largeur": 1.08,
+    "hauteur": 2.05,
+    "z_bas": 2.9,
+    "z_haut": 4.95
+   },
+   "connu": true,
+   "contrainte": "La baie extérieure du village doit s’aligner sur ce rectangle"
+  },
+  {
+   "id": "anc-ouv-n1-fenetre-est",
+   "nom": "Centre de baie au nu extérieur : Châssis est",
+   "position": [
+    10.0,
+    5.95,
+    3.935
+   ],
+   "orientation": [
+    1,
+    0,
+    0
+   ],
+   "niveau": "n1",
+   "precision_m": 0.25,
+   "confiance": "moyenne",
+   "provenance": "photographie",
+   "dimensions": {
+    "largeur": 0.7,
+    "hauteur": 2.07,
+    "z_bas": 2.9,
+    "z_haut": 4.97
+   },
+   "connu": true,
+   "contrainte": "La baie extérieure du village doit s’aligner sur ce rectangle"
+  },
+  {
+   "id": "anc-ouv-n1-fenetre-nord",
+   "nom": "Centre de baie au nu extérieur : Petite fenêtre nord",
+   "position": [
+    4.8,
+    7.05,
+    4.97
+   ],
+   "orientation": [
+    0,
+    1,
+    0
+   ],
+   "niveau": "n1",
+   "precision_m": 0.5,
+   "confiance": "faible",
+   "provenance": "hypothese",
+   "dimensions": {
+    "largeur": 0.8,
+    "hauteur": 0.7,
+    "z_bas": 4.62,
+    "z_haut": 5.32
+   },
+   "connu": false,
+   "contrainte": "La baie extérieure du village doit s’aligner sur ce rectangle"
+  },
+  {
+   "id": "anc-ouv-n2-fenetre-sud-1",
+   "nom": "Centre de baie au nu extérieur : Fenêtre sud ouest",
+   "position": [
+    2.16,
+    0.0,
+    7.485
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "n2",
+   "precision_m": 0.15,
+   "confiance": "bonne",
+   "provenance": "photographie",
+   "dimensions": {
+    "largeur": 1.12,
+    "hauteur": 1.13,
+    "z_bas": 6.92,
+    "z_haut": 8.05
+   },
+   "connu": true,
+   "contrainte": "La baie extérieure du village doit s’aligner sur ce rectangle"
+  },
+  {
+   "id": "anc-ouv-n2-fenetre-sud-2",
+   "nom": "Centre de baie au nu extérieur : Fenêtre sud centrale",
+   "position": [
+    4.93,
+    0.0,
+    7.485
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "n2",
+   "precision_m": 0.15,
+   "confiance": "bonne",
+   "provenance": "photographie",
+   "dimensions": {
+    "largeur": 1.12,
+    "hauteur": 1.13,
+    "z_bas": 6.92,
+    "z_haut": 8.05
+   },
+   "connu": true,
+   "contrainte": "La baie extérieure du village doit s’aligner sur ce rectangle"
+  },
+  {
+   "id": "anc-ouv-n2-fenetre-sud-3",
+   "nom": "Centre de baie au nu extérieur : Fenêtre sud est",
+   "position": [
+    7.7,
+    0.0,
+    7.485
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "n2",
+   "precision_m": 0.15,
+   "confiance": "bonne",
+   "provenance": "photographie",
+   "dimensions": {
+    "largeur": 1.12,
+    "hauteur": 1.13,
+    "z_bas": 6.92,
+    "z_haut": 8.05
+   },
+   "connu": true,
+   "contrainte": "La baie extérieure du village doit s’aligner sur ce rectangle"
+  },
+  {
+   "id": "anc-ouv-n2-fenetre-est",
+   "nom": "Centre de baie au nu extérieur : Fenêtre est",
+   "position": [
+    10.0,
+    4.9,
+    7.38
+   ],
+   "orientation": [
+    1,
+    0,
+    0
+   ],
+   "niveau": "n2",
+   "precision_m": 0.25,
+   "confiance": "moyenne",
+   "provenance": "photographie",
+   "dimensions": {
+    "largeur": 1.0,
+    "hauteur": 1.2,
+    "z_bas": 6.78,
+    "z_haut": 7.98
+   },
+   "connu": true,
+   "contrainte": "La baie extérieure du village doit s’aligner sur ce rectangle"
+  },
+  {
+   "id": "anc-ouv-n2-fenetre-nord",
+   "nom": "Centre de baie au nu extérieur : Fenêtre nord",
+   "position": [
+    5.25,
+    7.05,
+    7.47
+   ],
+   "orientation": [
+    0,
+    1,
+    0
+   ],
+   "niveau": "n2",
+   "precision_m": 0.25,
+   "confiance": "moyenne",
+   "provenance": "photographie",
+   "dimensions": {
+    "largeur": 0.9,
+    "hauteur": 1.22,
+    "z_bas": 6.86,
+    "z_haut": 8.08
+   },
+   "connu": true,
+   "contrainte": "La baie extérieure du village doit s’aligner sur ce rectangle"
+  },
+  {
+   "id": "anc-ouv-n2-baie-nord",
+   "nom": "Centre de baie au nu extérieur : Baie nord avec porte d’entrée",
+   "position": [
+    8.15,
+    7.05,
+    6.95
+   ],
+   "orientation": [
+    0,
+    1,
+    0
+   ],
+   "niveau": "n2",
+   "precision_m": 0.25,
+   "confiance": "moyenne",
+   "provenance": "photographie",
+   "dimensions": {
+    "largeur": 1.8,
+    "hauteur": 2.3,
+    "z_bas": 5.8,
+    "z_haut": 8.1
+   },
+   "connu": true,
+   "contrainte": "La baie extérieure du village doit s’aligner sur ce rectangle"
+  },
+  {
+   "id": "anc-ouv-combles-lucarne",
+   "nom": "Centre de baie au nu extérieur : Lucarne du pignon sud",
+   "position": [
+    4.875,
+    0.0,
+    10.05
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "combles",
+   "precision_m": 0.2,
+   "confiance": "bonne",
+   "provenance": "photographie",
+   "dimensions": {
+    "largeur": 0.55,
+    "hauteur": 0.7,
+    "z_bas": 9.7,
+    "z_haut": 10.4
+   },
+   "connu": true,
+   "contrainte": "La baie extérieure du village doit s’aligner sur ce rectangle"
+  },
+  {
+   "id": "anc-terrasse-est",
+   "nom": "Angle sud-ouest du dessus de la terrasse est",
+   "position": [
+    10.0,
+    0.0,
+    2.75
+   ],
+   "orientation": [
+    0,
+    0,
+    1
+   ],
+   "niveau": "ext",
+   "precision_m": 0.3,
+   "confiance": "moyenne",
+   "provenance": "photographie",
+   "dimensions": {
+    "largeur": 5.35,
+    "profondeur": 5.7
+   },
+   "connu": true
+  },
+  {
+   "id": "anc-terrain-nord",
+   "nom": "Terrain au pied de la porte nord",
+   "position": [
+    7.75,
+    7.05,
+    5.74
+   ],
+   "orientation": [
+    0,
+    0,
+    1
+   ],
+   "niveau": "ext",
+   "precision_m": 0.4,
+   "confiance": "moyenne",
+   "provenance": "photographie+lidar",
+   "connu": true,
+   "contrainte": "Le terrain du village doit arriver au plus à 5,80 m (relatif) ici"
+  },
+  {
+   "id": "anc-ent-n1-terrasse",
+   "nom": "Seuil : Entrée du logement 1, par la terrasse est",
+   "position": [
+    10.0,
+    4.26,
+    2.9
+   ],
+   "orientation": [
+    1,
+    0,
+    0
+   ],
+   "niveau": "n1",
+   "precision_m": 0.25,
+   "confiance": "moyenne",
+   "provenance": "photographie+projet",
+   "dimensions": {
+    "largeur": 0.98,
+    "hauteur": 2.0
+   },
+   "connu": true
+  },
+  {
+   "id": "anc-ent-n2-nord",
+   "nom": "Seuil : Entrée du logement 2, au nord",
+   "position": [
+    7.75,
+    7.05,
+    5.8
+   ],
+   "orientation": [
+    0,
+    1,
+    0
+   ],
+   "niveau": "n2",
+   "precision_m": 0.25,
+   "confiance": "moyenne",
+   "provenance": "photographie+projet",
+   "dimensions": {
+    "largeur": 0.9,
+    "hauteur": 2.2
+   },
+   "connu": true
+  },
+  {
+   "id": "anc-ent-rdc-garage",
+   "nom": "Seuil : Garage, côté rue",
+   "position": [
+    7.815,
+    0.0,
+    0.0
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "rdc",
+   "precision_m": 0.25,
+   "confiance": "moyenne",
+   "provenance": "photographie+projet",
+   "dimensions": {
+    "largeur": 1.97,
+    "hauteur": 2.3
+   },
+   "connu": true
+  },
+  {
+   "id": "anc-ent-n1-balcon-1",
+   "nom": "Seuil : Balcon par la porte-fenêtre ouest",
+   "position": [
+    2.16,
+    0,
+    2.9
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "n1",
+   "precision_m": 0.25,
+   "confiance": "moyenne",
+   "provenance": "photographie+projet",
+   "dimensions": {
+    "largeur": 0.92,
+    "hauteur": 2.2
+   },
+   "connu": false
+  },
+  {
+   "id": "anc-ent-n1-balcon-2",
+   "nom": "Seuil : Balcon par la porte-fenêtre centrale",
+   "position": [
+    4.98,
+    0,
+    2.9
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "n1",
+   "precision_m": 0.25,
+   "confiance": "moyenne",
+   "provenance": "photographie+projet",
+   "dimensions": {
+    "largeur": 0.92,
+    "hauteur": 2.2
+   },
+   "connu": false
+  },
+  {
+   "id": "anc-ent-n1-balcon-3",
+   "nom": "Seuil : Balcon par la porte-fenêtre est",
+   "position": [
+    7.7,
+    0,
+    2.9
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "n1",
+   "precision_m": 0.25,
+   "confiance": "moyenne",
+   "provenance": "photographie+projet",
+   "dimensions": {
+    "largeur": 0.92,
+    "hauteur": 2.2
+   },
+   "connu": false
+  }
+ ]
+}

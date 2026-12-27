@@ -1,0 +1,8 @@
+node_modules/
+__pycache__/
+*.pyc
+*.log
+.env*
+.claude/settings.local.json
+w/v8/o.js
+w/v8/site/_*

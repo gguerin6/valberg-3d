@@ -1,0 +1,71 @@
+{
+ "_genere": "Fichier GÉNÉRÉ par pipeline/donnees.py. Ne pas éditer.",
+ "_doc": "Référentiel spatial",
+ "schema": "repere/1.0.0",
+ "unite": "metre",
+ "echelle": 1,
+ "repere_maison": {
+  "x": "ouest → est (le long de la façade sud)",
+  "y": "sud → nord",
+  "z": "vertical, vers le haut",
+  "main": "droite",
+  "origine": "angle sud-ouest de la maçonnerie, au sol du garage",
+  "rotations": "degrés, sens trigonométrique vu de dessus (axe z)"
+ },
+ "repere_glb": {
+  "x": "est",
+  "y": "haut",
+  "z": "sud",
+  "main": "droite",
+  "conversion": "X=x ; Y=z ; Z=-y",
+  "matrice_colonnes": [
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   -1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "rotations": "rotation autour de z maison = même angle autour de +Y"
+ },
+ "boite_interieure": [
+  0.0,
+  0.0,
+  0.0,
+  10.0,
+  7.05,
+  11.55
+ ],
+ "boite_complete": [
+  -2.5,
+  -6.5,
+  -0.4,
+  17.5,
+  10.45,
+  12.78
+ ],
+ "georeference": {
+  "provenance": "lidar + cadastre + vues de rue",
+  "precision_m": 0.4,
+  "confiance": "bonne",
+  "systeme": "Lambert 93 (EPSG:2154)",
+  "origine_est": 1017667.42,
+  "origine_nord": 6340438.264,
+  "origine_altitude": 1550.2,
+  "altimetrie": "altitude du LiDAR HD IGN (NGF-IGN69)",
+  "rotation_deg": 2.0617,
+  "rotation_note": "Angle de l’axe x de la maison par rapport à l’axe Est du quadrillage Lambert 93, sens trigonométrique",
+  "lien_cadastre": "commune 06016 ; mur ouest à environ 0,4–1,6 m de la limite de parcelle (précision ≈ 1 m)"
+ },
+ "stabilite": "L’origine ne suit JAMAIS la boîte englobante. Tout changement d’origine est une rupture de contrat, à décrire dans migrations/."
+}

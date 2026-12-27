@@ -1,0 +1,44 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "house-1798-beuil/niveaux/1.0.0",
+ "type": "object",
+ "required": [
+  "niveaux"
+ ],
+ "properties": {
+  "niveaux": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "nom",
+     "z_sol",
+     "pieces",
+     "provenance"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "enum": [
+       "rdc",
+       "n1",
+       "n2",
+       "combles",
+       "ext"
+      ]
+     },
+     "z_sol": {
+      "type": "number"
+     },
+     "pieces": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ }
+}

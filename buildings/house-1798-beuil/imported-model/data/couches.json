@@ -1,0 +1,141 @@
+{
+ "_genere": "Fichier GÉNÉRÉ par pipeline/donnees.py. Ne pas éditer.",
+ "_doc": "Groupes de géométrie : chaque nœud « niveau_categorie » du GLB appartient à une seule couche",
+ "schema": "couches/1.0.0",
+ "couches": {
+  "enveloppe_exterieure": {
+   "description": "Façades, pignons, volets, linteaux : visibles depuis l’extérieur seulement",
+   "noeuds": [
+    "ext_facade"
+   ]
+  },
+  "toiture_exterieure": {
+   "description": "Bac acier, sous-face, cheminées",
+   "noeuds": [
+    "ext_toiture"
+   ]
+  },
+  "abords": {
+   "description": "Balcon, terrasse, garages voisins, abri, bûcher et leur mobilier",
+   "noeuds": [
+    "ext_exterieur",
+    "ext_garde-corps",
+    "ext_mobilier"
+   ]
+  },
+  "terrain_demo": {
+   "description": "Neige de démonstration : à masquer dans le village",
+   "noeuds": [
+    "ext_terrain"
+   ]
+  },
+  "murs_exterieurs_face_interieure": {
+   "description": "Doublage intérieur et tableaux de baies des murs extérieurs",
+   "noeuds": [
+    "combles_mur-exterieur",
+    "n1_mur-exterieur",
+    "n2_mur-exterieur",
+    "rdc_mur-exterieur"
+   ]
+  },
+  "cloisons": {
+   "description": null,
+   "noeuds": [
+    "combles_cloison",
+    "n1_cloison",
+    "n2_cloison",
+    "rdc_cloison"
+   ]
+  },
+  "sols": {
+   "description": null,
+   "noeuds": [
+    "combles_sol",
+    "n1_sol",
+    "n2_sol",
+    "rdc_sol"
+   ]
+  },
+  "plafonds": {
+   "description": "Plafonds et rampants",
+   "noeuds": [
+    "combles_plafond",
+    "combles_structure",
+    "n1_plafond",
+    "n2_plafond",
+    "rdc_plafond"
+   ]
+  },
+  "circulations": {
+   "description": "Escalier, trémie, garde-corps intérieurs",
+   "noeuds": [
+    "combles_garde-corps",
+    "n2_escalier",
+    "n2_garde-corps"
+   ]
+  },
+  "menuiseries": {
+   "description": "Fenêtres, portes et volets, visibles des deux côtés",
+   "noeuds": [
+    "combles_fenetre",
+    "combles_porte",
+    "ext_menuiserie",
+    "n1_fenetre",
+    "n1_porte",
+    "n2_fenetre",
+    "n2_porte",
+    "rdc_porte"
+   ]
+  },
+  "mobilier": {
+   "description": null,
+   "noeuds": [
+    "combles_mobilier",
+    "n1_electromenager",
+    "n1_equipement",
+    "n1_mobilier",
+    "n1_sanitaire",
+    "n2_electromenager",
+    "n2_mobilier",
+    "n2_sanitaire",
+    "rdc_electromenager",
+    "rdc_equipement",
+    "rdc_mobilier"
+   ]
+  },
+  "decoration": {
+   "description": null,
+   "noeuds": [
+    "combles_decoration",
+    "n1_decoration",
+    "n2_decoration",
+    "rdc_decoration"
+   ]
+  },
+  "eclairage": {
+   "description": "Corps des luminaires (matières émissives)",
+   "noeuds": [
+    "combles_eclairage",
+    "n1_eclairage",
+    "n2_eclairage",
+    "rdc_eclairage"
+   ]
+  }
+ },
+ "profils": {
+  "_doc": "Combinaisons conseillées selon la stratégie d’intégration (voir INTEGRATION.md).",
+  "interieur_seul": {
+   "masquer": [
+    "enveloppe_exterieure",
+    "toiture_exterieure",
+    "abords",
+    "terrain_demo"
+   ]
+  },
+  "maison_complete": {
+   "masquer": [
+    "terrain_demo"
+   ]
+  }
+ }
+}

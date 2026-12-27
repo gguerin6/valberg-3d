@@ -1,0 +1,146 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "house-1798-beuil/building/1.0.0",
+ "type": "object",
+ "required": [
+  "schema",
+  "id",
+  "enveloppe",
+  "niveaux",
+  "ouvertures",
+  "plan",
+  "georeference"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-{1,2}[a-z0-9]+)*$"
+  },
+  "enveloppe": {
+   "type": "object",
+   "required": [
+    "largeur",
+    "profondeur",
+    "epaisseur_murs",
+    "faitage_x",
+    "faitage_z_interieur",
+    "pente_toit"
+   ],
+   "properties": {
+    "largeur": {
+     "type": "number"
+    },
+    "profondeur": {
+     "type": "number"
+    },
+    "epaisseur_murs": {
+     "type": "number"
+    },
+    "faitage_x": {
+     "type": "number"
+    },
+    "faitage_z_interieur": {
+     "type": "number"
+    },
+    "pente_toit": {
+     "type": "number"
+    }
+   }
+  },
+  "niveaux": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "nom",
+     "code",
+     "sol",
+     "provenance"
+    ],
+    "properties": {
+     "sol": {
+      "type": "number"
+     },
+     "plafond": {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "ouvertures": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "nom",
+     "niveau",
+     "mur",
+     "rect",
+     "provenance",
+     "confiance"
+    ],
+    "properties": {
+     "niveau": {
+      "type": "string",
+      "enum": [
+       "rdc",
+       "n1",
+       "n2",
+       "combles",
+       "ext"
+      ]
+     },
+     "mur": {
+      "type": "string",
+      "enum": [
+       "sud",
+       "nord",
+       "est",
+       "ouest",
+       "toiture"
+      ]
+     },
+     "rect": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+     },
+     "precision_m": {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "plan": {
+   "type": "object",
+   "required": [
+    "n1",
+    "escalier",
+    "combles"
+   ],
+   "properties": {}
+  },
+  "georeference": {
+   "type": "object",
+   "required": [
+    "systeme",
+    "origine_est",
+    "origine_nord",
+    "origine_altitude",
+    "rotation_deg",
+    "provenance",
+    "precision_m"
+   ],
+   "properties": {}
+  }
+ }
+}

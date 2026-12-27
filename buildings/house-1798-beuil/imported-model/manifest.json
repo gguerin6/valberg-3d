@@ -1,0 +1,637 @@
+{
+ "schema": "manifest/1.0.0",
+ "type_archive": "integration",
+ "batiment": "house-1798-beuil",
+ "version_modele": "1.0.0",
+ "version_schema": "1.0.0",
+ "version_contrat": "1.0.0",
+ "date_publication": "2026-12-27",
+ "revision_modele": "c595aeb2b67914e1",
+ "revision_git": null,
+ "empreinte_globale": "bc0ab621aa859a4fc3ff7250b234daffffd35f360c02a16fc81c6298a1da214b",
+ "empreinte_methode": "sha256 des lignes « sha256, deux espaces, chemin » triées par chemin ; manifest.json est exclu de la liste",
+ "formats": [
+  "glb",
+  "jpg",
+  "js",
+  "json",
+  "md",
+  "mjs",
+  "svg",
+  "webp"
+ ],
+ "unites": "metre",
+ "repere": "voir data/repere.json",
+ "boite_englobante": [
+  -2.5,
+  -6.5,
+  -0.4,
+  17.5,
+  10.45,
+  12.78
+ ],
+ "niveaux": [
+  "rdc",
+  "n1",
+  "n2",
+  "combles"
+ ],
+ "ancres": [
+  "anc-origine",
+  "anc-angle-so",
+  "anc-angle-se",
+  "anc-angle-ne",
+  "anc-angle-no",
+  "anc-faitage-sud",
+  "anc-faitage-nord",
+  "anc-sol-rdc",
+  "anc-sol-n1",
+  "anc-sol-n2",
+  "anc-sol-combles",
+  "anc-ouv-rdc-porte-garage",
+  "anc-ouv-n1-porte-fenetre-1",
+  "anc-ouv-n1-porte-fenetre-2",
+  "anc-ouv-n1-porte-fenetre-3",
+  "anc-ouv-n1-porte-terrasse",
+  "anc-ouv-n1-fenetre-est",
+  "anc-ouv-n1-fenetre-nord",
+  "anc-ouv-n2-fenetre-sud-1",
+  "anc-ouv-n2-fenetre-sud-2",
+  "anc-ouv-n2-fenetre-sud-3",
+  "anc-ouv-n2-fenetre-est",
+  "anc-ouv-n2-fenetre-nord",
+  "anc-ouv-n2-baie-nord",
+  "anc-ouv-combles-lucarne",
+  "anc-terrasse-est",
+  "anc-terrain-nord",
+  "anc-ent-n1-terrasse",
+  "anc-ent-n2-nord",
+  "anc-ent-rdc-garage",
+  "anc-ent-n1-balcon-1",
+  "anc-ent-n1-balcon-2",
+  "anc-ent-n1-balcon-3"
+ ],
+ "capacites": {
+  "disponibles": [
+   "modèle GLB complet, un nœud par objet",
+   "couches et niveaux masquables",
+   "collisions simplifiées",
+   "surfaces de marche et navmesh",
+   "16 vantaux animés, 1 proposé",
+   "lumière précalculée facultative",
+   "géoréférencement Lambert 93"
+  ],
+  "non_implementees": [
+   "porte d’entrée nord du logement 2 : animation proposée, non présente dans l’artefact",
+   "porte de garage : fixe",
+   "fenêtres, volets, placards et tiroirs articulés",
+   "niveaux de détail (LOD)",
+   "textures compressées KTX2",
+   "luminaires allumables"
+  ]
+ },
+ "limitations": [
+  "Intérieur : projet d’aménagement, aujourd’hui seules les dalles béton existent",
+  "Cotes extérieures à 15–40 cm près",
+  "Petite fenêtre nord du 1er : position et taille supposées",
+  "Poteaux et porteurs intérieurs inconnus",
+  "Épaisseur du chauffage au sol (6–10 cm) non déduite",
+  "Non testé dans le village ni sur un vrai téléphone"
+ ],
+ "migrations": [],
+ "validations": [
+  {
+   "controle": "Schémas JSON",
+   "resultat": "reussi",
+   "detail": "12 fichiers"
+  },
+  {
+   "controle": "Identifiants permanents",
+   "resultat": "reussi",
+   "detail": "451 actifs"
+  },
+  {
+   "controle": "Référentiel spatial et ancres",
+   "resultat": "reussi",
+   "detail": "origine et angles cohérents"
+  },
+  {
+   "controle": "Dimensions",
+   "resultat": "reussi",
+   "detail": "marche 18.25 cm, surface utile 52.95 m² par étage (56 annoncés)"
+  },
+  {
+   "controle": "Objets et pièces",
+   "resultat": "reussi",
+   "detail": "321 objets, 15 pièces toutes meublées"
+  },
+  {
+   "controle": "Références aux assets",
+   "resultat": "reussi",
+   "detail": "39 sources présentes"
+  },
+  {
+   "controle": "Lumière précalculée accordée à la géométrie",
+   "resultat": "reussi",
+   "detail": "24 maillages éclairés"
+  },
+  {
+   "controle": "Fichiers GLB",
+   "resultat": "reussi",
+   "detail": "house 380 nœuds, house-collisions 139 nœuds, house-navmesh 8 nœuds"
+  },
+  {
+   "controle": "Validateur glTF Khronos",
+   "resultat": "reussi",
+   "detail": "house-collisions.glb : 0 erreur, 0 avertissement, 1608 triangles, 134 lots ; house-navmesh.glb : 0 erreur, 0 avertissement, 369 triangles, 7 lots ; house.glb : 0 erreur, 0 avertissement, 578154 triangles, 631 lots"
+  },
+  {
+   "controle": "Parcours de navigation (rayon 20 cm)",
+   "resultat": "reussi",
+   "detail": "14 pièces atteintes depuis leurs entrées, logements bien séparés"
+  }
+ ],
+ "notes": "CHANGELOG.md (cumulatif)",
+ "fichiers": [
+  {
+   "chemin": "CHANGELOG.md",
+   "taille": 1185,
+   "sha256": "3a8d832b975ca86174cf60690f653653e6b82e660772581e2b002e6c0e7228f7"
+  },
+  {
+   "chemin": "INTEGRATION.md",
+   "taille": 9144,
+   "sha256": "0d5977a7689826dc46563fe0c2886ca2fbece40f896d6df978b6d06a4bd19a83"
+  },
+  {
+   "chemin": "LICENCES.md",
+   "taille": 390,
+   "sha256": "f169058321e23ce309f36297d08b7b7805528edd374345b2af79442a909a1675"
+  },
+  {
+   "chemin": "PROMPTS.md",
+   "taille": 1320,
+   "sha256": "1cd8c3bb3859e036e3c9ea4a7d7c454701a7b4a74cc98d4ead419705976bde48"
+  },
+  {
+   "chemin": "README.md",
+   "taille": 1414,
+   "sha256": "eec3bb16d5596646007a54d47a62faf6a4dc4ca4d692eca12c6f1bd70c44f11d"
+  },
+  {
+   "chemin": "UPDATE.md",
+   "taille": 1872,
+   "sha256": "7c81b0b2c32f8752731006feb4c6431ebd46485d73d2a1d80a2acf7ff013bacc"
+  },
+  {
+   "chemin": "assets/lightmaps/LA.webp",
+   "taille": 137354,
+   "sha256": "9753c4fb4a2f9a570f93d17d975df7c6404af1ae2091308a48a80e089705ce65"
+  },
+  {
+   "chemin": "assets/lightmaps/LB.webp",
+   "taille": 137292,
+   "sha256": "be9cb8ec61440bed164198f37fcd7b830885e854c7fa1054dca0787259f83be6"
+  },
+  {
+   "chemin": "assets/lightmaps/LC.webp",
+   "taille": 120440,
+   "sha256": "a93a9d00f92177ede58207e24fd192bab56280d17769aace1b9c2b2ef054e12e"
+  },
+  {
+   "chemin": "assets/lightmaps/LG.webp",
+   "taille": 38390,
+   "sha256": "152ed3ce59deaf9836b656aa06e9b8b66ad045d4e5eb0bc739e76a165e1a2b3d"
+  },
+  {
+   "chemin": "assets/lightmaps/LX.webp",
+   "taille": 114492,
+   "sha256": "43a142be5773101f2ebf3a9d587cf08c074c40077c7babc7457b44966008ab34"
+  },
+  {
+   "chemin": "contract.json",
+   "taille": 3715,
+   "sha256": "f73e9fb36e03d6508819015993b68cde99e890c7d53a2b8c064ebf1cef3c7c39"
+  },
+  {
+   "chemin": "data/ancres.json",
+   "taille": 13972,
+   "sha256": "34ad84fcd136fa2896601f787e40ae54c2502da8b4a98bdf09f47a81ca74e3f1"
+  },
+  {
+   "chemin": "data/building.json",
+   "taille": 8792,
+   "sha256": "74069c6317129f8611af9af01a24c41ab51a13d38c67d314309adce0e4896b2f"
+  },
+  {
+   "chemin": "data/couches.json",
+   "taille": 2966,
+   "sha256": "3b02a2072163af8582b15c3ead96e1220badf82d04c1e95d5ed8321e894ffaa6"
+  },
+  {
+   "chemin": "data/entrees.json",
+   "taille": 3950,
+   "sha256": "487ca3a826bcb5559d3fbe993fef3cf4f627ba18ff26857c3a92d3e2aaeefe07"
+  },
+  {
+   "chemin": "data/escaliers.json",
+   "taille": 2071,
+   "sha256": "4e1c0e380bc1f0a81666908ce18333a78e416903e5f4eb7e00d3d3a57662f923"
+  },
+  {
+   "chemin": "data/identifiers.json",
+   "taille": 58880,
+   "sha256": "cd5420d761a6df959bb46797267d7b049d4b9d6dbda4890cc899243f8611a3d0"
+  },
+  {
+   "chemin": "data/integration.json",
+   "taille": 7844,
+   "sha256": "1b0f5de1b8fc694a3b2ed053cab93a6476184dd3b89c891f90cce5433364b6c9"
+  },
+  {
+   "chemin": "data/interactions.json",
+   "taille": 16316,
+   "sha256": "51ea8f84bf2d31d8912b6960a4c02528b6e7a5b4af808e10a0a9ce1e83c8bdfd"
+  },
+  {
+   "chemin": "data/lumieres.json",
+   "taille": 14882,
+   "sha256": "87d22a741d995fcf962275df1de5e249bf5175650e4bf937af50270620bcf2f5"
+  },
+  {
+   "chemin": "data/matieres.json",
+   "taille": 28737,
+   "sha256": "319d222118980d3dd0dfa383c347e384a1e56f4dfbb39a67a9c67901744f2150"
+  },
+  {
+   "chemin": "data/murs.json",
+   "taille": 22806,
+   "sha256": "5250da8f125acbe23ab6dfacff773f9c537893f440abde84e6f1de5fbcdc71d4"
+  },
+  {
+   "chemin": "data/navigation.json",
+   "taille": 26779,
+   "sha256": "56a26cebd210a136d7f0736e98a4cf4f6d1493a8ed232ac99de9f2d48ab7e74a"
+  },
+  {
+   "chemin": "data/niveaux.json",
+   "taille": 1837,
+   "sha256": "5c733615001bb231115667e9b4eb6922967d84727d6a0417dc6a3098db75e943"
+  },
+  {
+   "chemin": "data/objets.json",
+   "taille": 264134,
+   "sha256": "b95d128bece9809a623b48dd9ad1efccbbc6b7f6b58cd265fb828c4c18869780"
+  },
+  {
+   "chemin": "data/ouvertures.json",
+   "taille": 10648,
+   "sha256": "57c50f681a8fd1222fd39e92c4c627f2bd584d018e4e2374ef5c397767c06b2b"
+  },
+  {
+   "chemin": "data/pieces.json",
+   "taille": 4410,
+   "sha256": "eed38c3c56eb744c0365ed3972f3486e95184c2823e0d879da253aaef87c5d38"
+  },
+  {
+   "chemin": "data/repere.json",
+   "taille": 1651,
+   "sha256": "0a920863e4e4bbf2994e0632bc76736977e46e131925a9fc1838bf6583918535"
+  },
+  {
+   "chemin": "examples/rendus-three/ext.jpg",
+   "taille": 37263,
+   "sha256": "bc44a38c69b94936f138ee02347215524c3f72c36bc6770a5b0f3a173d954aaf"
+  },
+  {
+   "chemin": "examples/rendus-three/n2.jpg",
+   "taille": 83700,
+   "sha256": "f867271c94bdc04d9ef847918867e7c4e9ec390ea1f13561f2d2070e873f37f8"
+  },
+  {
+   "chemin": "examples/rendus-three/nord.jpg",
+   "taille": 37391,
+   "sha256": "6b3f2124a3356a3373726bf415bc239746633b59ade92033483ee63aadfe0977"
+  },
+  {
+   "chemin": "examples/rendus-three/sejour.jpg",
+   "taille": 89859,
+   "sha256": "b57ad178b4ea9a26e510a1a30acfb7699308ddf83562d86a37291084ee41b9fd"
+  },
+  {
+   "chemin": "examples/three-chargement.js",
+   "taille": 4065,
+   "sha256": "9285f870f6287725349737381c740c88eab83d37d7e71bb95e846e4d2e046d92"
+  },
+  {
+   "chemin": "migrations/index.json",
+   "taille": 463,
+   "sha256": "bc3ef99e2382de9f65c29fe6e81dec6673d062eb81fa343ae04b217be2d09d1d"
+  },
+  {
+   "chemin": "models/house-collisions.glb",
+   "taille": 106224,
+   "sha256": "0973d5e7d741065853ed07d82b4ba656adc6bf2dbb3ea1d44e5c2283a56c6703"
+  },
+  {
+   "chemin": "models/house-navmesh.glb",
+   "taille": 10924,
+   "sha256": "68009d9df05f7ba0d0e10841e096f1457083decd4844916fe5fa7ded87046f81"
+  },
+  {
+   "chemin": "models/house.glb",
+   "taille": 37015312,
+   "sha256": "d4d58d5a1d923433063318826532b0b6b3ed8f02fb15e29eb7724f1527fa0209"
+  },
+  {
+   "chemin": "outils/commun.mjs",
+   "taille": 4391,
+   "sha256": "688511d7556bcc9894548199c7772822905fccbfe33bbc9380d225e409a4b2b0"
+  },
+  {
+   "chemin": "outils/comparer.mjs",
+   "taille": 6999,
+   "sha256": "2ed5f310e1518dad9405be539c688d9879ed2f8cdcb66204063fb3ae63a554f9"
+  },
+  {
+   "chemin": "outils/installer.mjs",
+   "taille": 3494,
+   "sha256": "4b1c2d3e011117c4a56bcac44a8ae460d2ecfe6ecc357946c2f7968519cda319"
+  },
+  {
+   "chemin": "outils/verifier.mjs",
+   "taille": 639,
+   "sha256": "0f46311e091de60adb5e98344803e1b0134cc5604d1ffd4393af331b1b375be2"
+  },
+  {
+   "chemin": "plans/plan-combles.svg",
+   "taille": 6331,
+   "sha256": "75f24a8e0c2f8e273eef1b5f2c4d12b7e0c90fc01f04a9c243937759f83918d3"
+  },
+  {
+   "chemin": "plans/plan-n1.svg",
+   "taille": 9068,
+   "sha256": "0bde66aa132b57c605f4f08e92050a37ab6f8372ae4af8da25bab792fe0ebd10"
+  },
+  {
+   "chemin": "plans/plan-n2.svg",
+   "taille": 9161,
+   "sha256": "b983a90b4c99f64edd0bae90b7999cf9e4c4e95862bbd733227cfb826d2e0ecd"
+  },
+  {
+   "chemin": "plans/plan-rdc.svg",
+   "taille": 4681,
+   "sha256": "1d3d0999931220270959871a8b1ba1993d5841ed842a5a7a53460f6ab5c3d410"
+  },
+  {
+   "chemin": "schemas/ancres.schema.json",
+   "taille": 874,
+   "sha256": "189f0d54e5c3a5044d91ddcd11fadb238a4d5d654040aeaaa20ff3c4cf7f1562"
+  },
+  {
+   "chemin": "schemas/building.schema.json",
+   "taille": 2266,
+   "sha256": "468529fb831b6c0d3cc21748c3283e1efc2c366b8c122aff4d474ff2dd5cadf7"
+  },
+  {
+   "chemin": "schemas/contract.schema.json",
+   "taille": 542,
+   "sha256": "3182b435777653c1f68f1e6dcb93002f9532a26215e86941ddafe8ecc0be3885"
+  },
+  {
+   "chemin": "schemas/couches.schema.json",
+   "taille": 445,
+   "sha256": "b12448074830a6f57a6d5e34293683b6bfa4fd0927ad60973fdaba70d02c5799"
+  },
+  {
+   "chemin": "schemas/entrees.schema.json",
+   "taille": 950,
+   "sha256": "970426a3a43728ee038e1c338c3eef5cd23102da7f9a9055a1d4fc44c6d81664"
+  },
+  {
+   "chemin": "schemas/identifiers.schema.json",
+   "taille": 731,
+   "sha256": "58c02ac45208567b296ec474cdbe99dc46cc6e1276051f05a9c70d57704f89bd"
+  },
+  {
+   "chemin": "schemas/integration.schema.json",
+   "taille": 774,
+   "sha256": "d889b309cfb7f39451f9a8e6c35e042b3d72db9900916cc0c7fd05636d7b48f2"
+  },
+  {
+   "chemin": "schemas/interactions.schema.json",
+   "taille": 1146,
+   "sha256": "ec6bf75317ebda7119c69860601f1c03138bb7c1e49cba447a2acaae01c526f2"
+  },
+  {
+   "chemin": "schemas/manifest.schema.json",
+   "taille": 1191,
+   "sha256": "f08161a146f676410b7c6a71f9f6101a4ed18e23958be4ed1763615c1aa85080"
+  },
+  {
+   "chemin": "schemas/migrations.schema.json",
+   "taille": 399,
+   "sha256": "b15b720ac9073ab2892767b73948df4f48adb038f0ca3ca908ee0338b7a75abe"
+  },
+  {
+   "chemin": "schemas/navigation.schema.json",
+   "taille": 1692,
+   "sha256": "8654c8075edf611f3fe88ddad36a2ac3cb425604e48a4e39122e1e78cdd493f8"
+  },
+  {
+   "chemin": "schemas/niveaux.schema.json",
+   "taille": 659,
+   "sha256": "c2e3dc7fc1206f4d33f76480bc313a4bd5bf3b96d2f513962770bff3a44ca58e"
+  },
+  {
+   "chemin": "schemas/objets.schema.json",
+   "taille": 1667,
+   "sha256": "196c9e3cda7a648da1ca36a78e305fd450341f4dc18feee96f201399de0a492c"
+  },
+  {
+   "chemin": "schemas/overrides.schema.json",
+   "taille": 262,
+   "sha256": "3071ed36bbc1b75a6a69fe1e43757575846e65908428f62dfd8d56b308dcdd59"
+  },
+  {
+   "chemin": "schemas/pieces.schema.json",
+   "taille": 708,
+   "sha256": "14e3716e35c257635e7f32099a7b7cff2f734672d86787a6b6ca86a6210b3fae"
+  },
+  {
+   "chemin": "schemas/placement.schema.json",
+   "taille": 428,
+   "sha256": "619a36212f8fd3a1576eba22505455e45a8db7f13590a1c6e6c4832f253bef9f"
+  },
+  {
+   "chemin": "schemas/repere.schema.json",
+   "taille": 346,
+   "sha256": "c7569b7e2380c67a1b43f5346ede28bfe2b3d837556ca76d5429c6d087a793ee"
+  },
+  {
+   "chemin": "screenshots/cameras.json",
+   "taille": 9529,
+   "sha256": "647cf431dd3177378457cbc3e982f315211c679cf4d34054d23dd296a0946aaf"
+  },
+  {
+   "chemin": "screenshots/dessus-combles.jpg",
+   "taille": 50289,
+   "sha256": "6ea1c6c391e3c443e5966e03ca43d1bfb8faa95fcd7daf54d210e7fdfc8af8c2"
+  },
+  {
+   "chemin": "screenshots/dessus-n1.jpg",
+   "taille": 66994,
+   "sha256": "91a09f4a96c646557dc8d50f8b633c06c7b24939c1d5d9c225f485490429bd96"
+  },
+  {
+   "chemin": "screenshots/dessus-n2.jpg",
+   "taille": 69181,
+   "sha256": "61ce375ce8c782d801c68689a5c49bdf5f78dd77eed2f026de22bd2b104aa4d2"
+  },
+  {
+   "chemin": "screenshots/dessus-rdc.jpg",
+   "taille": 77780,
+   "sha256": "2ca3251a24ef83ea36d1ff17cb9b2d2660256c6ca4d8cc12eef5294118de2aee"
+  },
+  {
+   "chemin": "screenshots/entree-n1.jpg",
+   "taille": 52075,
+   "sha256": "23a49002b60f854e6cc84e95aa12079360e5483a204c64a70554b87c3c562abb"
+  },
+  {
+   "chemin": "screenshots/entree-n2.jpg",
+   "taille": 107163,
+   "sha256": "d0316ef4140d6203cca1c55090efd115f861cca4c4505a96dccdedf630dd1c94"
+  },
+  {
+   "chemin": "screenshots/escalier-bas.jpg",
+   "taille": 95104,
+   "sha256": "ce313d3bef77c607e774b4389de732c373fc639839062f066d098533bd60792c"
+  },
+  {
+   "chemin": "screenshots/escalier-haut.jpg",
+   "taille": 122775,
+   "sha256": "dfa01d9ec4bc5856314f45d95bcf8855cb08b6a566a86b0da0b6c6685c50e479"
+  },
+  {
+   "chemin": "screenshots/maquette-combles.jpg",
+   "taille": 50159,
+   "sha256": "7c380c2269b83a249f9cadbad7229cbbcb82a5bc8d50e7910df354a11e21c3be"
+  },
+  {
+   "chemin": "screenshots/maquette-maison.jpg",
+   "taille": 58367,
+   "sha256": "115160e4470ddbbbb9160a4d8de928bc996f3dc5f58e4154718aff08d91a7356"
+  },
+  {
+   "chemin": "screenshots/maquette-n1.jpg",
+   "taille": 63415,
+   "sha256": "7dff1176b0597fe791392895349aa68c76660a95ca78d35c5caca771e55b5c99"
+  },
+  {
+   "chemin": "screenshots/maquette-n2.jpg",
+   "taille": 65286,
+   "sha256": "6476b276c891b857e269aba3f9314bacd4f327667effbf240b7d2ac134acadee"
+  },
+  {
+   "chemin": "screenshots/maquette-rdc.jpg",
+   "taille": 69624,
+   "sha256": "7ab23001cd90c58d358c405a5a3551997c806d390121495e2a6b90c681c7519a"
+  },
+  {
+   "chemin": "screenshots/vue-combles-1.jpg",
+   "taille": 78964,
+   "sha256": "e86e9a3189b69e2d2bf9bc7bded90d39a468e3d60cf8e58a9a5413f2d3ef46bb"
+  },
+  {
+   "chemin": "screenshots/vue-combles-2.jpg",
+   "taille": 85006,
+   "sha256": "1161889eb17ca226c619647cb6260a7194dbe9a84e9cd22b5d38eea8f3669224"
+  },
+  {
+   "chemin": "screenshots/vue-combles-3.jpg",
+   "taille": 98499,
+   "sha256": "a126eaa492963c1f99503c70017796b2591321789dc9273dad7962d60f7e32bb"
+  },
+  {
+   "chemin": "screenshots/vue-fenetre-n1.jpg",
+   "taille": 139973,
+   "sha256": "a9ce5f757d2f73aa6e24509b8ff8c5d70384d179e6bd03d4b9d32a1762b89146"
+  },
+  {
+   "chemin": "screenshots/vue-n1-1.jpg",
+   "taille": 106411,
+   "sha256": "540f8a1b3f5cf24274b2427b41a30f1a01adf0fd3af0134d4ee562b06d34c05b"
+  },
+  {
+   "chemin": "screenshots/vue-n1-2.jpg",
+   "taille": 88569,
+   "sha256": "679c5dea7241e12cbc15aa1d39614103a762dc88d043375cdf976cdb9b9781d9"
+  },
+  {
+   "chemin": "screenshots/vue-n1-3.jpg",
+   "taille": 105145,
+   "sha256": "94ab14bc5f48b40fbca411ff6a1ccc314d368c93d3360e2ee425052606b7e5b2"
+  },
+  {
+   "chemin": "screenshots/vue-n1-4.jpg",
+   "taille": 90429,
+   "sha256": "49f4e5edfc0c4015251ef3fac0862efab781cc2b36659625224e207069855dc9"
+  },
+  {
+   "chemin": "screenshots/vue-n1-5.jpg",
+   "taille": 66709,
+   "sha256": "b048c20dffb1b7f121e78c19e712b4f7bf310efc92d3d59e270864d28746089e"
+  },
+  {
+   "chemin": "screenshots/vue-n1-6.jpg",
+   "taille": 151761,
+   "sha256": "452f99220861ef86bbed164dc60656b4920096b5d3e6a7da63e78529a81cd5a8"
+  },
+  {
+   "chemin": "screenshots/vue-n1-7.jpg",
+   "taille": 200964,
+   "sha256": "6b8a73de40fccb00f9002d76c7b94060b9028fbb20d1f2c580b4f853795633f6"
+  },
+  {
+   "chemin": "screenshots/vue-n2-1.jpg",
+   "taille": 118157,
+   "sha256": "52e1afb7287760aad31a27011ef1d28e4ea42faf24b60025d7ea0c8deb176bee"
+  },
+  {
+   "chemin": "screenshots/vue-n2-2.jpg",
+   "taille": 120359,
+   "sha256": "cb57eb13a571dec2db1a19747bb3a7d77fcfea35ff45087694508740276c898a"
+  },
+  {
+   "chemin": "screenshots/vue-n2-3.jpg",
+   "taille": 102491,
+   "sha256": "6075e48728cf30e3b73e4218ff0231ae1c4f05835d96942043161922b23c5237"
+  },
+  {
+   "chemin": "screenshots/vue-n2-4.jpg",
+   "taille": 117850,
+   "sha256": "7679d8b85135202f85af8a6a06738e23fa265fb3334bef20d4faeb361a2628a3"
+  },
+  {
+   "chemin": "screenshots/vue-n2-5.jpg",
+   "taille": 163264,
+   "sha256": "396719fc36f082bb4a5b84ddc3ad7f19727ea64fe9800d010f96e1a91a3d0eab"
+  },
+  {
+   "chemin": "screenshots/vue-rdc-1.jpg",
+   "taille": 145413,
+   "sha256": "a78787cbf055c575d7be5a07a8fd445e6ed0c058ac06d0f343cc905707fa4f21"
+  },
+  {
+   "chemin": "screenshots/vue-rdc-2.jpg",
+   "taille": 156272,
+   "sha256": "e2252549961a99b758a362c1572cbda22d8b8e9ef8d2b08086e2ea73aa3981de"
+  },
+  {
+   "chemin": "validation/rapport.json",
+   "taille": 3249,
+   "sha256": "c9bdcfc33720b32b25e554bf6722d79c3b5b47c315c7643d301f493ffa238a3f"
+  }
+ ]
+}

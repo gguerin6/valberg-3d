@@ -1,0 +1,111 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "house-1798-beuil/navigation/1.0.0",
+ "type": "object",
+ "required": [
+  "agent_origine",
+  "surfaces",
+  "obstacles",
+  "portes",
+  "points_apparition"
+ ],
+ "properties": {
+  "surfaces": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "objet",
+     "niveau",
+     "rect",
+     "z",
+     "type"
+    ],
+    "properties": {
+     "rect": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+     },
+     "z": {
+      "type": "number"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "plat",
+       "rampe"
+      ]
+     }
+    }
+   }
+  },
+  "obstacles": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "objet",
+     "niveau",
+     "boite",
+     "classe"
+    ],
+    "properties": {
+     "boite": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 6,
+      "maxItems": 6
+     }
+    }
+   }
+  },
+  "portes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "objet",
+     "interaction",
+     "boite"
+    ],
+    "properties": {
+     "boite": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 6,
+      "maxItems": 6
+     }
+    }
+   }
+  },
+  "points_apparition": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "position",
+     "regarde"
+    ],
+    "properties": {
+     "position": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     }
+    }
+   }
+  }
+ }
+}

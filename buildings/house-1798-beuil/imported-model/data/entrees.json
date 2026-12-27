@@ -1,0 +1,252 @@
+{
+ "_genere": "Fichier GÉNÉRÉ par pipeline/donnees.py. Ne pas éditer.",
+ "_doc": "Entrées et sorties",
+ "schema": "entrees/1.0.0",
+ "entrees": [
+  {
+   "id": "ent-n1-terrasse",
+   "nom": "Entrée du logement 1, par la terrasse est",
+   "porte": "n1-porte-terrasse--vantail",
+   "logement": 1,
+   "niveau": "n1",
+   "statut": "operationnelle",
+   "seuil": [
+    10.0,
+    4.26,
+    2.9
+   ],
+   "largeur": 0.98,
+   "hauteur": 2.0,
+   "direction_entree": [
+    -1,
+    0,
+    0
+   ],
+   "exterieur": [
+    10.9,
+    4.26,
+    2.75
+   ],
+   "interieur": [
+    9.0,
+    4.2,
+    2.9
+   ],
+   "zone": [
+    9.3,
+    3.4,
+    11.0,
+    5.1,
+    2.7,
+    4.9
+   ],
+   "note": "Marche de 15 cm entre la terrasse (2,75 m) et le séjour (2,90 m). Dans la réalité, accès à la terrasse depuis la rue non vérifié."
+  },
+  {
+   "id": "ent-n2-nord",
+   "nom": "Entrée du logement 2, au nord",
+   "porte": "n2-porte-entree",
+   "logement": 2,
+   "niveau": "n2",
+   "statut": "a_implementer",
+   "seuil": [
+    7.75,
+    7.05,
+    5.8
+   ],
+   "largeur": 0.9,
+   "hauteur": 2.2,
+   "direction_entree": [
+    0,
+    -1,
+    0
+   ],
+   "exterieur": [
+    7.75,
+    7.9,
+    5.74
+   ],
+   "interieur": [
+    7.75,
+    5.6,
+    5.8
+   ],
+   "zone": [
+    7.0,
+    6.0,
+    8.5,
+    8.2,
+    5.6,
+    8.0
+   ],
+   "note": "Dans l’artefact d’origine cette porte est un châssis fixe. Le GLB la fournit en nœud séparé avec une charnière PROPOSÉE."
+  },
+  {
+   "id": "ent-rdc-garage",
+   "nom": "Garage, côté rue",
+   "porte": "rdc-porte-garage",
+   "logement": null,
+   "niveau": "rdc",
+   "statut": "a_implementer",
+   "seuil": [
+    7.815,
+    0.0,
+    0.0
+   ],
+   "largeur": 1.97,
+   "hauteur": 2.3,
+   "direction_entree": [
+    0,
+    1,
+    0
+   ],
+   "exterieur": [
+    7.8,
+    -1.5,
+    0.0
+   ],
+   "interieur": [
+    7.4,
+    1.4,
+    0.0
+   ],
+   "zone": [
+    6.8,
+    -1.5,
+    8.8,
+    1.2,
+    0,
+    2.3
+   ],
+   "note": "Porte fixe dans l’artefact : mécanisme (battante, basculante) non défini."
+  },
+  {
+   "id": "ent-n1-balcon-1",
+   "nom": "Balcon par la porte-fenêtre ouest",
+   "porte": "n1-porte-fenetre-1--vantail-1",
+   "logement": 1,
+   "niveau": "n1",
+   "statut": "operationnelle",
+   "secondaire": true,
+   "seuil": [
+    2.16,
+    0,
+    2.9
+   ],
+   "largeur": 0.92,
+   "hauteur": 2.2,
+   "direction_entree": [
+    0,
+    1,
+    0
+   ],
+   "exterieur": [
+    2.16,
+    -0.55,
+    2.82
+   ],
+   "interieur": [
+    2.16,
+    1.0,
+    2.9
+   ],
+   "zone": [
+    1.6,
+    -1.0,
+    2.7,
+    1.2,
+    2.7,
+    5.1
+   ],
+   "note": "Donne sur le balcon, qui n’a pas d’accès depuis la rue"
+  },
+  {
+   "id": "ent-n1-balcon-2",
+   "nom": "Balcon par la porte-fenêtre centrale",
+   "porte": "n1-porte-fenetre-2--vantail-1",
+   "logement": 1,
+   "niveau": "n1",
+   "statut": "operationnelle",
+   "secondaire": true,
+   "seuil": [
+    4.98,
+    0,
+    2.9
+   ],
+   "largeur": 0.92,
+   "hauteur": 2.2,
+   "direction_entree": [
+    0,
+    1,
+    0
+   ],
+   "exterieur": [
+    4.98,
+    -0.55,
+    2.82
+   ],
+   "interieur": [
+    4.98,
+    1.0,
+    2.9
+   ],
+   "zone": [
+    4.4,
+    -1.0,
+    5.5,
+    1.2,
+    2.7,
+    5.1
+   ]
+  },
+  {
+   "id": "ent-n1-balcon-3",
+   "nom": "Balcon par la porte-fenêtre est",
+   "porte": "n1-porte-fenetre-3--vantail-1",
+   "logement": 1,
+   "niveau": "n1",
+   "statut": "operationnelle",
+   "secondaire": true,
+   "seuil": [
+    7.7,
+    0,
+    2.9
+   ],
+   "largeur": 0.92,
+   "hauteur": 2.2,
+   "direction_entree": [
+    0,
+    1,
+    0
+   ],
+   "exterieur": [
+    7.7,
+    -0.55,
+    2.82
+   ],
+   "interieur": [
+    7.7,
+    1.0,
+    2.9
+   ],
+   "zone": [
+    7.1,
+    -1.0,
+    8.3,
+    1.2,
+    2.7,
+    5.1
+   ]
+  }
+ ],
+ "liaisons": {
+  "_doc": "Il n’existe AUCUNE liaison intérieure entre le garage, le logement 1 et le logement 2 : c’est voulu (logements séparés).",
+  "liaisons": [
+   {
+    "de": "n2",
+    "vers": "combles",
+    "par": "n2-escalier"
+   }
+  ]
+ }
+}

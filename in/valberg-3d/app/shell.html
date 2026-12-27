@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Valberg – Beuil en 3D</title>
+<meta name="claude:search" content="Maquette 3D explorable du domaine skiable de Valberg et Beuil-les-Launes en hiver : relief, pistes par couleur, remontées en mouvement, villages et forêts. On se déplace sur la carte, on cherche une piste dans la liste et on la descend à skis.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#b9d3ea;color:#14273d;font:500 16px/1.4 Barlow,"Segoe UI",sans-serif}
+canvas{position:fixed;inset:0;display:block;touch-action:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;text-align:left}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0a6fd0;outline-offset:1px}
+#labels{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#labels span{position:absolute;left:0;top:0;white-space:nowrap;font-size:14px;font-weight:600;padding:1px 7px;border-radius:4px;background:#fffffff0}
+#labels .place{font-size:17px;font-weight:700;background:#14273d;color:#fff}
+#labels .peak{background:none;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff}
+#labels .lift{background:#ffd23f}#labels .poi{background:#e6f0fbee;font-size:13px}
+#panel{position:fixed;left:16px;top:16px;width:310px;max-height:calc(100% - 32px);display:flex;flex-direction:column;background:#fffffff2;border-radius:10px;overflow:hidden}
+#head{display:flex;justify-content:space-between;align-items:center;padding:10px 8px 10px 16px}
+h1{font-size:22px;line-height:1.1;margin:0}#fold{padding:0 10px;font-weight:600;color:#0a5cad}
+#body{overflow:auto;padding:0 16px 14px;min-height:0}
+#body p{margin:0 0 10px;font-size:14px;color:#45586d}
+#layers{display:grid;grid-template-columns:1fr 1fr}#layers label{display:flex;gap:8px;align-items:center;min-height:36px;cursor:pointer}
+#layers input{width:18px;height:18px;accent-color:#0a6fd0}
+#q{width:100%;height:44px;font:inherit;font-size:16px;border:1px solid #9fb1c4;border-radius:6px;padding:0 10px;margin:8px 0;background:#fff;color:inherit}
+#list button{display:flex;width:100%;gap:10px;align-items:center;border-top:1px solid #dbe3eb;padding:4px 0}
+#list i{flex:none;width:14px;height:14px;border-radius:50%}#list b{flex:1;font-weight:600}#list small{font-size:14px;color:#45586d}
+.act{background:#0a6fd0;color:#fff;border-radius:6px;padding:0 14px;font-weight:600}.act.alt{background:#e4edf6;color:#14273d}
+#acts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+#hud{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:#14273d;color:#fff;border-radius:10px;padding:8px 10px 8px 18px;display:flex;gap:18px;align-items:center;max-width:94vw}
+#hud b{font-size:18px}#hud span{white-space:nowrap}
+#credit{position:fixed;right:8px;bottom:6px;font-size:13px;background:#ffffffcc;padding:1px 6px;border-radius:4px}
+#load{position:fixed;inset:0;background:#dceaf6;display:grid;place-items:center;padding:20px;overflow:auto}
+#load>div{width:min(460px,100%)}#load h2{font-size:34px;line-height:1.05;margin:0 0 14px}
+#steps{list-style:none;padding:0;margin:0 0 14px}#steps li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid #a9c1d8}
+#steps em{font-style:normal;text-align:right;color:#45586d}#steps .bad em{color:#b3201b}#steps .ok em{color:#0b6b3a}
+@media(max-width:640px){#panel{left:8px;right:8px;top:8px;width:auto;max-height:58%}#hud{gap:10px;padding-left:12px}}
+#body details{margin:12px 0 0;font-size:14px;color:#45586d}#body summary{min-height:36px;cursor:pointer;font-weight:600}
+#cmp a{color:#0a5cad;font-weight:600}.file{display:inline-flex;align-items:center;min-height:44px;cursor:pointer}.file input{position:absolute;opacity:0;width:1px;height:1px}.file:focus-within{outline:3px solid #14273d}.op{display:flex;align-items:center;gap:10px;min-height:44px}.op input{flex:1}#mapctl p{margin-top:10px!important}
+#mapdlg{position:fixed;inset:0;z-index:5;background:#14273d;color:#fff;display:flex;flex-direction:column}#mapdlg header{display:flex;gap:8px;align-items:center;padding:8px;flex-wrap:wrap}#mapt{flex:1 1 200px;font-weight:600}#unphoto{position:fixed;left:12px;top:12px;z-index:3;opacity:.85}#maps{flex:1;overflow:auto;min-height:0}#maps canvas{position:static;margin:auto;touch-action:pan-x pan-y;cursor:crosshair}
+#tip{position:fixed;z-index:4;left:50%;bottom:44px;transform:translateX(-50%);background:#14273d;color:#fff;border-radius:10px;padding:6px 8px 6px 16px;display:flex;gap:14px;align-items:center;width:max-content;max-width:94vw;font-weight:600}</style></head><body>
+<div id="labels"></div>
+<section id="panel" hidden><div id="head"><h1>Valberg – Beuil</h1><button id="fold" aria-expanded="true">Réduire</button></div>
+<div id="body"><p id="stats"></p><div id="layers"></div><div id="acts"><button class="act alt" id="home">Vue d'ensemble</button><button class="act alt" id="top">Vue de dessus</button><button class="act alt" id="photo">Mode photo</button></div>
+<details id="cmp"><summary>Comparer avec une vraie carte</summary><p id="pos"></p><p>Ouvrir le même endroit : <a id="osm" target="_blank" rel="noopener">OpenStreetMap</a> ou <a id="sat" target="_blank" rel="noopener">vue satellite</a></p><p>Ou poser une carte sur la 3D : une capture d’écran suffit, puis deux repères à toucher.</p><label class="act file">Choisir une image<input type="file" id="mapf" accept="image/*"></label><div id="mapctl" hidden><p id="mapinfo"></p><label class="op">Opacité <input type="range" id="mapo" min="0.05" max="1" step="0.05" value="0.8"></label><button class="act alt" id="mapdel">Retirer la carte</button></div></details>
+<input id="q" type="search" placeholder="Piste ou remontée" aria-label="Chercher une piste ou une remontée"><div id="list"></div><details><summary>Ce qui est réel, ce qui est approché</summary><p>Réel, d’après l’IGN et OpenStreetMap : relief (mesuré tous les 20 à 40 m environ dans les villages et sur les pistes), pistes, remontées, tracé et largeur des routes et des rues, contour et hauteur des bâtiments ; pour les trois quarts d’entre eux, altitude du sol et du faîtage, et souvent le matériau des murs ; parkings, terrains de sport, places et noms des lieux.</p><p>Approché : pente exacte des routes, marquage au sol, neige tassée et congères, glissières, jalons, lampadaires, fenêtres, balcons, terrasses, couleurs, étendue exacte des places, clochers de Beuil et des Launes, voitures, neige sur les arbres, détail des montagnes au loin. Forêt : recalée sur 277 mesures laser de l’IGN entre Valberg et le Sapet ; ailleurs, ses contours ne sont qu’une estimation.</p></details></div></section>
+<div id="hud" hidden><b id="hn"></b><span id="hs"></span><button class="act" id="stop">Quitter</button></div>
+<div id="mapdlg" hidden><header><span id="mapt"></span><button class="act alt" id="zin">Agrandir</button><button class="act alt" id="mapx">Annuler</button></header><div id="maps"><canvas id="mapc"></canvas></div></div>
+<div id="tip" hidden><span id="tipt" role="status"></span><button class="act" id="tipx">Annuler</button></div>
+<button class="act alt" id="unphoto" hidden>Quitter le mode photo</button>
+<div id="credit">© IGN, contributeurs OpenStreetMap, Waymarked Trails. Textures : EZ-Tree, ambientCG</div>
+<div id="load"><div><h2>Valberg – Beuil</h2><p id="msg">Construction de la montagne…</p></div></div>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>/*APP*/</script></body></html>

@@ -1,0 +1,115 @@
+{
+ "schema": "contract/1.0.0",
+ "batiment": {
+  "id": "house-1798-beuil",
+  "nom": "Maison du 1798 route des Launes, Beuil (bâtiment ouest)"
+ },
+ "versions": {
+  "modele": "1.0.0",
+  "schema": "1.0.0",
+  "contrat": "1.0.0"
+ },
+ "formats": [
+  "glTF 2.0 binaire (GLB)",
+  "JSON",
+  "WebP (cartes de lumière)"
+ ],
+ "unites": "metre",
+ "repere": {
+  "modele": "droitier, Y vers le haut, X=est, Z=sud, origine à l’angle sud-ouest de la maçonnerie au sol du garage",
+  "donnees": "droitier, Z vers le haut, x=est, y=nord ; conversion X=x, Y=z, Z=-y",
+  "rotations": "degrés, sens trigonométrique vu de dessus",
+  "detail": "data/repere.json"
+ },
+ "modeles": {
+  "maison": "models/house.glb",
+  "collisions": "models/house-collisions.glb",
+  "navmesh": "models/house-navmesh.glb"
+ },
+ "noeuds": {
+  "regle": "nom du nœud = identifiant permanent, répété dans extras.id",
+  "hierarchie": "batiment > niveau > niveau_categorie (couche) > objet > partie",
+  "animations": "« ouvrir:<objet> », de fermé à ouvert ; pose du fichier = tout fermé, état par défaut dans interactions.json"
+ },
+ "lumiere": {
+  "description": "Facultative. Éclairement précalculé de jour : E = π × 4 × valeur linéaire",
+  "cartes": {
+   "LG": "assets/lightmaps/LG.webp",
+   "LA": "assets/lightmaps/LA.webp",
+   "LB": "assets/lightmaps/LB.webp",
+   "LC": "assets/lightmaps/LC.webp",
+   "LX": "assets/lightmaps/LX.webp"
+  },
+  "uv": "TEXCOORD_1 ; la carte est nommée dans primitive.extras.lightmap",
+  "sommets": "attribut _LUMIERE (u8 normalisé) : E = π × 4 × v²"
+ },
+ "donnees": {
+  "repere": "data/repere.json",
+  "ancres": "data/ancres.json",
+  "entrees": "data/entrees.json",
+  "interactions": "data/interactions.json",
+  "navigation": "data/navigation.json",
+  "couches": "data/couches.json",
+  "objets": "data/objets.json",
+  "pieces": "data/pieces.json",
+  "niveaux": "data/niveaux.json",
+  "ouvertures": "data/ouvertures.json",
+  "escaliers": "data/escaliers.json",
+  "murs": "data/murs.json",
+  "matieres": "data/matieres.json",
+  "lumieres": "data/lumieres.json",
+  "building": "data/building.json",
+  "integration": "data/integration.json",
+  "identifiers": "data/identifiers.json"
+ },
+ "identifiants": {
+  "registre": "data/identifiers.json",
+  "garantie": "jamais réattribués ; un retrait est signalé avec ses remplaçants"
+ },
+ "stabilite": {
+  "garanti": [
+   "identifiant du bâtiment",
+   "origine et axes",
+   "noms de nœuds",
+   "structure des fichiers data/*.json",
+   "chemins listés ici"
+  ],
+  "non_garanti": [
+   "nombre de triangles et de matières",
+   "textures",
+   "identifiants marqués « supprime »",
+   "dimensions et positions : comparer avec outils/comparer.mjs"
+  ]
+ },
+ "regles_de_version": {
+  "contrat_majeur": "origine, axes, unités, format, entrée ou champ supprimés",
+  "contrat_mineur": "champ ou fichier ajouté",
+  "modele": "toute publication ; majeure si l’enveloppe ou les ancres bougent"
+ },
+ "dependances": {
+  "execution": "aucune",
+  "outils": "Node.js 18 ou plus",
+  "extensions_gltf": [
+   "KHR_materials_emissive_strength (facultative)"
+  ]
+ },
+ "capacites": {
+  "disponibles": [
+   "modèle GLB complet, un nœud par objet",
+   "couches et niveaux masquables",
+   "collisions simplifiées",
+   "surfaces de marche et navmesh",
+   "16 vantaux animés, 1 proposé",
+   "lumière précalculée facultative",
+   "géoréférencement Lambert 93"
+  ],
+  "non_implementees": [
+   "porte d’entrée nord du logement 2 : animation proposée, non présente dans l’artefact",
+   "porte de garage : fixe",
+   "fenêtres, volets, placards et tiroirs articulés",
+   "niveaux de détail (LOD)",
+   "textures compressées KTX2",
+   "luminaires allumables"
+  ]
+ }
+}

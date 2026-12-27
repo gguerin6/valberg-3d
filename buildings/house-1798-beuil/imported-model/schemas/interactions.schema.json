@@ -1,0 +1,66 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "house-1798-beuil/interactions/1.0.0",
+ "type": "object",
+ "required": [
+  "interactions"
+ ],
+ "properties": {
+  "interactions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "objet",
+     "noeud",
+     "type",
+     "axe_position",
+     "axe_direction",
+     "angle_ouvert_deg",
+     "etat_par_defaut",
+     "statut"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-{1,2}[a-z0-9]+)*$"
+     },
+     "axe_position": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "axe_direction": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "angle_ouvert_deg": {
+      "type": "number"
+     },
+     "etat_par_defaut": {
+      "type": "string",
+      "enum": [
+       "ouvert",
+       "ferme"
+      ]
+     },
+     "statut": {
+      "type": "string",
+      "enum": [
+       "implemente",
+       "propose"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

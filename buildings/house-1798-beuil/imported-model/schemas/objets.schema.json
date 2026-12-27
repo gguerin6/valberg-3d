@@ -1,0 +1,102 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "house-1798-beuil/objets/1.0.0",
+ "type": "object",
+ "required": [
+  "schema",
+  "nombre",
+  "objets"
+ ],
+ "properties": {
+  "objets": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "nom",
+     "categorie",
+     "niveau",
+     "position",
+     "dimensions",
+     "boite",
+     "triangles",
+     "matieres",
+     "comportement",
+     "collision"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-{1,2}[a-z0-9]+)*$"
+     },
+     "niveau": {
+      "type": "string",
+      "enum": [
+       "rdc",
+       "n1",
+       "n2",
+       "combles",
+       "ext"
+      ]
+     },
+     "piece": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "parent": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "position": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "dimensions": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "boite": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 6,
+      "maxItems": 6
+     },
+     "collision": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 6,
+       "maxItems": 6
+      }
+     },
+     "comportement": {
+      "type": "string",
+      "enum": [
+       "statique",
+       "interactif",
+       "interactif_propose"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

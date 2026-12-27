@@ -1,0 +1,16 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "house-1798-beuil/overrides/1.0.0",
+ "type": "object",
+ "required": [
+  "references"
+ ],
+ "properties": {
+  "references": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

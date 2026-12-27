@@ -1,0 +1,1357 @@
+{
+ "_genere": "Fichier GÉNÉRÉ par pipeline/donnees.py. Ne pas éditer.",
+ "_doc": "Matières intrinsèques. couleur_lineaire multiplie la texture et peut dépasser 1 (gain).",
+ "schema": "matieres/1.0.0",
+ "matieres": {
+  "art1": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.8,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "art1",
+   "relief": null,
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/art/art1.png",
+   "utilisee_par": 3
+  },
+  "art2": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.8,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "art2",
+   "relief": null,
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/art/art2.png",
+   "utilisee_par": 4
+  },
+  "art3": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.8,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "art3",
+   "relief": null,
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/art/art3.png",
+   "utilisee_par": 2
+  },
+  "bac": {
+   "couleur_lineaire": [
+    0.2664,
+    0.2831,
+    0.2961
+   ],
+   "rugosite": 0.45,
+   "metal": 0.3,
+   "emission": 0,
+   "genre": "standard",
+   "texture": null,
+   "relief": null,
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 5
+  },
+  "bardage": {
+   "couleur_lineaire": [
+    1.5,
+    0.9667,
+    0.5874
+   ],
+   "rugosite": 0.8,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "weathered_brown_planks",
+   "relief": "weathered_brown_planks_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 2.2,
+   "fil_du_bois": "u",
+   "source": "assets/textures/weathered_brown_planks",
+   "utilisee_par": 3
+  },
+  "beton": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.75,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "concrete_floor_02",
+   "relief": "concrete_floor_02_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 2.4,
+   "fil_du_bois": null,
+   "source": "assets/textures/concrete_floor_02",
+   "utilisee_par": 1
+  },
+  "betonmur": {
+   "couleur_lineaire": [
+    1.2,
+    1.1472,
+    1.1059
+   ],
+   "rugosite": 0.9,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "concrete_wall_008",
+   "relief": "concrete_wall_008_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 2.4,
+   "fil_du_bois": null,
+   "source": "assets/textures/concrete_wall_008",
+   "utilisee_par": 5
+  },
+  "blanc": {
+   "couleur_lineaire": [
+    0.8796,
+    0.8714,
+    0.8469
+   ],
+   "rugosite": 0.25,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": null,
+   "relief": null,
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 46
+  },
+  "bleu": {
+   "couleur_lineaire": [
+    0.0284,
+    0.0685,
+    0.1248
+   ],
+   "rugosite": 0.4,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": null,
+   "relief": null,
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 5
+  },
+  "bois_ext": {
+   "couleur_lineaire": [
+    0.2542,
+    0.1022,
+    0.0423
+   ],
+   "rugosite": 0.55,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "oak_veneer_01",
+   "relief": "oak_veneer_01_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1.1,
+   "fil_du_bois": "v",
+   "source": "assets/textures/oak_veneer_01",
+   "utilisee_par": 1
+  },
+  "ceram": {
+   "couleur_lineaire": [
+    0.9047,
+    0.8963,
+    0.8714
+   ],
+   "rugosite": 0.08,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": null,
+   "relief": null,
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 14
+  },
+  "chene": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.5,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "oak_veneer_01",
+   "relief": "oak_veneer_01_n",
+   "force_relief": 0.6,
+   "echelle_m_par_tuile": 1.1,
+   "fil_du_bois": "v",
+   "source": "assets/textures/oak_veneer_01",
+   "utilisee_par": 111
+  },
+  "chenefonce": {
+   "couleur_lineaire": [
+    0.2542,
+    0.1441,
+    0.0802
+   ],
+   "rugosite": 0.5,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "oak_veneer_01",
+   "relief": "oak_veneer_01_n",
+   "force_relief": 0.6,
+   "echelle_m_par_tuile": 1.1,
+   "fil_du_bois": "v",
+   "source": "assets/textures/oak_veneer_01",
+   "utilisee_par": 10
+  },
+  "chrome": {
+   "couleur_lineaire": [
+    0.6939,
+    0.7011,
+    0.7084
+   ],
+   "rugosite": 0.12,
+   "metal": 1,
+   "emission": 0,
+   "genre": "standard",
+   "texture": null,
+   "relief": null,
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 5
+  },
+  "ecorce": {
+   "couleur_lineaire": [
+    0.5841,
+    0.3968,
+    0.2542
+   ],
+   "rugosite": 1,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "rock_wall_10",
+   "relief": "rock_wall_10_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 0.5,
+   "fil_du_bois": null,
+   "source": "assets/textures/rock_wall_10",
+   "utilisee_par": 1
+  },
+  "ecran": {
+   "couleur_lineaire": [
+    0.0033,
+    0.0037,
+    0.0044
+   ],
+   "rugosite": 0.12,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": null,
+   "relief": null,
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 1
+  },
+  "facade": {
+   "couleur_lineaire": [
+    0.8148,
+    0.7913,
+    0.7379
+   ],
+   "rugosite": 0.95,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": null,
+   "relief": "painted_plaster_wall_n",
+   "force_relief": 0.8,
+   "echelle_m_par_tuile": 1.3,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 1
+  },
+  "fonte": {
+   "couleur_lineaire": [
+    0.0103,
+    0.0103,
+    0.011
+   ],
+   "rugosite": 0.6,
+   "metal": 0.2,
+   "emission": 0,
+   "genre": "standard",
+   "texture": null,
+   "relief": null,
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 1
+  },
+  "granit": {
+   "couleur_lineaire": [
+    1.7189,
+    1.6713,
+    1.6245
+   ],
+   "rugosite": 0.45,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "granite_tile_03",
+   "relief": "granite_tile_03_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1.8,
+   "fil_du_bois": null,
+   "source": "assets/textures/granite_tile_03",
+   "utilisee_par": 13
+  },
+  "joint": {
+   "couleur_lineaire": [
+    0.0232,
+    0.0212,
+    0.0194
+   ],
+   "rugosite": 0.9,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": null,
+   "relief": null,
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 21
+  },
+  "laiton": {
+   "couleur_lineaire": [
+    0.5841,
+    0.3663,
+    0.1384
+   ],
+   "rugosite": 0.28,
+   "metal": 1,
+   "emission": 0,
+   "genre": "standard",
+   "texture": null,
+   "relief": null,
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 8
+  },
+  "lambris": {
+   "couleur_lineaire": [
+    1.55,
+    1.3892,
+    1.2025
+   ],
+   "rugosite": 0.6,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "hinoki_planks",
+   "relief": "hinoki_planks_n",
+   "force_relief": 0.8,
+   "echelle_m_par_tuile": 1.5,
+   "fil_du_bois": "u",
+   "source": "assets/textures/hinoki_planks",
+   "utilisee_par": 2
+  },
+  "lampe": {
+   "couleur_lineaire": [
+    1.0,
+    0.6939,
+    0.3813
+   ],
+   "rugosite": 1,
+   "metal": 0,
+   "emission": 3.2,
+   "genre": "standard",
+   "texture": null,
+   "relief": null,
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 53
+  },
+  "laque": {
+   "couleur_lineaire": [
+    0.7305,
+    0.7084,
+    0.6445
+   ],
+   "rugosite": 0.38,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": null,
+   "relief": null,
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 8
+  },
+  "laquev": {
+   "couleur_lineaire": [
+    0.0999,
+    0.1356,
+    0.107
+   ],
+   "rugosite": 0.4,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": null,
+   "relief": null,
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 11
+  },
+  "linblanc": {
+   "couleur_lineaire": [
+    1.3846,
+    1.3318,
+    1.2299
+   ],
+   "rugosite": 0.95,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "rough_linen_g",
+   "relief": "rough_linen_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 0.28,
+   "fil_du_bois": null,
+   "source": "assets/textures/rough_linen",
+   "utilisee_par": 7
+  },
+  "linocre": {
+   "couleur_lineaire": [
+    0.5083,
+    0.2354,
+    0.1205
+   ],
+   "rugosite": 0.95,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "rough_linen_g",
+   "relief": "rough_linen_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 0.28,
+   "fil_du_bois": null,
+   "source": "assets/textures/rough_linen",
+   "utilisee_par": 17
+  },
+  "linvert": {
+   "couleur_lineaire": [
+    0.2214,
+    0.2965,
+    0.2402
+   ],
+   "rugosite": 0.95,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "rough_linen_g",
+   "relief": "rough_linen_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 0.28,
+   "fil_du_bois": null,
+   "source": "assets/textures/rough_linen",
+   "utilisee_par": 15
+  },
+  "miroir": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.0,
+   "metal": 1,
+   "emission": 0,
+   "genre": "mirror",
+   "texture": null,
+   "relief": null,
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 0
+  },
+  "mur": {
+   "couleur_lineaire": [
+    0.8388,
+    0.7991,
+    0.7305
+   ],
+   "rugosite": 0.92,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": null,
+   "relief": "painted_plaster_wall_n",
+   "force_relief": 0.13,
+   "echelle_m_par_tuile": 1.6,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 27
+  },
+  "neige": {
+   "couleur_lineaire": [
+    0.9047,
+    0.9216,
+    0.9387
+   ],
+   "rugosite": 0.9,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": null,
+   "relief": "painted_plaster_wall_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 2.2,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 2
+  },
+  "noir": {
+   "couleur_lineaire": [
+    0.011,
+    0.011,
+    0.0116
+   ],
+   "rugosite": 0.45,
+   "metal": 0.6,
+   "emission": 0,
+   "genre": "standard",
+   "texture": null,
+   "relief": null,
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 56
+  },
+  "ocre": {
+   "couleur_lineaire": [
+    0.6939,
+    0.5457,
+    0.3231
+   ],
+   "rugosite": 0.95,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": null,
+   "relief": "painted_plaster_wall_n",
+   "force_relief": 0.8,
+   "echelle_m_par_tuile": 1.3,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 5
+  },
+  "parquet": {
+   "couleur_lineaire": [
+    1.15,
+    1.15,
+    1.15
+   ],
+   "rugosite": 0.42,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "laminate_floor_02",
+   "relief": "laminate_floor_02_n",
+   "force_relief": 0.8,
+   "echelle_m_par_tuile": 2.2,
+   "fil_du_bois": "u",
+   "source": "assets/textures/laminate_floor_02",
+   "utilisee_par": 3
+  },
+  "ph:cardboard_box_01:cardboard_box_01": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.59,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "cardboard_box_01_cardboard_box_01",
+   "relief": "cardboard_box_01_cardboard_box_01_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/cardboard_box_01",
+   "utilisee_par": 2
+  },
+  "ph:ceramic_vase_01:ceramic_vase_01": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.15,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "ceramic_vase_01_ceramic_vase_01",
+   "relief": "ceramic_vase_01_ceramic_vase_01_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/ceramic_vase_01",
+   "utilisee_par": 6
+  },
+  "ph:ceramic_vase_02:ceramic_vase_02": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.34,
+   "metal": 0.34,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "ceramic_vase_02_ceramic_vase_02",
+   "relief": "ceramic_vase_02_ceramic_vase_02_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/ceramic_vase_02",
+   "utilisee_par": 9
+  },
+  "ph:ceramic_vase_03:ceramic_vase_03": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.71,
+   "metal": 0.71,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "ceramic_vase_03_ceramic_vase_03",
+   "relief": "ceramic_vase_03_ceramic_vase_03_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/ceramic_vase_03",
+   "utilisee_par": 2
+  },
+  "ph:coffee_table_round_01:coffee_table_round_01": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.29,
+   "metal": 0.0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "coffee_table_round_01_coffee_table_round_01",
+   "relief": "coffee_table_round_01_coffee_table_round_01_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/coffee_table_round_01",
+   "utilisee_par": 1
+  },
+  "ph:desk_lamp_arm_01:desk_lamp_arm_01": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.34,
+   "metal": 0.26,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "desk_lamp_arm_01_desk_lamp_arm_01",
+   "relief": "desk_lamp_arm_01_desk_lamp_arm_01_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/desk_lamp_arm_01",
+   "utilisee_par": 3
+  },
+  "ph:desk_lamp_arm_01:desk_lamp_arm_01_light": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.34,
+   "metal": 0.26,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "desk_lamp_arm_01_desk_lamp_arm_01_light",
+   "relief": "desk_lamp_arm_01_desk_lamp_arm_01_light_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/desk_lamp_arm_01",
+   "utilisee_par": 3
+  },
+  "ph:food_pears_asian_01:food_pears_asian_01": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.48,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "food_pears_asian_01_food_pears_asian_01",
+   "relief": "food_pears_asian_01_food_pears_asian_01_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/food_pears_asian_01",
+   "utilisee_par": 2
+  },
+  "ph:metal_tool_chest:metal_tool_chest": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.67,
+   "metal": 0.01,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "metal_tool_chest_metal_tool_chest",
+   "relief": "metal_tool_chest_metal_tool_chest_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/metal_tool_chest",
+   "utilisee_par": 1
+  },
+  "ph:modern_arm_chair_01:modern_arm_chair_01_legs": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.65,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "modern_arm_chair_01_modern_arm_chair_01_legs",
+   "relief": "modern_arm_chair_01_modern_arm_chair_01_legs_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/modern_arm_chair_01",
+   "utilisee_par": 1
+  },
+  "ph:modern_arm_chair_01:modern_arm_chair_01_pillow": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.44,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "modern_arm_chair_01_modern_arm_chair_01_pillow",
+   "relief": "modern_arm_chair_01_modern_arm_chair_01_pillow_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/modern_arm_chair_01",
+   "utilisee_par": 1
+  },
+  "ph:modern_coffee_table_01:modern_coffee_table_01": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.49,
+   "metal": 0.49,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "modern_coffee_table_01_modern_coffee_table_01",
+   "relief": "modern_coffee_table_01_modern_coffee_table_01_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/modern_coffee_table_01",
+   "utilisee_par": 1
+  },
+  "ph:modern_wooden_cabinet:modern_wooden_cabinet": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.57,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "modern_wooden_cabinet_modern_wooden_cabinet",
+   "relief": "modern_wooden_cabinet_modern_wooden_cabinet_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/modern_wooden_cabinet",
+   "utilisee_par": 2
+  },
+  "ph:potted_plant_01:potted_plant_01_leaves": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.55,
+   "metal": 0.55,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "potted_plant_01_potted_plant_01_leaves",
+   "relief": "potted_plant_01_potted_plant_01_leaves_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/potted_plant_01",
+   "utilisee_par": 1
+  },
+  "ph:potted_plant_01:potted_plant_01_pot": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.55,
+   "metal": 0.55,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "potted_plant_01_potted_plant_01_pot",
+   "relief": "potted_plant_01_potted_plant_01_pot_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/potted_plant_01",
+   "utilisee_par": 1
+  },
+  "ph:potted_plant_02:potted_plant_02_leaves": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.39,
+   "metal": 0.39,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "potted_plant_02_potted_plant_02_leaves",
+   "relief": "potted_plant_02_potted_plant_02_leaves_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/potted_plant_02",
+   "utilisee_par": 1
+  },
+  "ph:potted_plant_02:potted_plant_02_pot": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.61,
+   "metal": 0.61,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "potted_plant_02_potted_plant_02_pot",
+   "relief": "potted_plant_02_potted_plant_02_pot_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/potted_plant_02",
+   "utilisee_par": 1
+  },
+  "ph:potted_plant_04:potted_plant_04": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.57,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "potted_plant_04_potted_plant_04",
+   "relief": "potted_plant_04_potted_plant_04_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/potted_plant_04",
+   "utilisee_par": 6
+  },
+  "ph:steel_frame_shelves_01:steel_frame_shelves_01": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.46,
+   "metal": 0.93,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "steel_frame_shelves_01_steel_frame_shelves_01",
+   "relief": "steel_frame_shelves_01_steel_frame_shelves_01_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/steel_frame_shelves_01",
+   "utilisee_par": 2
+  },
+  "ph:wicker_basket_01:wicker_basket_01": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.56,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "wicker_basket_01_wicker_basket_01",
+   "relief": "wicker_basket_01_wicker_basket_01_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/wicker_basket_01",
+   "utilisee_par": 3
+  },
+  "ph:wooden_bowl_01:wooden_bowl_01": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.6,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "wooden_bowl_01_wooden_bowl_01",
+   "relief": "wooden_bowl_01_wooden_bowl_01_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/wooden_bowl_01",
+   "utilisee_par": 4
+  },
+  "ph:wooden_crate_01:wooden_crate_01": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.69,
+   "metal": 0.28,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "wooden_crate_01_wooden_crate_01",
+   "relief": "wooden_crate_01_wooden_crate_01_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/wooden_crate_01",
+   "utilisee_par": 1
+  },
+  "ph:wooden_cutting_board:wooden_cutting_board": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.83,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "wooden_cutting_board_wooden_cutting_board",
+   "relief": "wooden_cutting_board_wooden_cutting_board_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/wooden_cutting_board",
+   "utilisee_par": 2
+  },
+  "ph:wooden_display_shelves_01:wooden_display_shelves_01": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.57,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "wooden_display_shelves_01_wooden_display_shelves_01",
+   "relief": "wooden_display_shelves_01_wooden_display_shelves_01_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/wooden_display_shelves_01",
+   "utilisee_par": 2
+  },
+  "ph:wooden_lantern_01:wooden_lantern_01": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.77,
+   "metal": 0.01,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "wooden_lantern_01_wooden_lantern_01",
+   "relief": "wooden_lantern_01_wooden_lantern_01_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/wooden_lantern_01",
+   "utilisee_par": 1
+  },
+  "ph:wooden_lantern_01:wooden_lantern_01_glass": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.24,
+   "metal": 0.97,
+   "emission": 0,
+   "genre": "glass",
+   "texture": "wooden_lantern_01_wooden_lantern_01_glass",
+   "relief": "wooden_lantern_01_wooden_lantern_01_glass_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": "assets/models/wooden_lantern_01",
+   "utilisee_par": 1
+  },
+  "pierre": {
+   "couleur_lineaire": [
+    1.25,
+    1.1308,
+    0.9891
+   ],
+   "rugosite": 0.9,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "stone_wall_04",
+   "relief": "stone_wall_04_n",
+   "force_relief": 1.4,
+   "echelle_m_par_tuile": 1.9,
+   "fil_du_bois": null,
+   "source": "assets/textures/stone_wall_04",
+   "utilisee_par": 6
+  },
+  "plafond": {
+   "couleur_lineaire": [
+    0.8963,
+    0.8796,
+    0.8388
+   ],
+   "rugosite": 0.95,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": null,
+   "relief": null,
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 2
+  },
+  "plan": {
+   "couleur_lineaire": [
+    0.1141,
+    0.1141,
+    0.1141
+   ],
+   "rugosite": 0.35,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "slate_floor_02_g",
+   "relief": "plastered_stone_wall_n",
+   "force_relief": 0.15,
+   "echelle_m_par_tuile": 2,
+   "fil_du_bois": null,
+   "source": "assets/textures/slate_floor_02",
+   "utilisee_par": 6
+  },
+  "rouge": {
+   "couleur_lineaire": [
+    0.3763,
+    0.0423,
+    0.0252
+   ],
+   "rugosite": 0.35,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": null,
+   "relief": null,
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 5
+  },
+  "sofa": {
+   "couleur_lineaire": [
+    0.7513,
+    0.6526,
+    0.4936
+   ],
+   "rugosite": 0.95,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "poly_wool_herringbone_g",
+   "relief": "poly_wool_herringbone_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 0.35,
+   "fil_du_bois": null,
+   "source": "assets/textures/poly_wool_herringbone",
+   "utilisee_par": 2
+  },
+  "sofa2": {
+   "couleur_lineaire": [
+    0.3075,
+    0.2965,
+    0.2649
+   ],
+   "rugosite": 0.95,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "poly_wool_herringbone_g",
+   "relief": "poly_wool_herringbone_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 0.35,
+   "fil_du_bois": null,
+   "source": "assets/textures/poly_wool_herringbone",
+   "utilisee_par": 1
+  },
+  "tartan": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 1,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "wool_boucle",
+   "relief": "wool_boucle_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 0.55,
+   "fil_du_bois": null,
+   "source": "assets/textures/wool_boucle",
+   "utilisee_par": 2
+  },
+  "teddy": {
+   "couleur_lineaire": [
+    0.8963,
+    0.8388,
+    0.7605
+   ],
+   "rugosite": 1,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "curly_teddy_natural",
+   "relief": "curly_teddy_natural_n",
+   "force_relief": 1.3,
+   "echelle_m_par_tuile": 0.45,
+   "fil_du_bois": null,
+   "source": "assets/textures/curly_teddy_natural",
+   "utilisee_par": 11
+  },
+  "teinte": {
+   "couleur_lineaire": [
+    0.159,
+    0.1981,
+    0.162
+   ],
+   "rugosite": 0.92,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": null,
+   "relief": "painted_plaster_wall_n",
+   "force_relief": 0.13,
+   "echelle_m_par_tuile": 1.6,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 5
+  },
+  "tole": {
+   "couleur_lineaire": [
+    0.5972,
+    0.552,
+    0.3813
+   ],
+   "rugosite": 0.7,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": null,
+   "relief": null,
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 1
+  },
+  "verre": {
+   "couleur_lineaire": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rugosite": 0.03,
+   "metal": 0,
+   "emission": 0,
+   "genre": "glass",
+   "texture": null,
+   "relief": null,
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 0
+  },
+  "verrenoir": {
+   "couleur_lineaire": [
+    0.0024,
+    0.0027,
+    0.003
+   ],
+   "rugosite": 0.06,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": null,
+   "relief": null,
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1,
+   "fil_du_bois": null,
+   "source": null,
+   "utilisee_par": 8
+  },
+  "voile": {
+   "couleur_lineaire": [
+    1.4938,
+    1.4523,
+    1.3713
+   ],
+   "rugosite": 0.95,
+   "metal": 0,
+   "emission": 0,
+   "genre": "voile",
+   "texture": "rough_linen_g",
+   "relief": "rough_linen_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 0.35,
+   "fil_du_bois": null,
+   "source": "assets/textures/rough_linen",
+   "utilisee_par": 5
+  },
+  "volet": {
+   "couleur_lineaire": [
+    0.6867,
+    0.3916,
+    0.227
+   ],
+   "rugosite": 0.7,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "weathered_brown_planks",
+   "relief": "weathered_brown_planks_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1.6,
+   "fil_du_bois": "u",
+   "source": "assets/textures/weathered_brown_planks",
+   "utilisee_par": 7
+  },
+  "zellige": {
+   "couleur_lineaire": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "rugosite": 0.22,
+   "metal": 0,
+   "emission": 0,
+   "genre": "standard",
+   "texture": "long_white_tiles",
+   "relief": "long_white_tiles_n",
+   "force_relief": 1,
+   "echelle_m_par_tuile": 1.0,
+   "fil_du_bois": null,
+   "source": "assets/textures/long_white_tiles",
+   "utilisee_par": 10
+  }
+ }
+}

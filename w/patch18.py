@@ -1,0 +1,15 @@
+# lot 6 : vie dans la station (vie.js)
+def R(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:110]);s=s.replace(a,b)
+p='./v8/app.js';s=open(p,encoding='utf8').read()
+R("import{maison}from'./maison.js';","import{maison}from'./maison.js';import{makeVie}from'./vie.js';")
+R("let MAI=null,NET=null,TRA=null;","let MAI=null,NET=null,TRA=null,VIE=null;const vieNait=()=>{if(!VIE&&NET&&ski.MO!==0){VIE=ski.VIE=makeVie({sc,O,S:ski,F:ski.F,NET,TRA,surf,hAt,paintG,mobile,cam,ui:ski.ui,mem:ski.mem,sto:ski.sto,SN:ski.sons,hiver:()=>!saison});liste()}return VIE};")
+R("cam.updateMatrixWorld();ski.F.fin();","cam.updateMatrixWorld();{const p=ski.on?ski:ctl.target;if(VIE){if(ski.on||cam.position.y-ctl.target.y<240)VIE.maj(dt,p);else VIE.cache()}}ski.F.fin();")
+R("k==='p'&&MAI.action();return","k==='p'&&((VIE&&VIE.action())||MAI.action());return")
+R("for(const m of G.hiver)m.visible=!v;","for(const m of G.hiver)m.visible=!v;if(VIE)VIE.vide();")
+R("let items=[];const liste=()=>{items=saison?[","let items=[];const liste=()=>{items=[...(VIE?VIE.DEFIS.filter(d=>d.saison===2||d.saison===saison).map(d=>({n:d.n,c:'#e8b400',s:d.s,k:'defi defis petit vie village a pied',f:()=>{endRide();fly=null;ctl.enabled=false;VIE.defi(d.k)},o:-3})):[]),...(saison?[")
+R(",o:r.name?0:2})),...O.lifts.filter(l=>l.len)",",o:r.name?0:2})),...O.lifts.filter(l=>l.len)")
+R(",o:1}))].sort((a,b)=>a.o-b.o",",o:1}))])].sort((a,b)=>a.o-b.o")
+R("window.__v={MAI,","setTimeout(vieNait,mobile?2500:1200);window.__v={get VIE(){return VIE},vieNait,MAI,")
+open(p,'w',encoding='utf8').write(s)

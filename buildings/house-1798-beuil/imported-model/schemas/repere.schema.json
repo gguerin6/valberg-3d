@@ -1,0 +1,23 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "house-1798-beuil/repere/1.0.0",
+ "type": "object",
+ "required": [
+  "unite",
+  "echelle",
+  "repere_maison",
+  "repere_glb",
+  "georeference"
+ ],
+ "properties": {
+  "unite": {
+   "type": "string",
+   "enum": [
+    "metre"
+   ]
+  },
+  "echelle": {
+   "type": "number"
+  }
+ }
+}

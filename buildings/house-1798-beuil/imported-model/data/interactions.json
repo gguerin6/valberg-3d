@@ -1,0 +1,841 @@
+{
+ "_genere": "Fichier GÉNÉRÉ par pipeline/donnees.py. Ne pas éditer.",
+ "_doc": "Définition des interactions, indépendante de toute interface. Angles autour de z (repère maison), sens trigonométrique vu de dessus.",
+ "schema": "interactions/1.0.0",
+ "interactions": [
+  {
+   "id": "int-rdc-porte-garage-atelier--vantail",
+   "objet": "rdc-porte-garage-atelier--vantail",
+   "noeud": "rdc-porte-garage-atelier--vantail",
+   "type": "porte-battante",
+   "code_origine": "g1",
+   "niveau": "rdc",
+   "axe_position": [
+    5.35,
+    3.917,
+    0.0
+   ],
+   "axe_direction": [
+    0,
+    0,
+    1
+   ],
+   "angle_ferme_deg": 0,
+   "angle_ouvert_deg": -86,
+   "etat_par_defaut": "ouvert",
+   "duree_s": 0.45,
+   "courbe": "smoothstep",
+   "liee_a": null,
+   "boite_fermee": [
+    5.3,
+    3.9,
+    5.4,
+    4.8,
+    0.0,
+    2.02
+   ],
+   "collision_active_si": "ferme",
+   "franchissable_a_partir_de": 0.35,
+   "declencheur": {
+    "type": "cylindre",
+    "centre": [
+     5.35,
+     4.35,
+     0.0
+    ],
+    "rayon": 1.6
+   },
+   "actions_origine": [
+    "clic ou toucher à moins de 4,5 m",
+    "touche E à moins de 1,6 m",
+    "ouverture automatique au contact"
+   ],
+   "statut": "implemente"
+  },
+  {
+   "id": "int-rdc-porte-atelier-technique--vantail",
+   "objet": "rdc-porte-atelier-technique--vantail",
+   "noeud": "rdc-porte-atelier-technique--vantail",
+   "type": "porte-battante",
+   "code_origine": "g2",
+   "niveau": "rdc",
+   "axe_position": [
+    3.417,
+    3.6,
+    0.0
+   ],
+   "axe_direction": [
+    0,
+    0,
+    1
+   ],
+   "angle_ferme_deg": 0,
+   "angle_ouvert_deg": 86,
+   "etat_par_defaut": "ouvert",
+   "duree_s": 0.45,
+   "courbe": "smoothstep",
+   "liee_a": null,
+   "boite_fermee": [
+    3.4,
+    3.55,
+    4.3,
+    3.65,
+    0.0,
+    2.02
+   ],
+   "collision_active_si": "ferme",
+   "franchissable_a_partir_de": 0.35,
+   "declencheur": {
+    "type": "cylindre",
+    "centre": [
+     3.85,
+     3.6,
+     0.0
+    ],
+    "rayon": 1.6
+   },
+   "actions_origine": [
+    "clic ou toucher à moins de 4,5 m",
+    "touche E à moins de 1,6 m",
+    "ouverture automatique au contact"
+   ],
+   "statut": "implemente"
+  },
+  {
+   "id": "int-n1-porte-fenetre-1--vantail-1",
+   "objet": "n1-porte-fenetre-1--vantail-1",
+   "noeud": "n1-porte-fenetre-1--vantail-1",
+   "type": "porte-battante",
+   "code_origine": "fa0",
+   "niveau": "n1",
+   "axe_position": [
+    1.7,
+    0.28,
+    2.9
+   ],
+   "axe_direction": [
+    0,
+    0,
+    1
+   ],
+   "angle_ferme_deg": 0,
+   "angle_ouvert_deg": 88,
+   "etat_par_defaut": "ferme",
+   "duree_s": 0.45,
+   "courbe": "smoothstep",
+   "liee_a": "int-n1-porte-fenetre-1--vantail-2",
+   "boite_fermee": [
+    1.65,
+    0.18,
+    2.67,
+    0.34,
+    2.9,
+    5.15
+   ],
+   "collision_active_si": "ferme",
+   "franchissable_a_partir_de": 0.35,
+   "declencheur": {
+    "type": "cylindre",
+    "centre": [
+     2.16,
+     0.26,
+     2.9
+    ],
+    "rayon": 1.6
+   },
+   "actions_origine": [
+    "clic ou toucher à moins de 4,5 m",
+    "touche E à moins de 1,6 m",
+    "ouverture automatique au contact"
+   ],
+   "statut": "implemente"
+  },
+  {
+   "id": "int-n1-porte-fenetre-1--vantail-2",
+   "objet": "n1-porte-fenetre-1--vantail-2",
+   "noeud": "n1-porte-fenetre-1--vantail-2",
+   "type": "porte-battante",
+   "code_origine": "fa1",
+   "niveau": "n1",
+   "axe_position": [
+    2.62,
+    0.28,
+    2.9
+   ],
+   "axe_direction": [
+    0,
+    0,
+    1
+   ],
+   "angle_ferme_deg": 0,
+   "angle_ouvert_deg": -88,
+   "etat_par_defaut": "ferme",
+   "duree_s": 0.45,
+   "courbe": "smoothstep",
+   "liee_a": "int-n1-porte-fenetre-1--vantail-1",
+   "boite_fermee": [
+    1.65,
+    0.18,
+    2.67,
+    0.34,
+    2.9,
+    5.15
+   ],
+   "collision_active_si": "ferme",
+   "franchissable_a_partir_de": 0.35,
+   "declencheur": {
+    "type": "cylindre",
+    "centre": [
+     2.16,
+     0.26,
+     2.9
+    ],
+    "rayon": 1.6
+   },
+   "actions_origine": [
+    "clic ou toucher à moins de 4,5 m",
+    "touche E à moins de 1,6 m",
+    "ouverture automatique au contact"
+   ],
+   "statut": "implemente"
+  },
+  {
+   "id": "int-n1-porte-fenetre-2--vantail-1",
+   "objet": "n1-porte-fenetre-2--vantail-1",
+   "noeud": "n1-porte-fenetre-2--vantail-1",
+   "type": "porte-battante",
+   "code_origine": "fb0",
+   "niveau": "n1",
+   "axe_position": [
+    4.52,
+    0.28,
+    2.9
+   ],
+   "axe_direction": [
+    0,
+    0,
+    1
+   ],
+   "angle_ferme_deg": 0,
+   "angle_ouvert_deg": 88,
+   "etat_par_defaut": "ferme",
+   "duree_s": 0.45,
+   "courbe": "smoothstep",
+   "liee_a": "int-n1-porte-fenetre-2--vantail-2",
+   "boite_fermee": [
+    4.47,
+    0.18,
+    5.49,
+    0.34,
+    2.9,
+    5.15
+   ],
+   "collision_active_si": "ferme",
+   "franchissable_a_partir_de": 0.35,
+   "declencheur": {
+    "type": "cylindre",
+    "centre": [
+     4.98,
+     0.26,
+     2.9
+    ],
+    "rayon": 1.6
+   },
+   "actions_origine": [
+    "clic ou toucher à moins de 4,5 m",
+    "touche E à moins de 1,6 m",
+    "ouverture automatique au contact"
+   ],
+   "statut": "implemente"
+  },
+  {
+   "id": "int-n1-porte-fenetre-2--vantail-2",
+   "objet": "n1-porte-fenetre-2--vantail-2",
+   "noeud": "n1-porte-fenetre-2--vantail-2",
+   "type": "porte-battante",
+   "code_origine": "fb1",
+   "niveau": "n1",
+   "axe_position": [
+    5.44,
+    0.28,
+    2.9
+   ],
+   "axe_direction": [
+    0,
+    0,
+    1
+   ],
+   "angle_ferme_deg": 0,
+   "angle_ouvert_deg": -88,
+   "etat_par_defaut": "ferme",
+   "duree_s": 0.45,
+   "courbe": "smoothstep",
+   "liee_a": "int-n1-porte-fenetre-2--vantail-1",
+   "boite_fermee": [
+    4.47,
+    0.18,
+    5.49,
+    0.34,
+    2.9,
+    5.15
+   ],
+   "collision_active_si": "ferme",
+   "franchissable_a_partir_de": 0.35,
+   "declencheur": {
+    "type": "cylindre",
+    "centre": [
+     4.98,
+     0.26,
+     2.9
+    ],
+    "rayon": 1.6
+   },
+   "actions_origine": [
+    "clic ou toucher à moins de 4,5 m",
+    "touche E à moins de 1,6 m",
+    "ouverture automatique au contact"
+   ],
+   "statut": "implemente"
+  },
+  {
+   "id": "int-n1-porte-fenetre-3--vantail-1",
+   "objet": "n1-porte-fenetre-3--vantail-1",
+   "noeud": "n1-porte-fenetre-3--vantail-1",
+   "type": "porte-battante",
+   "code_origine": "fc0",
+   "niveau": "n1",
+   "axe_position": [
+    7.24,
+    0.28,
+    2.9
+   ],
+   "axe_direction": [
+    0,
+    0,
+    1
+   ],
+   "angle_ferme_deg": 0,
+   "angle_ouvert_deg": 88,
+   "etat_par_defaut": "ferme",
+   "duree_s": 0.45,
+   "courbe": "smoothstep",
+   "liee_a": "int-n1-porte-fenetre-3--vantail-2",
+   "boite_fermee": [
+    7.19,
+    0.18,
+    8.21,
+    0.34,
+    2.9,
+    5.15
+   ],
+   "collision_active_si": "ferme",
+   "franchissable_a_partir_de": 0.35,
+   "declencheur": {
+    "type": "cylindre",
+    "centre": [
+     7.7,
+     0.26,
+     2.9
+    ],
+    "rayon": 1.6
+   },
+   "actions_origine": [
+    "clic ou toucher à moins de 4,5 m",
+    "touche E à moins de 1,6 m",
+    "ouverture automatique au contact"
+   ],
+   "statut": "implemente"
+  },
+  {
+   "id": "int-n1-porte-fenetre-3--vantail-2",
+   "objet": "n1-porte-fenetre-3--vantail-2",
+   "noeud": "n1-porte-fenetre-3--vantail-2",
+   "type": "porte-battante",
+   "code_origine": "fc1",
+   "niveau": "n1",
+   "axe_position": [
+    8.16,
+    0.28,
+    2.9
+   ],
+   "axe_direction": [
+    0,
+    0,
+    1
+   ],
+   "angle_ferme_deg": 0,
+   "angle_ouvert_deg": -88,
+   "etat_par_defaut": "ferme",
+   "duree_s": 0.45,
+   "courbe": "smoothstep",
+   "liee_a": "int-n1-porte-fenetre-3--vantail-1",
+   "boite_fermee": [
+    7.19,
+    0.18,
+    8.21,
+    0.34,
+    2.9,
+    5.15
+   ],
+   "collision_active_si": "ferme",
+   "franchissable_a_partir_de": 0.35,
+   "declencheur": {
+    "type": "cylindre",
+    "centre": [
+     7.7,
+     0.26,
+     2.9
+    ],
+    "rayon": 1.6
+   },
+   "actions_origine": [
+    "clic ou toucher à moins de 4,5 m",
+    "touche E à moins de 1,6 m",
+    "ouverture automatique au contact"
+   ],
+   "statut": "implemente"
+  },
+  {
+   "id": "int-n1-porte-terrasse--vantail",
+   "objet": "n1-porte-terrasse--vantail",
+   "noeud": "n1-porte-terrasse--vantail",
+   "type": "porte-battante",
+   "code_origine": "ea",
+   "niveau": "n1",
+   "axe_position": [
+    9.71,
+    3.77,
+    2.9
+   ],
+   "axe_direction": [
+    0,
+    0,
+    1
+   ],
+   "angle_ferme_deg": 0,
+   "angle_ouvert_deg": 86,
+   "etat_par_defaut": "ferme",
+   "duree_s": 0.45,
+   "courbe": "smoothstep",
+   "liee_a": null,
+   "boite_fermee": [
+    9.66,
+    3.72,
+    9.82,
+    4.8,
+    2.9,
+    4.95
+   ],
+   "collision_active_si": "ferme",
+   "franchissable_a_partir_de": 0.35,
+   "declencheur": {
+    "type": "cylindre",
+    "centre": [
+     9.74,
+     4.26,
+     2.9
+    ],
+    "rayon": 1.6
+   },
+   "actions_origine": [
+    "clic ou toucher à moins de 4,5 m",
+    "touche E à moins de 1,6 m",
+    "ouverture automatique au contact"
+   ],
+   "statut": "implemente"
+  },
+  {
+   "id": "int-n1-porte-chambre1--vantail",
+   "objet": "n1-porte-chambre1--vantail",
+   "noeud": "n1-porte-chambre1--vantail",
+   "type": "porte-battante",
+   "code_origine": "a1",
+   "niveau": "n1",
+   "axe_position": [
+    3.595,
+    3.483,
+    2.9
+   ],
+   "axe_direction": [
+    0,
+    0,
+    1
+   ],
+   "angle_ferme_deg": 0,
+   "angle_ouvert_deg": -86,
+   "etat_par_defaut": "ouvert",
+   "duree_s": 0.45,
+   "courbe": "smoothstep",
+   "liee_a": null,
+   "boite_fermee": [
+    3.545,
+    2.8,
+    3.645,
+    3.5,
+    2.9,
+    4.94
+   ],
+   "collision_active_si": "ferme",
+   "franchissable_a_partir_de": 0.35,
+   "declencheur": {
+    "type": "cylindre",
+    "centre": [
+     3.595,
+     3.15,
+     2.9
+    ],
+    "rayon": 1.6
+   },
+   "actions_origine": [
+    "clic ou toucher à moins de 4,5 m",
+    "touche E à moins de 1,6 m",
+    "ouverture automatique au contact"
+   ],
+   "statut": "implemente"
+  },
+  {
+   "id": "int-n1-porte-salle-eau--vantail",
+   "objet": "n1-porte-salle-eau--vantail",
+   "noeud": "n1-porte-salle-eau--vantail",
+   "type": "porte-battante",
+   "code_origine": "a3",
+   "niveau": "n1",
+   "axe_position": [
+    3.595,
+    4.363,
+    2.9
+   ],
+   "axe_direction": [
+    0,
+    0,
+    1
+   ],
+   "angle_ferme_deg": 0,
+   "angle_ouvert_deg": -86,
+   "etat_par_defaut": "ouvert",
+   "duree_s": 0.45,
+   "courbe": "smoothstep",
+   "liee_a": null,
+   "boite_fermee": [
+    3.545,
+    3.68,
+    3.645,
+    4.38,
+    2.9,
+    4.94
+   ],
+   "collision_active_si": "ferme",
+   "franchissable_a_partir_de": 0.35,
+   "declencheur": {
+    "type": "cylindre",
+    "centre": [
+     3.595,
+     4.03,
+     2.9
+    ],
+    "rayon": 1.6
+   },
+   "actions_origine": [
+    "clic ou toucher à moins de 4,5 m",
+    "touche E à moins de 1,6 m",
+    "ouverture automatique au contact"
+   ],
+   "statut": "implemente"
+  },
+  {
+   "id": "int-n1-porte-chambre2--vantail",
+   "objet": "n1-porte-chambre2--vantail",
+   "noeud": "n1-porte-chambre2--vantail",
+   "type": "porte-battante",
+   "code_origine": "a4",
+   "niveau": "n1",
+   "axe_position": [
+    4.585,
+    3.637,
+    2.9
+   ],
+   "axe_direction": [
+    0,
+    0,
+    1
+   ],
+   "angle_ferme_deg": 0,
+   "angle_ouvert_deg": -86,
+   "etat_par_defaut": "ouvert",
+   "duree_s": 0.45,
+   "courbe": "smoothstep",
+   "liee_a": null,
+   "boite_fermee": [
+    4.535,
+    3.62,
+    4.635,
+    4.32,
+    2.9,
+    4.94
+   ],
+   "collision_active_si": "ferme",
+   "franchissable_a_partir_de": 0.35,
+   "declencheur": {
+    "type": "cylindre",
+    "centre": [
+     4.585,
+     3.97,
+     2.9
+    ],
+    "rayon": 1.6
+   },
+   "actions_origine": [
+    "clic ou toucher à moins de 4,5 m",
+    "touche E à moins de 1,6 m",
+    "ouverture automatique au contact"
+   ],
+   "statut": "implemente"
+  },
+  {
+   "id": "int-n2-porte-cellier--vantail",
+   "objet": "n2-porte-cellier--vantail",
+   "noeud": "n2-porte-cellier--vantail",
+   "type": "porte-battante",
+   "code_origine": "b2",
+   "niveau": "n2",
+   "axe_position": [
+    1.717,
+    3.555,
+    5.8
+   ],
+   "axe_direction": [
+    0,
+    0,
+    1
+   ],
+   "angle_ferme_deg": 0,
+   "angle_ouvert_deg": 86,
+   "etat_par_defaut": "ouvert",
+   "duree_s": 0.45,
+   "courbe": "smoothstep",
+   "liee_a": null,
+   "boite_fermee": [
+    1.7,
+    3.505,
+    2.42,
+    3.605,
+    5.8,
+    7.84
+   ],
+   "collision_active_si": "ferme",
+   "franchissable_a_partir_de": 0.35,
+   "declencheur": {
+    "type": "cylindre",
+    "centre": [
+     2.06,
+     3.555,
+     5.8
+    ],
+    "rayon": 1.6
+   },
+   "actions_origine": [
+    "clic ou toucher à moins de 4,5 m",
+    "touche E à moins de 1,6 m",
+    "ouverture automatique au contact"
+   ],
+   "statut": "implemente"
+  },
+  {
+   "id": "int-n2-porte-salle-bain--vantail",
+   "objet": "n2-porte-salle-bain--vantail",
+   "noeud": "n2-porte-salle-bain--vantail",
+   "type": "porte-battante",
+   "code_origine": "b1",
+   "niveau": "n2",
+   "axe_position": [
+    5.985,
+    4.697,
+    5.8
+   ],
+   "axe_direction": [
+    0,
+    0,
+    1
+   ],
+   "angle_ferme_deg": 0,
+   "angle_ouvert_deg": 86,
+   "etat_par_defaut": "ouvert",
+   "duree_s": 0.45,
+   "courbe": "smoothstep",
+   "liee_a": null,
+   "boite_fermee": [
+    5.935,
+    4.68,
+    6.035,
+    5.38,
+    5.8,
+    7.84
+   ],
+   "collision_active_si": "ferme",
+   "franchissable_a_partir_de": 0.35,
+   "declencheur": {
+    "type": "cylindre",
+    "centre": [
+     5.985,
+     5.03,
+     5.8
+    ],
+    "rayon": 1.6
+   },
+   "actions_origine": [
+    "clic ou toucher à moins de 4,5 m",
+    "touche E à moins de 1,6 m",
+    "ouverture automatique au contact"
+   ],
+   "statut": "implemente"
+  },
+  {
+   "id": "int-combles-porte-chambre1--vantail",
+   "objet": "combles-porte-chambre1--vantail",
+   "noeud": "combles-porte-chambre1--vantail",
+   "type": "porte-battante",
+   "code_origine": "c1",
+   "niveau": "combles",
+   "axe_position": [
+    2.917,
+    3.575,
+    8.72
+   ],
+   "axe_direction": [
+    0,
+    0,
+    1
+   ],
+   "angle_ferme_deg": 0,
+   "angle_ouvert_deg": -86,
+   "etat_par_defaut": "ouvert",
+   "duree_s": 0.45,
+   "courbe": "smoothstep",
+   "liee_a": null,
+   "boite_fermee": [
+    2.9,
+    3.525,
+    3.6,
+    3.625,
+    8.72,
+    10.62
+   ],
+   "collision_active_si": "ferme",
+   "franchissable_a_partir_de": 0.35,
+   "declencheur": {
+    "type": "cylindre",
+    "centre": [
+     3.25,
+     3.575,
+     8.72
+    ],
+    "rayon": 1.6
+   },
+   "actions_origine": [
+    "clic ou toucher à moins de 4,5 m",
+    "touche E à moins de 1,6 m",
+    "ouverture automatique au contact"
+   ],
+   "statut": "implemente"
+  },
+  {
+   "id": "int-combles-porte-chambre2--vantail",
+   "objet": "combles-porte-chambre2--vantail",
+   "noeud": "combles-porte-chambre2--vantail",
+   "type": "porte-battante",
+   "code_origine": "c2",
+   "niveau": "combles",
+   "axe_position": [
+    7.033,
+    3.575,
+    8.72
+   ],
+   "axe_direction": [
+    0,
+    0,
+    1
+   ],
+   "angle_ferme_deg": 0,
+   "angle_ouvert_deg": 86,
+   "etat_par_defaut": "ferme",
+   "duree_s": 0.45,
+   "courbe": "smoothstep",
+   "liee_a": null,
+   "boite_fermee": [
+    6.42,
+    3.525,
+    7.05,
+    3.625,
+    8.72,
+    10.62
+   ],
+   "collision_active_si": "ferme",
+   "franchissable_a_partir_de": 0.35,
+   "declencheur": {
+    "type": "cylindre",
+    "centre": [
+     6.735,
+     3.575,
+     8.72
+    ],
+    "rayon": 1.6
+   },
+   "actions_origine": [
+    "clic ou toucher à moins de 4,5 m",
+    "touche E à moins de 1,6 m",
+    "ouverture automatique au contact"
+   ],
+   "statut": "implemente"
+  },
+  {
+   "id": "int-n2-porte-entree",
+   "objet": "n2-porte-entree",
+   "noeud": "n2-porte-entree",
+   "type": "porte-battante",
+   "niveau": "n2",
+   "axe_position": [
+    7.25,
+    6.8,
+    5.8
+   ],
+   "axe_direction": [
+    0,
+    0,
+    1
+   ],
+   "angle_ferme_deg": 0,
+   "angle_ouvert_deg": -86,
+   "etat_par_defaut": "ferme",
+   "duree_s": 0.45,
+   "courbe": "smoothstep",
+   "liee_a": null,
+   "boite_fermee": [
+    7.25,
+    6.75,
+    8.25,
+    6.85,
+    5.8,
+    8.1
+   ],
+   "collision_active_si": "ferme",
+   "declencheur": {
+    "type": "cylindre",
+    "centre": [
+     7.75,
+     6.8,
+     5.8
+    ],
+    "rayon": 1.6
+   },
+   "statut": "propose",
+   "note": "Charnière côté ouest, ouverture vers l’intérieur : proposition, absente de l’artefact"
+  }
+ ],
+ "non_articules": [
+  "penderies, placards, tiroirs et banquette-coffre : façades fixes, non découpées en ouvrants animables",
+  "fenêtres et fenêtres de toit : châssis fixes",
+  "volets : ouverts, fixes",
+  "électroménager : portes fixes",
+  "luminaires : toujours allumés (lumière précalculée)"
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "_doc": "Cumulatif : contient toutes les migrations depuis 1.0.0. outils/comparer.mjs retient celles situées entre la version installée et la nouvelle, même si plusieurs versions ont été sautées.",
+ "schema": "migrations/1.0.0",
+ "modele_d_entree": {"de": "1.0.0", "vers": "2.0.0", "identifiants": {"ancien-id": ["nouvel-id"]}, "ancres": ["ancre déplacée et raison"], "repere": null, "etapes": ["action à faire dans le village"]},
+ "migrations": []
+}
