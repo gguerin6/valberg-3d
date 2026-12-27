@@ -5,7 +5,7 @@ Simulation 3D explorable (three.js 0.180, un seul `index.html` + dossier `d/`). 
 Feuille de route : `PLAN.md` (la lire en début de séance, cocher et compléter le journal à la fin).
 
 ## Page en ligne
-- Artifact « Valberg – Beuil en 3D », identifiant `a228a051-1973-4c5a-b2be-e652a643e38c`, dernière version envoyée : `1798398925-8191`.
+- Artifact « Valberg – Beuil en 3D », identifiant `a228a051-1973-4c5a-b2be-e652a643e38c`, dernière version envoyée : `1798400192-5a60`.
 - Toujours mettre à jour CET artifact, jamais en créer un autre, ne pas toucher au partage. Lire la version en ligne avant de remplacer. Des personnes extérieures y ont accès.
 - `w/v8/site/` est exactement ce qui est en ligne.
 
@@ -14,7 +14,7 @@ Feuille de route : `PLAN.md` (la lire en début de séance, cocher et compléter
 cd w/v8 && npm install && cd .. && PYTHONUTF8=1 bash b.sh
 cd v8/site && python3 -m http.server 8123
 ```
-- `app.js`, `gfx.js`, `roads.js`, `roadmesh.js` sont RÉGÉNÉRÉS par `patch.py` … `patch27.py` : les modifier par un nouveau patch, à ajouter à la boucle de `b.sh`.
+- `app.js`, `gfx.js`, `roads.js`, `roadmesh.js` sont RÉGÉNÉRÉS par `patch.py` … `patch28.py` : les modifier par un nouveau patch, à ajouter à la boucle de `b.sh`.
 - Édités à la main : `personnage.js`, `gestes.js`, `camera.js`, `reglages.js`, `corps.mjs`, `ski.js`, `moto.js`, `murs.js`, `trafic.js`, `circuit.js`, `motos2.js`, `course.js`, `neige.js`, `ete.js`, `paire.js`, `chalet.js`, `zoneq.js`, `maison.js`, `reseau.js`, `glisse.js`, `remontees.js`, `sols.js`, `allege.js`, `modeles.js`, `foule.js`, `vie.js`, `sports.js`, `temps.js`, `data.js`, `ars.js`, `mobilier.js`, `animaux.js`, `faune.js`, `shell.html`.
 
 ## Repères
@@ -29,6 +29,7 @@ cd v8/site && python3 -m http.server 8123
 - `modeles.js` (branché par `patch24.py`) : modèles d'Astra déjà en jeu : `citadine` (Peugeot 208), `suv` (Tesla Model Y), `break` (Mitsubishi Grandis), `banc`, `corbeille`. `w/modeles.py` (lancé depuis `w/`) convertit `modeles/livraison/*.glb` vers `d/modeles.*`, `d/voit_*`, `d/mob_*` ; textures prises dans les `.glb`, masque de peinture : `w/voit_masque.png`, copie de `modeles/textures/voitures_masque.png` à refaire à chaque nouvelle voiture. `O.PV.semis` : objets fixes ; `O.PV.inst` : circulation. Trois niveaux de détail, neige dans le shader (`et.w`). Pour ajouter une voiture : `VOIT`, `GAB`, `TY` de `trafic.js`. Contrôle : `w/essais/_b.js`.
 - Modèles Blender à venir, fabriqués par Astra (Codex) : fiches dans `modeles/prompts/` (`LISEZMOI.md`, `SERIE.md`), livrés dans `modeles/livraison/`, contrôlés par `python modeles/prompts/controle.py --tout`. Les intégrer un par un avec comparaison avant/après.
 - Arbres (`patch25.py`) : en volume autour de la caméra (`NR3`, réglé dans `patch25.py`), photos au-delà, fondu de 80 cm ; forêt profonde (`patch26.py`, `gridC`) : les bouquets lointains s'effacent devant les vrais arbres, `NRC` doit rester supérieur à `NR3` + 9 m ; écorce à l'échelle (`vTh`). Vitres (`chalet.js`, matière 8) : la couleur du sommet porte largeur/8, hauteur/4 et un tirage (< 0,05 : commerce) ; pièce et rideaux calculés dans le shader. Contrôle : `w/essais/_c.js` (`PJ`, `VC`, `PZ`, `FT`, avec `_u`, `_h`, `_b`).
+- Lumière et sol d'été (`patch28.py`) : courbe d'image finale (`makePost`), prairie (`solEte` : touffes, herbe sèche, genévriers, sentes, pierriers), teinte des mélèzes ; intensités du ciel dans `base` de `temps.js` (elles priment sur `app.js`). Détourage des épicéas : `w/arbres_detour.py`. Contrôle : `w/essais/_l.js` (`LGARDE('A')`, `LCOMP('A','B',[…])`, `LCOUT`).
 - `reseau.js` : graphe des 86 km de routes, itinéraire qui se prolonge (`NET.route`), choix de rue au carrefour. `REG.aide` (0 débutant, 1 normal, 2 sans aide) et `REG.boite`.
 - `foule.js` : foule instanciée (poses cuites, tenues). `vie.js` : commerces relevés dans OpenStreetMap (`LIEUX`), passants, trottoirs d'été, terrasses, bancs, défis, actions contextuelles (`S.VIE`, touche E).
 - Animaux : modelés, peints et animés dans Blender par les scripts de `w/animaux/` (`bash w/animaux/tout.sh`, ou `tout.sh betes renard` pour un seul, puis `PYTHONUTF8=1 python w/animaux/emballe.py`, depuis la racine) vers `modeles/animaux/*.glb` et `d/an_*`, `d/at_*`, `d/animaux.json` (4,4 Mo, chargés espèce par espèce). `animaux.js` (`S.AN`) les dessine : trois niveaux de détail, os dans une texture, mélange de deux gestes. `faune.js` (`S.FA`) décide qui, où, quand, et fabrique les cris. Vue libre : hardes fixes (`harde`), rapaces à hauteur de caméra (point `F`), bêtes lointaines grossies jusqu'à ×1,9 (`AN.loupe`), jusqu'à 650 m de haut (`patch27.py`). Contrôle : `w/essais/_e.js` (`AF` de près, `VIT` avance le temps).
