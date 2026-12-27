@@ -18,7 +18,7 @@ function sons(){let a=null,G={},vo=REG.vol;const init=()=>{if(a)return a.state==
 
 export function makeSki({NE,sc,cam,surf,hAt,inside,grid,GS,key,O,inP,tx,paintG,DIF,COL,litAt,ui,CP,shade,W,H,mobile}){
  const surf0=surf;let GL=null,nOn=0;surf=(x,z)=>surf0(x,z)+(nOn?GL.rel(x,z):0);
- const C=perso(sc,paintG,CP),G=gestes(C),man=C.man,SN=sons(),mem=k=>{try{return+localStorage.getItem('valberg.'+k)||0}catch{return 0}},sto=(k,v)=>{try{localStorage.setItem('valberg.'+k,v)}catch{}},tps=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')},${Math.floor(t*10%10)}`;
+ const C=perso(sc,paintG,CP,{peau:'#d3a283',chev:'#33261d',coq:mobile?4:8}),G=gestes(C),man=C.man,SN=sons(),mem=k=>{try{return+localStorage.getItem('valberg.'+k)||0}catch{return 0}},sto=(k,v)=>{try{localStorage.setItem('valberg.'+k,v)}catch{}},tps=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')},${Math.floor(t*10%10)}`;
  const arbre=(x,z,d)=>{for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const g=grid.get(key(x+a*GS,z+b*GS));if(g)for(const l of g)for(const t of l)if(Math.hypot(t[0]-x,t[2]-z)<d)return 1}return 0};
  const FO=makeFoule({sc,CP,paintG,cam,mobile,poseSki,posePlanche});
  GL=makeGlisse({F:FO,sc,surf:surf0,hAt,litAt,shade,inside,O,W,H,mobile,CP,paintG,cam,NE,SN,murs:()=>MU(),arbre});const PL=planche();man.add(PL);PL.visible=false;
