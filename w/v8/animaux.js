@@ -28,7 +28,7 @@ else outgoingLight+=diffuseColor.rgb*ci*.45*pow(1.-max(dot(Va,na),0.),3.);}
  const M=new T.Matrix4(),Q=new T.Quaternion(),Eu=new T.Euler(),V=new T.Vector3(),Es=new T.Vector3(),C=new T.Color('#fff'),W=new T.Color('#fff'),NMAX={mouton:16};
  const SE=mobile?[12,42]:[20,75],img=(s,t)=>{const f=((t%1)+1)%1*s.n,a=Math.min(s.n-1,Math.floor(f));return[s.o+a,s.o+(a+1)%s.n,f-a]};
  /** dessine un animal ; a, b : [mouvement, avancée 0..1] ; w : part de b */
- const met=(k,x,y,z,ya,pi=0,ro=0,ec=1,a=['guet',0],b=null,w=0,c=null)=>{if(!J){ouvre();return 0}if(!J[k])return 0;const e=E[k]??charge(k,mobile?16:32);if(!e.pret)return 0;const p=cam.position,d=Math.hypot(x-p.x,y-p.y,z-p.z)/(J[k].e*ec)*foc;let i=d<SE[0]?0:d<SE[1]?1:2;if(i===0&&e.n[0]>=e.L[0].n)i=1;const L=e.L[i],n=e.n[i];if(n>=L.n)return 0;e.n[i]++;
+ const met=(k,x,y,z,ya,pi=0,ro=0,ec=1,a=['guet',0],b=null,w=0,c=null)=>{if(!J){ouvre();return 0}if(!J[k])return 0;const e=E[k]??charge(k,mobile?24:64);if(!e.pret)return 0;const p=cam.position,D=Math.hypot(x-p.x,y-p.y,z-p.z);if(R.loupe&&D>60)ec*=1+.9*Math.min(1,(D-60)/240);const d=D/(J[k].e*ec)*foc;let i=d<SE[0]?0:d<SE[1]?1:2;if(i===0&&e.n[0]>=e.L[0].n)i=1;const L=e.L[i],n=e.n[i];if(n>=L.n)return 0;e.n[i]++;
   Eu.set(pi,ya,ro,'YXZ');Q.setFromEuler(Eu);M.compose(V.set(x,y,z),Q,Es.set(ec,ec,ec));L.m.setMatrixAt(n,M);const s=e.S[a[0]],[f,g,h]=img(s,a[1]);if(b&&w>.002){const[u,v,t]=img(e.S[b[0]],b[1]);L.an.setXYZW(n,f,g,u,v);L.aw.setXYZW(n,h,t,w,0)}else{L.an.setXYZW(n,f,g,f,g);L.aw.setXYZW(n,h,0,0,0)}L.m.setColorAt(n,c||W);return 1};
  let foc=1;const debut=()=>{foc=Math.tan(cam.fov*Math.PI/360)/.4663;for(const k in E)E[k].n.fill(0)},fin=()=>{if(REG.pause)return debut();for(const k in E){const e=E[k];e.L.forEach((L,i)=>{const n=e.n[i];L.m.count=n;L.m.visible=n>0;if(n)for(const q of[L.m.instanceMatrix,L.m.instanceColor,L.an,L.aw]){q.needsUpdate=true}})}debut()};
  /** quadrupède : choisit l'allure d'après la vitesse m.v et fond l'une dans l'autre ; repos : 'guet' ou 'broute' */
@@ -36,4 +36,5 @@ else outgoingLight+=diffuseColor.rgb*ci*.45*pow(1.-max(dot(Va,na),0.),3.);}
   if(m.ga==null){m.ga=m.gb=g;m.gw=0;m.pr=Math.random();m.pm=Math.random()}if(g!==m.ga&&m.gw<.25){m.gb=m.ga;m.ga=g;m.gw=1}m.gw=Math.max(0,m.gw-dt/(AL.includes(m.ga)&&AL.includes(m.gb)?.28:.45));m.pr+=dt/S.guet.d;const lo=AL.includes(m.ga)?m.ga:AL.includes(m.gb)?m.gb:null;if(lo)m.pm+=dt*Math.max(v,vm*.25)/(S[lo].v*S[lo].d);
   const u=q=>[q,AL.includes(q)?m.pm:m.pr];return met(k,m.x,m.y+dy,m.z,m.ya,pi,ro,ec,u(m.ga),u(m.gb),m.gw*m.gw*(3-2*m.gw),c)};
  const cache=()=>{for(const k in E)for(const L of E[k].L)L.m.count=0,L.m.visible=false};
- return{met,marche,debut,fin,cache,E,get J(){return J},ouvre,charge:k=>{if(!J)return ouvre();E[k]??charge(k,mobile?16:32)}}}
+ // loupe : en vue libre, les bêtes lointaines sont un peu grossies (jusqu'à ×1,9 à 300 m) pour rester visibles
+ const R={loupe:0,met,marche,debut,fin,cache,E,get J(){return J},ouvre,charge:k=>{if(!J)return ouvre();E[k]??charge(k,mobile?24:64)}};return R}
