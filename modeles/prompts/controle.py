@@ -1,0 +1,164 @@
+"""Contrôle automatique d'un modèle livré. Python seul, aucun module à installer.
+  python modeles/prompts/controle.py banc            un modèle
+  python modeles/prompts/controle.py --lot 1         un lot
+  python modeles/prompts/controle.py --tout          tout ce qui est attendu
+Code de sortie 0 si tout passe, 1 sinon. Les fichiers sont lus dans modeles/livraison/."""
+import json,math,os,re,struct,sys
+ICI=os.path.dirname(os.path.abspath(__file__));LIV=os.path.join(ICI,'..','livraison')
+OS_=['hips','spine','chest','neck','head']+[f'{o}.{c}' for o in('upper_arm','forearm','hand','fingers','fingertips','thigh','shin','foot')for c in'LR']
+ROUES=['wheel_FL','wheel_FR','wheel_RL','wheel_RR'];VOIT=['body','glass',*ROUES,'lights_front','lights_rear','indicator_L','indicator_R']
+MOTO=['Chassis','Steering','Fork_Slider','Wheel_Front','Swingarm','Wheel_Rear','Shock']
+VTT=['Frame','Fork','Wheel_Front','Wheel_Rear','Crank','Pedal_L','Pedal_R']
+# lot, pièces, budgets LOD0/1/2, dimensions L (X) l (Y) h (Z) en mètres dans Blender (None : libre), options
+F={}
+def f(lot,nom,pieces,tris,dim=(None,)*3,**o):F[nom]=dict(lot=lot,pieces=pieces,tris=tris,dim=dim,**o)
+K=(1500,400,60)
+f(1,'banc',['banc'],K,(None,1.8,None));f(1,'corbeille',['corbeille'],K,(None,None,1.0));f(1,'lampadaire',['lampadaire'],K,(None,None,6.6))
+f(1,'glissiere',['glissiere'],K,(4,None,.75),x0=0,tol=.02);f(1,'glissiere_embout',['glissiere_embout'],K,x0=0);f(1,'jalon',['jalon'],K,(None,None,2.0))
+f(1,'balise_piste',['balise_piste'],K,(None,None,1.9));f(1,'filet',['filet'],K,(4,None,None),x0=0,tol=.02,alpha=1);f(1,'matelas_pylone',['matelas_pylone'],K,(None,None,2.0))
+f(1,'perche_neige',['perche_neige'],K,(None,None,7.0));f(1,'ventilateur_neige',['ventilateur_neige'],K)
+for i,h in enumerate((.4,.8,1.2,1.8,2.5),1):f(1,f'rocher_{i}',[f'rocher_{i}'],K,(h,None,None),bas=(-.35,-.25),tol=.1)
+f(2,'siege',['chair','bar'],(3000,700,80),(None,2.1,None),bas=None,tol=.1)
+f(2,'pylone',['pied','module','head'],(3500,900,120),bas=(-.35,0));f(2,'gare_basse',['station','bullwheel','hut'],(12000,3500,600));f(2,'gare_haute',['station','bullwheel','hut'],(12000,3500,600))
+for n,l,h in(('citadine',4.05,1.46),('suv',4.40,1.63),('break',4.70,1.47),('fourgon',5.40,2.45)):f(3,n,VOIT,(8000,1600,300),(l,None,h),mats=2,tol=.04)
+f(4,'skis',['ski_L','ski_R'],(1200,300),(1.70,None,None));f(4,'snowboard',['snowboard'],(1200,300),(1.56,None,None));f(4,'baton',['baton'],(300,60),(None,None,1.20),bas=None)
+f(4,'luge',['luge','brake'],(2000,500),(1.05,None,None));f(4,'vtt',VTT,(16000,4000),entraxe=1.26)
+for e in('epicea','meleze'):
+    for h in(8,18,28):f(5,f'{e}_{h}',[f'{e}_{h}'],(1200,450,60,8),(None,None,h),bas=(-.5,-.3),haut=h,tol=.05,alpha=1)
+f(5,'epicea_mort',['epicea_mort'],(1200,450,60,8),bas=(-.5,-.3),alpha=1)
+f(6,'moto_cross',MOTO,(45000,8000,2000),mats=2,entraxe=1.48);f(6,'moto_trial',MOTO,(45000,8000,2000),mats=2,entraxe=1.32)
+for t,p in(('ski',['casque','masque']),('moto',['casque']),('cross',['casque','masque']),('rando',['sac'])):f(7,'personnage_'+t,['corps',*p],(40000,8000,1200),(None,None,None),os=OS_,taille=1.78,mats=2)
+def mul(a,b):return[[sum(a[i][k]*b[k][j]for k in range(4))for j in range(4)]for i in range(4)]
+def mat(n):
+    if'matrix'in n:m=n['matrix'];return[[m[j*4+i]for j in range(4)]for i in range(4)]
+    x,y,z,w=n.get('rotation',(0,0,0,1));s=n.get('scale',(1,1,1));t=n.get('translation',(0,0,0))
+    r=[[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]]
+    return[[r[i][j]*s[j]for j in range(3)]+[t[i]]for i in range(3)]+[[0,0,0,1]]
+def taille_image(b):
+    if b[:8]==b'\x89PNG\r\n\x1a\n':return struct.unpack('>II',b[16:24])
+    if b[:2]==b'\xff\xd8':
+        i=2
+        while i<len(b)-9:
+            if b[i]!=255:i+=1;continue
+            m=b[i+1]
+            if 0xC0<=m<=0xCF and m not in(0xC4,0xC8,0xCC):h,w=struct.unpack('>HH',b[i+5:i+9]);return w,h
+            i+=2+struct.unpack('>H',b[i+2:i+4])[0]
+    return None
+def controle(nom):
+    E,A=[],[];s=F[nom];p=os.path.join(LIV,nom+'.glb')
+    if not os.path.exists(p):return['fichier absent : modeles/livraison/'+nom+'.glb'],[],''
+    b=open(p,'rb').read()
+    if b[:4]!=b'glTF':return['ce n\'est pas un .glb'],[],''
+    n=struct.unpack('<I',b[12:16])[0];J=json.loads(b[20:20+n]);B=b[28+n:]
+    if not os.path.exists(p[:-4]+'.blend'):E.append('fichier .blend absent')
+    for x in J.get('extensionsRequired',[]):E.append('extension interdite (pas de compression) : '+x)
+    if E and J.get('extensionsRequired'):return E,A,''
+    N=J.get('nodes',[]);par={c:i for i,q in enumerate(N)for c in q.get('children',[])};W={}
+    def monde(i):
+        if i not in W:W[i]=mul(monde(par[i]),mat(N[i]))if i in par else mat(N[i])
+        return W[i]
+    CT={5120:('b',1),5121:('B',1),5122:('h',2),5123:('H',2),5125:('I',4),5126:('f',4)};NC={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}
+    def lire(k):
+        a=J['accessors'][k];c,t=CT[a['componentType']];m=NC[a['type']]
+        if'bufferView'not in a:return[(0,)*m]*a['count']
+        v=J['bufferViews'][a['bufferView']];o=v.get('byteOffset',0)+a.get('byteOffset',0);st=v.get('byteStride')or t*m;return[struct.unpack_from('<%d%s'%(m,c),B,o+i*st)for i in range(a['count'])]
+    noms=[q.get('name','')for q in N]
+    for x in s['pieces']:
+        if noms.count(x)!=1:E.append(f'objet vide « {x} » attendu une fois, trouvé {noms.count(x)}')
+    anc=lambda i:[i]+(anc(par[i])if i in par else[])
+    L=[dict(t=0,m=set(),lo=[1e9]*3,hi=[-1e9]*3,deg=0,vol=0)for _ in s['tris']];skin=0
+    for i,q in enumerate(N):
+        if'mesh'not in q:continue
+        r=re.fullmatch(r'(.+)_LOD(\d)',q.get('name',''))
+        if not r or int(r[2])>=len(L):E.append('nom de maillage inattendu : '+q.get('name','?'));continue
+        if r[1]not in s['pieces']:E.append('pièce inconnue : '+r[1])
+        elif r[1]not in[noms[k]for k in anc(i)[1:]]and'skin'not in q:E.append(f"{q['name']} doit être enfant de l'objet vide {r[1]}")
+        l=L[int(r[2])];M=monde(i)
+        if'skin'in q:skin=1
+        for j in range(3):
+            e=math.sqrt(sum(M[k][j]**2 for k in range(3)))
+            if abs(e-1)>.001:E.append(f"échelle non appliquée sur {q['name']} ({e:.3f})");break
+        for g in J['meshes'][q['mesh']]['primitives']:
+            a=g['attributes']
+            if g.get('mode',4)!=4:E.append('primitive qui n\'est pas en triangles : '+q['name']);continue
+            for k in('NORMAL','TEXCOORD_0'):
+                if k not in a:E.append(f"{q['name']} : {k} manquant")
+            if'JOINTS_1'in a:E.append(q['name']+' : plus de 4 influences par sommet')
+            if'material'in g:l['m'].add(g['material'])
+            else:E.append(q['name']+' : sans matériau')
+            P=[[sum(M[k][c]*v[c]for c in range(3))+M[k][3]for k in range(3)]for v in lire(a['POSITION'])];I=[v[0]for v in lire(g['indices'])]if'indices'in g else range(len(P))
+            if any(not math.isfinite(c)for v in P for c in v):E.append('positions invalides : '+q['name']);continue
+            l['t']+=len(I)//3
+            for v in P:
+                for c in range(3):l['lo'][c]=min(l['lo'][c],v[c]);l['hi'][c]=max(l['hi'][c],v[c])
+            for t in range(0,len(I),3):
+                x,y,z=P[I[t]],P[I[t+1]],P[I[t+2]];u=[y[c]-x[c]for c in range(3)];w=[z[c]-x[c]for c in range(3)];n_=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]]
+                if sum(c*c for c in n_)<1e-16:l['deg']+=1
+                l['vol']+=sum(x[c]*n_[c]for c in range(3))
+    R=[]
+    for k,(l,m)in enumerate(zip(L,s['tris'])):
+        if not l['t']:E.append(f'LOD{k} absent');continue
+        D=(l['hi'][0]-l['lo'][0],l['hi'][2]-l['lo'][2],l['hi'][1]-l['lo'][1]);l['D']=D;R.append(f"LOD{k} {l['t']} tri, {D[0]:.2f} x {D[1]:.2f} x {D[2]:.2f} m, {len(l['m'])} mat")
+        if l['t']>m*1.05:E.append(f"LOD{k} : {l['t']} triangles, maximum {m}")
+        elif k==0 and l['t']<m*.15:E.append(f"LOD0 : {l['t']} triangles sur {m} possibles, modèle trop grossier")
+        elif k==0 and l['t']<m*.35:A.append(f'LOD0 très en dessous du budget ({l["t"]} sur {m}) : ajouter du détail si la silhouette y gagne')
+        if len(l['m'])>s.get('mats',1):E.append(f"LOD{k} : {len(l['m'])} matériaux, maximum {s.get('mats',1)}")
+        if l['deg']>l['t']*.01:E.append(f"LOD{k} : {l['deg']} triangles sans surface")
+        if l['vol']<0 and not s.get('alpha'):A.append(f'LOD{k} : normales peut-être retournées, à regarder')
+        for c,d in enumerate(s['dim']):
+            if d and'haut'not in s and abs(D[c]-d)>max(d*s.get('tol',.05),.01):E.append(f"LOD{k} : {'longueur X largeur Y hauteur Z'.split()[c*2]} {D[c]:.3f} m, attendu {d}")
+        if'haut'in s and abs(l['hi'][1]-s['haut'])>s['haut']*s['tol']:E.append(f"LOD{k} : cime à {l['hi'][1]:.2f} m, attendu {s['haut']}")
+        if'taille'in s and not 1.74<l['hi'][1]-l['lo'][1]<2.0:E.append(f"LOD{k} : hauteur {D[2]:.2f} m, attendu 1,78 (1,74 à 2,0 avec casque et semelles)")
+        bas=s.get('bas',(-.02,.02))
+        if bas and not bas[0]-.001<=l['lo'][1]<=bas[1]+.001:E.append(f"LOD{k} : point bas à {l['lo'][1]:.3f} m, attendu entre {bas[0]} et {bas[1]}")
+        if'x0'in s and abs(l['lo'][0]-s['x0'])>.01:E.append(f"LOD{k} : l'origine doit être à l'extrémité (X minimum {l['lo'][0]:.3f})")
+        if k and k<3 and L[0]['t']:
+            for c in range(3):
+                d0=L[0]['D'][c]
+                if d0>.2 and abs(D[c]-d0)>max(.05*d0,.03):E.append(f"LOD{k} : silhouette différente du LOD0 en {'XYZ'[c]} ({D[c]:.2f} contre {d0:.2f} m)")
+    if'entraxe'in s and'Wheel_Front'in noms and'Wheel_Rear'in noms:
+        a,c=[monde(noms.index(k))for k in('Wheel_Front','Wheel_Rear')];d=a[0][3]-c[0][3]
+        if abs(d-s['entraxe'])>.02:E.append(f"empattement {d:.3f} m, attendu {s['entraxe']} (roue avant côté +X)")
+        for k,m in(('Wheel_Front',a),('Wheel_Rear',c)):
+            if m[1][3]<.2:E.append(f"origine de {k} : pas au centre de la roue")
+    if ROUES[0]in s['pieces']and all(r in noms for r in ROUES):
+        q={r:monde(noms.index(r))for r in ROUES}
+        if not(q['wheel_FL'][0][3]>q['wheel_RL'][0][3]+1.5 and q['wheel_FL'][2][3]<q['wheel_FR'][2][3]-1):E.append('roues mal placées : avant vers +X, gauche vers +Y dans Blender, origine au centre de chaque roue')
+        for r in ROUES:
+            if not .2<q[r][1][3]<.45:E.append(f'{r} : origine pas au centre de la roue (hauteur {q[r][1][3]:.2f} m)')
+    if'os'in s:
+        if not skin or not J.get('skins'):E.append('squelette absent')
+        else:
+            v=[noms[j]for j in J['skins'][0]['joints']];mq=[o for o in s['os']if o not in v]
+            if mq:E.append('os manquants : '+', '.join(mq))
+            if len(J['skins'])>1:A.append('plusieurs squelettes : un seul est attendu')
+    if J.get('animations'):A.append('animations présentes : à retirer')
+    for g in J.get('images',[]):
+        if'bufferView'not in g:E.append('texture non incluse dans le .glb');continue
+        v=J['bufferViews'][g['bufferView']];o=v.get('byteOffset',0);t=taille_image(B[o:o+v['byteLength']])
+        if not t:E.append('texture ni PNG ni JPEG : '+g.get('name','?'))
+        elif max(t)>2048 or t[0]!=t[1]or t[0]&(t[0]-1):E.append(f"texture {g.get('name','?')} : {t[0]}x{t[1]}, attendu carré, puissance de 2, 2048 au plus")
+    ut={m for l in L for m in l['m']}
+    for m in ut:
+        m=J['materials'][m];q=m.get('pbrMetallicRoughness',{})
+        if m.get('alphaMode')=='BLEND':E.append(f"matériau {m.get('name')} : transparence mélangée interdite")
+        if s.get('alpha')and m.get('alphaMode')!='MASK':E.append(f"matériau {m.get('name')} : découpe (alpha clip) attendue")
+        if re.search('vitr|glass',m.get('name','').lower()):continue
+        for k,x in(('couleur',q.get('baseColorTexture')),('rugosité/métal',q.get('metallicRoughnessTexture')),('normales',m.get('normalTexture'))):
+            if not x:E.append(f"matériau {m.get('name')} : texture de {k} absente")
+    return E,A,' | '.join(R)
+if __name__=='__main__':
+    sys.stdout.reconfigure(encoding='utf-8');a=sys.argv[1:]
+    if not a:sys.exit(__doc__)
+    if a[0]=='--tout':l=list(F)
+    elif a[0]=='--lot':l=[k for k in F if F[k]['lot']==int(a[1])]
+    else:l=[os.path.basename(x).removesuffix('.glb')for x in a]
+    ko=0
+    for n in l:
+        if n not in F:print('INCONNU',n,'; noms attendus :',', '.join(F));ko+=1;continue
+        try:E,A,R=controle(n)
+        except Exception as e:E,A,R=[f'fichier illisible : {type(e).__name__} {e}'],[],''
+        E=list(dict.fromkeys(E));ko+=bool(E);print('REFUSÉ' if E else 'ACCEPTÉ',n,'—',R)
+        for e in E:print('   erreur :',e)
+        for e in A:print('   à voir :',e)
+    print(f'{len(l)-ko} sur {len(l)} acceptés');sys.exit(ko>0)

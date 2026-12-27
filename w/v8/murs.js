@@ -11,7 +11,7 @@ export function makeMurs({O,geos,rails=[],poteaux=[],voitures=[],maison=null}){
  for(const s of O.MOB?.segs||[])seg(...s,'mur');
  for(const r of rails)seg(r[0],r[1],r[2],r[3],r[4]+.1,r[4]+.95,'rail');
  for(const[x,z,r]of poteaux){const i=R.push([x,z,r])-1,k=Math.floor(x/C)*65536+Math.floor(z/C),l=K.get(k);l?l.push(i):K.set(k,[i])}
- for(const[p,a]of voitures){const s=Math.sin(a),c=Math.cos(a),q=(u,v)=>[p[0]+c*u+s*v,p[1]-s*u+c*v],e=[q(-.88,-2.05),q(.88,-2.05),q(.88,2.05),q(-.88,2.05)];for(let i=0;i<4;i++)seg(...e[i],...e[(i+1)%4],-1e9,1e9,'voiture')}
+ for(const[p,a,[l,L]=[.88,2.05]]of voitures){const s=Math.sin(a),c=Math.cos(a),q=(u,v)=>[p[0]+c*u+s*v,p[1]-s*u+c*v],e=[q(-l,-L),q(l,-L),q(l,L),q(-l,L)];for(let i=0;i<4;i++)seg(...e[i],...e[(i+1)%4],-1e9,1e9,'voiture')}
  // maisons détaillées : chaque face modélisée compte, avec sa vraie hauteur
  for(const g of geos){const P=g.P,co=g.co;for(let q=0;q<g.n;q++){const M=co[q*16+3];if(g.fx&&g.fx[q])continue;if(M===9||M===11&&0||M===12||M>16)continue;const a=q*12;let y0=1e9,y1=-1e9,L=0,u=0,v=0;for(let i=0;i<4;i++){const y=P[a+i*3+1];if(y<y0)y0=y;if(y>y1)y1=y;for(let j=0;j<i;j++){const d=Math.hypot(P[a+i*3]-P[a+j*3],P[a+i*3+2]-P[a+j*3+2]);if(d>L){L=d;u=i;v=j}}}if(L<.28||g.fx&&maison&&y1>maison.toit&&maison.sous(P[a],P[a+2]))continue;
    const e=[P[a+3]-P[a],P[a+4]-P[a+1],P[a+5]-P[a+2]],f=[P[a+6]-P[a],P[a+7]-P[a+1],P[a+8]-P[a+2]],nx=e[1]*f[2]-e[2]*f[1],ny=e[2]*f[0]-e[0]*f[2],nz=e[0]*f[1]-e[1]*f[0],N=Math.hypot(nx,ny,nz);if(N<1e-5)continue;
