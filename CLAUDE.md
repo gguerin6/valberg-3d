@@ -5,7 +5,7 @@ Simulation 3D explorable (three.js 0.180, un seul `index.html` + dossier `d/`). 
 Feuille de route : `PLAN.md` (la lire en début de séance, cocher et compléter le journal à la fin).
 
 ## Page en ligne
-- Artifact « Valberg – Beuil en 3D », identifiant `a228a051-1973-4c5a-b2be-e652a643e38c`, dernière version envoyée : `1798389099-fef5`.
+- Artifact « Valberg – Beuil en 3D », identifiant `a228a051-1973-4c5a-b2be-e652a643e38c`, dernière version envoyée : `1798393414-559e`.
 - Toujours mettre à jour CET artifact, jamais en créer un autre, ne pas toucher au partage. Lire la version en ligne avant de remplacer. Des personnes extérieures y ont accès.
 - `w/v8/site/` est exactement ce qui est en ligne.
 
@@ -14,7 +14,7 @@ Feuille de route : `PLAN.md` (la lire en début de séance, cocher et compléter
 cd w/v8 && npm install && cd .. && PYTHONUTF8=1 bash b.sh
 cd v8/site && python3 -m http.server 8123
 ```
-- `app.js`, `gfx.js`, `roads.js`, `roadmesh.js` sont RÉGÉNÉRÉS par `patch.py` … `patch24.py` : les modifier par un nouveau patch, à ajouter à la boucle de `b.sh`.
+- `app.js`, `gfx.js`, `roads.js`, `roadmesh.js` sont RÉGÉNÉRÉS par `patch.py` … `patch25.py` : les modifier par un nouveau patch, à ajouter à la boucle de `b.sh`.
 - Édités à la main : `personnage.js`, `gestes.js`, `camera.js`, `reglages.js`, `corps.mjs`, `ski.js`, `moto.js`, `murs.js`, `trafic.js`, `circuit.js`, `motos2.js`, `course.js`, `neige.js`, `ete.js`, `paire.js`, `chalet.js`, `zoneq.js`, `maison.js`, `reseau.js`, `glisse.js`, `remontees.js`, `sols.js`, `allege.js`, `modeles.js`, `foule.js`, `vie.js`, `sports.js`, `temps.js`, `data.js`, `ars.js`, `mobilier.js`, `shell.html`.
 
 ## Repères
@@ -28,6 +28,7 @@ cd v8/site && python3 -m http.server 8123
 - `allege.js` (branché par `patch23.py`) : `dalles` coupe les gros maillages, `zones` les objets répétés (détail réduit de loin), `libere` rend la mémoire vive après l'envoi : ne plus lire `geometry.attributes.*.array` de `G.builds`, `G.deco`, `G.roads`, `G.lifts`, du terrain après le démarrage. L'objet d'origine passe sur la couche 31, ses dalles suivent son matériau et sa visibilité. `trier` n'envoie que les arbres proches visibles ou qui portent une ombre. Contrôle : `w/essais/_h.js` (`GARDE`, `ECART`, `BILAN`), `_q.js` (mémoire), page ouverte avec `window.__piege=1` pour trouver les relectures.
 - `modeles.js` (branché par `patch24.py`) : modèles d'Astra déjà en jeu : `citadine` (Peugeot 208), `suv` (Tesla Model Y), `break` (Mitsubishi Grandis), `banc`, `corbeille`. `w/modeles.py` (lancé depuis `w/`) convertit `modeles/livraison/*.glb` vers `d/modeles.*`, `d/voit_*`, `d/mob_*` ; textures prises dans les `.glb`, masque de peinture : `w/voit_masque.png`, copie de `modeles/textures/voitures_masque.png` à refaire à chaque nouvelle voiture. `O.PV.semis` : objets fixes ; `O.PV.inst` : circulation. Trois niveaux de détail, neige dans le shader (`et.w`). Pour ajouter une voiture : `VOIT`, `GAB`, `TY` de `trafic.js`. Contrôle : `w/essais/_b.js`.
 - Modèles Blender à venir, fabriqués par Astra (Codex) : fiches dans `modeles/prompts/` (`LISEZMOI.md`, `SERIE.md`), livrés dans `modeles/livraison/`, contrôlés par `python modeles/prompts/controle.py --tout`. Les intégrer un par un avec comparaison avant/après.
+- Arbres (`patch25.py`) : en volume autour de la caméra (`NR3` : 26 m l'hiver, 30 l'été ; 24 et 20 sur téléphone), photos au-delà, fondu de 2,5 m ; écorce à l'échelle (`vTh`). Vitres (`chalet.js`, matière 8) : la couleur du sommet porte largeur/8, hauteur/4 et un tirage (< 0,05 : commerce) ; pièce et rideaux calculés dans le shader. Contrôle : `w/essais/_c.js` (`PJ`, `VC`, `PZ`, `FT`, avec `_u`, `_h`, `_b`).
 - `reseau.js` : graphe des 86 km de routes, itinéraire qui se prolonge (`NET.route`), choix de rue au carrefour. `REG.aide` (0 débutant, 1 normal, 2 sans aide) et `REG.boite`.
 - `foule.js` : foule instanciée (poses cuites, tenues). `vie.js` : commerces relevés dans OpenStreetMap (`LIEUX`), passants, trottoirs d'été, terrasses, bancs, défis, actions contextuelles (`S.VIE`, touche E).
 - `sports.js` : fantômes (`REG.fan`), faune, points de vue et sommets nommés (`S.SP`).
