@@ -12,6 +12,8 @@ export const nomTouche=c=>NOM[c]||(plan?.get(c)||(/^fr/i.test(navigator.language
 /* ---------- qualité : netteté de l'image réglée sur la fluidité mesurée ---------- */
 export function qualite({mobile,pr,ao}){const max=Math.min(devicePixelRatio||1,2),min=Math.min(max,mobile?.8:.7),cible=mobile?36:20.5,Q={pr:max,ips:0,ao:1};let W=[],calme=0,plafond=max,bloc=0,av=null,vains=0,T0=0,tb=0;
  const met=(p,o=1)=>{p=cl(p,min,max);if(Math.abs(p-Q.pr)>.01){Q.pr=p;pr(p)}if(o!==Q.ao){Q.ao=o;ao(o)}W=[]};
+ // après un décrochage : départ à mi-netteté, la mesure remonte si tout va bien
+ Q.leger=()=>{if(REG.q!=='auto')return;plafond=Math.max(min,max*.7);met(plafond,1);tb=performance.now()};
  Q.mode=()=>{calme=vains=bloc=0;av=null;plafond=max;met(REG.q==='fluide'?max*.55:REG.q==='moyenne'?max*.78:max,REG.q==='fluide'?0:1)};
  Q.mesure=(ms,now)=>{if(ms>400){W=[];return}T0||=now;W.push(ms);if(W.length<50)return;const m=[...W].sort((a,b)=>a-b)[25];W=[];Q.ips=Math.round(1000/m);if(REG.q!=='auto'||now-T0<2500||now<bloc)return;
   if(m>cible){calme=0;tb=now;av??={m,p:Q.pr};

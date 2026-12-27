@@ -5,7 +5,7 @@ Simulation 3D explorable (three.js 0.180, un seul `index.html` + dossier `d/`). 
 Feuille de route : `PLAN.md` (la lire en début de séance, cocher et compléter le journal à la fin).
 
 ## Page en ligne
-- Artifact « Valberg – Beuil en 3D », identifiant `a228a051-1973-4c5a-b2be-e652a643e38c`, dernière version envoyée : `1798373676-258f`.
+- Artifact « Valberg – Beuil en 3D », identifiant `a228a051-1973-4c5a-b2be-e652a643e38c`, dernière version envoyée : `1798381351-8b1a`.
 - Toujours mettre à jour CET artifact, jamais en créer un autre, ne pas toucher au partage. Lire la version en ligne avant de remplacer. Des personnes extérieures y ont accès.
 - `w/v8/site/` est exactement ce qui est en ligne.
 
@@ -14,8 +14,8 @@ Feuille de route : `PLAN.md` (la lire en début de séance, cocher et compléter
 cd w/v8 && npm install && cd .. && PYTHONUTF8=1 bash b.sh
 cd v8/site && python3 -m http.server 8123
 ```
-- `app.js`, `gfx.js`, `roads.js`, `roadmesh.js` sont RÉGÉNÉRÉS par `patch.py` … `patch22.py` : les modifier par un nouveau patch, à ajouter à la boucle de `b.sh`.
-- Édités à la main : `personnage.js`, `gestes.js`, `camera.js`, `reglages.js`, `corps.mjs`, `ski.js`, `moto.js`, `murs.js`, `trafic.js`, `circuit.js`, `motos2.js`, `course.js`, `neige.js`, `ete.js`, `paire.js`, `chalet.js`, `zoneq.js`, `maison.js`, `reseau.js`, `glisse.js`, `remontees.js`, `sols.js`, `foule.js`, `vie.js`, `sports.js`, `temps.js`, `data.js`, `ars.js`, `mobilier.js`, `shell.html`.
+- `app.js`, `gfx.js`, `roads.js`, `roadmesh.js` sont RÉGÉNÉRÉS par `patch.py` … `patch23.py` : les modifier par un nouveau patch, à ajouter à la boucle de `b.sh`.
+- Édités à la main : `personnage.js`, `gestes.js`, `camera.js`, `reglages.js`, `corps.mjs`, `ski.js`, `moto.js`, `murs.js`, `trafic.js`, `circuit.js`, `motos2.js`, `course.js`, `neige.js`, `ete.js`, `paire.js`, `chalet.js`, `zoneq.js`, `maison.js`, `reseau.js`, `glisse.js`, `remontees.js`, `sols.js`, `allege.js`, `foule.js`, `vie.js`, `sports.js`, `temps.js`, `data.js`, `ars.js`, `mobilier.js`, `shell.html`.
 
 ## Repères
 - Mètres : x est, z sud, y altitude. `P(lon,lat)` convertit.
@@ -25,6 +25,8 @@ cd v8/site && python3 -m http.server 8123
 - `remontees.js` : files, embarquement, montée, débarquement (`S.GL.RM`) ; un skieur garde sa tenue et passe de la piste à la file, au siège ou à la perche, puis à une piste qui part d'en haut (`apres`, `depuis`). `O.ligne(c,d)` : point du câble ; `c.oc` : occupants.
 - `sols.js` : enrobé, terre et empreintes (tuiles faites par la carte graphique), chemins (`pistes`), `VIL` (bourgs piétinés). `w/pistes.py` fabrique `d/pistes.json` depuis la BD TOPO de l'IGN : largeurs réelles des routes, 120 km de chemins.
 - Neige commune (`NEIGE`, `LUN` dans `patch22.py`) : terrain, routes et congères ; traces creusées par `O.NE` (`creuse`, `pied`), autour du joueur seulement.
+- `allege.js` (branché par `patch23.py`) : `dalles` coupe les gros maillages, `zones` les objets répétés (détail réduit de loin), `libere` rend la mémoire vive après l'envoi : ne plus lire `geometry.attributes.*.array` de `G.builds`, `G.deco`, `G.roads`, `G.lifts`, du terrain après le démarrage. L'objet d'origine passe sur la couche 31, ses dalles suivent son matériau et sa visibilité. `trier` n'envoie que les arbres proches visibles ou qui portent une ombre. Contrôle : `w/essais/_h.js` (`GARDE`, `ECART`, `BILAN`), `_q.js` (mémoire), page ouverte avec `window.__piege=1` pour trouver les relectures.
+- Modèles Blender à venir : `modeles/CONSIGNES_BLENDER.md`.
 - `reseau.js` : graphe des 86 km de routes, itinéraire qui se prolonge (`NET.route`), choix de rue au carrefour. `REG.aide` (0 débutant, 1 normal, 2 sans aide) et `REG.boite`.
 - `foule.js` : foule instanciée (poses cuites, tenues). `vie.js` : commerces relevés dans OpenStreetMap (`LIEUX`), passants, trottoirs d'été, terrasses, bancs, défis, actions contextuelles (`S.VIE`, touche E).
 - `sports.js` : fantômes (`REG.fan`), faune, points de vue et sommets nommés (`S.SP`).
