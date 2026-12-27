@@ -8,3 +8,5 @@ w/v8/o.js
 w/v8/site/_*
 modeles/rendus/
 modeles/livraison/*.blend
+w/animaux/cuisson/
+modeles/animaux/*.blend

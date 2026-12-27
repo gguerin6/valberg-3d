@@ -150,11 +150,10 @@ export function makeVie({sc,O,S,F,NET,TRA,surf,hAt,paintG,mobile,cam,ui,mem,sto,
   if(d<(e.r||2.6)+(S.mode==='moto'||S.mode==='ski'?3:0)&&(Math.hypot(S.vx||0,S.vz||0)<6||e.r>9)){e.fin&&e.fin();SN.tic(880,.06,.08);o.i++;if(o.i>=o.D.et.length){const k='defi'+o.d.k,m=mem(k);if(!m||o.t<m)sto(k,o.t);ui.say(`${o.d.n} : réussi en ${tps(o.t)}${m&&o.t>=m?`, record ${tps(m)}`:', nouveau record'}`,8e3);stopD()}else ui.say(e.ok,2600)}
   else if(o.t>o.D.max){ui.say('Trop tard pour cette fois. Le défi reste dans le menu',5e3);stopD()}};
  /* ---------- cloches, oiseaux, brouhaha ---------- */
- const EG=O.builds.filter(b=>/^Eg|^Ch/.test(b.n||'')).map(b=>b.r[0]);let tC=20,tO=3,tV=0,tA=0,hC=null;
+ const EG=O.builds.filter(b=>/^Eg|^Ch/.test(b.n||'')).map(b=>b.r[0]);let tC=20,tV=0,tA=0,hC=null;
  const ambiance=(dt,c)=>{let dm=1e9;for(const e of EG)dm=Math.min(dm,Math.hypot(e[0]-c.x,e[1]-c.z));const h=Math.floor(O.heure);if(hC==null)hC=h;if(h!==hC){hC=h;const n=h%12||12;for(let i=0;i<Math.min(n,12);i++)SN.cloche(dm,i*1.9)}else if((tC-=dt)<0){tC=170+RD()*120;SN.cloche(dm,0);SN.cloche(dm,1.5)}
-  if(ete()&&(tO-=dt)<0){tO=1.5+RD()*7;if(O.heure>5.5&&O.heure<20.5&&!O.pluie)SN.oiseau()}
   if((tA-=dt)<0){tA=.4;let n=0;for(const s of SI)if(Math.abs(s.x-c.x)<22&&Math.abs(s.z-c.z)<22)n+=.3;for(const p of PA)if(p.on&&Math.hypot(p.x-c.x,p.z-c.z)<18)n+=p.et==='c'?1:.3;SN.set('foule',S.on?cl(n*.0035,0,.05):0)}};
  const VF={x:0,y:0,z:0};
- const maj=(dt,c)=>{dt=Math.min(dt,.05);tV+=dt;GE.visible=ete();placeMoto();const j=S.on?S:null;passants(dt,c,j);chiens(dt);ambiance(dt,c);if(S.on){arr=Math.hypot(S.vx||0,S.vz||0)<.8?arr+dt:0;propose();defis(dt)}else{AC=null;if(DF.on)stopD()}
+ const maj=(dt,c)=>{dt=Math.min(dt,.05);tV+=dt;GE.visible=ete();placeMoto();const j=S.on?S:null;passants(dt,c,j);chiens(dt);ambiance(dt,c);S.FA.maj(dt,c);if(S.on){arr=Math.hypot(S.vx||0,S.vz||0)<.8?arr+dt:0;propose();defis(dt)}else{AC=null;if(DF.on)stopD()}
   if(but){const t=AC&&S.on&&!REG.pause?AC.t+(matchMedia('(pointer:coarse)').matches?'':touche()):'';if(but._t!==t){but._t=t;but.hidden=!t;but.textContent=t}}};
- return{maj,action,defi,DEFIS:LD,PA,CO,SI,Z,EZ,voie,solT,vide:()=>{for(const p of PA)p.on=0;neuf=1;OB.length=0;F.vide(2);for(const m of MP)m.g&&(m.g.visible=ete())},cache:()=>{F.vide(2);chM[0].count=chM[1].count=0},mT,G,GE,MP,get but(){return DF.on?DF.on.D.et[DF.on.i]:null}}}
+ return{maj,action,defi,DEFIS:LD,PA,CO,SI,Z,EZ,voie,solT,vide:()=>{for(const p of PA)p.on=0;neuf=1;OB.length=0;F.vide(2);for(const m of MP)m.g&&(m.g.visible=ete())},cache:()=>{S.FA.cache();F.vide(2);chM[0].count=chM[1].count=0},mT,G,GE,MP,get but(){return DF.on?DF.on.D.et[DF.on.i]:null}}}

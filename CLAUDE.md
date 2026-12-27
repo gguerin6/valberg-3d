@@ -5,7 +5,7 @@ Simulation 3D explorable (three.js 0.180, un seul `index.html` + dossier `d/`). 
 Feuille de route : `PLAN.md` (la lire en début de séance, cocher et compléter le journal à la fin).
 
 ## Page en ligne
-- Artifact « Valberg – Beuil en 3D », identifiant `a228a051-1973-4c5a-b2be-e652a643e38c`, dernière version envoyée : `1798394479-b069`.
+- Artifact « Valberg – Beuil en 3D », identifiant `a228a051-1973-4c5a-b2be-e652a643e38c`, dernière version envoyée : `1798397695-b13b`.
 - Toujours mettre à jour CET artifact, jamais en créer un autre, ne pas toucher au partage. Lire la version en ligne avant de remplacer. Des personnes extérieures y ont accès.
 - `w/v8/site/` est exactement ce qui est en ligne.
 
@@ -15,7 +15,7 @@ cd w/v8 && npm install && cd .. && PYTHONUTF8=1 bash b.sh
 cd v8/site && python3 -m http.server 8123
 ```
 - `app.js`, `gfx.js`, `roads.js`, `roadmesh.js` sont RÉGÉNÉRÉS par `patch.py` … `patch26.py` : les modifier par un nouveau patch, à ajouter à la boucle de `b.sh`.
-- Édités à la main : `personnage.js`, `gestes.js`, `camera.js`, `reglages.js`, `corps.mjs`, `ski.js`, `moto.js`, `murs.js`, `trafic.js`, `circuit.js`, `motos2.js`, `course.js`, `neige.js`, `ete.js`, `paire.js`, `chalet.js`, `zoneq.js`, `maison.js`, `reseau.js`, `glisse.js`, `remontees.js`, `sols.js`, `allege.js`, `modeles.js`, `foule.js`, `vie.js`, `sports.js`, `temps.js`, `data.js`, `ars.js`, `mobilier.js`, `shell.html`.
+- Édités à la main : `personnage.js`, `gestes.js`, `camera.js`, `reglages.js`, `corps.mjs`, `ski.js`, `moto.js`, `murs.js`, `trafic.js`, `circuit.js`, `motos2.js`, `course.js`, `neige.js`, `ete.js`, `paire.js`, `chalet.js`, `zoneq.js`, `maison.js`, `reseau.js`, `glisse.js`, `remontees.js`, `sols.js`, `allege.js`, `modeles.js`, `foule.js`, `vie.js`, `sports.js`, `temps.js`, `data.js`, `ars.js`, `mobilier.js`, `animaux.js`, `faune.js`, `shell.html`.
 
 ## Repères
 - Mètres : x est, z sud, y altitude. `P(lon,lat)` convertit.
@@ -31,7 +31,8 @@ cd v8/site && python3 -m http.server 8123
 - Arbres (`patch25.py`) : en volume autour de la caméra (`NR3`, réglé dans `patch25.py`), photos au-delà, fondu de 80 cm ; forêt profonde (`patch26.py`, `gridC`) : les bouquets lointains s'effacent devant les vrais arbres, `NRC` doit rester supérieur à `NR3` + 9 m ; écorce à l'échelle (`vTh`). Vitres (`chalet.js`, matière 8) : la couleur du sommet porte largeur/8, hauteur/4 et un tirage (< 0,05 : commerce) ; pièce et rideaux calculés dans le shader. Contrôle : `w/essais/_c.js` (`PJ`, `VC`, `PZ`, `FT`, avec `_u`, `_h`, `_b`).
 - `reseau.js` : graphe des 86 km de routes, itinéraire qui se prolonge (`NET.route`), choix de rue au carrefour. `REG.aide` (0 débutant, 1 normal, 2 sans aide) et `REG.boite`.
 - `foule.js` : foule instanciée (poses cuites, tenues). `vie.js` : commerces relevés dans OpenStreetMap (`LIEUX`), passants, trottoirs d'été, terrasses, bancs, défis, actions contextuelles (`S.VIE`, touche E).
-- `sports.js` : fantômes (`REG.fan`), faune, points de vue et sommets nommés (`S.SP`).
+- Animaux : modelés, peints et animés dans Blender par les scripts de `w/animaux/` (`bash w/animaux/tout.sh`, ou `tout.sh betes renard` pour un seul, puis `PYTHONUTF8=1 python w/animaux/emballe.py`, depuis la racine) vers `modeles/animaux/*.glb` et `d/an_*`, `d/at_*`, `d/animaux.json` (4,4 Mo, chargés espèce par espèce). `animaux.js` (`S.AN`) les dessine : trois niveaux de détail, os dans une texture, mélange de deux gestes. `faune.js` (`S.FA`) décide qui, où, quand, et fabrique les cris. Contrôle : `w/essais/_e.js` (`AF` de près, `VIT` avance le temps).
+- `sports.js` : fantômes (`REG.fan`), chamois, marmottes et vautours, points de vue et sommets nommés (`S.SP`).
 - `temps.js` : heure, soleil, météo, saisons, lampes (`REG.heu` −1 par défaut, `REG.met`, `REG.sai` ; `O.heure`, `O.pluie`, `O.mou`, `O.jr`). Le vecteur `sun` partagé porte la nuit (hauteur) et les nuages (longueur < 1) : fonctions GLSL `jrF`, `nuF`, `soC` de `gfx.js`. Lumières de nuit en différé dans `makePost`.
 - `personnage.js` : corps (20 os, vêtements dessinés dans le shader, tenues `TEN`, casques) ; il ne lit qu'une pose (pieds, bassin, buste, mains). `corps.sh` refabrique `d/corps.png` depuis `corps.mjs`. Cheveux : la lisière est écrite deux fois à l'identique (`ligne` dans `corps.mjs`, `LG` dans le shader) ; mèches en couches (`look.coq`, 8 ou 4 sur téléphone) pour le joueur seulement. `gestes.js` : marche, saut, chute, montée en selle, fondus. `camera.js` : recul, murs, vibration. `reglages.js` : réglages (`REG`), touches, manette, netteté automatique.
 - `murs.js` : collisions (murs, marches, rambardes, glissières, voitures garées) et sol praticable à pied. `trafic.js` : circulation sur tout le réseau (`TRA`, `S.TRA`), piétons à lui signaler dans `S.pietons` ({x,z,y,vx,vz,r,pi:1}). `S.vise`/`S.regard` : clic droit + souris. `S.promene` : marche libre (bouton « À pied »).
