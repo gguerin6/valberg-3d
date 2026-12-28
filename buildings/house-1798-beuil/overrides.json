@@ -1,6 +1,7 @@
 {
  "masquer_niveaux": ["rdc"],
  "masquer_noeuds": ["ext"],
- "references": ["n1-porte-terrasse--vantail", "n2-porte-entree", "n2-escalier", "n1-salle-eau--miroir", "n2-salle-bain--miroir"],
- "_note": "Extérieur gardé du village (façade d'après photos) ; rez-de-chaussée non affiché : garage fermé. « references » : identifiants utilisés par le village, vérifiés à chaque mise à jour."
+ "masquer_couches": ["terrain_demo", "neige_demo", "neige"],
+ "references": ["n1-porte-terrasse--vantail", "n2-porte-entree--vantail", "n2-escalier", "n1-salle-eau--miroir", "n1-suite-vasque--miroir", "n1-wc-lave-mains--miroir", "n2-salle-bain--miroir", "n2-wc-lave-mains--miroir", "combles-salle-eau-vasque--miroir", "combles-fenetre-pignon-so", "combles-fenetre-pignon-se", "combles-fenetre-pignon-ne"],
+ "_note": "Extérieur gardé du village (façade d'après photos) ; rez-de-chaussée non affiché : garage fermé. « masquer_couches » : couches de démonstration et neige, écartées à la fabrication. « references » : identifiants utilisés par le village, vérifiés à chaque mise à jour."
 }

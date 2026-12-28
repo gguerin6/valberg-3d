@@ -6,8 +6,8 @@ const TRA=`uniform sampler2D tr;uniform vec4 uT;vec4 trace(vec2 p,float D){if(uT
  return vec4(vec2(TQ(vec2(e,0.))-TQ(vec2(-e,0.)),TQ(vec2(0.,e))-TQ(vec2(0.,-e)))/(2.*e)*w,t.r,t.b);}
 `;
 export function paire({J,im,mobile,noise,hAt,G,share,surf}){
- const arr=i=>{const S=mobile?512:1024,n=i.height/i.width,c=document.createElement('canvas');c.width=S;c.height=S*n;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';g.drawImage(i,0,0,S,S*n);const t=new T.DataArrayTexture(new Uint8Array(g.getImageData(0,0,S,S*n).data.buffer),S,S,n);c.width=c.height=0;t.wrapS=t.wrapT=T.RepeatWrapping;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.anisotropy=16;t.needsUpdate=true;t.onUpdate=()=>{t.image.data=null;t.onUpdate=null};return t};
- const tex=i=>{const t=new T.Texture(i);t.flipY=false;t.generateMipmaps=false;t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true;return t};
+ const arr=i=>{const S=mobile?512:1024,n=i.height/i.width,c=document.createElement('canvas');c.width=i.px?1:S;c.height=i.px?1:S*n;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';if(!i.px)g.drawImage(i,0,0,S,S*n);const t=new T.DataArrayTexture(i.px||new Uint8Array(g.getImageData(0,0,S,S*n).data.buffer),S,S,n);c.width=c.height=0;t.wrapS=t.wrapT=T.RepeatWrapping;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.anisotropy=16;t.needsUpdate=true;t.onUpdate=()=>{t.image.data=null;t.onUpdate=null};i.px=null;return t};
+ const tex=i=>{const t=new T.Texture(i);t.flipY=false;t.generateMipmaps=false;t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true;if(i.close)t.onUpdate=()=>{i.close();t.onUpdate=null};return t};
  let FE=77;const U={feu:[],ma:share?share.ma:{value:arr(im.pc)},mn:share?share.mn:{value:arr(im.pn)},la:{value:tex(im.pa)},ls:{value:tex(im.ps)},lg:{value:tex(im.pg)},no:{value:noise},sunD:{value:sun},ete:ETE,mou:MOU};
  const COM=`precision highp float;precision highp sampler2DArray;uniform sampler2DArray ma,mn;uniform sampler2D la,ls,lg,no;uniform vec3 sunD;uniform float ete,mou;varying vec3 vP;
  #include <common>

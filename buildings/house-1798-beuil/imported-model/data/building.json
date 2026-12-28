@@ -8,8 +8,8 @@
   "profondeur": 7.05,
   "epaisseur_murs": 0.55,
   "faitage_x": 5.0,
-  "faitage_z_interieur": 11.55,
-  "pente_toit": 0.41
+  "faitage_z_interieur": 11.37,
+  "pente_toit": 0.43
  },
  "enveloppe_info": {
   "largeur": {
@@ -25,7 +25,7 @@
   "epaisseur_murs": {
    "provenance": "hypothese",
    "precision_m": 0.1,
-   "note": "45 cm de pierre + 10 cm d’isolant. Non mesuré. Avec 45 cm de pierre seule on retrouve les 56 m² annoncés par Guillaume ; il reste 53 m² une fois l’isolant posé"
+   "note": "45 cm de pierre + 10 cm d’isolant. Non mesuré. Avec 45 cm de pierre seule on retrouve les 56 m² annoncés par le propriétaire ; il reste 53 m² une fois l’isolant posé"
   },
   "surface_utile_par_etage_m2": {
    "valeur": 56,
@@ -34,29 +34,43 @@
   },
   "faitage_z_interieur": {
    "provenance": "calcul",
-   "precision_m": 0.3,
-   "note": "Faîtage extérieur LiDAR ≈ 1562,1 m (11,90 m) moins 35 cm de toiture supposés"
+   "precision_m": 0.15,
+   "note": "Faîtage extérieur 11,72 m moins 35 cm de toiture et d’isolant supposés. À mesurer dans les combles : c’est ce qui règle toute la hauteur sous plafond"
   },
   "pente_toit": {
    "provenance": "lidar",
-   "precision_m": 0.03,
-   "note": "Tangente de la pente (≈ 22°)"
+   "precision_m": 0.01,
+   "note": "Tangente de la pente (≈ 23°) ; plan ajusté sur 397 mailles de 50 cm, écart médian 2 cm"
   },
   "faitage_exterieur_z": {
-   "valeur": 11.9,
+   "valeur": 11.72,
    "provenance": "lidar",
-   "precision_m": 0.2
+   "precision_m": 0.1,
+   "note": "Plan du toit ajusté sur 397 mailles du LiDAR HD ; une vue de rue de face donne 11,5 à 11,6 m. La valeur de 11,90 m utilisée jusqu’au 27 décembre 2026 était trop haute"
   },
   "debord_toit": {
-   "valeur": 1.0,
-   "provenance": "lidar",
-   "precision_m": 0.2,
-   "note": "Rives est et ouest, et au sud ; 0,75 m au nord"
+   "valeur": 0.85,
+   "provenance": "photographie",
+   "precision_m": 0.15,
+   "note": "Rives est et ouest ; 0,80 m au sud, 0,75 m au nord. Deux vues de rue, compatibles avec le LiDAR"
+  },
+  "pannes": {
+   "provenance": "photographie",
+   "precision_m": 0.1,
+   "axes_depuis_le_faitage_m": [
+    2.6,
+    4.83
+   ],
+   "dessous_z": [
+    10.1,
+    9.1
+   ],
+   "note": "Abouts visibles sous l’avant-toit sud, mesurés sur deux vues de rue (novembre 2024) : deux pannes de chaque côté, section visible 20 × 20 cm environ. Leur passage dans les combles reste à relever"
   }
  },
  "niveaux": {
   "rdc": {
-   "nom": "Rez-de-chaussée : garage, atelier, technique",
+   "nom": "Rez-de-chaussée : local à skis évolutif, technique, garages, atelier, vélos",
    "code": "G",
    "sol": 0.0,
    "plafond": 2.65,
@@ -88,23 +102,24 @@
    "plafond": null,
    "provenance": "calcul",
    "precision_m": 0.3,
-   "note": "Sous rampants : hauteur libre = 11,55 − |x−5|×0,41 − 8,72"
+   "note": "Sous rampants : hauteur libre = 11,37 − |x−5|×0,43 − 8,72, soit 2,65 m au faîtage"
   }
  },
  "ouvertures": {
   "rdc-porte-garage": {
-   "nom": "Porte du garage",
+   "nom": "Porte du garage du rez-de-chaussée",
    "niveau": "rdc",
    "mur": "sud",
    "rect": [
-    6.83,
+    6.65,
     8.8,
     0,
-    2.3
+    2.28
    ],
    "provenance": "photographie",
-   "precision_m": 0.2,
-   "confiance": "moyenne"
+   "precision_m": 0.1,
+   "confiance": "bonne",
+   "note": "Recalée en 2026-12 sur six vues de rue ajustées ensemble (écart moyen < 1 pixel). Trois vantaux s’ouvrant vers l’extérieur. Passe une voiture compacte (1,80 m de large hors rétroviseurs)"
   },
   "n1-porte-fenetre-1": {
    "nom": "Porte-fenêtre ouest",
@@ -190,7 +205,7 @@
    "provenance": "hypothese",
    "precision_m": 0.5,
    "confiance": "faible",
-   "note": "Existence signalée par Guillaume ; position et taille SUPPOSÉES, photo attendue"
+   "note": "Existence signalée par le propriétaire ; position et taille SUPPOSÉES, photo attendue"
   },
   "n2-fenetre-sud-1": {
    "nom": "Fenêtre sud ouest",
@@ -291,73 +306,601 @@
    "precision_m": 0.2,
    "confiance": "bonne"
   },
-  "combles-fenetre-toit-1": {
-   "nom": "Fenêtres de toit sud (une par versant)",
-   "niveau": "combles",
-   "mur": "toiture",
+  "rdc-passage-garages": {
+   "nom": "Porte coupe-feu entre la maison et les garages",
+   "niveau": "rdc",
+   "mur": "est",
    "rect": [
-    1.35,
-    2.45,
-    1.75,
-    2.6
+    4.55,
+    5.45,
+    0,
+    2.04
    ],
    "provenance": "proposition_claude",
    "precision_m": null,
    "confiance": "projet",
-   "convention": "[y0, y1, distance horizontale au faîtage min, max] ; à créer, n’existe pas aujourd’hui"
+   "note": "PERCEMENT D’UN MUR PORTEUR à faire valider par un bureau d’études structure. Le reste du projet fonctionne sans"
   },
-  "combles-fenetre-toit-2": {
-   "nom": "Fenêtres de toit nord (une par versant)",
-   "niveau": "combles",
-   "mur": "toiture",
+  "rdc-garage-porte-1": {
+   "nom": "Porte du garage sous terrasse, ouest",
+   "niveau": "rdc",
+   "mur": "sud",
    "rect": [
-    4.95,
-    6.05,
-    1.75,
-    2.6
+    10.02,
+    12.17,
+    0,
+    2.41
+   ],
+   "provenance": "photographie",
+   "precision_m": 0.1,
+   "confiance": "bonne",
+   "note": "Recalée en 2026-12 sur six vues de rue ajustées ensemble (écart moyen < 1 pixel)"
+  },
+  "rdc-garage-porte-2": {
+   "nom": "Porte du garage sous terrasse, est",
+   "niveau": "rdc",
+   "mur": "sud",
+   "rect": [
+    12.47,
+    14.87,
+    0,
+    2.41
+   ],
+   "provenance": "photographie",
+   "precision_m": 0.1,
+   "confiance": "bonne",
+   "note": "Recalée en 2026-12 sur six vues de rue ajustées ensemble (écart moyen < 1 pixel)"
+  },
+  "combles-fenetre-pignon-so": {
+   "nom": "Fenêtre du pignon sud, chambre ouest",
+   "niveau": "combles",
+   "mur": "sud",
+   "rect": [
+    3.02,
+    3.92,
+    9.47,
+    10.42
    ],
    "provenance": "proposition_claude",
    "precision_m": null,
    "confiance": "projet",
-   "convention": "[y0, y1, distance horizontale au faîtage min, max] ; à créer, n’existe pas aujourd’hui"
+   "note": "Percement du pignon proposé : fenêtre verticale, jamais recouverte par la neige du toit, barre d’appui à 1 m car l’allège n’a que 75 cm. À valider (structure, autorisation d’urbanisme)"
+  },
+  "combles-fenetre-pignon-se": {
+   "nom": "Fenêtre du pignon sud, chambre est",
+   "niveau": "combles",
+   "mur": "sud",
+   "rect": [
+    6.08,
+    6.98,
+    9.47,
+    10.42
+   ],
+   "provenance": "proposition_claude",
+   "precision_m": null,
+   "confiance": "projet",
+   "note": "Percement du pignon proposé : fenêtre verticale, jamais recouverte par la neige du toit, barre d’appui à 1 m car l’allège n’a que 75 cm. À valider (structure, autorisation d’urbanisme)"
+  },
+  "combles-fenetre-pignon-ne": {
+   "nom": "Fenêtre du pignon nord, chambre nord",
+   "niveau": "combles",
+   "mur": "nord",
+   "rect": [
+    5.86,
+    6.76,
+    9.47,
+    10.42
+   ],
+   "provenance": "proposition_claude",
+   "precision_m": null,
+   "confiance": "projet",
+   "note": "Percement du pignon proposé : fenêtre verticale, jamais recouverte par la neige du toit, barre d’appui à 1 m car l’allège n’a que 75 cm. À valider (structure, autorisation d’urbanisme). Le terrain nord n’est qu’à 4 m environ sous cette fenêtre : la seule des combles qu’une échelle de secours atteindrait facilement, au-dessus d’un lit"
   }
  },
  "ouvertures_convention": "rect = [début, fin, z bas, z haut] en mètres absolus ; début/fin suivant x pour les murs sud et nord, suivant y pour les murs est et ouest",
  "plan": {
-  "_doc": "Positions des cloisons et de l’escalier du projet (propositions de Claude, sauf mention).",
-  "n1": {
-   "cloison_chambre1_x": [
-    3.55,
-    3.64
+  "_doc": "Cloisons, escalier et équipements du projet (propositions, sauf mention). cloisons : rect = [x0, y0, x1, y1] ; passages = [début, fin, hauteur] le long du grand axe.",
+  "cloisons": {
+   "rdc-cloison-technique": {
+    "nom": "Cloison entre local évolutif et local technique",
+    "rect": [
+     0.45,
+     3.95,
+     5.85,
+     4.05
+    ],
+    "passages": []
+   },
+   "rdc-cloison-garage": {
+    "nom": "Cloison entre local évolutif et garage",
+    "rect": [
+     5.75,
+     0.45,
+     5.85,
+     3.95
+    ],
+    "passages": [
+     [
+      0.75,
+      1.65,
+      2.04
+     ],
+     [
+      2.95,
+      3.75,
+      2.04
+     ]
+    ]
+   },
+   "rdc-cloison-technique-est": {
+    "nom": "Cloison entre local technique et garage",
+    "rect": [
+     4.3,
+     4.05,
+     4.4,
+     6.6
+    ],
+    "passages": [
+     [
+      4.45,
+      5.38,
+      2.04
+     ]
+    ]
+   },
+   "rdc-cloison-atelier": {
+    "nom": "Cloison isolante entre le garage et l’atelier",
+    "rect": [
+     12.42,
+     0.2,
+     12.52,
+     5.5
+    ],
+    "hauteur": 2.5,
+    "passages": [
+     [
+      1.9,
+      4.2,
+      2.17
+     ]
+    ]
+   },
+   "n1-cloison-chambre1": {
+    "nom": "Cloison chambre 1, WC et salle d’eau",
+    "rect": [
+     3.4,
+     0.55,
+     3.49,
+     6.5
+    ],
+    "passages": [
+     [
+      2.8,
+      3.5,
+      2.04
+     ],
+     [
+      3.72,
+      4.42,
+      2.04
+     ],
+     [
+      4.91,
+      5.6,
+      2.04
+     ]
+    ]
+   },
+   "n1-cloison-salle-eau": {
+    "nom": "Cloison chambre 1 / pièces d’eau",
+    "rect": [
+     0.55,
+     3.55,
+     3.4,
+     3.64
+    ],
+    "passages": [
+     [
+      1.38,
+      2.02,
+      2.04
+     ]
+    ]
+   },
+   "n1-cloison-suite": {
+    "nom": "Cloison est de la salle d’eau de la chambre 1",
+    "rect": [
+     2.05,
+     3.64,
+     2.14,
+     5.34
+    ],
+    "passages": []
+   },
+   "n1-cloison-suite-nord": {
+    "nom": "Cloison nord de la salle d’eau de la chambre 1",
+    "rect": [
+     0.55,
+     5.25,
+     2.05,
+     5.34
+    ],
+    "passages": []
+   },
+   "n1-cloison-wc": {
+    "nom": "Cloison WC / salle d’eau",
+    "rect": [
+     2.14,
+     4.5,
+     3.4,
+     4.59
+    ],
+    "passages": []
+   },
+   "n1-cloison-chambre2-sud": {
+    "nom": "Cloison sud de la chambre 2",
+    "rect": [
+     4.31,
+     3.41,
+     7.09,
+     3.5
+    ],
+    "passages": []
+   },
+   "n1-cloison-degagement": {
+    "nom": "Cloison du dégagement, porte de la chambre 2",
+    "rect": [
+     4.31,
+     3.5,
+     4.4,
+     5.83
+    ],
+    "passages": [
+     [
+      4.55,
+      5.28,
+      2.04
+     ]
+    ]
+   },
+   "n1-cloison-alcove": {
+    "nom": "Cloison au fond du dégagement",
+    "rect": [
+     3.49,
+     5.74,
+     4.31,
+     5.83
+    ],
+    "passages": [
+     [
+      3.52,
+      3.92,
+      2.04
+     ]
+    ]
+   },
+   "n1-cloison-placard": {
+    "nom": "Joue du placard ménage",
+    "rect": [
+     3.95,
+     5.83,
+     4.0,
+     6.5
+    ],
+    "passages": []
+   },
+   "n1-cloison-cuisine": {
+    "nom": "Cloison chambre 2 / cuisine",
+    "rect": [
+     7.0,
+     3.5,
+     7.09,
+     6.5
+    ],
+    "passages": []
+   },
+   "n2-cloison-cellier-sud": {
+    "nom": "Cloison sud du cellier et de la salle d’eau",
+    "rect": [
+     0.55,
+     4.36,
+     3.59,
+     4.45
+    ],
+    "passages": [
+     [
+      0.88,
+      1.58,
+      2.04
+     ]
+    ]
+   },
+   "n2-cloison-cellier-est": {
+    "nom": "Cloison cellier / salle d’eau",
+    "rect": [
+     1.8,
+     4.45,
+     1.89,
+     6.5
+    ],
+    "passages": []
+   },
+   "n2-cloison-salle-bain-est": {
+    "nom": "Cloison salle d’eau et WC / entrée",
+    "rect": [
+     4.41,
+     4.05,
+     4.5,
+     6.5
+    ],
+    "passages": [
+     [
+      4.87,
+      5.54,
+      2.04
+     ],
+     [
+      5.75,
+      6.41,
+      2.04
+     ]
+    ]
+   },
+   "n2-cloison-wc": {
+    "nom": "Cloison salle d’eau / WC",
+    "rect": [
+     2.8,
+     5.57,
+     4.41,
+     5.66
+    ],
+    "passages": []
+   },
+   "n2-cloison-entree": {
+    "nom": "Cloison entrée / cuisine",
+    "rect": [
+     6.95,
+     2.995,
+     8.22,
+     3.085
+    ],
+    "passages": [
+     [
+      7.24,
+      8.08,
+      2.08
+     ]
+    ]
+   },
+   "n2-cage-escalier-ouest": {
+    "nom": "Bout de la cage d’escalier, côté salon",
+    "rect": [
+     3.59,
+     2.995,
+     3.68,
+     4.45
+    ],
+    "passages": []
+   },
+   "n2-cage-escalier-est": {
+    "nom": "Cage d’escalier, côté repas",
+    "rect": [
+     3.68,
+     2.995,
+     5.5,
+     3.085
+    ],
+    "passages": []
+   },
+   "n2-cage-escalier-nord": {
+    "nom": "Cage d’escalier, côté entrée",
+    "rect": [
+     3.68,
+     3.965,
+     7.1,
+     4.05
+    ],
+    "passages": []
+   },
+   "n2-cloison-placard-ouest": {
+    "nom": "Cloison du placard d’entrée, côté escalier",
+    "rect": [
+     8.13,
+     3.085,
+     8.22,
+     4.31
+    ],
+    "passages": []
+   },
+   "n2-cloison-placard-sud": {
+    "nom": "Cloison placard d’entrée / cuisine",
+    "rect": [
+     8.22,
+     3.6,
+     9.45,
+     3.69
+    ],
+    "passages": []
+   },
+   "combles-cage-ouest": {
+    "nom": "Cloison palier / rangement bas",
+    "rect": [
+     2.6,
+     4.22,
+     2.69,
+     4.84
+    ],
+    "passages": [
+     [
+      4.26,
+      4.8,
+      1.55
+     ]
+    ]
+   },
+   "combles-cage-sud": {
+    "nom": "Cloison escalier et palier / chambres 1 et 2",
+    "rect": [
+     0.95,
+     2.995,
+     6.41,
+     3.085
+    ],
+    "passages": [
+     [
+      2.98,
+      3.68,
+      1.71
+     ]
+    ],
+    "dessus_rampant": true
+   },
+   "combles-cage-est": {
+    "nom": "Cage d’escalier / chambre 2",
+    "rect": [
+     6.32,
+     3.085,
+     6.41,
+     4.84
+    ],
+    "passages": [
+     [
+      4.07,
+      4.79,
+      1.98
+     ]
+    ]
+   },
+   "combles-cloison-entre-chambres": {
+    "nom": "Cloison entre les chambres 1 et 2",
+    "rect": [
+     5.2,
+     0.55,
+     5.29,
+     2.995
+    ],
+    "passages": []
+   },
+   "combles-cloison-chambres": {
+    "nom": "Cloison chambre 2 / dessous de pente",
+    "rect": [
+     7.25,
+     2.995,
+     9.05,
+     3.085
+    ],
+    "passages": []
+   },
+   "combles-cloison-chambre3": {
+    "nom": "Cloison entrée de la chambre 2 / chambre 3",
+    "rect": [
+     7.25,
+     4.36,
+     7.34,
+     4.84
+    ],
+    "passages": []
+   },
+   "combles-cloison-salle-eau": {
+    "nom": "Cloison nord du palier",
+    "rect": [
+     2.6,
+     4.84,
+     7.34,
+     4.93
+    ],
+    "passages": [
+     [
+      3.7,
+      4.36,
+      1.98
+     ],
+     [
+      5.0,
+      5.71,
+      1.98
+     ]
+    ]
+   },
+   "combles-cloison-bagagerie": {
+    "nom": "Cloison salle d’eau / rangement bas",
+    "rect": [
+     2.96,
+     4.93,
+     3.05,
+     6.5
+    ],
+    "passages": []
+   },
+   "combles-cloison-salle-eau-est": {
+    "nom": "Cloison salle d’eau / chambre 3",
+    "rect": [
+     4.85,
+     4.93,
+     4.94,
+     6.5
+    ],
+    "passages": []
+   },
+   "combles-cloison-chambre3-sud": {
+    "nom": "Cloison placards de la chambre 2 / chambre 3",
+    "rect": [
+     7.34,
+     4.36,
+     9.05,
+     4.45
+    ],
+    "passages": []
+   }
+  },
+  "gaine_technique": {
+   "rdc": [
+    2.8,
+    5.66,
+    3.4,
+    6.6
    ],
-   "degagement_x": 4.54,
-   "degagement_y": 4.42,
-   "cloison_chambre2_x": 7.0
+   "n1": [
+    2.8,
+    5.66,
+    3.4,
+    6.5
+   ],
+   "n2": [
+    2.8,
+    5.66,
+    3.2,
+    6.5
+   ],
+   "note": "Colonne unique superposée du local technique au 2e : eau froide, eau chaude, bouclage, chauffage, évacuations, ventilation"
   },
   "escalier": {
    "hauteurs": 16,
-   "giron": 0.22,
-   "depart_x": 7.0,
-   "y0": 3.64,
-   "y1": 4.49,
+   "giron": 0.218,
    "largeur": 0.85,
-   "tremie_x_est": 6.34,
-   "tremie_y_nord": 4.5,
-   "note": "Montée d’est en ouest, 16 hauteurs de 18,25 cm. La trémie existe (« un trou carré au milieu de la dalle », Guillaume) ; sa taille n’est pas connue : 2,64 × 0,88 m supposés"
+   "sens": "ouest",
+   "y0": 3.1,
+   "y1": 3.95,
+   "depart_x": 6.95,
+   "claire_voie_x": [
+    5.5,
+    6.95
+   ],
+   "tremie": [
+    3.68,
+    3.085,
+    6.32,
+    3.965
+   ],
+   "tremie_provenance": "utilisateur",
+   "tremie_precision_m": 0.3,
+   "note": "La trémie EXISTE : au centre du volume, grand côté parallèle à la façade sur cour (position et orientation données par l’utilisateur, 2026-12-27) ; dimensions 2,64 × 0,88 m jugées correctes. Ne plus la déplacer ni la tourner. L’escalier la remplit exactement : 16 hauteurs de 18,25 cm, départ à l’est dans l’entrée, arrivée à l’ouest, 2,12 m d’échappée."
   },
   "combles": {
    "pied_droit_ouest_x": 0.95,
    "pied_droit_est_x": 9.05,
-   "cloison_chambres_x": 5.6,
-   "porte_chambre1_x": [
-    2.9,
-    3.6
-   ],
-   "porte_chambre2_x": [
-    6.42,
-    7.05
-   ],
-   "hauteur_portes": 1.9
+   "hauteur_portes": 1.98,
+   "porte_chambre1": "dessus incliné sous le rampant : 1,71 m côté bas, 2,01 m côté haut ; charnière côté haut"
   }
  },
  "georeference": {
@@ -372,5 +915,858 @@
   "rotation_deg": 2.0617,
   "rotation_note": "Angle de l’axe x de la maison par rapport à l’axe Est du quadrillage Lambert 93, sens trigonométrique",
   "lien_cadastre": "commune 06016 ; mur ouest à environ 0,4–1,6 m de la limite de parcelle (précision ≈ 1 m)"
+ },
+ "garages": {
+  "_doc": "Garages sous la terrasse est, sur la même parcelle que la maison. Façade mesurée, tout l’intérieur est supposé.",
+  "x": [
+   10.0,
+   15.3
+  ],
+  "y": [
+   0.0,
+   5.7
+  ],
+  "dessus_terrasse": 2.75,
+  "murs": 0.2,
+  "dalle": 0.25,
+  "plafond": 2.5,
+  "trumeau": [
+   12.17,
+   12.47
+  ],
+  "poutre": {
+   "x": [
+    12.22,
+    12.42
+   ],
+   "sous_face": 2.25
+  },
+  "provenance": {
+   "facade": "photographie (±0,1 m)",
+   "profondeur": "cadastre (5,6 m, ±0,3 m)",
+   "dessus_terrasse": "photographie + lidar (±0,05 m)",
+   "murs_dalle_plafond_poutre": "hypothese",
+   "volume_unique_ou_cloisonne": "hypothese : un seul volume avec poutre au droit du trumeau ; un mur séparatif est possible, il servirait alors de cloison de l’atelier",
+   "atelier": "proposition_claude ; la fraiseuse y est déjà (utilisateur), c'est une Ernault-Somua Z1C (utilisateur), dont l'encombrement exact et la place restent à relever"
+  }
+ },
+ "atelier": {
+  "_doc": "Atelier de bricolage du propriétaire, demandé en décembre 2026, dans le garage est. rect = emprise libre entre murs et cloison.",
+  "rect": [
+   12.52,
+   0.2,
+   15.1,
+   5.5
+  ],
+  "plafond": 2.4,
+  "fraiseuse": {
+   "modele": "Ernault-Somua Z1C",
+   "origine": [
+    12.545,
+    5.5
+   ],
+   "gabarit": [
+    2.39,
+    1.36,
+    1.99
+   ],
+   "au_repos_m": [
+    2.0,
+    1.36,
+    1.62
+   ],
+   "table_mm": [
+    1200,
+    300
+   ],
+   "courses_mm": [
+    710,
+    250,
+    400
+   ],
+   "masse_kg": [
+    1350,
+    1700
+   ],
+   "alimentation": "380 V triphasé",
+   "existence": "utilisateur",
+   "modele_provenance": "utilisateur",
+   "dimensions": "photographie et fiches de Z1C d'occasion : table, courses, masse et tension annoncées par les vendeurs ; longueur 2,1 à 2,3 m, profondeur 1,5 à 2,0 m, hauteur 1,55 à 1,6 m selon l'annonce ; détails estimés sur une vue de face. À recaler sur la machine",
+   "place": "hypothese : le garage où elle se trouve aujourd'hui n'est pas connu"
+  },
+  "etabli": [
+   14.45,
+   0.95,
+   15.1,
+   3.35
+  ]
+ },
+ "appentis": {
+  "_doc": "Abri en tôle existant contre la façade sud, conservé. Sert d’abri à vélos.",
+  "rect": [
+   0.25,
+   -3.9,
+   5.65,
+   0.0
+  ],
+  "z_sol": 0.1,
+  "z_toit": [
+   2.25,
+   2.75
+  ],
+  "debord": 0.3,
+  "porte_est": [
+   -2.1,
+   -1.18
+  ],
+  "provenance": "photographie (angle sud-est ±0,1 m) + lidar (toit 2,4 à 2,7 m, profondeur 3,9 m)",
+  "note": "Porte existante dans le mur est, position ±0,4 m. Plaques ondulées de nature inconnue : à faire contrôler (amiante possible dans un fibrociment ancien) avant tout perçage ou dépose"
+ },
+ "stationnement": {
+  "voitures": [
+   {
+    "id": "P1",
+    "nom": "Garage sous terrasse",
+    "rect": [
+     10.1,
+     0.35,
+     11.85,
+     4.4
+    ],
+    "gabarit": "citadine, 4,05 × 1,75 m ; jusqu’à 4,40 × 1,82 m cloison de l’atelier ouverte",
+    "orientation": "marche arrière (portière du conducteur côté libre)",
+    "recharge": "borne 7,4 kW"
+   },
+   {
+    "id": "P2",
+    "nom": "Cour, le long des garages sous terrasse",
+    "rect": [
+     10.55,
+     -3.2,
+     14.95,
+     -1.38
+    ],
+    "gabarit": "4,40 × 1,82 m",
+    "orientation": "parallèle à la façade ; à déplacer pour sortir la voiture 1 ou ouvrir l’atelier en grand",
+    "recharge": "seconde borne pré-équipée en façade, sur le trumeau"
+   },
+   {
+    "id": "P3",
+    "nom": "Garage du rez-de-chaussée",
+    "rect": [
+     6.82,
+     2.05,
+     8.62,
+     6.3
+    ],
+    "gabarit": "voiture compacte, 4,25 × 1,80 m",
+    "orientation": "marche avant, au fond ; 1,60 m libres devant pour l’accès au local",
+    "recharge": "pré-équipement (fourreau et protection réservés)"
+   }
+  ],
+  "borne": [
+   12.22,
+   0.2,
+   12.42,
+   0.32
+  ],
+  "velos": {
+   "appentis": 17,
+   "local_evolutif_variante_velo": 6
+  },
+  "note": "Deux voitures à l’abri de la neige, une dans la cour, sur la parcelle (limite sud à 3,2 m de la façade à cet endroit, à 1 m près). L’atelier occupe la quatrième place. Aucun stationnement compté sur la voie publique."
+ },
+ "local_evolutif": {
+  "_doc": "Le local à skis (18,6 m²) est une pièce reconvertible : un seul volume, aucun équipement scellé, réseaux en attente. usages : rect = [nom, x0, y0, x1, y1, hauteur].",
+  "rect": [
+   0.45,
+   0.45,
+   5.75,
+   3.95
+  ],
+  "principes": [
+   "Aucune cloison fixe dans la pièce : le banc de franchissement sépare seul le mouillé du sec. Aucun mur porteur supposé à l’intérieur, à confirmer sur place",
+   "Meubles posés ou accrochés à des rails muraux continus ; rien n’est scellé au sol",
+   "Sol antidérapant en pente vers un caniveau siphonné, lavable au jet",
+   "Eau froide, eau chaude et évacuation en attente contre le local technique",
+   "Goulotte électrique périphérique, deux circuits 20 A et une réserve 32 A, câble réseau",
+   "Ventilation réglable selon l’humidité et boucle de chauffage au sol indépendante"
+  ],
+  "attentes": {
+   "eau_evacuation": [
+    5.45,
+    3.95
+   ],
+   "caniveau": [
+    0.9,
+    1.28,
+    5.1,
+    1.42
+   ],
+   "goulotte_z": 1.1,
+   "extraction": [
+    1.0,
+    3.8
+   ],
+   "arrivee_air": [
+    5.3,
+    0.6
+   ]
+  },
+  "usages": {
+   "skis": {
+    "nom": "Skis (aujourd’hui)",
+    "actuel": true
+   },
+   "velo": {
+    "nom": "Vélos et randonnée",
+    "travaux": "Dépose du râtelier et du banc, crochets sur les rails existants. Lavage sur le caniveau.",
+    "meubles": [
+     [
+      "Établi",
+      0.95,
+      0.45,
+      2.95,
+      1.1,
+      0.9
+     ],
+     [
+      "Outils et pièces",
+      2.95,
+      0.45,
+      5.05,
+      0.8,
+      2.0
+     ],
+     [
+      "Pied d’atelier",
+      3.35,
+      1.9,
+      5.05,
+      2.5,
+      1.2
+     ],
+     [
+      "6 vélos suspendus",
+      0.62,
+      2.75,
+      3.14,
+      3.95,
+      1.9
+     ],
+     [
+      "Casiers de randonnée",
+      3.25,
+      3.45,
+      5.1,
+      3.95,
+      2.0
+     ],
+     [
+      "Zone de lavage",
+      0.55,
+      1.2,
+      2.35,
+      2.15,
+      0.02
+     ]
+    ]
+   },
+   "linge": {
+    "nom": "Buanderie et réserve",
+    "travaux": "Raccordement des machines sur l’eau, l’évacuation et les deux circuits en attente. Aucun percement.",
+    "meubles": [
+     [
+      "2 lave-linge, 2 sèche-linge",
+      3.1,
+      3.33,
+      4.35,
+      3.95,
+      1.75
+     ],
+     [
+      "Bac à laver",
+      4.38,
+      3.4,
+      5.05,
+      3.95,
+      0.9
+     ],
+     [
+      "Linge propre",
+      0.95,
+      0.45,
+      5.05,
+      0.95,
+      2.2
+     ],
+     [
+      "Réserve",
+      0.45,
+      1.05,
+      0.95,
+      3.85,
+      2.2
+     ],
+     [
+      "Pliage et repassage",
+      1.9,
+      1.95,
+      3.8,
+      2.55,
+      0.9
+     ],
+     [
+      "Chariot",
+      1.35,
+      3.4,
+      2.6,
+      3.95,
+      0.9
+     ]
+    ]
+   },
+   "jeux": {
+    "nom": "Jeux et projection",
+    "travaux": "Doublage acoustique du plafond et revêtement de sol posé. Pièce sans fenêtre : jamais une chambre.",
+    "meubles": [
+     [
+      "Canapé",
+      0.55,
+      1.05,
+      1.45,
+      3.15,
+      0.8
+     ],
+     [
+      "Écran et rangements",
+      3.2,
+      3.55,
+      5.2,
+      3.95,
+      2.0
+     ],
+     [
+      "Baby-foot",
+      3.0,
+      1.6,
+      4.5,
+      2.35,
+      0.9
+     ],
+     [
+      "Jeux et coffres",
+      0.95,
+      0.45,
+      5.05,
+      0.8,
+      1.2
+     ],
+     [
+      "Meuble bas",
+      1.1,
+      3.55,
+      3.1,
+      3.95,
+      0.8
+     ]
+    ]
+   }
+  }
+ },
+ "abords": {
+  "_doc": "Extérieur existant, relevé en 2026-12 : vues de rue 2008, 2011, 2014 et 2024 (route des Launes et route du Camp), LiDAR HD IGN, cadastre. Altitudes relatives au sol du garage.",
+  "methode": "Six vues ajustées ensemble sur les fenêtres connues (écart moyen 0,7 pixel), contrôlées sur le LiDAR et sur les bâtiments voisins (écarts constatés jusqu’à 0,3 m).",
+  "cour": {
+   "x": [
+    5.7,
+    17.0
+   ],
+   "y": [
+    -5.2,
+    0.0
+   ],
+   "z": [
+    -0.02,
+    -0.45
+   ],
+   "provenance": "lidar + photographie",
+   "precision_m": 0.1,
+   "note": "Enrobé en pente douce vers la route. La limite de parcelle passe vers y = -3,3 à -4,5 : la bande au bord de la route est du domaine public"
+  },
+  "bande_plantee": {
+   "rect": [
+    -0.2,
+    -4.95,
+    5.8,
+    -3.92
+   ],
+   "z": [
+    0.3,
+    0.0
+   ],
+   "provenance": "photographie",
+   "precision_m": 0.3
+  },
+  "escalier_est": {
+   "rect": [
+    15.3,
+    -0.25,
+    16.62,
+    3.76
+   ],
+   "premier_nez_z": 0.25,
+   "hauteur": 0.168,
+   "giron": 0.334,
+   "marches": 12,
+   "marche_basse": [
+    15.4,
+    -1.35,
+    16.95,
+    -0.25,
+    0.06
+   ],
+   "provenance": "photographie",
+   "precision_m": 0.15,
+   "note": "Escalier béton EXISTANT entre les garages et le bâtiment voisin : liaison cour, terrasse et entrée du logement 1"
+  },
+  "passage_est": {
+   "rect": [
+    15.35,
+    3.76,
+    16.62,
+    7.75
+   ],
+   "palier_z": 2.27,
+   "marches_hautes": [
+    [
+     4.43,
+     2.435
+    ],
+    [
+     4.76,
+     2.6
+    ],
+    [
+     5.09,
+     2.765
+    ]
+   ],
+   "z": 2.765,
+   "provenance": "photographie",
+   "precision_m": 0.2,
+   "note": "Passage carrelé existant, dessert aussi la porte du voisin : usage partagé, servitude à vérifier dans les actes"
+  },
+  "ouverture_garde_corps": {
+   "x": 15.33,
+   "y": [
+    5.35,
+    6.2
+   ],
+   "provenance": "photographie",
+   "precision_m": 0.15,
+   "note": "Ouverture existante dans la grille : accès de la terrasse depuis le passage"
+  },
+  "escalier_nord_est": {
+   "rect": [
+    15.45,
+    7.75,
+    16.55,
+    11.05
+   ],
+   "z": [
+    2.765,
+    5.15
+   ],
+   "marches": 14,
+   "provenance": "lidar",
+   "precision_m": 0.4,
+   "note": "Remontée existante vers la route du Camp, tracé simplifié"
+  },
+  "terrasse_est": {
+   "rect": [
+    10.0,
+    0.0,
+    15.35,
+    9.9
+   ],
+   "z": 2.75,
+   "z_nord": 3.2,
+   "replat_jusqu_a_y": 7.0,
+   "provenance": "lidar + photographie",
+   "precision_m": 0.15,
+   "note": "La terrasse se prolonge au nord des garages sur le terrain, jusqu’au talus de la route du Camp"
+  },
+  "plateforme_nord": {
+   "rect": [
+    5.9,
+    7.05,
+    9.25,
+    11.6
+   ],
+   "z": 5.74,
+   "provenance": "lidar",
+   "precision_m": 0.15,
+   "note": "De plain-pied entre la route du Camp et l’entrée du logement 2"
+  },
+  "cour_nord_ouest": {
+   "rect": [
+    -1.0,
+    7.05,
+    5.9,
+    10.6
+   ],
+   "z": 4.25,
+   "provenance": "lidar",
+   "precision_m": 0.3,
+   "note": "Creux derrière la maison, 1,2 m sous la route : la neige du déneigement s’y accumule"
+  },
+  "bucher": {
+   "rect": [
+    0.1,
+    7.05,
+    5.7,
+    9.45
+   ],
+   "z_sol": 4.25,
+   "z_toit": [
+    6.95,
+    6.25
+   ],
+   "provenance": "photographie + lidar",
+   "precision_m": 0.1,
+   "pompe_a_chaleur": {
+    "_doc": "Extrémité ouest du bûcher existant : unité extérieure sur châssis, soufflage vers le nord, lames inclinées au nord et à l’ouest, écran acoustique plein à l’est. Rien ne dépasse de l’emprise ni du toit du bûcher",
+    "rect": [
+     0.1,
+     7.05,
+     2.08,
+     9.35
+    ],
+    "unite": [
+     0.55,
+     7.4,
+     1.65,
+     7.85
+    ],
+    "chassis_m": 0.85,
+    "provenance": "proposition_claude"
+   }
+  },
+  "conduit_est": {
+   "rect": [
+    10.0,
+    2.4,
+    10.35,
+    3.0
+   ],
+   "z_bas": 4.95,
+   "provenance": "photographie",
+   "precision_m": 0.2,
+   "note": "Conduit en saillie sur la façade est, jusqu’au toit"
+  },
+  "route_des_launes": {
+   "y": [
+    -11.5,
+    -5.2
+   ],
+   "z": -0.5,
+   "provenance": "lidar",
+   "precision_m": 0.1
+  },
+  "route_du_camp": {
+   "y_bord": 11.6,
+   "z": [
+    5.9,
+    5.25
+   ],
+   "x": [
+    4.0,
+    16.0
+   ],
+   "provenance": "lidar",
+   "precision_m": 0.1
+  },
+  "voisins": [
+   {
+    "nom": "Bâtiment à l’est",
+    "contour": [
+     [
+      16.65,
+      -0.26
+     ],
+     [
+      25.3,
+      -0.8
+     ],
+     [
+      25.8,
+      5.9
+     ],
+     [
+      16.65,
+      7.7
+     ]
+    ],
+    "egout_z": 7.9,
+    "faitage_z": 9.7,
+    "sol_z": -0.3,
+    "provenance": "photographie (façade sud ±0,2 m) + lidar (toit) + cadastre",
+    "faitage": "y",
+    "note": "Le faîtage est nord-sud : ce toit descend vers l’escalier et le passage d’accès, sa neige aussi"
+   },
+   {
+    "nom": "Maison à l’ouest",
+    "contour": [
+     [
+      -13.0,
+      -5.4
+     ],
+     [
+      -6.3,
+      -5.4
+     ],
+     [
+      -5.6,
+      6.1
+     ],
+     [
+      -12.6,
+      6.7
+     ]
+    ],
+    "egout_z": 7.8,
+    "faitage_z": 9.7,
+    "sol_z": 0.0,
+    "provenance": "photographie (façade sud ±0,2 m) + lidar + cadastre"
+   },
+   {
+    "nom": "Garage et véranda de la maison à l’ouest",
+    "contour": [
+     [
+      -6.2,
+      -4.4
+     ],
+     [
+      -2.6,
+      -4.4
+     ],
+     [
+      -2.4,
+      3.0
+     ],
+     [
+      -5.8,
+      3.1
+     ]
+    ],
+    "egout_z": 4.1,
+    "faitage_z": 5.5,
+    "sol_z": 0.6,
+    "provenance": "photographie + lidar (toit à une pente vers l’est) + cadastre"
+   },
+   {
+    "nom": "Maison en pierre au nord-ouest",
+    "contour": [
+     [
+      -12.2,
+      9.2
+     ],
+     [
+      -5.5,
+      8.9
+     ],
+     [
+      -5.3,
+      14.2
+     ],
+     [
+      -12.0,
+      14.5
+     ]
+    ],
+    "egout_z": 9.9,
+    "faitage_z": 12.3,
+    "sol_z": 3.6,
+    "provenance": "lidar (±0,3 m) + photographie + cadastre"
+   }
+  ],
+  "voisins_nord": [
+   {
+    "nom": "Garages sous terrasse, au bord nord de la route du Camp",
+    "contour": [
+     [
+      10.2,
+      16.2
+     ],
+     [
+      19.4,
+      14.4
+     ],
+     [
+      20.4,
+      21.0
+     ],
+     [
+      11.2,
+      23.0
+     ]
+    ],
+    "egout_z": 9.0,
+    "faitage_z": 9.0,
+    "sol_z": 5.3,
+    "toit": "terrasse",
+    "matiere": "enduit blanc",
+    "provenance": "lidar (façade ±0,3 m) + photographie"
+   },
+   {
+    "nom": "Garages blancs à portes brunes",
+    "contour": [
+     [
+      -3.0,
+      19.9
+     ],
+     [
+      8.9,
+      19.6
+     ],
+     [
+      8.7,
+      28.2
+     ],
+     [
+      -3.1,
+      27.8
+     ]
+    ],
+    "egout_z": 10.0,
+    "faitage_z": 11.2,
+    "sol_z": 6.2,
+    "toit": "pans",
+    "matiere": "enduit blanc",
+    "provenance": "cadastre + photographie (±1 m)"
+   },
+   {
+    "nom": "Maison haute derrière les garages blancs",
+    "contour": [
+     [
+      0.0,
+      28.2
+     ],
+     [
+      8.9,
+      28.7
+     ],
+     [
+      8.6,
+      39.8
+     ],
+     [
+      -0.2,
+      40.2
+     ]
+    ],
+    "egout_z": 17.0,
+    "faitage_z": 20.0,
+    "sol_z": 9.5,
+    "toit": "pans",
+    "matiere": "bois",
+    "provenance": "cadastre + BD TOPO + photographie (±1 m)"
+   },
+   {
+    "nom": "Maison en pierre au nord de la route",
+    "contour": [
+     [
+      -12.5,
+      20.0
+     ],
+     [
+      -3.0,
+      19.8
+     ],
+     [
+      -3.1,
+      25.8
+     ],
+     [
+      -12.3,
+      25.5
+     ]
+    ],
+    "egout_z": 14.0,
+    "faitage_z": 17.0,
+    "sol_z": 6.6,
+    "toit": "pans",
+    "matiere": "pierre",
+    "provenance": "cadastre + photographie (±1,5 m)"
+   },
+   {
+    "nom": "Remise en pierre",
+    "contour": [
+     [
+      -5.9,
+      17.8
+     ],
+     [
+      -2.9,
+      17.7
+     ],
+     [
+      -2.9,
+      19.9
+     ],
+     [
+      -5.9,
+      20.0
+     ]
+    ],
+    "egout_z": 8.2,
+    "faitage_z": 8.6,
+    "sol_z": 6.4,
+    "toit": "pans",
+    "matiere": "pierre",
+    "provenance": "cadastre + photographie (±1 m)"
+   },
+   {
+    "nom": "Chalet à balcons de bois",
+    "contour": [
+     [
+      24.9,
+      13.3
+     ],
+     [
+      33.0,
+      12.9
+     ],
+     [
+      33.2,
+      21.8
+     ],
+     [
+      24.7,
+      22.0
+     ]
+    ],
+    "egout_z": 12.4,
+    "faitage_z": 15.1,
+    "sol_z": 4.5,
+    "toit": "pans",
+    "faitage": "x",
+    "matiere": "enduit et bois",
+    "provenance": "BD TOPO + lidar + photographie (±1 m)"
+   }
+  ],
+  "neige": {
+   "altitude_m": 1550,
+   "zone": "C1 (à confirmer)",
+   "sk_kN_m2": 3.6,
+   "toiture_kN_m2": 2.9,
+   "terrasse_kN_m2": [
+    5,
+    6
+   ],
+   "provenance": "calcul",
+   "note": "Ordres de grandeur Eurocode 1 partie 1-3, annexe nationale. À reprendre par un bureau d’études"
+  }
  }
 }

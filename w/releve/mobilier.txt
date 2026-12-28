@@ -1,0 +1,215 @@
+# Relevé du mobilier public, lu à l'œil sur les photos Panoramax 2026 (IGN, Licence Ouverte 2.0).
+# Une ligne : photo type u Y [u2 Y2] [k=valeur]   (photo : numéro dans mobilier_photos.json)
+# u : position dans l'image en % de la largeur ; Y : pied de l'objet sur la planche de lecture
+#   (7 bandes de 224 px par planche, horizon à 62) ; d= distance imposée (m)
+# bar barrière mobile en bois (2 bouts) | cg/cp conteneur semi-enterré grand/petit (c=v verre, j tri)
+# ig colonne de tri grise (c=j jaune, v verre, g sans couleur) | tri meuble de tri en bois | tex textile
+# jar bac carré en bois | lav bac long de lavande | tron tronc creusé | jap bac en pierre
+# banc banc de Beuil | banb banc rustique | cor corbeille en bois | cov corbeille verte
+# ris panneau d'information à cadre bois | pan petit panneau | kio borne à toit | tot totem | pub grand cadre
+# abri abribus en bois | hyd poteau d'incendie | bal boîte aux lettres jaune | tab table | mat poteau directionnel bois
+# dir panneau de directions sur deux poteaux | exp panneau d'exposition | auc grand bac en ciment | abi abri d'information | tap table de pierre
+# cte tôles découpées au soleil de Beuil | wc sanitaires | aut fontaine-abreuvoir | cad cadre photo géant
+# --- Valberg
+3 pan 32 550
+5 ig 38 1255 c=j
+5 ig 41 1285 c=j
+5 ig 47 1320 c=v
+10 cg 52 762
+10 cg 54.5 762
+10 cg 57 762
+13 kio 82.5 1474
+18 hyd 67.5 1031
+20 ig 88 1439 c=g
+33 tex 35 1295
+33 ig 42.7 1335 c=j
+33 ig 52.2 1340 c=v
+36 dir 32 355
+38 cor 50.2 855
+38 jar 62 840
+38 jar 65 790
+38 jar 67.5 788
+43 bar 10.5 350 14.6 333
+43 bar 16.6 316 18.2 311
+43 bar 18.8 303 19.6 300
+43 kio 4.5 333
+43 bar 83 355 85.3 368
+43 bar 86 335 87.7 337
+43 bar 89.5 338 91.5 340
+43 bar 92.2 336 96 339
+43 bar 94.6 383 102.5 385
+44 bar 29.7 506 32.5 513
+44 bar 34 525 36 530
+44 bar 44 535 47.6 537
+44 bar 49.5 533 51.2 530
+44 bar 52.3 528 53.3 527
+44 bar 15.7 533 18 530
+45 bar 0 858 7 855
+45 bar 9.2 846 14.8 823
+45 bar 34 890 49 885
+45 bar 79.2 780 81 784
+45 bar 82.3 791 85 800
+45 bar 85.9 806 92 822
+45 bar 96.8 838 103 850
+45 dir 55 880
+45 cor 51.3 805
+46 bar 0 1080 7 1078
+46 bar 8.5 1067 14.7 1047
+46 bar 19.3 998 20.7 994
+46 bar 80.5 1018 81.7 1021
+46 bar 82.8 1028 85.3 1037
+46 bar 87.7 1048 94.3 1062
+46 bar 96.7 1068 103 1078
+47 bar 15 1240 17 1235
+47 bar 18 1216 19.4 1212
+48 bar 3 1490 9.7 1480
+48 bar 10.4 1473 14.6 1458
+48 bar 90 1482 94 1484
+48 bar 94.7 1484 102.5 1491
+48 jap 82.8 1467
+48 jap 87 1457 c=s
+50 tron 33 347
+50 tron 35.8 362
+50 tab 87.5 330
+51 cov 1 543
+55 bar 89 1488 91.7 1490
+55 bar 0.5 1488 2.5 1478
+58 cg 36.8 655
+58 cg 43 672
+58 cp 32 612 c=v
+58 cp 30 597 c=j
+60 jap 63.6 980
+60 hyd 95.5 1043
+61 ban 39.6 1231 c=d
+75 ig 97.7 1250 c=j
+75 cg 0.6 1239
+75 cg 2.7 1231
+75 cp 4.2 1225
+76 dir 96.7 1457
+94 cg 7.3 816
+94 cg 11.5 801
+94 cp 14.7 787
+94 cp 17 774 c=v
+97 cg 66 1545
+97 cg 67.7 1532
+97 cp 68.7 1522
+104 kio 10.7 1490
+104 bar 82.2 1432 83.2 1433
+104 bar 84.5 1442 85.8 1445
+104 bar 97.5 1487 101.8 1490
+105 bar 89.4 113 93.8 118
+105 cg 90 80
+105 cg 92.6 98
+105 cg 96 103
+106 wc 52 350
+106 bar 10.8 380 13.6 371
+106 bar 67.9 325 69 321
+109 cov 36.8 1003
+110 cor 41.6 1226
+110 cov 91.3 1241
+111 tri 91.6 1440 d=8.5
+117 cad 0.5 1275
+117 ban 3.5 1272
+119 mat 31 190
+122 bar 11.5 832 14.6 820 c=b
+122 bar 17.2 804 18.8 800 c=b
+122 bar 19.3 791 20.2 788 c=b
+122 bar 22.9 780 23.6 779 c=b
+124 mat 30.3 1340
+127 cp 3.9 376 d=16 c=j
+127 cp 5.5 376 d=16.2 c=v
+127 cg 7.6 381 d=16.4
+128 jar 86.3 558 d=12
+128 jar 87.6 540 d=16
+128 jar 82.6 530 d=17
+128 bar 79.8 520 82 520 d=18
+128 bar 83.4 520 86.6 520 d=17
+128 ban 90.2 538 d=14
+129 jar 14.1 757 d=19
+129 jar 17.3 746 d=30
+129 tot 4 745 d=30
+129 ris 80.5 771 c=b
+130 ris 14.7 985 c=b
+133 tab 46.5 55 d=21
+133 ban 61.3 53 d=20
+133 tot 63 56 d=20 c=p
+133 tab 51 44 d=21
+134 cg 65.4 304
+134 cg 67.3 297
+134 cp 68.6 288
+134 bar 72.5 290 73.5 286
+134 mat 51.8 440
+134 hyd 91.7 278
+141 pub 47.2 350
+142 cg 47.5 700
+142 cg 57.3 690
+142 cp 64.5 662 c=v
+146 dir 12.8 1465 c=n
+147 cg 83.1 105
+147 cp 85 105 c=j
+149 hyd 34.8 609
+155 pan 28.5 308
+159 aut 90 1205 d=10
+# --- Beuil (177 : visées vers l'arrière tournées de 5 %, la rue courbe faussait le cap)
+173 ris 46 1355 d=3
+173 pan 59 1345 d=4.4
+173 lav 32.8 1323
+173 lav 36.8 1347
+173 lav 66 1347
+173 jap 71 1291
+173 lav 98.5 1213
+175 tron 32.9 152
+175 cor 30.1 108
+175 banc 28.3 95
+177 banc 35 640
+177 cor 68.1 611 d=6.5
+177 banc 69.8 590 d=9.5
+177 tron 63.5 672
+177 tron 71.3 560 d=14
+177 tron 30 545
+178 cte 52 822 64.5 787
+178 tron 75.6 746
+181 lav 69.4 1536
+182 cg 94.3 109
+182 cp 95.8 107
+182 cp 97.2 105 c=v
+182 cp 98.4 104 c=j
+182 tot 76 97 c=r
+183 banb 56 341
+194 cp 74.5 1203 c=v d=19
+194 cp 75.45 1203 c=j d=19.3
+194 cp 76.4 1203 d=19.6
+201 lav 16.2 1310
+201 banb 24 1244
+201 exp 56 1330 75 1175
+210 auc 56 214 d=3.6
+# --- Péone
+219 banp 58.2 668
+219 ris 57.2 640
+224 hyd 22 100
+224 ig 86.2 125 c=v
+224 ig 89.9 133 c=g
+224 ig 94 142 c=j
+234 abi 3.5 800
+234 bal 8.1 781
+234 ris 88.2 790
+234 banp 83 790
+236 cg 78.9 1192 d=14.5
+236 cp 80.6 1190 d=12.5
+236 cp 82.2 1195 c=j d=10.5
+236 ig 85.6 1224 c=j d=7
+236 ig 77.3 1190 c=v d=17
+# --- Les Launes
+240 mat 57 630
+240 mat 78.4 550
+240 lav 94 586
+241 tap 6.2 776
+241 lav 37.3 812
+244 ig 87.7 1506 c=j
+245 tap 3.5 136
+245 tap 10.2 141
+245 tap 15.7 120
+260 ris 31 331
+260 abri 34.6 346
+260 cg 1.5 272
+260 cp 3.2 273

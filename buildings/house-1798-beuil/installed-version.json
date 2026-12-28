@@ -1,9 +1,9 @@
 {
  "batiment": "house-1798-beuil",
- "version_modele": "1.0.0",
- "version_schema": "1.0.0",
- "version_contrat": "1.0.0",
- "revision_modele": "c595aeb2b67914e1",
- "empreinte_globale": "bc0ab621aa859a4fc3ff7250b234daffffd35f360c02a16fc81c6298a1da214b",
- "installe_le": "2026-12-27T03:21:38.804Z"
+ "version_modele": "2.0.0",
+ "version_schema": "1.1.0",
+ "version_contrat": "1.1.0",
+ "revision_modele": "7c1754425383747f",
+ "empreinte_globale": "f6d5fed713deb3d29ec2cdf16b3fdeeaf298e9586b02e0ac6c2b1384ef6ffebf",
+ "installe_le": "2026-12-27T20:25:01.377Z"
 }

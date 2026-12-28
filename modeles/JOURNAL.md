@@ -1,0 +1,202 @@
+# Journal de production • Valberg
+
+Les triangles suivent l’ordre LOD0 / LOD1 / LOD2. Les quatre notes sur cinq évaluent les proportions, les matières, la silhouette puis la ressemblance. Les fichiers GLB sont statiques. Les rendus des rochers masquent la partie enterrée sauf en vue filaire.
+
+| Modèle | État | Triangles | Notes | Choix et limites |
+|---|---|---|---|---|
+| fourgon | fini | 8870 / 1736 / 404 | 5 / 4 / 4 / 4 | Jumper tôlé L2H2, roues séparées. Optiques simplifiées. Refus du contrôleur pour les trois plafonds de triangles relevés à la demande du joueur. |
+| lampadaire | fini | 1428 / 364 / 52 | 5 / 4 / 5 / 4 | Lanterne hexagonale, vitrage opaque chaud. Éclairage à gérer en jeu. |
+| glissiere | fini | 1040 / 176 / 32 | 5 / 4 / 4 / 4 | Profil en W, réflecteur central. Zinc un peu lisse au loin. |
+| glissiere_embout | fini | 1298 / 378 / 60 | 5 / 4 / 4 / 4 | Retour à 180° sur potelet. Courbe anguleuse au LOD2. |
+| jalon | fini | 796 / 220 / 56 | 5 / 4 / 4 / 4 | Perche synthétique. Les bagues disparaissent à distance. |
+| balise_piste | fini | 720 / 184 / 52 | 5 / 4 / 4 / 4 | Disque neutre, pied bleu. La teinte locale reste à appliquer en jeu. |
+| filet | fini | 1052 / 82 / 30 | 5 / 4 / 4 / 4 | Mailles en découpe alpha. Risque de scintillement à distance. |
+| matelas_pylone | fini | 896 / 304 / 56 | 5 / 4 / 4 / 4 | Alésage nominal de 70 cm. Boucles et plis simplifiés. |
+| perche_neige | fini | 1480 / 202 / 60 | 5 / 4 / 4 / 4 | Deux rangées de cinq buses, flexibles simplifiés. |
+| ventilateur_neige | fini | 1444 / 296 / 52 | 5 / 4 / 4 / 4 | Couronne de seize buses. Grille allégée et tambour fermé à distance. |
+| rocher_1 | fini | 1044 / 306 / 56 | 5 / 4 / 4 / 4 | Bloc compact. Strates marquées à cette échelle. |
+| rocher_2 | fini | 1044 / 306 / 56 | 5 / 4 / 4 / 4 | Bloc incliné. Arêtes inférieures assez vives. |
+| rocher_3 | fini | 1044 / 306 / 56 | 5 / 4 / 4 / 4 | Bloc large avec décrochement. Cassures assez régulières. |
+| rocher_4 | fini | 1044 / 306 / 56 | 5 / 4 / 4 / 4 | Dalle basse. Relief des strates simplifié en LOD1. |
+| rocher_5 | fini | 1044 / 306 / 56 | 5 / 4 / 4 / 4 | Crête décalée. Grain moins fin à grande échelle. |
+
+Le contrôle du lot 1 accepte les 16 fichiers. Les 14 nouveaux GLB contiennent chacun la même planche PBR de 2048 px, soit environ 12 Mo par fichier. Les zones de matière sont réutilisées sur plusieurs pièces, donc l’occlusion reste volontairement légère. Les GLB déjà validés conservent leurs textures intégrées d’origine.
+
+Le contrôle du lot 3 accepte la citadine. Le SUV et le monospace déjà produits dépassent les cotes génériques et certains budgets. Le fourgon dépasse les budgets uniquement. Les dimensions réelles et la dérogation sur les triangles ont été conservées.
+
+## Lot 2 • Télésiège quatre places
+
+| Modèle | État | Triangles | Notes | Choix et limites |
+|---|---|---|---|---|
+| siege | fini | 2260 / 528 / 80 | 5 / 4 / 4 / 4 | Pince fixe, quatre coussins et deux repose-pieds doubles. Repose-pieds réunis et pince simplifiée au LOD2. |
+| pylone | fini | 3288 / 784 / 120 | 5 / 4 / 4 / 4 | Quatre galets par brin et deux passerelles. Galets regroupés au LOD2. |
+| gare_basse | fini | 11868 / 2354 / 396 | 5 / 4 / 4 / 4 | Motorisation sous capot avec deux ventilations. Vitrage teinté opaque et local sans intérieur. |
+| gare_haute | fini | 10184 / 1830 / 368 | 5 / 4 / 4 / 4 | Retour à carter bas avec trappe centrale. Même local de commande, mécanique interne simplifiée. |
+
+Les quatre GLB sont acceptés par le contrôle du lot 2. Les points de pivot et les dimensions des pièces ont été vérifiés après réimportation dans Blender. Les modèles ne contiennent ni câble ni animation. Le jeu choisit un seul LOD par pièce.
+
+Dans Blender, la montée vers +X se fait à Y = +2,60 m, avec la suspente déportée vers l’extérieur. Le siège tourne de 180° sur le retour. Le garde-corps fermé est enfant de chair et se relève autour de son axe Y local. Les roues tournent autour de Z. Le pied culmine à 0,50 m, le premier module commence à cette hauteur. Pour n modules, placer le pivot de head à 1,102 + 2n mètres sur le pylône vertical. Les deux locaux indépendants ont leur origine à Y = 8 m. Après conversion en glTF, le haut est +Y et la gauche −Z.
+
+La planche PBR commune utilise des zones de matière réutilisées. Chaque GLB intègre ses propres PNG. Les essais dans le moteur du jeu et la simulation du mouvement restent à faire.
+
+## Lot 4 • Matériel de glisse et VTT
+
+Deux niveaux seulement, LOD0 / LOD1. Notes sur cinq dans l’ordre proportions, matières, silhouette et ressemblance.
+
+| Modèle | État | Triangles | Notes | Choix et limites |
+|---|---|---|---|---|
+| skis | fini | 1144 / 272 | 5 / 4 / 4 / 4 | 1,70 m, patin de 80 mm, spatules relevées et pivots séparés sous les chaussures. Fixations simplifiées au loin. |
+| snowboard | fini | 1188 / 220 | 5 / 4 / 4 / 4 | 1,56 m, fixations divergentes et dessin de crêtes. Sangles épaisses et boucles fixes. |
+| baton | fini | 294 / 58 | 5 / 4 / 4 / 4 | 1,20 m, poignée centrée sur le pivot. Dragonne anguleuse et réduite à un ruban en LOD1. |
+| luge | fini | 1952 / 356 | 5 / 4 / 4 / 4 | Coque bleue de 1,05 m avec poignées, repose-pieds et patins. Frein central articulable. Roulettes fixes. |
+| vtt | fini | 15278 / 2830 | 5 / 4 / 5 / 4 | Roues de 29 pouces, empattement de 1,26 m. Chaîne simplifiée et suspensions statiques. |
+
+Le contrôle du lot 4 accepte les cinq fichiers. Après réimportation dans Blender, la hiérarchie, les pivots, la position des semelles et le contact des pneus au sol ont été vérifiés. Les trois PNG de 2048 px sont identiques dans les cinq GLB et dans textures/. Les animations restent à gérer dans le jeu.
+
+Dans Blender, les roues, le pédalier, les pédales et le frein tournent autour de Y. La direction du VTT suit l’axe incliné du tube de direction, de vecteur approximatif (−0,069, 0, 0,132) autour de Fork. Les pédales suivent Crank et la roue avant suit Fork. Le jeu doit afficher un seul niveau à la fois.
+
+## Lot 5 • Arbres des Alpes du Sud
+
+Triangles dans l’ordre LOD0 / LOD1 / LOD2 / LOD3. Notes sur cinq pour les proportions, les matières, la silhouette et la ressemblance.
+
+| Modèle | État | Triangles | Notes | Choix et limites |
+|---|---|---|---|---|
+| epicea_8 | fini | 1076 / 419 / 59 / 4 | 5 / 4 / 4 / 4 | Branches basses et port large. Cartes visibles sous certains angles rapprochés. |
+| epicea_18 | fini | 1124 / 433 / 59 / 4 | 5 / 4 / 4 / 4 | Port conique et branches retombantes. Étages plus marqués au LOD1. |
+| epicea_28 | fini | 1196 / 449 / 59 / 4 | 5 / 4 / 4 / 4 | Fût dégagé et cime fine. Quelques rameaux très fins au sommet. |
+| meleze_8 | fini | 916 / 431 / 59 / 4 | 5 / 4 / 4 / 4 | Couronne dissymétrique, plus fournie sur un côté. Les brindilles nues sont fines. |
+| meleze_18 | fini | 1036 / 399 / 59 / 4 | 5 / 4 / 4 / 4 | Houppier étagé et irrégulier. Différence de densité sensible au LOD2. |
+| meleze_28 | fini | 1140 / 443 / 59 / 4 | 5 / 4 / 4 / 4 | Fût haut et légèrement courbé. Les plans croisés changent le relief à distance. |
+| epicea_mort | fini | 1176 / 403 / 59 / 4 | 5 / 4 / 4 / 4 | Cime à 15 m, bois grisé, branches cassées. Petits rameaux discrets à distance. |
+
+Le contrôle du lot 5 accepte les sept GLB. Les quatre niveaux réimportés ont leur base à −0,40 m, leur origine au sol et leur cime à la hauteur nominale. Le LOD3 utilise deux plans croisés avec une projection de chaque arbre. Les rendus isolés montrent aussi les 40 cm destinés à être enterrés.
+
+Les fichiers partagent les mêmes trois PNG intégrés. Remplacer arbres_ete.png par arbres_automne.png ou arbres_hiver.png sur la couleur uniquement. Conserver les normales, l’ORM, la découpe alpha à 0,405 et le rendu double face. Le jeu sélectionne un seul LOD par instance. Les performances en forêt dense et les distances de transition restent à tester dans le jeu.
+
+## Lot 7 • Personnage articulé
+
+Triangles par niveau LOD0 / LOD1 / LOD2. Notes sur cinq pour les proportions, les matières, la silhouette et la ressemblance. Le statut visuel est distinct de la validation des fichiers.
+
+| Modèle | État | Triangles | Notes | Choix et limites |
+|---|---|---|---|---|
+| personnage_ski | à revoir | 38416 / 6700 / 990 | 4 / 4 / 4 / 3 | Veste grise à empiècements foncés, masque bleu. Plis encore anguleux derrière les genoux en flexion profonde. |
+| personnage_moto | à revoir | 39270 / 6992 / 1030 | 4 / 4 / 4 / 3 | Blouson noir par défaut, masque de teinte séparé. Coudes et prise du guidon à ajuster sur la moto finale. |
+| personnage_cross | à revoir | 37730 / 6940 / 996 | 4 / 4 / 4 / 3 | Maillot gris, renforts orange, bottes hautes. Plis schématiques à 120° et détails simplifiés du casque. |
+| personnage_rando | à revoir | 33470 / 6838 / 1158 | 4 / 3 / 4 / 3 | Visage inventé. Le regard, les oreilles, la chevelure et la jonction des doigts restent stylisés en gros plan. |
+
+Les quatre GLB sont acceptés par le contrôleur. Ils utilisent chacun un matériau, un squelette identique de 21 os, trois niveaux et une planche PBR de 2048 px. Les matrices de liaison sont identiques sur les quatre tenues. Le masque externe de chaque tenue utilise le blanc pour la teinte. Ne rendre qu’un niveau à la fois.
+
+Tests effectués dans Blender après réimportation, sans animation enregistrée dans les GLB. Les deux côtés des quatre tenues ont été testés à 120° aux hanches, aux genoux et aux coudes. Des pincements et chevauchements persistent en flexion extrême. La pose de ski utilise les skis du lot 4 et des bâtons de test. L’essai moto utilise un gabarit de selle, de repose-pieds et de guidon. Le lot 6 et la MT07 restent intacts. L’ajustement sur un véhicule complet et les tests en jeu restent à faire.
+
+
+### Lot 7 — Reprise du visage, des mains et du tissu
+
+| Modèle | État visuel | Triangles LOD0 / 1 / 2 | Proportions / matières / silhouette / ressemblance | Limites après reprise |
+| --- | --- | --- | --- | --- |
+| personnage_ski | à revoir | 37980 / 6544 / 990 | 4 / 3 / 4 / 3 | Manche et gant encore rigides, pincement derrière le genou en position de ski. |
+| personnage_moto | à revoir | 39002 / 6836 / 1030 | 4 / 3 / 4 / 3 | Plis du blouson peu marqués, jonction de l’épaule et compression du jean au genou visibles sur le gabarit. |
+| personnage_cross | à revoir | 37198 / 6784 / 996 | 4 / 3 / 4 / 3 | Maillot trop lisse au torse et renforts peu intégrés en flexion. |
+| personnage_rando | à revoir | 39786 / 6826 / 1158 | 4 / 3 / 3 / 3 | Regard fixe, frange crénelée, raccords des doigts et du pouce visibles, paume sans sillons. |
+
+Quatre GLB acceptés par controle.py et avatar_verif.py. Rendus après réimportation, matrices de liaison communes aux 21 os, trois niveaux de détail, textures incorporées vérifiées. Essais de ski et de conduite sur gabarit, flexion bilatérale mesurée à 120° aux hanches, genoux et coudes. Aucun essai dans le jeu. Les comparatifs rendus/lot7_avant_apres_*.png utilisent la sauvegarde rendus/lot7_avant_reprise et les fichiers de livraison.
+
+### Lot 7 — Troisième version, optimisation et contrôle visuel
+
+| Modèle | État visuel | Triangles LOD0 / 1 / 2 | Proportions / matières / silhouette / ressemblance | Limites restantes |
+| --- | --- | --- | --- | --- |
+| personnage_ski | à revoir | 36426 / 6354 / 920 | 4 / 4 / 4 / 3 | Plis renforcés sur les manches et les flancs. La flexion marque encore le creux du genou. |
+| personnage_moto | à revoir | 37448 / 6646 / 960 | 4 / 4 / 4 / 3 | Poignet réorienté dans la pose de test. L’épaule paraît rigide et le jean se pince en flexion. |
+| personnage_cross | à revoir | 35644 / 6594 / 926 | 4 / 3 / 4 / 3 | Genouillères incurvées et plis obliques. Les plis du maillot restent trop réguliers. |
+| personnage_rando | à revoir | 37520 / 6732 / 1088 | 4 / 3 / 4 / 3 | Main nue continue au LOD0, paume texturée et bretelles ajustées. Le regard reste fixe, la jonction du cou et le profil de l’œil restent visibles en gros plan. |
+
+Les quatre GLB sont acceptés par controle.py et avatar_verif.py. Le script avatar_cout.py confirme les poids normalisés et les mêmes 21 os et matrices de liaison que dans rendus/lot7_reference_v2. Les exports sont sans animation. Tests bilatéraux de flexion à 120° et de prise sur cylindre de 32 mm, conduite sur gabarit et position de ski dans Blender après réimportation. La pose moto de comparaison change aussi l’orientation du poignet.
+
+Choix de performance pour le navigateur. Coupe courte et détails fins dans les textures, plis fixes entraînés par le squelette, un seul matériau et trois niveaux à afficher alternativement. Pour les quatre LOD0 cumulés, 147038 triangles et 100614 sommets contre 153966 et 105359 auparavant. Les quatre GLB pèsent 42726556 octets contre 44834400. Dimensions des textures inchangées. Aucun test de FPS, de chargement ou de latence dans le jeu.
+
+## Lot 8 — Mobilier public de Valberg et Beuil
+
+Les notes sur 5 suivent l’ordre proportions, matières, silhouette et ressemblance. Cette dernière est estimée à partir des descriptions de la fiche, sans comparaison photographique sur site. Le dossier valides/ était vide. Les rendus du banc et de la corbeille du lot 1 ont servi de repères de finition.
+
+| Objet | État | Triangles LOD0 / 1 / 2 | Notes | Choix et limites |
+|---|---|---:|---|---|
+| barriere_bois | fini | 2048 / 344 / 72 | 5 / 4 / 5 / 4 | 18 barreaux alternés et pieds en rondins. Épaisseur des barreaux simplifiée à distance. |
+| conteneur_grand | fini | 2444 / 592 / 72 | 5 / 4 / 5 / 4 | 48 lames patinées et trappe fermée. Anneau simplifié à distance. |
+| conteneur_petit | fini | 2204 / 592 / 72 | 5 / 4 / 5 / 4 | 36 lames et couvercle assorti au grand modèle. Même patine de famille. |
+| colonne_tri | fini | 2408 / 492 / 80 | 5 / 4 / 4 / 4 | Volet fermé, deux bandes à teinter. Arrondis plus anguleux au dernier niveau. |
+| jardiniere_bois | fini | 1572 / 252 / 62 | 5 / 4 / 4 / 4 | Planches grises et poteaux bruns. Terre sans végétation, relief en texture. |
+| bac_lavande | fini | 1524 / 236 / 62 | 5 / 4 / 4 / 4 | Rondins sombres et traverses en bois. Quelques motifs d’écorce se répètent. |
+| tronc_creuse | fini | 1288 / 488 / 52 | 5 / 4 / 4 / 4 | Cernes aux extrémités, encoches obturées et deux frettes. Écorce peu saillante. |
+| corbeille_bois | fini | 2000 / 452 / 48 | 5 / 4 / 4 / 4 | Sac ouvert très sombre. Lattes regroupées au loin. |
+| panneau_info | fini | 1228 / 144 / 60 | 5 / 4 / 5 / 4 | Deux faces vierges sous couverture sombre. Dessin à ajouter dans le jeu. |
+| mat_directionnel | fini | 1332 / 132 / 30 | 5 / 4 / 4 / 4 | Six flèches vierges, trois par sens. Section du fût simplifiée de loin. |
+| poteau_incendie | fini | 2164 / 532 / 72 | 5 / 4 / 4 / 4 | Fonte peinte et bouchons fermés. Rouges assez uniformes. |
+| boite_lettres | fini | 1344 / 412 / 68 | 5 / 4 / 4 / 4 | Porte fermée avec serrure. Peinture jaune encore régulière. |
+| table_pique_nique | fini | 1620 / 216 / 68 | 5 / 4 / 5 / 4 | Assises à 46 cm et plateau à 76 cm. Pieds simplifiés de loin. |
+| abribus_bois | fini | 5700 / 816 / 144 | 5 / 4 / 5 / 4 | Banc au fond, toit à joints debout. Intérieur sombre sous l’auvent. |
+
+Les 14 GLB ont été réimportés dans Blender. Les 14 contrôles sont acceptés. Les trois pièces teinte sont distinctes et les PNG intégrés sont identiques aux sources de chaque famille. Les UV réutilisent des zones de bois et de métal. L’occlusion partagée reste approximative aux assemblages, avec des intersections aux emboîtements. Les modèles lointains utilisent quelques surfaces double face.
+
+Total pour un exemplaire de chaque objet par niveau de détail, 28 876 / 5 700 / 962 triangles. Les 14 GLB autonomes occupent 150 561 580 octets. En jeu, mutualiser les textures des deux familles et afficher un seul niveau à la fois. FPS et temps de chargement non mesurés.
+
+
+## Lot 9 — Pièces de façade et de toit
+
+Série réalisée dans l’ordre des cinq groupes demandés. Références de finition prises parmi les modèles et rendus du lot 8. Les notes sur 5 se lisent dans l’ordre proportions, matières, silhouette et ressemblance. Elles expriment mon appréciation d’après les formes décrites pour les maisons du secteur, sans relevé photographique supplémentaire.
+
+| Pièce | État | Triangles LOD0 / LOD1 / LOD2 | Notes | Choix et limites |
+|---|---|---:|---|---|
+| volet_barres | fini | 436 / 136 / 16 | 5 / 4 / 5 / 4 | Six planches, trois traverses et écharpe en deux tronçons. Pentures fixes, vis en relief de texture. |
+| volet_lames | fini | 588 / 92 / 16 | 5 / 4 / 5 / 4 | Seize lames inclinées. Les lames deviennent des surfaces minces au niveau intermédiaire. |
+| fenetre | fini | 504 / 104 / 16 | 5 / 4 / 5 / 4 | Deux vantaux et six jours ouverts. Poignée sobre, feuillures réduites. |
+| porte_fenetre | fini | 584 / 128 / 16 | 5 / 4 / 5 / 4 | Six jours et deux panneaux pleins en partie basse. Veinage élargi sur les panneaux. |
+| porte_entree | fini | 548 / 144 / 16 | 5 / 4 / 4 / 4 | Six lames et seuil minéral. Usure du bas de porte discrète et serrure simplifiée. |
+| porte_garage | fini | 488 / 144 / 16 | 5 / 4 / 4 / 4 | Deux vantaux de six lames chacun. La poignée disparaît au niveau intermédiaire. |
+| balcon_bois | fini | 568 / 104 / 16 | 5 / 4 / 5 / 4 | Six balustres chantournés. Fil raccordé sur les lisses, motif répété au mètre. |
+| balcon_poteau | fini | 216 / 68 / 14 | 5 / 4 / 4 / 4 | Coiffe à quatre pans. La moulure disparaît à distance. |
+| balcon_fer | fini | 552 / 136 / 16 | 5 / 4 / 5 / 4 | Dix barreaux et bagues de fer peint. Six barreaux au niveau lointain. |
+| console_bois | fini | 224 / 36 / 16 | 5 / 4 / 4 / 4 | Console triangulée et deux chevilles sombres de chaque côté. Trous de fixation simulés. |
+| cheminee_pierre | fini | 1148 / 108 / 28 | 5 / 4 / 4 / 4 | Quatre piliers et chapeau de lauze. Relief de maçonnerie plus marqué sur deux côtés. |
+| cheminee_enduite | fini | 648 / 216 / 28 | 5 / 4 / 5 / 4 | Deux boisseaux creux. Les salissures sur l’enduit restent légères. |
+| conduit_inox | fini | 400 / 112 / 16 | 5 / 4 / 5 / 4 | Fût de 20 cm, collerette, cerclages et chapeau. Double paroi suggérée au débouché. |
+| fenetre_toit | fini | 360 / 72 / 12 | 5 / 4 / 4 / 4 | Cadre et solin de métal gris, vitrage opaque sombre. Pas de reflet dynamique intégré. |
+| arret_neige | fini | 260 / 60 / 16 | 5 / 4 / 5 / 4 | Deux tubes ouverts en bout et une patte par mètre. Sections triangulaires à grande distance. |
+| gouttiere | fini | 228 / 74 / 16 | 5 / 4 / 5 / 4 | Profil demi-rond et crochet central. Extrémités ouvertes pour le raccord. |
+| descente | fini | 272 / 80 / 14 | 5 / 4 / 5 / 4 | Fût de 10 cm et collier sombre. Section simplifiée à distance. |
+| parabole | fini | 948 / 248 / 28 | 5 / 4 / 4 / 4 | Réflecteur de 75 cm sur bras coudé. Légères facettes visibles en lumière rasante. |
+| lanterne | fini | 500 / 212 / 24 | 5 / 4 / 5 / 4 | Applique hexagonale, métal sombre et diffuseur dépoli. Aucun éclairage intégré. |
+| tas_bois | fini | 1200 / 134 / 14 | 5 / 4 / 4 / 4 | Soixante bûches à six pans. Sections anguleuses vues de près, empilement en texture à distance. |
+
+Les 20 GLB sont acceptés par controle.py. Après réimportation dans Blender, contrôle visuel des six vues par pièce, du balcon de cinq modules avec poteaux, de la fenêtre flanquée de deux volets et du toit équipé. Le script facades_verif.py vérifie aussi les budgets stricts, la position des bases et des dos, les profils aux raccords de chaque module et le centre des six jours de chaque menuiserie aux trois niveaux. Les assemblages sont des scènes de contrôle. Les supports de présentation ne font pas partie des GLB.
+
+Pour une occurrence de chaque pièce, 10 672 triangles de près, 2 408 à moyenne distance, 354 de loin. Deux jeux de trois PNG 2048 × 2048, embarqués à l’identique dans chaque GLB de leur famille. Environ 161 Mo de GLB au total dont 16 Mo de PNG distincts. Prévoir la mutualisation des textures et l’instanciation par géométrie, matériau et niveau dans le jeu. Aucun test de FPS sur les 1 800 maisons.
+
+Les bandes UV et l’occlusion sont partagées. Des motifs de bois se répètent sur les grandes séries. L’occlusion aux assemblages est approximative et quelques emboîtements se chevauchent. Les modules continus sont ouverts en bout. Aux niveaux les plus légers, plusieurs pièces fines utilisent des surfaces double face.
+
+
+## Lot 10 — Ruelles du vieux Beuil
+
+Sept photos consultées comme repères visuels. Les cartes ont été générées par calcul, sans échantillonnage des photos. Les notes sur 5 se lisent dans l’ordre proportions, matières, silhouette ou relief, ressemblance.
+
+| Surface ou pièce | État | Triangles LOD0 / 1 / 2 | Notes | Choix et limites |
+|---|---|---:|---|---|
+| pave_beuil | fini | — | 5 / 4 / 4 / 4 | Module de 2 m. Joints sableux et léger rose. Pose régulière. |
+| pierre_beuil | fini | — | 5 / 4 / 4 / 4 | Module de 3 m. Relief de moellons à joints affleurants. La cadence des ocres reste perceptible de loin. |
+| bardeaux_beuil | fini | — | 5 / 4 / 4 / 4 | Module de 3 m. Dix rangs décalés. Les fentes les plus fines se perdent avec la distance. |
+| tole_rouillee | fini | — | 5 / 4 / 5 / 4 | Module de 2 m. 26 ondes et deux recouvrements. Oxydation moins contrastée que sur le pan de toit de la place. |
+| rampe_bois_fer | fini | 652 / 156 / 20 | 5 / 4 / 5 / 4 | Barreaux rouillés espacés de 10 cm, lisses et main courante équarrie. Six barreaux au loin. |
+| rampe_poteau | fini | 256 / 72 / 14 | 5 / 4 / 4 / 4 | Les jonctions de fer rejoignent les deux lisses. Enfoncer le pied de 10 cm par rapport à la rampe. |
+| muret_pierre | fini | 1100 / 252 / 24 | 5 / 4 / 4 / 4 | Moellons traversant le raccord, deux demi-pierres forment une pierre. Le motif reste repérable sur cinq mètres. |
+| marche_pierre | fini | 436 / 66 / 12 | 5 / 4 / 4 / 4 | Nez plus bas et émoussé au centre. Petites épaufrures principalement en texture. |
+| arc_pierre | fini | 1916 / 428 / 72 | 5 / 4 / 5 / 4 | Dix-neuf claveaux en vue rapprochée. Ouverture libre de 2,40 × 2,80 m à la clé, arc facetté au loin. |
+| chaine_angle | fini | 592 / 96 / 20 | 5 / 4 / 4 / 4 | Quatre assises alternées. Ailes de 45 cm et saillie de 3 cm. L’alternance disparaît au dernier niveau. |
+| porte_ancienne | fini | 820 / 168 / 22 | 5 / 4 / 4 / 4 | Linteau, sept planches, loquet et ferrures fixes. Répartition des gris interprétée. |
+| balcon_vieux | fini | 1124 / 240 / 26 | 5 / 4 / 5 / 4 | Solive, plancher, lattes et lisses. Les planches restent plus droites que certains exemples anciens. |
+| debord_toit | fini | 588 / 108 / 12 | 5 / 4 / 4 / 4 | Deux chevrons, sept voliges et dessus à zéro. L’inclinaison est laissée au jeu. |
+| lanterne_potence | fini | 748 / 164 / 38 | 5 / 4 / 5 / 4 | Potence noire et lanterne à quatre pans. Le verre clair est simulé en matériau opaque. |
+| applique_globe | fini | 776 / 132 / 28 | 5 / 4 / 4 / 4 | Réflecteur incliné comme sur la photo. Bord du globe légèrement facetté. |
+| croix_passion | fini | 1012 / 172 / 60 | 5 / 4 / 4 / 4 | Silhouette du coq interprétée de profil, socle sobre selon la fiche. Détails éloignés peu lisibles sur la photo. |
+
+Les quatre surfaces et les douze GLB sont acceptés par controle.py. Les seize PNG 2048 ont des bords opposés identiques. Les reliefs des pierres et des bardeaux sont modélisés sur des grilles Blender puis cuits par projection orthographique. Les images 4 × 4 simulent un éclairage latéral à partir des normales et de l’occlusion. Les couleurs livrées restent sans éclairage.
+
+Réimportation des GLB, examen des six vues par pièce et des quatre assemblages. Le script beuil_verif.py vérifie aussi les budgets, le matériau, les cartes intégrées, les profils aux raccords horizontaux et des points de passage sous l’arc. Les murs et le fond de voûte des assemblages servent uniquement à la présentation. Des intersections subsistent aux emboîtements. Occlusion approximative sur les zones UV partagées. Le jeu doit mutualiser l’atlas ruelles entre les instances. Pas de mesure des FPS.
+

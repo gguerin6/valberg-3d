@@ -104,7 +104,7 @@
    "position": [
     5.0,
     -1.0,
-    11.9
+    11.72
    ],
    "orientation": [
     0,
@@ -123,7 +123,7 @@
    "position": [
     5.0,
     7.8,
-    11.9
+    11.72
    ],
    "orientation": [
     0,
@@ -138,7 +138,7 @@
   },
   {
    "id": "anc-sol-rdc",
-   "nom": "Sol fini, Rez-de-chaussée : garage, atelier, technique",
+   "nom": "Sol fini, Rez-de-chaussée : local à skis évolutif, technique, garages, atelier, vélos",
    "position": [
     0.0,
     0.0,
@@ -214,11 +214,11 @@
   },
   {
    "id": "anc-ouv-rdc-porte-garage",
-   "nom": "Centre de baie au nu extérieur : Porte du garage",
+   "nom": "Centre de baie au nu extérieur : Porte du garage du rez-de-chaussée",
    "position": [
-    7.815,
+    7.725,
     0.0,
-    1.15
+    1.14
    ],
    "orientation": [
     0,
@@ -226,14 +226,14 @@
     0
    ],
    "niveau": "rdc",
-   "precision_m": 0.2,
-   "confiance": "moyenne",
+   "precision_m": 0.1,
+   "confiance": "bonne",
    "provenance": "photographie",
    "dimensions": {
-    "largeur": 1.97,
-    "hauteur": 2.3,
+    "largeur": 2.15,
+    "hauteur": 2.28,
     "z_bas": 0,
-    "z_haut": 2.3
+    "z_haut": 2.28
    },
    "connu": true,
    "contrainte": "La baie extérieure du village doit s’aligner sur ce rectangle"
@@ -577,6 +577,162 @@
    "contrainte": "La baie extérieure du village doit s’aligner sur ce rectangle"
   },
   {
+   "id": "anc-ouv-rdc-passage-garages",
+   "nom": "Centre de baie au nu extérieur : Porte coupe-feu entre la maison et les garages",
+   "position": [
+    10.0,
+    5.0,
+    1.02
+   ],
+   "orientation": [
+    1,
+    0,
+    0
+   ],
+   "niveau": "rdc",
+   "precision_m": null,
+   "confiance": "projet",
+   "provenance": "proposition_claude",
+   "dimensions": {
+    "largeur": 0.9,
+    "hauteur": 2.04,
+    "z_bas": 0,
+    "z_haut": 2.04
+   },
+   "connu": false,
+   "contrainte": "La baie extérieure du village doit s’aligner sur ce rectangle"
+  },
+  {
+   "id": "anc-ouv-rdc-garage-porte-1",
+   "nom": "Centre de baie au nu extérieur : Porte du garage sous terrasse, ouest",
+   "position": [
+    11.095,
+    0.0,
+    1.205
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "rdc",
+   "precision_m": 0.1,
+   "confiance": "bonne",
+   "provenance": "photographie",
+   "dimensions": {
+    "largeur": 2.15,
+    "hauteur": 2.41,
+    "z_bas": 0,
+    "z_haut": 2.41
+   },
+   "connu": true,
+   "contrainte": "La baie extérieure du village doit s’aligner sur ce rectangle"
+  },
+  {
+   "id": "anc-ouv-rdc-garage-porte-2",
+   "nom": "Centre de baie au nu extérieur : Porte du garage sous terrasse, est",
+   "position": [
+    13.67,
+    0.0,
+    1.205
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "rdc",
+   "precision_m": 0.1,
+   "confiance": "bonne",
+   "provenance": "photographie",
+   "dimensions": {
+    "largeur": 2.4,
+    "hauteur": 2.41,
+    "z_bas": 0,
+    "z_haut": 2.41
+   },
+   "connu": true,
+   "contrainte": "La baie extérieure du village doit s’aligner sur ce rectangle"
+  },
+  {
+   "id": "anc-ouv-combles-fenetre-pignon-so",
+   "nom": "Centre de baie au nu extérieur : Fenêtre du pignon sud, chambre ouest",
+   "position": [
+    3.47,
+    0.0,
+    9.945
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "combles",
+   "precision_m": null,
+   "confiance": "projet",
+   "provenance": "proposition_claude",
+   "dimensions": {
+    "largeur": 0.9,
+    "hauteur": 0.95,
+    "z_bas": 9.47,
+    "z_haut": 10.42
+   },
+   "connu": false,
+   "contrainte": "La baie extérieure du village doit s’aligner sur ce rectangle"
+  },
+  {
+   "id": "anc-ouv-combles-fenetre-pignon-se",
+   "nom": "Centre de baie au nu extérieur : Fenêtre du pignon sud, chambre est",
+   "position": [
+    6.53,
+    0.0,
+    9.945
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "combles",
+   "precision_m": null,
+   "confiance": "projet",
+   "provenance": "proposition_claude",
+   "dimensions": {
+    "largeur": 0.9,
+    "hauteur": 0.95,
+    "z_bas": 9.47,
+    "z_haut": 10.42
+   },
+   "connu": false,
+   "contrainte": "La baie extérieure du village doit s’aligner sur ce rectangle"
+  },
+  {
+   "id": "anc-ouv-combles-fenetre-pignon-ne",
+   "nom": "Centre de baie au nu extérieur : Fenêtre du pignon nord, chambre nord",
+   "position": [
+    6.31,
+    7.05,
+    9.945
+   ],
+   "orientation": [
+    0,
+    1,
+    0
+   ],
+   "niveau": "combles",
+   "precision_m": null,
+   "confiance": "projet",
+   "provenance": "proposition_claude",
+   "dimensions": {
+    "largeur": 0.9,
+    "hauteur": 0.95,
+    "z_bas": 9.47,
+    "z_haut": 10.42
+   },
+   "connu": false,
+   "contrainte": "La baie extérieure du village doit s’aligner sur ce rectangle"
+  },
+  {
    "id": "anc-terrasse-est",
    "nom": "Angle sud-ouest du dessus de la terrasse est",
    "position": [
@@ -590,12 +746,13 @@
     1
    ],
    "niveau": "ext",
-   "precision_m": 0.3,
-   "confiance": "moyenne",
-   "provenance": "photographie",
+   "precision_m": 0.15,
+   "confiance": "bonne",
+   "provenance": "photographie+lidar",
    "dimensions": {
     "largeur": 5.35,
-    "profondeur": 5.7
+    "profondeur": 5.7,
+    "prolongee_au_nord_jusqu_a_y": 9.9
    },
    "connu": true
   },
@@ -613,11 +770,69 @@
     1
    ],
    "niveau": "ext",
-   "precision_m": 0.4,
-   "confiance": "moyenne",
+   "precision_m": 0.15,
+   "confiance": "bonne",
    "provenance": "photographie+lidar",
    "connu": true,
    "contrainte": "Le terrain du village doit arriver au plus à 5,80 m (relatif) ici"
+  },
+  {
+   "id": "anc-cour",
+   "nom": "Cour, au pied de la porte du garage",
+   "position": [
+    7.725,
+    0.0,
+    -0.02
+   ],
+   "orientation": [
+    0,
+    0,
+    1
+   ],
+   "niveau": "ext",
+   "precision_m": 0.1,
+   "confiance": "bonne",
+   "provenance": "lidar + photographie",
+   "connu": true,
+   "contrainte": "Cour en pente douce : 43 cm de moins au bord de la route"
+  },
+  {
+   "id": "anc-escalier-est",
+   "nom": "Pied de l’escalier extérieur existant",
+   "position": [
+    16.175,
+    -1.35,
+    0.06
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "ext",
+   "precision_m": 0.15,
+   "confiance": "bonne",
+   "provenance": "photographie",
+   "connu": true
+  },
+  {
+   "id": "anc-route-du-camp",
+   "nom": "Arrivée de la remontée nord-est sur la route du Camp",
+   "position": [
+    16.0,
+    11.05,
+    5.15
+   ],
+   "orientation": [
+    0,
+    1,
+    0
+   ],
+   "niveau": "ext",
+   "precision_m": 0.4,
+   "confiance": "moyenne",
+   "provenance": "lidar",
+   "connu": true
   },
   {
    "id": "anc-ent-n1-terrasse",
@@ -669,7 +884,7 @@
    "id": "anc-ent-rdc-garage",
    "nom": "Seuil : Garage, côté rue",
    "position": [
-    7.815,
+    7.725,
     0.0,
     0.0
    ],
@@ -683,8 +898,77 @@
    "confiance": "moyenne",
    "provenance": "photographie+projet",
    "dimensions": {
-    "largeur": 1.97,
-    "hauteur": 2.3
+    "largeur": 2.15,
+    "hauteur": 2.28
+   },
+   "connu": true
+  },
+  {
+   "id": "anc-ent-rdc-garages-ouest",
+   "nom": "Seuil : Garage sous terrasse, porte ouest",
+   "position": [
+    11.095,
+    0,
+    0
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "rdc",
+   "precision_m": 0.25,
+   "confiance": "moyenne",
+   "provenance": "photographie+projet",
+   "dimensions": {
+    "largeur": 2.15,
+    "hauteur": 2.41
+   },
+   "connu": true
+  },
+  {
+   "id": "anc-ent-rdc-garages-est",
+   "nom": "Seuil : Atelier de bricolage, porte vitrée",
+   "position": [
+    13.67,
+    0,
+    0
+   ],
+   "orientation": [
+    0,
+    -1,
+    0
+   ],
+   "niveau": "rdc",
+   "precision_m": 0.25,
+   "confiance": "moyenne",
+   "provenance": "photographie+projet",
+   "dimensions": {
+    "largeur": 2.4,
+    "hauteur": 2.41
+   },
+   "connu": true
+  },
+  {
+   "id": "anc-ent-rdc-abri-velos",
+   "nom": "Seuil : Abri à vélos, porte est",
+   "position": [
+    5.65,
+    -1.64,
+    0.1
+   ],
+   "orientation": [
+    1,
+    0,
+    0
+   ],
+   "niveau": "rdc",
+   "precision_m": 0.25,
+   "confiance": "moyenne",
+   "provenance": "photographie+projet",
+   "dimensions": {
+    "largeur": 0.92,
+    "hauteur": 2.0
    },
    "connu": true
   },

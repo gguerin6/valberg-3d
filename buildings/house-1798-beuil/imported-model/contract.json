@@ -5,9 +5,9 @@
   "nom": "Maison du 1798 route des Launes, Beuil (bâtiment ouest)"
  },
  "versions": {
-  "modele": "1.0.0",
-  "schema": "1.0.0",
-  "contrat": "1.0.0"
+  "modele": "2.0.0",
+  "schema": "1.1.0",
+  "contrat": "1.1.0"
  },
  "formats": [
   "glTF 2.0 binaire (GLB)",
@@ -38,7 +38,8 @@
    "LA": "assets/lightmaps/LA.webp",
    "LB": "assets/lightmaps/LB.webp",
    "LC": "assets/lightmaps/LC.webp",
-   "LX": "assets/lightmaps/LX.webp"
+   "LX": "assets/lightmaps/LX.webp",
+   "LN": "assets/lightmaps/LN.webp"
   },
   "uv": "TEXCOORD_1 ; la carte est nommée dans primitive.extras.lightmap",
   "sommets": "attribut _LUMIERE (u8 normalisé) : E = π × 4 × v²"
@@ -99,13 +100,12 @@
    "couches et niveaux masquables",
    "collisions simplifiées",
    "surfaces de marche et navmesh",
-   "16 vantaux animés, 1 proposé",
+   "37 vantaux animés, toutes les portes d’entrée comprises",
    "lumière précalculée facultative",
+   "neige en couche séparée",
    "géoréférencement Lambert 93"
   ],
   "non_implementees": [
-   "porte d’entrée nord du logement 2 : animation proposée, non présente dans l’artefact",
-   "porte de garage : fixe",
    "fenêtres, volets, placards et tiroirs articulés",
    "niveaux de détail (LOD)",
    "textures compressées KTX2",

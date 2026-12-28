@@ -11,6 +11,9 @@ Ouvre Codex **dans le dossier `modeles`** : il lit les fiches lui-même, il n'y 
 | 5 | `5_arbres.md` | Arbres des Alpes du Sud |
 | 6 | `6_motos.md` | Moto de cross et moto de trial |
 | 7 | `7_personnage.md` | Personnage articulé |
+| 8 | `8_mobilier_public.md` | Mobilier public de Valberg et Beuil |
+| 9 | `9_facades_toits.md` | Pièces de façade et de toit |
+| 10 | `10_ruelles_beuil.md` | Ruelles du vieux Beuil : pièces et quatre surfaces |
 
 Commande pour l'ouvrir au bon endroit (choisis ensuite Astra avec `/model`) :
 ```powershell

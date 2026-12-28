@@ -5,15 +5,18 @@
  "niveaux": [
   {
    "id": "rdc",
-   "nom": "Rez-de-chaussée : garage, atelier, technique",
+   "nom": "Rez-de-chaussée : local à skis évolutif, technique, garages, atelier, vélos",
    "z_sol": 0.0,
    "z_plafond": 2.65,
    "hauteur_sous_plafond": 2.65,
    "surface_interieure_m2": null,
    "pieces": [
     "rdc-garage",
-    "rdc-atelier",
-    "rdc-technique"
+    "rdc-local-evolutif",
+    "rdc-technique",
+    "rdc-garages-terrasse",
+    "rdc-atelier-bricolage",
+    "rdc-abri-velos"
    ],
    "provenance": "hypothese",
    "precision_m": null,
@@ -30,7 +33,11 @@
     "n1-sejour-cuisine",
     "n1-chambre1",
     "n1-chambre2",
-    "n1-salle-eau"
+    "n1-suite",
+    "n1-salle-eau",
+    "n1-wc",
+    "n1-degagement",
+    "n1-placard-menage"
    ],
    "provenance": "photographie",
    "precision_m": 0.2,
@@ -44,9 +51,12 @@
    "hauteur_sous_plafond": 2.67,
    "surface_interieure_m2": 52.95,
    "pieces": [
+    "n2-salon",
     "n2-sejour-cuisine",
+    "n2-cage-escalier",
     "n2-entree",
     "n2-salle-bain",
+    "n2-wc",
     "n2-cellier"
    ],
    "provenance": "photographie",
@@ -59,19 +69,22 @@
    "z_sol": 8.72,
    "z_plafond": null,
    "hauteur_sous_plafond": {
-    "formule": "11.55 - abs(x-5)*0.41 - 8.72",
-    "max": 2.83,
-    "min": 1.17
+    "formule": "11.37 - abs(x-5)*0.43 - 8.72",
+    "max": 2.65,
+    "min": 0.91
    },
    "surface_interieure_m2": null,
    "pieces": [
     "combles-chambre1",
     "combles-chambre2",
-    "combles-mezzanine"
+    "combles-chambre3",
+    "combles-salle-eau",
+    "combles-bagagerie",
+    "combles-palier"
    ],
    "provenance": "calcul",
    "precision_m": 0.3,
-   "note": "Sous rampants : hauteur libre = 11,55 − |x−5|×0,41 − 8,72"
+   "note": "Sous rampants : hauteur libre = 11,37 − |x−5|×0,43 − 8,72, soit 2,65 m au faîtage"
   }
  ]
 }

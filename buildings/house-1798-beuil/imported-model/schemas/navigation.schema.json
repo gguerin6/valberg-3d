@@ -103,6 +103,15 @@
       },
       "minItems": 3,
       "maxItems": 3
+     },
+     "prise_de_vue": {
+      "type": "object",
+      "required": [
+       "position",
+       "oeil",
+       "champ_vertical_deg",
+       "decentrement_vertical"
+      ]
      }
     }
    }

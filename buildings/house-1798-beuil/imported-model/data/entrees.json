@@ -40,15 +40,15 @@
     2.7,
     4.9
    ],
-   "note": "Marche de 15 cm entre la terrasse (2,75 m) et le séjour (2,90 m). Dans la réalité, accès à la terrasse depuis la rue non vérifié."
+   "note": "Marche de 15 cm entre la terrasse (2,75 m) et le séjour (2,90 m). Accès réel depuis la cour : escalier béton est, passage carrelé, ouverture de la grille (y 5,35 à 6,20), terrasse."
   },
   {
    "id": "ent-n2-nord",
    "nom": "Entrée du logement 2, au nord",
-   "porte": "n2-porte-entree",
+   "porte": "n2-porte-entree--vantail",
    "logement": 2,
    "niveau": "n2",
-   "statut": "a_implementer",
+   "statut": "operationnelle",
    "seuil": [
     7.75,
     7.05,
@@ -79,46 +79,163 @@
     5.6,
     8.0
    ],
-   "note": "Dans l’artefact d’origine cette porte est un châssis fixe. Le GLB la fournit en nœud séparé avec une charnière PROPOSÉE."
+   "note": "Accès de plain-pied depuis la route du Camp par la plateforme nord ; depuis la cour par l’escalier est et la remontée nord-est. Charnière côté est, ouverture vers l’intérieur (proposition)."
   },
   {
    "id": "ent-rdc-garage",
    "nom": "Garage, côté rue",
-   "porte": "rdc-porte-garage",
+   "porte": "rdc-porte-garage--vantail-1",
    "logement": null,
    "niveau": "rdc",
-   "statut": "a_implementer",
+   "statut": "operationnelle",
    "seuil": [
-    7.815,
+    7.725,
     0.0,
     0.0
    ],
-   "largeur": 1.97,
-   "hauteur": 2.3,
+   "largeur": 2.15,
+   "hauteur": 2.28,
    "direction_entree": [
     0,
     1,
     0
    ],
    "exterieur": [
-    7.8,
+    7.725,
     -1.5,
-    0.0
+    -0.12
    ],
    "interieur": [
     7.4,
-    1.4,
+    1.2,
     0.0
    ],
    "zone": [
-    6.8,
-    -1.5,
-    8.8,
-    1.2,
-    0,
+    6.6,
+    -1.6,
+    8.85,
+    1.4,
+    -0.3,
     2.3
    ],
-   "note": "Porte fixe dans l’artefact : mécanisme (battante, basculante) non défini."
+   "note": "Porte bois existante : trois vantaux vers l’extérieur, simplifiés ici en deux vantaux. Dessert le garage, le local évolutif et le local technique."
+  },
+  {
+   "id": "ent-rdc-garages-ouest",
+   "nom": "Garage sous terrasse, porte ouest",
+   "porte": "rdc-garage-porte-1--vantail-1",
+   "logement": null,
+   "niveau": "rdc",
+   "statut": "operationnelle",
+   "seuil": [
+    11.095,
+    0,
+    0
+   ],
+   "largeur": 2.15,
+   "hauteur": 2.41,
+   "direction_entree": [
+    0,
+    1,
+    0
+   ],
+   "exterieur": [
+    11.095,
+    -0.85,
+    -0.07
+   ],
+   "interieur": [
+    12.1,
+    2.5,
+    0
+   ],
+   "zone": [
+    10.0,
+    -1.3,
+    12.2,
+    1.0,
+    -0.3,
+    2.4
+   ],
+   "note": "Vantaux battants vers l’extérieur. La voiture de la cour laisse 1,38 m devant la porte ; elle se déplace pour laisser sortir l’autre"
+  },
+  {
+   "id": "ent-rdc-garages-est",
+   "nom": "Atelier de bricolage, porte vitrée",
+   "porte": "rdc-garage-porte-2--vantail-1",
+   "logement": null,
+   "niveau": "rdc",
+   "statut": "operationnelle",
+   "seuil": [
+    13.67,
+    0,
+    0
+   ],
+   "largeur": 2.4,
+   "hauteur": 2.41,
+   "direction_entree": [
+    0,
+    1,
+    0
+   ],
+   "exterieur": [
+    13.67,
+    -0.85,
+    -0.07
+   ],
+   "interieur": [
+    13.4,
+    1.2,
+    0
+   ],
+   "zone": [
+    12.4,
+    -1.3,
+    14.95,
+    1.0,
+    -0.3,
+    2.4
+   ],
+   "note": "Vantail de service à l’ouest, grand vantail à l’est, vers l’extérieur ; le grand demande de déplacer la voiture de la cour"
+  },
+  {
+   "id": "ent-rdc-abri-velos",
+   "nom": "Abri à vélos, porte est",
+   "porte": "ext-abri-porte--vantail",
+   "logement": null,
+   "niveau": "rdc",
+   "statut": "operationnelle",
+   "seuil": [
+    5.65,
+    -1.64,
+    0.1
+   ],
+   "largeur": 0.92,
+   "hauteur": 2.0,
+   "direction_entree": [
+    -1,
+    0,
+    0
+   ],
+   "exterieur": [
+    6.4,
+    -1.64,
+    -0.13
+   ],
+   "interieur": [
+    5.0,
+    -1.64,
+    0.1
+   ],
+   "zone": [
+    4.6,
+    -2.2,
+    6.6,
+    -1.1,
+    -0.3,
+    2.1
+   ],
+   "note": "Porte existante de l’appentis"
   },
   {
    "id": "ent-n1-balcon-1",
@@ -240,12 +357,23 @@
   }
  ],
  "liaisons": {
-  "_doc": "Il n’existe AUCUNE liaison intérieure entre le garage, le logement 1 et le logement 2 : c’est voulu (logements séparés).",
+  "_doc": "Aucune liaison intérieure entre le rez-de-chaussée, le logement 1 et le logement 2 : c’est voulu (logements séparés, accès par l’extérieur).",
   "liaisons": [
    {
     "de": "n2",
     "vers": "combles",
     "par": "n2-escalier"
+   },
+   {
+    "de": "rdc-garage",
+    "vers": "rdc-garages-terrasse",
+    "par": "rdc-porte-passage-garages",
+    "note": "Percement proposé, à valider par un bureau d’études"
+   },
+   {
+    "de": "rdc-garages-terrasse",
+    "vers": "rdc-atelier-bricolage",
+    "par": "rdc-porte-atelier"
    }
   ]
  }

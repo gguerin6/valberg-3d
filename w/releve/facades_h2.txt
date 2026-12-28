@@ -1,0 +1,9 @@
+# Hameaux à l'est et au sud de Beuil : façades relevées à l'œil sur les photos Panoramax redressées (décembre 2026). Même écriture que facades_valberg.txt.
+1450 v=#4a3428|P#cfcac0 W#5e3a28@2.9|2: g2,.2,2.2,2.3#8a8880 g4.4,.2,2.2,2.3#5a3a2a w2,3,.6,1.6 w4.4,3,1.2,1.6 w2.1,5.6,.6,.6
+1448|P#c4bfb4 W#5a4636@3|3:
+1460 v=#6a5a4a|S#988b78|1: b3.2,4,3.4#c8c4bc f4,4.2,1.4,1.7 w4.2,2.4,.8,1 s1,.4,.9,1.4|0:
+1453 v=#6a4228|S#948876 W#8a5230@2.2|1: g2,.2,3.6,1.5#5a4a3c
+1459|S#958a78
+1458|S#958a78|7: d.4,1,.9,1.7#4a3428 w2.8,1.7,.8,.8
+1408 v=#4a4038|S#a09684 P#cfc8b8@4.6|1: s1.8,2.8,.9,1.4
+1462 v=#6a4228|S#988d7a

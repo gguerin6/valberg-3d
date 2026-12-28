@@ -26,6 +26,12 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "anc-cour": {
+   "type": "ancre",
+   "nom": "Cour, au pied de la porte du garage",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "anc-ent-n1-balcon-1": {
    "type": "ancre",
    "nom": "Seuil : Balcon par la porte-fenêtre ouest",
@@ -56,10 +62,34 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "anc-ent-rdc-abri-velos": {
+   "type": "ancre",
+   "nom": "Seuil : Abri à vélos, porte est",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "anc-ent-rdc-garage": {
    "type": "ancre",
    "nom": "Seuil : Garage, côté rue",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-ent-rdc-garages-est": {
+   "type": "ancre",
+   "nom": "Seuil : Atelier de bricolage, porte vitrée",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "anc-ent-rdc-garages-ouest": {
+   "type": "ancre",
+   "nom": "Seuil : Garage sous terrasse, porte ouest",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "anc-escalier-est": {
+   "type": "ancre",
+   "nom": "Pied de l’escalier extérieur existant",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "anc-faitage-nord": {
@@ -78,6 +108,24 @@
    "type": "ancre",
    "nom": "Origine : angle sud-ouest de la maçonnerie, sol du garage",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-ouv-combles-fenetre-pignon-ne": {
+   "type": "ancre",
+   "nom": "Centre de baie au nu extérieur : Fenêtre du pignon nord, chambre nord",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "anc-ouv-combles-fenetre-pignon-se": {
+   "type": "ancre",
+   "nom": "Centre de baie au nu extérieur : Fenêtre du pignon sud, chambre est",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "anc-ouv-combles-fenetre-pignon-so": {
+   "type": "ancre",
+   "nom": "Centre de baie au nu extérieur : Fenêtre du pignon sud, chambre ouest",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "anc-ouv-combles-lucarne": {
@@ -158,10 +206,34 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "anc-ouv-rdc-garage-porte-1": {
+   "type": "ancre",
+   "nom": "Centre de baie au nu extérieur : Porte du garage sous terrasse, ouest",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "anc-ouv-rdc-garage-porte-2": {
+   "type": "ancre",
+   "nom": "Centre de baie au nu extérieur : Porte du garage sous terrasse, est",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "anc-ouv-rdc-passage-garages": {
+   "type": "ancre",
+   "nom": "Centre de baie au nu extérieur : Porte coupe-feu entre la maison et les garages",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "anc-ouv-rdc-porte-garage": {
    "type": "ancre",
-   "nom": "Centre de baie au nu extérieur : Porte du garage",
+   "nom": "Centre de baie au nu extérieur : Porte du garage du rez-de-chaussée",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "anc-route-du-camp": {
+   "type": "ancre",
+   "nom": "Arrivée de la remontée nord-est sur la route du Camp",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "anc-sol-combles": {
@@ -184,7 +256,7 @@
   },
   "anc-sol-rdc": {
    "type": "ancre",
-   "nom": "Sol fini, Rez-de-chaussée : garage, atelier, technique",
+   "nom": "Sol fini, Rez-de-chaussée : local à skis évolutif, technique, garages, atelier, vélos",
    "depuis": "1.0.0",
    "statut": "actif"
   },
@@ -206,52 +278,219 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "combles-appareillage": {
+   "type": "objet",
+   "nom": "Interrupteurs et prises, combles : logement 2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-bagagerie": {
+   "type": "objet",
+   "nom": "Valises et couettes de réserve",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-balisage": {
+   "type": "objet",
+   "nom": "Balisage de nuit du palier",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-barres-appui": {
+   "type": "objet",
+   "nom": "Barres d’appui des fenêtres de pignon",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-cage-est": {
+   "type": "objet",
+   "nom": "Cage d’escalier / chambre 2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-cage-ouest": {
+   "type": "objet",
+   "nom": "Cloison palier / rangement bas",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-cage-sud": {
+   "type": "objet",
+   "nom": "Cloison escalier et palier / chambres 1 et 2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "combles-ch1-bureau": {
    "type": "objet",
-   "nom": "Bureau",
+   "nom": "Bureau sous la petite fenêtre",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-ch1-chaise": {
    "type": "objet",
    "nom": "Chaise de bureau",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-ch1-chevet-nord": {
    "type": "objet",
    "nom": "Chevet nord",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "remplace",
+   "remplace_par": [
+    "combles-ch1-chevets"
+   ],
+   "retire_en": "2.0.0"
   },
   "combles-ch1-chevet-nord--lampe": {
    "type": "objet",
    "nom": "Chevet nord : lampe de chevet",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-ch1-chevet-sud": {
    "type": "objet",
    "nom": "Chevet sud",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "remplace",
+   "remplace_par": [
+    "combles-ch1-chevets"
+   ],
+   "retire_en": "2.0.0"
   },
   "combles-ch1-chevet-sud--lampe": {
    "type": "objet",
    "nom": "Chevet sud : lampe de chevet",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "combles-ch1-chevets": {
+   "type": "objet",
+   "nom": "Liseuses des deux lits sous la pente",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch1-coffre": {
+   "type": "objet",
+   "nom": "Coffre entre les deux lits, sous la pente",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch1-coffre--coffre": {
+   "type": "objet",
+   "nom": "Tête de lit-coffre sous la pente : coffre",
+   "depuis": "2.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "combles-ch1-coffre--objets": {
+   "type": "objet",
+   "nom": "Coffre entre les deux lits, sous la pente : livre et verre d’eau",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "combles-ch1-lampe-bureau": {
    "type": "objet",
    "nom": "Lampe de bureau",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "combles-ch1-liseuse": {
+   "type": "objet",
+   "nom": "Liseuse du lit sous la fenêtre",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "combles-ch1-lit": {
    "type": "objet",
    "nom": "Lit 160 de la chambre 1",
    "depuis": "1.0.0",
+   "statut": "divise",
+   "remplace_par": [
+    "combles-ch1-lit-2",
+    "combles-ch1-lit-3"
+   ],
+   "retire_en": "2.0.0"
+  },
+  "combles-ch1-lit-2": {
+   "type": "objet",
+   "nom": "Lit 90 sud, pieds sous la pente",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch1-lit-2--tete": {
+   "type": "objet",
+   "nom": "Lit 90 sud, pieds sous la pente : tête de lit",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch1-lit-3": {
+   "type": "objet",
+   "nom": "Lit 90 nord, pieds sous la pente",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch1-lit-3--tete": {
+   "type": "objet",
+   "nom": "Lit 90 nord, pieds sous la pente : tête de lit",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch1-lit-90": {
+   "type": "objet",
+   "nom": "Lit 90 sous la fenêtre",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch1-lit-90--tete": {
+   "type": "objet",
+   "nom": "Lit 90 sous la fenêtre : tête de lit",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch1-penderie": {
+   "type": "objet",
+   "nom": "Armoire toute hauteur de la chambre 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch1-penderie--penderie-1": {
+   "type": "objet",
+   "nom": "Penderies de la chambre 1 : penderie",
+   "depuis": "2.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "combles-ch1-penderie--penderie-2": {
+   "type": "objet",
+   "nom": "Penderies de la chambre 1 : penderie",
+   "depuis": "2.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "combles-ch1-store": {
+   "type": "objet",
+   "nom": "Store occultant",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch1-store-lucarne": {
+   "type": "objet",
+   "nom": "Store occultant de la petite fenêtre",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "combles-ch1-tableau-est": {
@@ -264,7 +503,9 @@
    "type": "objet",
    "nom": "Tableau",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-ch1-tapis": {
    "type": "objet",
@@ -276,72 +517,150 @@
    "type": "objet",
    "nom": "Vase",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-ch2-chevet-est": {
    "type": "objet",
    "nom": "Chevet est",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "remplace",
+   "remplace_par": [
+    "combles-ch2-chevets"
+   ],
+   "retire_en": "2.0.0"
   },
   "combles-ch2-chevet-est--lampe": {
    "type": "objet",
    "nom": "Chevet est : lampe de chevet",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-ch2-chevet-ouest": {
    "type": "objet",
    "nom": "Chevet ouest",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "remplace",
+   "remplace_par": [
+    "combles-ch2-chevets"
+   ],
+   "retire_en": "2.0.0"
   },
   "combles-ch2-chevet-ouest--lampe": {
    "type": "objet",
    "nom": "Chevet ouest : lampe de chevet",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "combles-ch2-chevets": {
+   "type": "objet",
+   "nom": "Tables et lampes de chevet",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch2-chevets--objets": {
+   "type": "objet",
+   "nom": "Tables et lampes de chevet : livres et verre d’eau",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch2-coffre": {
+   "type": "objet",
+   "nom": "Commode basse sous la pente",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch2-coffre--coffre": {
+   "type": "objet",
+   "nom": "Commode basse sous la pente : coffre",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "combles-ch2-etageres": {
    "type": "objet",
    "nom": "Étagères",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "combles-ch2-lit": {
+   "type": "objet",
+   "nom": "Lit 140 de la chambre 2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch2-lit--tete": {
+   "type": "objet",
+   "nom": "Lit 140 de la chambre 2 : tête de lit",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "combles-ch2-lit-140": {
    "type": "objet",
    "nom": "Lit 140 de la chambre 2",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "remplace",
+   "remplace_par": [
+    "combles-ch2-lit"
+   ],
+   "retire_en": "2.0.0"
   },
   "combles-ch2-lit-90": {
    "type": "objet",
    "nom": "Lit 90 de la chambre 2",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "remplace",
+   "remplace_par": [
+    "combles-ch1-lit-90"
+   ],
+   "retire_en": "2.0.0"
   },
   "combles-ch2-luminaire-1": {
    "type": "objet",
    "nom": "Luminaire 1",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-ch2-luminaire-2": {
    "type": "objet",
    "nom": "Luminaire 2",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-ch2-objets": {
    "type": "objet",
    "nom": "Vase, plante et livres",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-ch2-pateres": {
    "type": "objet",
    "nom": "Patères",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-ch2-penderie": {
+   "type": "objet",
+   "nom": "Penderie sous la pente, à l’entrée de la chambre 2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch2-store": {
+   "type": "objet",
+   "nom": "Store occultant",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "combles-ch2-tableau": {
@@ -356,6 +675,80 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "combles-ch3-coffre": {
+   "type": "objet",
+   "nom": "Coffre à couvercle sous la pente, le long du lit",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch3-coffre--coffre": {
+   "type": "objet",
+   "nom": "Coffres bas sous la pente : coffre",
+   "depuis": "2.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "combles-ch3-liseuse-1": {
+   "type": "objet",
+   "nom": "Liseuse du lit sous la fenêtre",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch3-liseuse-2": {
+   "type": "objet",
+   "nom": "Liseuse du lit en alcôve",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch3-lit-1": {
+   "type": "objet",
+   "nom": "Lit 90 sous la fenêtre de la chambre 3",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch3-lit-1--tete": {
+   "type": "objet",
+   "nom": "Lit 90 sous la fenêtre de la chambre 3 : tête de lit",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch3-lit-2": {
+   "type": "objet",
+   "nom": "Lit 90 en alcôve, sous la pente",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch3-lit-2--tete": {
+   "type": "objet",
+   "nom": "Lit 90 en alcôve, sous la pente : tête de lit",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch3-objets": {
+   "type": "objet",
+   "nom": "Livres, plante et vase",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch3-penderie": {
+   "type": "objet",
+   "nom": "Penderie profonde de la chambre 3, à tirette",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch3-store": {
+   "type": "objet",
+   "nom": "Store occultant",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ch3-tapis": {
+   "type": "objet",
+   "nom": "Tapis",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "combles-chambre1": {
    "type": "piece",
    "nom": "Chambre 1",
@@ -364,157 +757,330 @@
   },
   "combles-chambre2": {
    "type": "piece",
-   "nom": "Chambre 2, 3 couchages",
+   "nom": "Chambre 2",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-chambre3": {
+   "type": "piece",
+   "nom": "Chambre 3",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-cloison-bagagerie": {
+   "type": "objet",
+   "nom": "Cloison salle d’eau / rangement bas",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-cloison-chambre1-nord": {
+   "type": "objet",
+   "nom": "Cloison palier / chambre 1",
+   "depuis": "2.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "combles-cloison-chambre3": {
+   "type": "objet",
+   "nom": "Cloison entrée de la chambre 2 / chambre 3",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-cloison-chambre3-sud": {
+   "type": "objet",
+   "nom": "Cloison placards de la chambre 2 / chambre 3",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "combles-cloison-chambres": {
    "type": "objet",
-   "nom": "Cloison des chambres",
+   "nom": "Cloison chambre 2 / dessous de pente",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "combles-cloison-entre-chambres": {
    "type": "objet",
-   "nom": "Cloison entre les chambres",
+   "nom": "Cloison entre les chambres 1 et 2",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-cloison-salle-eau": {
+   "type": "objet",
+   "nom": "Cloison nord du palier",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-cloison-salle-eau-est": {
+   "type": "objet",
+   "nom": "Cloison salle d’eau / chambre 3",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-cloison-salle-eau-sud": {
+   "type": "objet",
+   "nom": "Cloison chambre 1 / salle d’eau et bagagerie",
+   "depuis": "2.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "combles-coffrage-ventilation": {
+   "type": "objet",
+   "nom": "Coffrages des conduits de ventilation : douche, WC et fausse poutre du palier",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-detecteur-1": {
+   "type": "objet",
+   "nom": "Détecteur de fumée interconnecté 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-detecteur-2": {
+   "type": "objet",
+   "nom": "Détecteur de fumée interconnecté 2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-detecteur-3": {
+   "type": "objet",
+   "nom": "Détecteur de fumée interconnecté 3",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-detecteur-4": {
+   "type": "objet",
+   "nom": "Détecteur de fumée interconnecté 4",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-fenetre-pignon-ne": {
+   "type": "objet",
+   "nom": "Fenêtre proposée, chambre 3",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-fenetre-pignon-se": {
+   "type": "objet",
+   "nom": "Fenêtre proposée, chambre 2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-fenetre-pignon-so": {
+   "type": "objet",
+   "nom": "Fenêtre proposée, chambre 1",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "combles-fenetre-toit-1": {
    "type": "baie",
    "nom": "combles-fenetre-toit-1",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-fenetre-toit-1-est": {
    "type": "objet",
    "nom": "Fenêtre de toit est 1",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-fenetre-toit-1-ouest": {
    "type": "objet",
    "nom": "Fenêtre de toit ouest 1",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-fenetre-toit-2": {
    "type": "baie",
    "nom": "combles-fenetre-toit-2",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-fenetre-toit-2-est": {
    "type": "objet",
    "nom": "Fenêtre de toit est 2",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-fenetre-toit-2-ouest": {
    "type": "objet",
    "nom": "Fenêtre de toit ouest 2",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-garde-corps": {
    "type": "objet",
-   "nom": "Garde-corps de la trémie",
+   "nom": "Garde-corps de la trémie, côté palier",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "combles-lucarne": {
    "type": "objet",
-   "nom": "Lucarne",
+   "nom": "Petite fenêtre existante du pignon",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "combles-luminaire-faitage-1": {
    "type": "objet",
-   "nom": "Luminaire de faîtage 1",
+   "nom": "Luminaire 1 des combles",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "combles-luminaire-faitage-2": {
    "type": "objet",
-   "nom": "Luminaire de faîtage 2",
+   "nom": "Luminaire 2 des combles",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "combles-luminaire-faitage-3": {
    "type": "objet",
-   "nom": "Luminaire de faîtage 3",
+   "nom": "Luminaire 3 des combles",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "combles-luminaire-faitage-4": {
    "type": "objet",
-   "nom": "Luminaire de faîtage 4",
+   "nom": "Luminaire 4 des combles",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-luminaire-faitage-5": {
+   "type": "objet",
+   "nom": "Luminaire 5 des combles",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-luminaire-faitage-6": {
+   "type": "objet",
+   "nom": "Luminaire 6 des combles",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-luminaire-faitage-7": {
+   "type": "objet",
+   "nom": "Luminaire 7 des combles",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-luminaire-faitage-8": {
+   "type": "objet",
+   "nom": "Luminaire 8 des combles",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-luminaire-faitage-9": {
+   "type": "objet",
+   "nom": "Luminaire 9 des combles",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "combles-mezz-bibliotheque-1": {
    "type": "objet",
    "nom": "Bibliothèque 1",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-mezz-bibliotheque-2": {
    "type": "objet",
    "nom": "Bibliothèque 2",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-mezz-bureau": {
    "type": "objet",
    "nom": "Bureau de la mezzanine",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-mezz-chaise": {
    "type": "objet",
    "nom": "Chaise de bureau",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-mezz-lampe-bureau": {
    "type": "objet",
    "nom": "Lampe de bureau",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-mezz-livres": {
    "type": "objet",
    "nom": "Livres",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-mezz-matelas": {
    "type": "objet",
    "nom": "Grand matelas de sol et coussins",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-mezz-plante": {
    "type": "objet",
    "nom": "Plante",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-mezz-tapis": {
    "type": "objet",
    "nom": "Tapis",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "combles-mezzanine": {
    "type": "piece",
    "nom": "Mezzanine",
    "depuis": "1.0.0",
+   "statut": "divise",
+   "remplace_par": [
+    "combles-chambre3",
+    "combles-salle-eau",
+    "combles-palier",
+    "combles-bagagerie"
+   ],
+   "retire_en": "2.0.0"
+  },
+  "combles-palier": {
+   "type": "piece",
+   "nom": "Palier",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "combles-panne-est": {
    "type": "objet",
-   "nom": "Panne est",
+   "nom": "Panne est, à la place vue dehors",
    "depuis": "1.0.0",
    "statut": "actif"
   },
@@ -526,19 +1092,19 @@
   },
   "combles-panne-ouest": {
    "type": "objet",
-   "nom": "Panne ouest",
+   "nom": "Panne ouest, à la place vue dehors",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "combles-pied-droit-est": {
    "type": "objet",
-   "nom": "Pied-droit est et placards sous pente",
+   "nom": "Pied-droit est",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "combles-pied-droit-ouest": {
    "type": "objet",
-   "nom": "Pied-droit ouest et placards sous pente",
+   "nom": "Pied-droit ouest",
    "depuis": "1.0.0",
    "statut": "actif"
   },
@@ -554,15 +1120,27 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "combles-placards-palier": {
+   "type": "objet",
+   "nom": "Placard du palier, sous la pente : linge et ménage",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-plinthes": {
+   "type": "objet",
+   "nom": "Plinthes, combles : logement 2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "combles-porte-chambre1": {
    "type": "objet",
-   "nom": "Porte de la chambre 1",
+   "nom": "Porte de la chambre 1, à dessus incliné",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "combles-porte-chambre1--vantail": {
    "type": "objet",
-   "nom": "Porte de la chambre 1 : vantail",
+   "nom": "Porte de la chambre 1, à dessus incliné : vantail",
    "depuis": "1.0.0",
    "statut": "actif"
   },
@@ -578,22 +1156,166 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "combles-porte-chambre3": {
+   "type": "objet",
+   "nom": "Porte de la chambre 3",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-porte-chambre3--vantail": {
+   "type": "objet",
+   "nom": "Porte de la chambre 3 : vantail",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-porte-salle-eau": {
+   "type": "objet",
+   "nom": "Porte de la salle d’eau",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-porte-salle-eau--vantail": {
+   "type": "objet",
+   "nom": "Porte de la salle d’eau : vantail",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "combles-rampant-est": {
    "type": "objet",
-   "nom": "Rampant est en lambris",
+   "nom": "Rampant est en lambris clair",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "combles-rampant-ouest": {
    "type": "objet",
-   "nom": "Rampant ouest en lambris",
+   "nom": "Rampant ouest en lambris clair",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-salle-eau": {
+   "type": "objet",
+   "nom": "Douche 90 × 90 des combles",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-salle-eau--douche": {
+   "type": "objet",
+   "nom": "Douche 90 × 90 des combles : douche",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-salle-eau-etageres": {
+   "type": "objet",
+   "nom": "Tablette au-dessus du WC",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-salle-eau-seche-serviettes": {
+   "type": "objet",
+   "nom": "Échelle porte-serviettes",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-salle-eau-seche-serviettes--seche-serviettes": {
+   "type": "objet",
+   "nom": "Échelle porte-serviettes : échelle porte-serviettes",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-salle-eau-vasque": {
+   "type": "objet",
+   "nom": "Meuble vasque 62",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-salle-eau-vasque--meuble-vasque": {
+   "type": "objet",
+   "nom": "Meuble vasque 62 : meuble vasque",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-salle-eau-vasque--miroir": {
+   "type": "objet",
+   "nom": "Meuble vasque 62 : miroir éclairé",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-salle-eau-vasque--objets": {
+   "type": "objet",
+   "nom": "Meuble vasque 62 : objets de toilette",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-salle-eau-wc": {
+   "type": "objet",
+   "nom": "WC des combles",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-salle-eau-wc--wc": {
+   "type": "objet",
+   "nom": "WC des combles : WC suspendu",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "combles-sol": {
    "type": "objet",
    "nom": "Parquet des combles",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles-sol-salle-eau": {
+   "type": "objet",
+   "nom": "Carrelage de la salle d’eau des combles",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-spot-douche": {
+   "type": "objet",
+   "nom": "Spot étanche de la douche",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-tableau-palier": {
+   "type": "objet",
+   "nom": "Tableau du palier",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-thermostats": {
+   "type": "objet",
+   "nom": "Thermostats d’ambiance, un par chambre",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-trappe-bagagerie": {
+   "type": "objet",
+   "nom": "Portillon du rangement bas et de la ventilation",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-trappe-bagagerie--vantail": {
+   "type": "objet",
+   "nom": "Portillon du rangement bas et de la ventilation : vantail",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-ventilation": {
+   "type": "objet",
+   "nom": "Bouches de ventilation",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-vmc": {
+   "type": "objet",
+   "nom": "Ventilation double flux du logement 2, dans le rangement bas",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles-wifi": {
+   "type": "objet",
+   "nom": "Point d’accès Wi-Fi des combles",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "combles_cloison": {
@@ -612,6 +1334,12 @@
    "type": "couche",
    "nom": "combles_eclairage",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles_equipement": {
+   "type": "couche",
+   "nom": "combles_equipement",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "combles_fenetre": {
@@ -648,6 +1376,18 @@
    "type": "couche",
    "nom": "combles_porte",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "combles_revetement": {
+   "type": "couche",
+   "nom": "combles_revetement",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "combles_sanitaire": {
+   "type": "couche",
+   "nom": "combles_sanitaire",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "combles_sol": {
@@ -692,16 +1432,108 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "ent-rdc-abri-velos": {
+   "type": "entree",
+   "nom": "Abri à vélos, porte est",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "ent-rdc-garage": {
    "type": "entree",
    "nom": "Garage, côté rue",
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "ent-rdc-garages-est": {
+   "type": "entree",
+   "nom": "Atelier de bricolage, porte vitrée",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ent-rdc-garages-ouest": {
+   "type": "entree",
+   "nom": "Garage sous terrasse, porte ouest",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-abri-porte": {
+   "type": "objet",
+   "nom": "Porte de l’abri à vélos",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-abri-porte--vantail": {
+   "type": "objet",
+   "nom": "Porte de l’abri à vélos : vantail",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "ext-abri-tole": {
    "type": "objet",
-   "nom": "Abri en tôle",
+   "nom": "Appentis en tôle : abri à vélos",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-applique-1": {
+   "type": "objet",
+   "nom": "Applique extérieure, entrée du logement 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-applique-2": {
+   "type": "objet",
+   "nom": "Applique extérieure, entrée du logement 2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-applique-3": {
+   "type": "objet",
+   "nom": "Applique extérieure, garage du rez-de-chaussée",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-applique-4": {
+   "type": "objet",
+   "nom": "Applique extérieure, garages sous terrasse",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-applique-5": {
+   "type": "objet",
+   "nom": "Applique extérieure, escalier extérieur",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-arret-neige-appentis": {
+   "type": "objet",
+   "nom": "Barres d’arrêt de neige de l’appentis, au-dessus de la pompe à chaleur",
+   "depuis": "2.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "ext-arrets-neige": {
+   "type": "objet",
+   "nom": "Barres d’arrêt de neige",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-arrivee-nord": {
+   "type": "piece",
+   "nom": "Arrivée nord",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-auvent-n1": {
+   "type": "objet",
+   "nom": "Auvent de l’entrée du logement 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-auvent-n2": {
+   "type": "objet",
+   "nom": "Auvent de l’entrée du logement 2",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "ext-balcon": {
@@ -710,16 +1542,124 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "ext-balcon-sud": {
+   "type": "piece",
+   "nom": "Balcon",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-banc-terrasse": {
+   "type": "objet",
+   "nom": "Bancs de lecture au nord de la terrasse",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-bande-plantee": {
+   "type": "objet",
+   "nom": "Bande plantée devant l’appentis",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "ext-bucher": {
    "type": "objet",
    "nom": "Bûcher adossé au nord",
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "ext-caniveau-garages": {
+   "type": "objet",
+   "nom": "Caniveau devant les portes de garage",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "ext-cheminees": {
    "type": "objet",
    "nom": "Souches de cheminée",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-claustra-pac": {
+   "type": "objet",
+   "nom": "Claustra à lames inclinées de la pompe à chaleur",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-claustra-pac--cloison": {
+   "type": "objet",
+   "nom": "Claustra à lames inclinées de la pompe à chaleur : cloison entre l’air aspiré et l’air soufflé",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-claustra-pac--portillon": {
+   "type": "objet",
+   "nom": "Claustra à lames inclinées de la pompe à chaleur : portillon d’entretien",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-coffre-hiver-1": {
+   "type": "objet",
+   "nom": "Coffre à sel et pelles, entrée du logement 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-coffre-hiver-2": {
+   "type": "objet",
+   "nom": "Coffre à sel et pelles, entrée du logement 2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-conduit-est": {
+   "type": "objet",
+   "nom": "Conduit en saillie sur la façade est",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-cour": {
+   "type": "objet",
+   "nom": "Cour en enrobé",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-ecran-acoustique": {
+   "type": "objet",
+   "nom": "Écran acoustique de la pompe à chaleur : bois dehors, absorbant côté machine",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-encadrements-pignons": {
+   "type": "objet",
+   "nom": "Encadrements des fenêtres proposées dans les pignons",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-environs-arbres": {
+   "type": "objet",
+   "nom": "Arbres isolés",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-environs-maisons": {
+   "type": "objet",
+   "nom": "Maisons alentour",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-environs-relief": {
+   "type": "objet",
+   "nom": "Relief autour de la maison",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-environs-routes": {
+   "type": "objet",
+   "nom": "Routes et chemins alentour",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-escalier-est": {
+   "type": "objet",
+   "nom": "Escalier béton existant, de la cour à la terrasse",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "ext-facade-est": {
@@ -746,10 +1686,40 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "ext-faitage": {
+   "type": "objet",
+   "nom": "Faîtière",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "ext-garages-voisins": {
    "type": "objet",
    "nom": "Garages sous la terrasse",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-goulotte-pac": {
+   "type": "objet",
+   "nom": "Goulotte isolée, de la pompe à chaleur à la colonne technique",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-grille-n1": {
+   "type": "objet",
+   "nom": "Grille gratte-neige, entrée du logement 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-grille-n2": {
+   "type": "objet",
+   "nom": "Grille gratte-neige, entrée du logement 2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-grilles-ventilation": {
+   "type": "objet",
+   "nom": "Grilles de façade : rejet d’air du local à skis, ventilation haute des garages",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "ext-linteaux-n2": {
@@ -758,10 +1728,124 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "ext-main-courante": {
+   "type": "objet",
+   "nom": "Mains courantes des escaliers extérieurs",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-montee-nord-est": {
+   "type": "objet",
+   "nom": "Remontée existante vers la route du Camp",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-murets": {
+   "type": "objet",
+   "nom": "Murets et soutènements",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-neige-environs": {
+   "type": "objet",
+   "nom": "Neige alentour",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-neige-petits-toits": {
+   "type": "objet",
+   "nom": "Neige sur l’appentis, les auvents et le bûcher",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-neige-sol": {
+   "type": "objet",
+   "nom": "Neige sur la terrasse, la cour et la plateforme",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-neige-terrain": {
+   "type": "objet",
+   "nom": "Neige sur le terrain",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-neige-toit": {
+   "type": "objet",
+   "nom": "Neige sur le toit, 45 cm",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-neige-voisins": {
+   "type": "objet",
+   "nom": "Neige sur les toits voisins",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-neige-voisins--toit-1": {
+   "type": "objet",
+   "nom": "Neige sur les toits voisins : Bâtiment à l’est",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-neige-voisins--toit-2": {
+   "type": "objet",
+   "nom": "Neige sur les toits voisins : Maison à l’ouest",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-neige-voisins--toit-3": {
+   "type": "objet",
+   "nom": "Neige sur les toits voisins : Garage et véranda de la maison à l’ouest",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-neige-voisins--toit-4": {
+   "type": "objet",
+   "nom": "Neige sur les toits voisins : Maison en pierre au nord-ouest",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-passage-est": {
+   "type": "objet",
+   "nom": "Passage carrelé existant",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "ext-pignon-sud": {
    "type": "objet",
    "nom": "Pignon sud en bardage",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext-plateforme-garde-corps": {
+   "type": "objet",
+   "nom": "Garde-corps de la plateforme nord",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-plateforme-nord": {
+   "type": "objet",
+   "nom": "Plateforme de l’entrée nord",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-route-des-launes": {
+   "type": "objet",
+   "nom": "Route des Launes",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-route-du-camp": {
+   "type": "objet",
+   "nom": "Route du Camp",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-socle": {
+   "type": "objet",
+   "nom": "Socle de la maquette",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "ext-table-terrasse": {
@@ -770,9 +1854,15 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "ext-terrain": {
+   "type": "objet",
+   "nom": "Terrain naturel",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "ext-terrain-nord": {
    "type": "objet",
-   "nom": "Sol enneigé au nord",
+   "nom": "Creux derrière la maison",
    "depuis": "1.0.0",
    "statut": "actif"
   },
@@ -780,7 +1870,13 @@
    "type": "objet",
    "nom": "Sol enneigé de démonstration",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "divise",
+   "remplace_par": [
+    "ext-terrain",
+    "ext-cour",
+    "ext-route-des-launes"
+   ],
+   "retire_en": "2.0.0"
   },
   "ext-terrasse": {
    "type": "objet",
@@ -806,6 +1902,30 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "ext-voisin-1": {
+   "type": "objet",
+   "nom": "Bâtiment à l’est",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-voisin-2": {
+   "type": "objet",
+   "nom": "Maison à l’ouest",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-voisin-3": {
+   "type": "objet",
+   "nom": "Garage et véranda de la maison à l’ouest",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext-voisin-4": {
+   "type": "objet",
+   "nom": "Maison en pierre au nord-ouest",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "ext-volets-1": {
    "type": "objet",
    "nom": "Volets de la porte-fenêtre 1",
@@ -822,6 +1942,18 @@
    "type": "objet",
    "nom": "Volets de la porte-fenêtre 3",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "ext_eclairage": {
+   "type": "couche",
+   "nom": "ext_eclairage",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext_equipement": {
+   "type": "couche",
+   "nom": "ext_equipement",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "ext_exterieur": {
@@ -854,6 +1986,24 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "ext_neige": {
+   "type": "couche",
+   "nom": "ext_neige",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext_neige-terrain": {
+   "type": "couche",
+   "nom": "ext_neige-terrain",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "ext_porte": {
+   "type": "couche",
+   "nom": "ext_porte",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "ext_terrain": {
    "type": "couche",
    "nom": "ext_terrain",
@@ -882,6 +2032,30 @@
    "type": "interaction",
    "nom": "combles-porte-chambre2--vantail",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "int-combles-porte-chambre3--vantail": {
+   "type": "interaction",
+   "nom": "combles-porte-chambre3--vantail",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "int-combles-porte-salle-eau--vantail": {
+   "type": "interaction",
+   "nom": "combles-porte-salle-eau--vantail",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "int-combles-trappe-bagagerie--vantail": {
+   "type": "interaction",
+   "nom": "combles-trappe-bagagerie--vantail",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "int-ext-abri-porte--vantail": {
+   "type": "interaction",
+   "nom": "ext-abri-porte--vantail",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "int-n1-porte-chambre1--vantail": {
@@ -932,16 +2106,34 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "int-n1-porte-placard-menage--vantail": {
+   "type": "interaction",
+   "nom": "n1-porte-placard-menage--vantail",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "int-n1-porte-salle-eau--vantail": {
    "type": "interaction",
    "nom": "n1-porte-salle-eau--vantail",
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "int-n1-porte-suite--vantail": {
+   "type": "interaction",
+   "nom": "n1-porte-suite--vantail",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "int-n1-porte-terrasse--vantail": {
    "type": "interaction",
    "nom": "n1-porte-terrasse--vantail",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "int-n1-porte-wc--vantail": {
+   "type": "interaction",
+   "nom": "n1-porte-wc--vantail",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "int-n2-porte-cellier--vantail": {
@@ -954,6 +2146,16 @@
    "type": "interaction",
    "nom": "n2-porte-entree",
    "depuis": "1.0.0",
+   "statut": "remplace",
+   "remplace_par": [
+    "int-n2-porte-entree--vantail"
+   ],
+   "retire_en": "2.0.0"
+  },
+  "int-n2-porte-entree--vantail": {
+   "type": "interaction",
+   "nom": "n2-porte-entree--vantail",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "int-n2-porte-salle-bain--vantail": {
@@ -962,16 +2164,104 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "int-n2-porte-salon--vantail": {
+   "type": "interaction",
+   "nom": "n2-porte-salon--vantail",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "int-n2-porte-sejour--vantail": {
+   "type": "interaction",
+   "nom": "n2-porte-sejour--vantail",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "int-n2-porte-wc--vantail": {
+   "type": "interaction",
+   "nom": "n2-porte-wc--vantail",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "int-rdc-garage-porte-1--vantail-1": {
+   "type": "interaction",
+   "nom": "rdc-garage-porte-1--vantail-1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "int-rdc-garage-porte-1--vantail-2": {
+   "type": "interaction",
+   "nom": "rdc-garage-porte-1--vantail-2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "int-rdc-garage-porte-2--vantail-1": {
+   "type": "interaction",
+   "nom": "rdc-garage-porte-2--vantail-1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "int-rdc-garage-porte-2--vantail-2": {
+   "type": "interaction",
+   "nom": "rdc-garage-porte-2--vantail-2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "int-rdc-porte-atelier--vantail-1": {
+   "type": "interaction",
+   "nom": "rdc-porte-atelier--vantail-1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "int-rdc-porte-atelier--vantail-2": {
+   "type": "interaction",
+   "nom": "rdc-porte-atelier--vantail-2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "int-rdc-porte-atelier-technique--vantail": {
    "type": "interaction",
    "nom": "rdc-porte-atelier-technique--vantail",
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "int-rdc-porte-garage--vantail-1": {
+   "type": "interaction",
+   "nom": "rdc-porte-garage--vantail-1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "int-rdc-porte-garage--vantail-2": {
+   "type": "interaction",
+   "nom": "rdc-porte-garage--vantail-2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "int-rdc-porte-garage-atelier--vantail": {
    "type": "interaction",
    "nom": "rdc-porte-garage-atelier--vantail",
    "depuis": "1.0.0",
+   "statut": "remplace",
+   "remplace_par": [
+    "int-rdc-porte-local-entree--vantail"
+   ],
+   "retire_en": "2.0.0"
+  },
+  "int-rdc-porte-local-entree--vantail": {
+   "type": "interaction",
+   "nom": "rdc-porte-local-entree--vantail",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "int-rdc-porte-local-sortie--vantail": {
+   "type": "interaction",
+   "nom": "rdc-porte-local-sortie--vantail",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "int-rdc-porte-passage-garages--vantail": {
+   "type": "interaction",
+   "nom": "rdc-porte-passage-garages--vantail",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1": {
@@ -980,15 +2270,51 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "n1-appareillage": {
+   "type": "objet",
+   "nom": "Interrupteurs et prises, 1er étage : logement 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-appliques-salon": {
+   "type": "objet",
+   "nom": "Appliques du salon",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-balisage": {
+   "type": "objet",
+   "nom": "Balisage de nuit du dégagement",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "n1-banc-entree": {
    "type": "objet",
-   "nom": "Banc d’entrée",
+   "nom": "Banc d’entrée, chaussures et patères",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-banquette": {
+   "type": "objet",
+   "nom": "Banquettes-coffres d’angle du coin repas",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-banquette--assise": {
+   "type": "objet",
+   "nom": "Banquettes-coffres d’angle du coin repas : assise",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-banquette--coffre": {
+   "type": "objet",
+   "nom": "Banquettes-coffres d’angle du coin repas : coffre de la banquette",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-buanderie": {
    "type": "objet",
-   "nom": "Plan et étagères de buanderie",
+   "nom": "Étendoir relevable au-dessus de la douche",
    "depuis": "1.0.0",
    "statut": "actif"
   },
@@ -996,73 +2322,129 @@
    "type": "objet",
    "nom": "Buffet de cuisine",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-buffet-lumiere": {
    "type": "objet",
    "nom": "Bandeau lumineux du buffet",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-buffet-objets": {
    "type": "objet",
    "nom": "Objets du buffet",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "remplace",
+   "remplace_par": [
+    "n1-objets-cuisine"
+   ],
+   "retire_en": "2.0.0"
   },
   "n1-canape": {
    "type": "objet",
-   "nom": "Canapé",
+   "nom": "Canapé d’angle, retour convertible : un tiroir-lit comble l’angle",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-canape-2": {
+   "type": "objet",
+   "nom": "Canapé d’angle, aile principale : trois places face à l’écran",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-ch1-chevet-nord": {
    "type": "objet",
    "nom": "Chevet nord",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-ch1-chevet-nord--lampe": {
    "type": "objet",
    "nom": "Chevet nord : lampe de chevet",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-ch1-chevet-sud": {
    "type": "objet",
    "nom": "Chevet sud",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-ch1-chevet-sud--lampe": {
    "type": "objet",
    "nom": "Chevet sud : lampe de chevet",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-ch1-lit": {
    "type": "objet",
-   "nom": "Lit 140 de la chambre 1",
+   "nom": "Lit 160 de la chambre 1",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n1-ch1-penderie": {
    "type": "objet",
-   "nom": "Penderie de la chambre 1",
+   "nom": "Pont de lit : penderies, placards hauts, liseuses",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch1-penderie--objets": {
+   "type": "objet",
+   "nom": "Pont de lit : penderies, placards hauts, liseuses : livres et verre d’eau sur la tablette",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-ch1-penderie--penderie-1": {
+   "type": "objet",
+   "nom": "Pont de lit : penderies, placards hauts, liseuses : penderie, côté 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-ch1-penderie--penderie-2": {
+   "type": "objet",
+   "nom": "Pont de lit : penderies, placards hauts, liseuses : penderie, côté 2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-ch1-penderie--placards-hauts": {
+   "type": "objet",
+   "nom": "Pont de lit : penderies, placards hauts, liseuses : placards hauts",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-ch1-penderie--tete": {
+   "type": "objet",
+   "nom": "Pont de lit : penderies, placards hauts, liseuses : panneau de tête, tablette et liseuses",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-ch1-spot-1": {
    "type": "objet",
    "nom": "Spot",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-ch1-spot-2": {
    "type": "objet",
    "nom": "Spot",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-ch1-tableau": {
    "type": "objet",
@@ -1076,10 +2458,22 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "n1-ch2-bacs": {
+   "type": "objet",
+   "nom": "Bacs à roulettes sous les lits bas",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "n1-ch2-bureau": {
    "type": "objet",
-   "nom": "Bureau",
+   "nom": "Bureau sous la fenêtre nord",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-casiers": {
+   "type": "objet",
+   "nom": "Quatre casiers individuels, au bout de l’allée",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-ch2-chaise": {
@@ -1092,17 +2486,21 @@
    "type": "objet",
    "nom": "Chevet",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-ch2-chevet--lampe": {
    "type": "objet",
    "nom": "Chevet : lampe de chevet",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-ch2-etagere": {
    "type": "objet",
-   "nom": "Étagère et livres",
+   "nom": "Rayonnage de la niche : bacs, livres et linge",
    "depuis": "1.0.0",
    "statut": "actif"
   },
@@ -1116,37 +2514,126 @@
    "type": "objet",
    "nom": "Lit 140 de la chambre 2",
    "depuis": "1.0.0",
+   "statut": "divise",
+   "remplace_par": [
+    "n1-ch2-lits-est",
+    "n1-ch2-lits-nord"
+   ],
+   "retire_en": "2.0.0"
+  },
+  "n1-ch2-lits-est": {
+   "type": "objet",
+   "nom": "Lits superposés 90 × 190, au sud",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-lits-est--echelle": {
+   "type": "objet",
+   "nom": "Lits superposés 90 × 190, au sud : échelle",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-lits-est--liseuses": {
+   "type": "objet",
+   "nom": "Lits superposés 90 × 190, au sud : liseuses, prises et tablettes",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-lits-est--literie": {
+   "type": "objet",
+   "nom": "Lits superposés 90 × 190, au sud : literie",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-lits-est--structure": {
+   "type": "objet",
+   "nom": "Lits superposés 90 × 190, au sud : structure des lits superposés",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-lits-nord": {
+   "type": "objet",
+   "nom": "Lits superposés 90 × 190, au nord",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-lits-nord--echelle": {
+   "type": "objet",
+   "nom": "Lits superposés 90 × 190, au nord : échelle",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-lits-nord--liseuses": {
+   "type": "objet",
+   "nom": "Lits superposés 90 × 190, au nord : liseuses, prises et tablettes",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-lits-nord--literie": {
+   "type": "objet",
+   "nom": "Lits superposés 90 × 190, au nord : literie",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-lits-nord--structure": {
+   "type": "objet",
+   "nom": "Lits superposés 90 × 190, au nord : structure des lits superposés",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-ch2-pateres": {
+   "type": "objet",
+   "nom": "Patères et place pour deux valises, dans la niche",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-ch2-penderie": {
    "type": "objet",
    "nom": "Penderie de la chambre 2",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "remplace",
+   "remplace_par": [
+    "n1-ch2-casiers"
+   ],
+   "retire_en": "2.0.0"
   },
   "n1-ch2-spot-470": {
    "type": "objet",
    "nom": "Spot",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-ch2-spot-530": {
    "type": "objet",
    "nom": "Spot",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-ch2-spot-600": {
    "type": "objet",
    "nom": "Spot",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "n1-ch2-store": {
+   "type": "objet",
+   "nom": "Store occultant de la petite fenêtre nord",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-ch2-tableau": {
    "type": "objet",
    "nom": "Tableau",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-ch2-tapis": {
    "type": "objet",
@@ -1158,7 +2645,9 @@
    "type": "objet",
    "nom": "Vase",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-chambre1": {
    "type": "piece",
@@ -1168,7 +2657,7 @@
   },
   "n1-chambre2": {
    "type": "piece",
-   "nom": "Chambre 2",
+   "nom": "Chambre 2, cabine",
    "depuis": "1.0.0",
    "statut": "actif"
   },
@@ -1176,17 +2665,19 @@
    "type": "objet",
    "nom": "Claustra chêne",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-cloison-alcove": {
    "type": "objet",
-   "nom": "Cloison de l’alcôve penderie",
+   "nom": "Cloison au fond du dégagement",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n1-cloison-chambre1": {
    "type": "objet",
-   "nom": "Cloison chambre 1 et salle d’eau",
+   "nom": "Cloison chambre 1, WC et salle d’eau",
    "depuis": "1.0.0",
    "statut": "actif"
   },
@@ -1204,31 +2695,73 @@
   },
   "n1-cloison-degagement": {
    "type": "objet",
-   "nom": "Cloison du dégagement, porte chambre 2",
+   "nom": "Cloison du dégagement, porte de la chambre 2",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cloison-placard": {
+   "type": "objet",
+   "nom": "Joue du placard ménage",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-cloison-salle-eau": {
    "type": "objet",
-   "nom": "Cloison chambre 1 / salle d’eau",
+   "nom": "Cloison chambre 1 / pièces d’eau",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cloison-suite": {
+   "type": "objet",
+   "nom": "Cloison est de la salle d’eau de la chambre 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-cloison-suite-nord": {
+   "type": "objet",
+   "nom": "Cloison nord de la salle d’eau de la chambre 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-cloison-wc": {
+   "type": "objet",
+   "nom": "Cloison WC / salle d’eau",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-corniche": {
+   "type": "objet",
+   "nom": "Corniche du séjour : conduit d’extraction de la cuisine et éclairage indirect",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-cuisine": {
    "type": "objet",
-   "nom": "Cuisine",
+   "nom": "Cuisine en L : lave-vaisselle, four, micro-ondes, réfrigérateur 178 cm",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cuisine--bandeau-lumineux": {
+   "type": "objet",
+   "nom": "Cuisine en L : lave-vaisselle, four, micro-ondes, réfrigérateur 178 cm : bandeau lumineux",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-cuisine--colonne-froid": {
    "type": "objet",
-   "nom": "Cuisine : colonne réfrigérateur intégré",
+   "nom": "Cuisine en L : lave-vaisselle, four, micro-ondes, réfrigérateur 178 cm : réfrigérateur-congélateur intégré",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cuisine--colonne-rangement": {
+   "type": "objet",
+   "nom": "Cuisine en L : lave-vaisselle, four, micro-ondes, réfrigérateur 178 cm : colonne épicerie et micro-ondes",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-cuisine--credence": {
    "type": "objet",
-   "nom": "Cuisine : crédence",
+   "nom": "Cuisine en L : lave-vaisselle, four, micro-ondes, réfrigérateur 178 cm : crédence",
    "depuis": "1.0.0",
    "statut": "actif"
   },
@@ -1236,53 +2769,113 @@
    "type": "objet",
    "nom": "Cuisine : étagères et bandeau lumineux",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-cuisine--evier": {
    "type": "objet",
-   "nom": "Cuisine : évier et mitigeur",
+   "nom": "Cuisine en L : lave-vaisselle, four, micro-ondes, réfrigérateur 178 cm : évier et mitigeur",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n1-cuisine--four": {
    "type": "objet",
-   "nom": "Cuisine : four encastré",
+   "nom": "Cuisine en L : lave-vaisselle, four, micro-ondes, réfrigérateur 178 cm : four encastré",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n1-cuisine--hotte": {
    "type": "objet",
-   "nom": "Cuisine : hotte",
+   "nom": "Cuisine en L : lave-vaisselle, four, micro-ondes, réfrigérateur 178 cm : hotte intégrée",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cuisine--lave-vaisselle": {
+   "type": "objet",
+   "nom": "Cuisine en L : lave-vaisselle, four, micro-ondes, réfrigérateur 178 cm : lave-vaisselle 60 cm",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-cuisine--meubles-bas": {
    "type": "objet",
-   "nom": "Cuisine : meubles bas",
+   "nom": "Cuisine en L : lave-vaisselle, four, micro-ondes, réfrigérateur 178 cm : meubles bas",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-cuisine--meubles-hauts": {
+   "type": "objet",
+   "nom": "Cuisine en L : lave-vaisselle, four, micro-ondes, réfrigérateur 178 cm : meubles hauts",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-cuisine--micro-ondes": {
+   "type": "objet",
+   "nom": "Cuisine en L : lave-vaisselle, four, micro-ondes, réfrigérateur 178 cm : micro-ondes encastré",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-cuisine--objets": {
    "type": "objet",
    "nom": "Cuisine : vaisselle, plantes et objets posés",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "remplace",
+   "remplace_par": [
+    "n1-objets-cuisine"
+   ],
+   "retire_en": "2.0.0"
   },
   "n1-cuisine--plan-de-travail": {
    "type": "objet",
-   "nom": "Cuisine : plan de travail",
+   "nom": "Cuisine en L : lave-vaisselle, four, micro-ondes, réfrigérateur 178 cm : plan de travail",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n1-cuisine--plaque": {
    "type": "objet",
-   "nom": "Cuisine : plaque de cuisson",
+   "nom": "Cuisine en L : lave-vaisselle, four, micro-ondes, réfrigérateur 178 cm : plaque de cuisson à induction",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-degagement": {
+   "type": "piece",
+   "nom": "Dégagement",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-detecteur-1": {
+   "type": "objet",
+   "nom": "Détecteur de fumée interconnecté 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-detecteur-2": {
+   "type": "objet",
+   "nom": "Détecteur de fumée interconnecté 2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-detecteur-3": {
+   "type": "objet",
+   "nom": "Détecteur de fumée interconnecté 3",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-detecteur-fuite": {
+   "type": "objet",
+   "nom": "Détecteur de fuite de la buanderie",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-distribution": {
+   "type": "objet",
+   "nom": "Collecteur du plancher chauffant, vannes et tableau du logement 1",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-ecran": {
    "type": "objet",
-   "nom": "Écran",
+   "nom": "Écran mural de 140 cm, face au canapé",
    "depuis": "1.0.0",
    "statut": "actif"
   },
@@ -1298,21 +2891,55 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "n1-gaine-cuisine": {
+   "type": "objet",
+   "nom": "Gaine de la chute des cuisines",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-gaine-technique": {
+   "type": "objet",
+   "nom": "Colonne technique",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "n1-lampadaire": {
    "type": "objet",
    "nom": "Lampadaire",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "remplace",
+   "remplace_par": [
+    "n1-appliques-salon"
+   ],
+   "retire_en": "2.0.0"
   },
   "n1-lave-linge": {
    "type": "objet",
-   "nom": "Lave-linge",
+   "nom": "Lave-linge et sèche-linge superposés",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-lave-linge--etagere": {
+   "type": "objet",
+   "nom": "Lave-linge et sèche-linge superposés : étagère et panier",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-lave-linge--lave-linge": {
+   "type": "objet",
+   "nom": "Lave-linge et sèche-linge superposés : lave-linge",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-lave-linge--seche-linge": {
+   "type": "objet",
+   "nom": "Lave-linge et sèche-linge superposés : sèche-linge",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-meuble-tv": {
    "type": "objet",
-   "nom": "Meuble bas",
+   "nom": "Console suspendue sous l’écran, trois poufs dessous",
    "depuis": "1.0.0",
    "statut": "actif"
   },
@@ -1340,28 +2967,52 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "n1-objets-cuisine": {
+   "type": "objet",
+   "nom": "Objets de cuisine",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "n1-objets-table-basse": {
    "type": "objet",
    "nom": "Objets de la table basse",
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "n1-placard-menage": {
+   "type": "objet",
+   "nom": "Aménagement du placard ménage",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "n1-plafond": {
    "type": "objet",
-   "nom": "Plafond du 1er",
+   "nom": "Plafond du 1er étage : logement 1",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n1-plante": {
    "type": "objet",
-   "nom": "Plante",
+   "nom": "Plante sur l’appui de la fenêtre est",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-plante-salon": {
+   "type": "objet",
+   "nom": "Plante du salon",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-plante-table": {
    "type": "objet",
    "nom": "Plante de table",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-plinthes": {
+   "type": "objet",
+   "nom": "Plinthes, 1er étage : logement 1",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-porte-chambre1": {
@@ -1442,6 +3093,18 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "n1-porte-placard-menage": {
+   "type": "objet",
+   "nom": "Porte du placard ménage",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-porte-placard-menage--vantail": {
+   "type": "objet",
+   "nom": "Porte du placard ménage : vantail",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "n1-porte-salle-eau": {
    "type": "objet",
    "nom": "Porte de la salle d’eau",
@@ -1454,6 +3117,18 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "n1-porte-suite": {
+   "type": "objet",
+   "nom": "Porte de la salle d’eau de la chambre 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-porte-suite--vantail": {
+   "type": "objet",
+   "nom": "Porte de la salle d’eau de la chambre 1 : vantail",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "n1-porte-terrasse": {
    "type": "objet",
    "nom": "Porte d’entrée du logement 1, sur la terrasse",
@@ -1464,6 +3139,24 @@
    "type": "objet",
    "nom": "Porte d’entrée du logement 1, sur la terrasse : vantail",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-porte-wc": {
+   "type": "objet",
+   "nom": "Porte du WC",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-porte-wc--vantail": {
+   "type": "objet",
+   "nom": "Porte du WC : vantail",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-pouf": {
+   "type": "objet",
+   "nom": "Trois poufs rangés sous la console",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-rideaux-1": {
@@ -1486,31 +3179,31 @@
   },
   "n1-salle-eau": {
    "type": "objet",
-   "nom": "Équipement de la salle d’eau",
+   "nom": "Douche 116 × 100 et double vasque",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n1-salle-eau--douche": {
    "type": "objet",
-   "nom": "Équipement de la salle d’eau : douche",
+   "nom": "Douche 116 × 100 et double vasque : douche",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n1-salle-eau--meuble-vasque": {
    "type": "objet",
-   "nom": "Équipement de la salle d’eau : meuble vasque",
+   "nom": "Douche 116 × 100 et double vasque : meuble vasque",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n1-salle-eau--miroir": {
    "type": "objet",
-   "nom": "Équipement de la salle d’eau : miroir éclairé",
+   "nom": "Douche 116 × 100 et double vasque : miroir éclairé",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n1-salle-eau--objets": {
    "type": "objet",
-   "nom": "Équipement de la salle d’eau : objets de toilette",
+   "nom": "Douche 116 × 100 et double vasque : objets de toilette",
    "depuis": "1.0.0",
    "statut": "actif"
   },
@@ -1518,18 +3211,46 @@
    "type": "objet",
    "nom": "Équipement de la salle d’eau : sèche-serviettes électrique",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "remplace",
+   "remplace_par": [
+    "n1-seche-serviettes"
+   ],
+   "retire_en": "2.0.0"
   },
   "n1-salle-eau--spots": {
    "type": "objet",
    "nom": "Équipement de la salle d’eau : spots",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-salle-eau--wc": {
    "type": "objet",
    "nom": "Équipement de la salle d’eau : WC suspendu",
    "depuis": "1.0.0",
+   "statut": "remplace",
+   "remplace_par": [
+    "n1-wc-cuvette"
+   ],
+   "retire_en": "2.0.0"
+  },
+  "n1-salle-eau-etageres": {
+   "type": "objet",
+   "nom": "Étagères à linge et panier, entre la douche et les machines",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-seche-serviettes": {
+   "type": "objet",
+   "nom": "Échelle porte-serviettes de la salle d’eau",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-seche-serviettes--seche-serviettes": {
+   "type": "objet",
+   "nom": "Échelle porte-serviettes de la salle d’eau : échelle porte-serviettes",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-sejour-cuisine": {
@@ -1552,26 +3273,104 @@
   },
   "n1-sol-salle-eau": {
    "type": "objet",
-   "nom": "Carrelage de la salle d’eau",
+   "nom": "Carrelage des pièces d’eau du 1er",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-115-590": {
+   "type": "objet",
+   "nom": "Spot étanche",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-130-415": {
+   "type": "objet",
+   "nom": "Spot étanche",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-135-95": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-245-555": {
+   "type": "objet",
+   "nom": "Spot étanche",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-262-405": {
+   "type": "objet",
+   "nom": "Spot étanche",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-295-105": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-295-265": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-395-455": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-405-298": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-spot-410-300": {
    "type": "objet",
    "nom": "Spot",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-spot-410-395": {
    "type": "objet",
    "nom": "Spot",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-spot-460-95": {
    "type": "objet",
    "nom": "Spot",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "n1-spot-462-565": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-520-445": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-525-98": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-spot-560-300": {
@@ -1580,46 +3379,162 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "n1-spot-570-520": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-spot-730-100": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "n1-spot-730-305": {
    "type": "objet",
    "nom": "Spot",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "n1-spot-735-298": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-spot-800-95": {
    "type": "objet",
    "nom": "Spot",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "n1-spot-805-505": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-spot-830-460": {
    "type": "objet",
    "nom": "Spot",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "n1-spot-845-395": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-spot-860-550": {
    "type": "objet",
    "nom": "Spot",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-spot-870-310": {
    "type": "objet",
    "nom": "Spot",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "n1-spot-895-520": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-spot-salle-eau-1": {
    "type": "objet",
    "nom": "Spot salle d’eau 1",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-spot-salle-eau-2": {
    "type": "objet",
    "nom": "Spot buanderie",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "n1-suite": {
+   "type": "piece",
+   "nom": "Salle d’eau de la chambre 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-suite-douche": {
+   "type": "objet",
+   "nom": "Douche 90 × 90 de la chambre 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-suite-douche--douche": {
+   "type": "objet",
+   "nom": "Douche 90 × 90 de la chambre 1 : douche",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-suite-seche-serviettes": {
+   "type": "objet",
+   "nom": "Échelle porte-serviettes de la chambre 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-suite-seche-serviettes--seche-serviettes": {
+   "type": "objet",
+   "nom": "Échelle porte-serviettes de la chambre 1 : échelle porte-serviettes",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-suite-vasque": {
+   "type": "objet",
+   "nom": "Vasque de la chambre 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-suite-vasque--meuble-vasque": {
+   "type": "objet",
+   "nom": "Vasque de la chambre 1 : meuble vasque",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-suite-vasque--miroir": {
+   "type": "objet",
+   "nom": "Vasque de la chambre 1 : miroir éclairé",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-suite-vasque--objets": {
+   "type": "objet",
+   "nom": "Vasque de la chambre 1 : objets de toilette",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-suite-wc": {
+   "type": "objet",
+   "nom": "WC de la chambre 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-suite-wc--wc": {
+   "type": "objet",
+   "nom": "WC de la chambre 1 : WC suspendu",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-suspension-1": {
@@ -1636,51 +3551,91 @@
   },
   "n1-table-basse": {
    "type": "objet",
-   "nom": "Table basse",
+   "nom": "Table basse ovale 88 × 52, en chêne",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n1-table-repas": {
    "type": "objet",
-   "nom": "Table de repas et chaises",
+   "nom": "Table de repas 170 × 85, trois chaises et un tabouret",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-table-repas--chaise-1": {
+   "type": "objet",
+   "nom": "Table de repas 170 × 85, trois chaises et un tabouret : chaise",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-table-repas--chaise-2": {
+   "type": "objet",
+   "nom": "Table de repas 170 × 85, trois chaises et un tabouret : chaise",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-table-repas--chaise-3": {
+   "type": "objet",
+   "nom": "Table de repas 170 × 85, trois chaises et un tabouret : chaise",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-table-repas--chaise-ne": {
    "type": "objet",
    "nom": "Table de repas et chaises : chaise",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-table-repas--chaise-no": {
    "type": "objet",
    "nom": "Table de repas et chaises : chaise",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-table-repas--chaise-se": {
    "type": "objet",
    "nom": "Table de repas et chaises : chaise",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-table-repas--chaise-so": {
    "type": "objet",
    "nom": "Table de repas et chaises : chaise",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "n1-table-repas--chemin": {
+   "type": "objet",
+   "nom": "Table de repas 170 × 85, trois chaises et un tabouret : chemin de table",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-table-repas--plateau": {
    "type": "objet",
-   "nom": "Table de repas et chaises : table",
+   "nom": "Table de repas 170 × 85, trois chaises et un tabouret : plateau",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-table-repas--tabouret": {
+   "type": "objet",
+   "nom": "Table de repas 170 × 85, trois chaises et un tabouret : tabouret d’appoint, bout de table",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1-table-repas--vase": {
    "type": "objet",
    "nom": "Table de repas et chaises : vase",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n1-tableau-repas": {
    "type": "objet",
@@ -1700,10 +3655,70 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "n1-thermostats": {
+   "type": "objet",
+   "nom": "Thermostats d’ambiance, un par zone de chauffage",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "n1-vase-meuble-tv": {
    "type": "objet",
    "nom": "Vase",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n1-ventilation": {
+   "type": "objet",
+   "nom": "Bouches d’extraction et de soufflage",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-vestiaire": {
+   "type": "objet",
+   "nom": "Vestiaire de l’entrée",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-wc": {
+   "type": "piece",
+   "nom": "WC",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-wc-cuvette": {
+   "type": "objet",
+   "nom": "WC indépendant",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-wc-cuvette--wc": {
+   "type": "objet",
+   "nom": "WC indépendant : WC suspendu",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-wc-lave-mains": {
+   "type": "objet",
+   "nom": "Lave-mains",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-wc-lave-mains--lave-mains": {
+   "type": "objet",
+   "nom": "Lave-mains : lave-mains",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-wc-lave-mains--miroir": {
+   "type": "objet",
+   "nom": "Lave-mains : miroir",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n1-wifi": {
+   "type": "objet",
+   "nom": "Point d’accès Wi-Fi du 1er",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n1_cloison": {
@@ -1766,6 +3781,12 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "n1_revetement": {
+   "type": "couche",
+   "nom": "n1_revetement",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "n1_sanitaire": {
    "type": "couche",
    "nom": "n1_sanitaire",
@@ -1784,6 +3805,18 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "n2-appareillage": {
+   "type": "objet",
+   "nom": "Interrupteurs et prises, 2e étage : logement 2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-applique-salon": {
+   "type": "objet",
+   "nom": "Applique du salon",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "n2-baie-nord": {
    "type": "baie",
    "nom": "n2-baie-nord",
@@ -1796,6 +3829,12 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "n2-balisage": {
+   "type": "objet",
+   "nom": "Balisage de nuit, au pied de l’escalier",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "n2-banc-entree": {
    "type": "objet",
    "nom": "Banc d’entrée",
@@ -1804,14 +3843,52 @@
   },
   "n2-banquette": {
    "type": "objet",
-   "nom": "Banquette-coffre sous les fenêtres",
+   "nom": "Banquette-coffre du coin repas",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-banquette--assise": {
+   "type": "objet",
+   "nom": "Banquette-coffre du coin repas : assise",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-banquette--coffre": {
+   "type": "objet",
+   "nom": "Banquette-coffre du coin repas : coffre de la banquette",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-banquette-objets": {
    "type": "objet",
    "nom": "Livres et vase de la banquette",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "n2-bibliotheque": {
+   "type": "objet",
+   "nom": "Meuble de l’écran : caissons, étagères, livres et jeux",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-bibliotheque--caissons": {
+   "type": "objet",
+   "nom": "Meuble de l’écran : caissons, étagères, livres et jeux : caissons bas",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-bibliotheque--livres": {
+   "type": "objet",
+   "nom": "Meuble de l’écran : caissons, étagères, livres et jeux : livres et objets",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-bibliotheque--structure": {
+   "type": "objet",
+   "nom": "Meuble de l’écran : caissons, étagères, livres et jeux : montants et étagères",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-bol": {
@@ -1820,15 +3897,45 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "n2-cage-escalier": {
+   "type": "piece",
+   "nom": "Escalier",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-cage-escalier-est": {
+   "type": "objet",
+   "nom": "Cage d’escalier, côté repas",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-cage-escalier-nord": {
+   "type": "objet",
+   "nom": "Cage d’escalier, côté entrée",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-cage-escalier-ouest": {
+   "type": "objet",
+   "nom": "Bout de la cage d’escalier, côté salon",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "n2-canape": {
    "type": "objet",
-   "nom": "Canapé",
+   "nom": "Canapé d’angle, aile principale convertible : quatre places face à l’écran",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-canape-2": {
+   "type": "objet",
+   "nom": "Canapé d’angle, aile du mur ouest",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-cellier": {
    "type": "piece",
-   "nom": "Cellier",
+   "nom": "Cellier, buanderie",
    "depuis": "1.0.0",
    "statut": "actif"
   },
@@ -1836,7 +3943,9 @@
    "type": "objet",
    "nom": "Armoire du cellier",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n2-cellier-etageres": {
    "type": "objet",
@@ -1844,21 +3953,51 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "n2-chaussures": {
+   "type": "objet",
+   "nom": "Meuble à chaussures et vide-poches",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-claire-voie-salon": {
+   "type": "objet",
+   "nom": "Claire-voie et verre dépoli entre le salon et le repas",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "n2-cloison-cellier-est": {
    "type": "objet",
-   "nom": "Cloison cellier / salle de bain",
+   "nom": "Cloison cellier / salle d’eau",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n2-cloison-cellier-sud": {
    "type": "objet",
-   "nom": "Cloison sud du cellier",
+   "nom": "Cloison sud du cellier et de la salle d’eau",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-cloison-entree": {
+   "type": "objet",
+   "nom": "Cloison entrée / cuisine",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-cloison-placard-ouest": {
+   "type": "objet",
+   "nom": "Cloison du placard d’entrée, côté escalier",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-cloison-placard-sud": {
+   "type": "objet",
+   "nom": "Cloison placard d’entrée / cuisine",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-cloison-salle-bain-est": {
    "type": "objet",
-   "nom": "Cloison salle de bain / entrée",
+   "nom": "Cloison salle d’eau et WC / entrée",
    "depuis": "1.0.0",
    "statut": "actif"
   },
@@ -1866,72 +4005,158 @@
    "type": "objet",
    "nom": "Cloison sud de la salle de bain",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "n2-cloison-wc": {
+   "type": "objet",
+   "nom": "Cloison salle d’eau / WC",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-coffre-ventilation": {
+   "type": "objet",
+   "nom": "Faux plafond et coffre du conduit de la cuisine, de l’escalier à la salle d’eau",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-cuisine": {
    "type": "objet",
-   "nom": "Cuisine",
+   "nom": "Cuisine en L : lave-vaisselle, four sous la plaque, micro-ondes à hauteur des yeux, colonne froid",
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "n2-cuisine--bandeau-lumineux": {
+   "type": "objet",
+   "nom": "Cuisine en L : lave-vaisselle, four sous la plaque, micro-ondes à hauteur des yeux, colonne froid : bandeau lumineux",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-cuisine--colonne-four": {
+   "type": "objet",
+   "nom": "Cuisine en L : lave-vaisselle, four et micro-ondes en colonne, plaque 80 : colonne four et micro-ondes",
+   "depuis": "2.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
   "n2-cuisine--colonne-froid": {
    "type": "objet",
-   "nom": "Cuisine : colonne réfrigérateur intégré",
+   "nom": "Cuisine en L : lave-vaisselle, four sous la plaque, micro-ondes à hauteur des yeux, colonne froid : réfrigérateur-congélateur intégré",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n2-cuisine--credence": {
    "type": "objet",
-   "nom": "Cuisine : crédence",
+   "nom": "Cuisine en L : lave-vaisselle, four sous la plaque, micro-ondes à hauteur des yeux, colonne froid : crédence",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n2-cuisine--etageres": {
    "type": "objet",
-   "nom": "Cuisine : étagères et bandeau lumineux",
+   "nom": "Cuisine en L : lave-vaisselle, four sous la plaque, micro-ondes à hauteur des yeux, colonne froid : étagères et bandeau lumineux",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n2-cuisine--evier": {
    "type": "objet",
-   "nom": "Cuisine : évier et mitigeur",
+   "nom": "Cuisine en L : lave-vaisselle, four sous la plaque, micro-ondes à hauteur des yeux, colonne froid : évier et mitigeur",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n2-cuisine--four": {
    "type": "objet",
-   "nom": "Cuisine : four encastré",
+   "nom": "Cuisine en L : lave-vaisselle, four sous la plaque, micro-ondes à hauteur des yeux, colonne froid : four encastré",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n2-cuisine--hotte": {
    "type": "objet",
-   "nom": "Cuisine : hotte",
+   "nom": "Cuisine en L : lave-vaisselle, four sous la plaque, micro-ondes à hauteur des yeux, colonne froid : hotte intégrée",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-cuisine--lave-vaisselle": {
+   "type": "objet",
+   "nom": "Cuisine en L : lave-vaisselle, four sous la plaque, micro-ondes à hauteur des yeux, colonne froid : lave-vaisselle 60 cm",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-cuisine--meubles-bas": {
    "type": "objet",
-   "nom": "Cuisine : meubles bas",
+   "nom": "Cuisine en L : lave-vaisselle, four sous la plaque, micro-ondes à hauteur des yeux, colonne froid : meubles bas",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-cuisine--meubles-hauts": {
+   "type": "objet",
+   "nom": "Cuisine en L : lave-vaisselle, four sous la plaque, micro-ondes à hauteur des yeux, colonne froid : meubles hauts",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-cuisine--micro-ondes": {
+   "type": "objet",
+   "nom": "Cuisine en L : lave-vaisselle, four sous la plaque, micro-ondes à hauteur des yeux, colonne froid : micro-ondes encastré",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-cuisine--objets": {
    "type": "objet",
    "nom": "Cuisine : vaisselle, plantes et objets posés",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "remplace",
+   "remplace_par": [
+    "n2-objets-cuisine"
+   ],
+   "retire_en": "2.0.0"
   },
   "n2-cuisine--plan-de-travail": {
    "type": "objet",
-   "nom": "Cuisine : plan de travail",
+   "nom": "Cuisine en L : lave-vaisselle, four sous la plaque, micro-ondes à hauteur des yeux, colonne froid : plan de travail",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n2-cuisine--plaque": {
    "type": "objet",
-   "nom": "Cuisine : plaque de cuisson",
+   "nom": "Cuisine en L : lave-vaisselle, four sous la plaque, micro-ondes à hauteur des yeux, colonne froid : plaque de cuisson à induction",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-detecteur-1": {
+   "type": "objet",
+   "nom": "Détecteur de fumée interconnecté 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-detecteur-2": {
+   "type": "objet",
+   "nom": "Détecteur de fumée interconnecté 2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-detecteur-3": {
+   "type": "objet",
+   "nom": "Détecteur de fumée interconnecté 3",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-detecteur-fuite": {
+   "type": "objet",
+   "nom": "Détecteur de fuite du cellier",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-distribution": {
+   "type": "objet",
+   "nom": "Collecteur du plancher chauffant, vannes et tableau du logement 2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-ecran": {
+   "type": "objet",
+   "nom": "Écran de 125 cm, face au canapé",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-entree": {
@@ -1942,21 +4167,29 @@
   },
   "n2-escalier": {
    "type": "objet",
-   "nom": "Escalier vers les combles",
+   "nom": "Escalier vers les combles, 16 hauteurs de 18,25 cm",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n2-escalier-claire-voie": {
    "type": "objet",
-   "nom": "Claire-voie et garde-corps de l’escalier",
+   "nom": "Claire-voie vitrée de l’escalier, côté repas",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-escalier-main-courante": {
+   "type": "objet",
+   "nom": "Mains courantes de l’escalier",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-fauteuil": {
    "type": "objet",
    "nom": "Fauteuil",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n2-fenetre-est": {
    "type": "objet",
@@ -1988,6 +4221,12 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "n2-gaine-technique": {
+   "type": "objet",
+   "nom": "Colonne technique",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "n2-lampadaire": {
    "type": "objet",
    "nom": "Lampadaire",
@@ -1996,15 +4235,35 @@
   },
   "n2-lave-linge": {
    "type": "objet",
-   "nom": "Lave-linge",
+   "nom": "Lave-linge et sèche-linge superposés",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-lave-linge--etagere": {
+   "type": "objet",
+   "nom": "Lave-linge et sèche-linge superposés : étagère et panier",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-lave-linge--lave-linge": {
+   "type": "objet",
+   "nom": "Lave-linge et sèche-linge superposés : lave-linge",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-lave-linge--seche-linge": {
+   "type": "objet",
+   "nom": "Lave-linge et sèche-linge superposés : sèche-linge",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-meuble-bas": {
    "type": "objet",
    "nom": "Meuble bas",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n2-mur-est": {
    "type": "objet",
@@ -2030,21 +4289,43 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "n2-objets-cuisine": {
+   "type": "objet",
+   "nom": "Objets de cuisine",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-objets-entree": {
+   "type": "objet",
+   "nom": "Vide-poches et vase",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "n2-pateres": {
    "type": "objet",
    "nom": "Patères",
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "n2-placard-entree": {
+   "type": "objet",
+   "nom": "Placard d’entrée : manteaux, chaussures, bagages",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "n2-placard-escalier-1": {
    "type": "objet",
-   "nom": "Placard sous l’escalier 1",
+   "nom": "Placard sous l’escalier, côté entrée",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "remplace",
+   "remplace_par": [
+    "n2-placard-entree"
+   ],
+   "retire_en": "2.0.0"
   },
   "n2-placard-escalier-2": {
    "type": "objet",
-   "nom": "Placard sous l’escalier 2",
+   "nom": "Placards sous l’escalier, côté repas : épicerie, vaisselle, ménage",
    "depuis": "1.0.0",
    "statut": "actif"
   },
@@ -2052,11 +4333,19 @@
    "type": "objet",
    "nom": "Placard sous l’escalier 3",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "n2-placard-salle-bain": {
+   "type": "objet",
+   "nom": "Placard à linge de la salle d’eau, dans l’épaisseur de la cage",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-plafond": {
    "type": "objet",
-   "nom": "Plafond du 2e",
+   "nom": "Plafond du 2e étage : logement 2",
    "depuis": "1.0.0",
    "statut": "actif"
   },
@@ -2064,6 +4353,12 @@
    "type": "objet",
    "nom": "Plante",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-plinthes": {
+   "type": "objet",
+   "nom": "Plinthes, 2e étage : logement 2",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-porte-cellier": {
@@ -2084,57 +4379,111 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "n2-porte-entree--vantail": {
+   "type": "objet",
+   "nom": "Porte d’entrée du logement 2 : vantail",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "n2-porte-salle-bain": {
    "type": "objet",
-   "nom": "Porte de la salle de bain",
+   "nom": "Porte de la salle d’eau",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n2-porte-salle-bain--vantail": {
    "type": "objet",
-   "nom": "Porte de la salle de bain : vantail",
+   "nom": "Porte de la salle d’eau : vantail",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-porte-salon": {
+   "type": "objet",
+   "nom": "Porte coulissante du salon",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-porte-salon--vantail": {
+   "type": "objet",
+   "nom": "Porte coulissante du salon : vantail coulissant",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-porte-sejour": {
+   "type": "objet",
+   "nom": "Porte coulissante entre l’entrée et la cuisine",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-porte-sejour--vantail": {
+   "type": "objet",
+   "nom": "Porte coulissante entre l’entrée et la cuisine : vantail coulissant",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-porte-wc": {
+   "type": "objet",
+   "nom": "Porte du WC",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-porte-wc--vantail": {
+   "type": "objet",
+   "nom": "Porte du WC : vantail",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-pouf": {
+   "type": "objet",
+   "nom": "Deux poufs, contre la cloison de l’escalier",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-refrigerateur-2": {
+   "type": "objet",
+   "nom": "Second réfrigérateur-congélateur",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-rideaux-1": {
    "type": "objet",
-   "nom": "Rideaux de la fenêtre sud 1",
+   "nom": "Store occultant du salon",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n2-rideaux-3": {
    "type": "objet",
-   "nom": "Rideaux de la fenêtre sud 3",
+   "nom": "Store de la cuisine",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n2-salle-bain": {
    "type": "objet",
-   "nom": "Équipement de la salle de bain",
+   "nom": "Douche 91 × 120 et double vasque 120",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n2-salle-bain--douche": {
    "type": "objet",
-   "nom": "Équipement de la salle de bain : douche",
+   "nom": "Douche 91 × 120 et double vasque 120 : douche",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n2-salle-bain--meuble-vasque": {
    "type": "objet",
-   "nom": "Équipement de la salle de bain : meuble vasque",
+   "nom": "Douche 91 × 120 et double vasque 120 : meuble vasque",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n2-salle-bain--miroir": {
    "type": "objet",
-   "nom": "Équipement de la salle de bain : miroir éclairé",
+   "nom": "Douche 91 × 120 et double vasque 120 : miroir éclairé",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "n2-salle-bain--objets": {
    "type": "objet",
-   "nom": "Équipement de la salle de bain : objets de toilette",
+   "nom": "Douche 91 × 120 et double vasque 120 : objets de toilette",
    "depuis": "1.0.0",
    "statut": "actif"
   },
@@ -2142,24 +4491,58 @@
    "type": "objet",
    "nom": "Équipement de la salle de bain : sèche-serviettes électrique",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "remplace",
+   "remplace_par": [
+    "n2-seche-serviettes"
+   ],
+   "retire_en": "2.0.0"
   },
   "n2-salle-bain--spots": {
    "type": "objet",
    "nom": "Équipement de la salle de bain : spots",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n2-salle-bain--wc": {
    "type": "objet",
    "nom": "Équipement de la salle de bain : WC suspendu",
    "depuis": "1.0.0",
+   "statut": "remplace",
+   "remplace_par": [
+    "n2-wc-cuvette"
+   ],
+   "retire_en": "2.0.0"
+  },
+  "n2-salon": {
+   "type": "piece",
+   "nom": "Salon",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-seche-serviettes": {
+   "type": "objet",
+   "nom": "Échelle porte-serviettes de la salle d’eau",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-seche-serviettes--seche-serviettes": {
+   "type": "objet",
+   "nom": "Échelle porte-serviettes de la salle d’eau : échelle porte-serviettes",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-sejour-cuisine": {
    "type": "piece",
-   "nom": "Séjour, cuisine",
+   "nom": "Cuisine, repas",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-seuil-claire-voie": {
+   "type": "objet",
+   "nom": "Seuil en chêne au pied de la claire-voie de l’escalier",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-seuil-entree": {
@@ -2172,7 +4555,9 @@
    "type": "objet",
    "nom": "Carrelage du cellier",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n2-sol-entree": {
    "type": "objet",
@@ -2188,62 +4573,200 @@
   },
   "n2-sol-salle-bain": {
    "type": "objet",
-   "nom": "Carrelage de la salle de bain",
+   "nom": "Carrelage des pièces d’eau du 2e",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-spot-125-520": {
+   "type": "objet",
+   "nom": "Spot étanche",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-spot-160-460": {
    "type": "objet",
    "nom": "Spot",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n2-spot-160-580": {
    "type": "objet",
    "nom": "Spot",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "n2-spot-190-175": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-spot-190-95": {
    "type": "objet",
    "nom": "Spot",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "n2-spot-210-345": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-spot-232-585": {
+   "type": "objet",
+   "nom": "Spot étanche",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-spot-310-220": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-spot-320-290": {
    "type": "objet",
    "nom": "Spot",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "n2-spot-330-510": {
+   "type": "objet",
+   "nom": "Spot étanche",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-spot-340-220": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "n2-spot-385-595": {
+   "type": "objet",
+   "nom": "Spot étanche",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-spot-430-262": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-spot-495-115": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "n2-spot-500-570": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-spot-520-250": {
    "type": "objet",
    "nom": "Spot",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "n2-spot-580-262": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-spot-620-550": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-spot-700-560": {
    "type": "objet",
    "nom": "Spot",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n2-spot-720-310": {
    "type": "objet",
    "nom": "Spot",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "n2-spot-750-155": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
    "statut": "actif"
+  },
+  "n2-spot-760-360": {
+   "type": "objet",
+   "nom": "Spot du pied de l’escalier",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-spot-770-555": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-spot-810-220": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-spot-810-360": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n2-spot-820-490": {
    "type": "objet",
    "nom": "Spot",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n2-spot-830-340": {
    "type": "objet",
    "nom": "Spot",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "n2-spot-890-530": {
+   "type": "objet",
+   "nom": "Spot",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-suspension-1": {
@@ -2266,56 +4789,114 @@
   },
   "n2-table-repas": {
    "type": "objet",
-   "nom": "Table de repas pour 6",
+   "nom": "Table de repas 210 × 90, quatre chaises et un tabouret",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-table-repas--chaise-1": {
+   "type": "objet",
+   "nom": "Table de repas 210 × 90, quatre chaises et un tabouret : chaise",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-table-repas--chaise-2": {
+   "type": "objet",
+   "nom": "Table de repas 210 × 90, quatre chaises et un tabouret : chaise",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-table-repas--chaise-3": {
+   "type": "objet",
+   "nom": "Table de repas 210 × 90, quatre chaises et un tabouret : chaise",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-table-repas--chaise-4": {
+   "type": "objet",
+   "nom": "Table de repas 210 × 90, quatre chaises et un tabouret : chaise",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-table-repas--chaise-n": {
    "type": "objet",
    "nom": "Table de repas pour 6 : chaise",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n2-table-repas--chaise-ne": {
    "type": "objet",
    "nom": "Table de repas pour 6 : chaise",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n2-table-repas--chaise-no": {
    "type": "objet",
    "nom": "Table de repas pour 6 : chaise",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n2-table-repas--chaise-s": {
    "type": "objet",
    "nom": "Table de repas pour 6 : chaise",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n2-table-repas--chaise-se": {
    "type": "objet",
    "nom": "Table de repas pour 6 : chaise",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "n2-table-repas--chaise-so": {
    "type": "objet",
    "nom": "Table de repas pour 6 : chaise",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "n2-table-repas--chemin": {
+   "type": "objet",
+   "nom": "Table de repas 210 × 90, quatre chaises et un tabouret : chemin de table",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-table-repas--plateau": {
    "type": "objet",
-   "nom": "Table de repas pour 6 : table",
+   "nom": "Table de repas 210 × 90, quatre chaises et un tabouret : plateau",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-table-repas--tabouret": {
+   "type": "objet",
+   "nom": "Table de repas 210 × 90, quatre chaises et un tabouret : tabouret d’appoint, bout de table",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-table-repas--vase": {
    "type": "objet",
    "nom": "Table de repas pour 6 : vase",
    "depuis": "1.0.0",
+   "statut": "remplace",
+   "remplace_par": [
+    "n2-vase-table"
+   ],
+   "retire_en": "2.0.0"
+  },
+  "n2-tableau-entree": {
+   "type": "objet",
+   "nom": "Tableau de l’entrée",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-tableau-repas": {
@@ -2330,22 +4911,96 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "n2-tapis-entree": {
+   "type": "objet",
+   "nom": "Tapis d’entrée",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "n2-tapis-salon": {
    "type": "objet",
    "nom": "Tapis du salon",
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "n2-thermostats": {
+   "type": "objet",
+   "nom": "Thermostats d’ambiance, un par zone de chauffage",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "n2-tremie": {
    "type": "objet",
-   "nom": "Habillage de la trémie",
+   "nom": "Habillage de la trémie existante",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2-vase-table": {
+   "type": "objet",
+   "nom": "Vase de la table",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2-vases-meuble-bas": {
    "type": "objet",
    "nom": "Vases",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "n2-ventilation": {
+   "type": "objet",
+   "nom": "Bouches d’extraction et de soufflage",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-vestiaire": {
+   "type": "objet",
+   "nom": "Grand vestiaire de l’entrée",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-wc": {
+   "type": "piece",
+   "nom": "WC",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-wc-cuvette": {
+   "type": "objet",
+   "nom": "WC indépendant",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-wc-cuvette--wc": {
+   "type": "objet",
+   "nom": "WC indépendant : WC suspendu",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-wc-lave-mains": {
+   "type": "objet",
+   "nom": "Lave-mains",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-wc-lave-mains--lave-mains": {
+   "type": "objet",
+   "nom": "Lave-mains : lave-mains",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-wc-lave-mains--miroir": {
+   "type": "objet",
+   "nom": "Lave-mains : miroir",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "n2-wifi": {
+   "type": "objet",
+   "nom": "Point d’accès Wi-Fi du 2e",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2_cloison": {
@@ -2370,6 +5025,12 @@
    "type": "couche",
    "nom": "n2_electromenager",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "n2_equipement": {
+   "type": "couche",
+   "nom": "n2_equipement",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "n2_escalier": {
@@ -2414,6 +5075,12 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "n2_revetement": {
+   "type": "couche",
+   "nom": "n2_revetement",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "n2_sanitaire": {
    "type": "couche",
    "nom": "n2_sanitaire",
@@ -2428,116 +5095,504 @@
   },
   "rdc": {
    "type": "niveau",
-   "nom": "Rez-de-chaussée : garage, atelier, technique",
+   "nom": "Rez-de-chaussée : local à skis évolutif, technique, garages, atelier, vélos",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-abri-velos": {
+   "type": "piece",
+   "nom": "Abri à vélos",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-appareillage": {
+   "type": "objet",
+   "nom": "Interrupteurs et prises, rez-de-chaussée : local à skis évolutif",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-arrivee-eau": {
+   "type": "objet",
+   "nom": "Arrivée d’eau : compteur, filtre, vannes de coupure",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-aspiration-atelier": {
+   "type": "objet",
+   "nom": "Aspirateur d’atelier à cyclone",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "rdc-atelier": {
    "type": "piece",
    "nom": "Atelier",
    "depuis": "1.0.0",
+   "statut": "remplace",
+   "remplace_par": [
+    "rdc-local-evolutif"
+   ],
+   "retire_en": "2.0.0"
+  },
+  "rdc-atelier-bricolage": {
+   "type": "piece",
+   "nom": "Atelier de bricolage",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-attente-borne-2": {
+   "type": "objet",
+   "nom": "Fourreau et protection réservés pour une seconde borne, en façade",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-attentes-local": {
+   "type": "objet",
+   "nom": "Attentes du local évolutif : eau, évacuation, électricité",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-bac-laver": {
+   "type": "objet",
+   "nom": "Bac à laver, eau chaude et froide : mains, outils, chaînes et bottes",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-bacs-garage": {
+   "type": "objet",
+   "nom": "Bacs, chaînes et produits de saison",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "rdc-ballon-eau-1": {
    "type": "objet",
-   "nom": "Ballon d’eau chaude 1",
+   "nom": "Ballon d’eau chaude 300 L, logement 1",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "rdc-ballon-eau-2": {
    "type": "objet",
-   "nom": "Ballon d’eau chaude 2",
+   "nom": "Ballon d’eau chaude 300 L, logement 2",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-ballon-tampon": {
+   "type": "objet",
+   "nom": "Ballon tampon de chauffage",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "rdc-banc": {
    "type": "objet",
-   "nom": "Banc de l’atelier",
+   "nom": "Banc de franchissement, côté mouillé et côté sec",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-banc--banc": {
+   "type": "objet",
+   "nom": "Banc de franchissement, côté mouillé et côté sec : banc de franchissement",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-banc--chaussures": {
+   "type": "objet",
+   "nom": "Banc de franchissement, côté mouillé et côté sec : chaussures du retour de ski",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-borne-recharge": {
+   "type": "objet",
+   "nom": "Borne de recharge 7,4 kW",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "rdc-caisse-bois": {
    "type": "objet",
-   "nom": "Caisse en bois",
+   "nom": "Caisse de chutes de bois, dans l’angle derrière la fraiseuse",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "rdc-caisse-outils": {
    "type": "objet",
-   "nom": "Caisse à outils",
+   "nom": "Coffre à outils sur roulettes, sous l’établi",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-caniveau": {
+   "type": "objet",
+   "nom": "Caniveau siphonné",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "rdc-cartons": {
    "type": "objet",
-   "nom": "Cartons",
+   "nom": "Bacs et cartons de saison",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-casiers": {
+   "type": "objet",
+   "nom": "Vingt casiers individuels ventilés",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-casiers--casiers": {
+   "type": "objet",
+   "nom": "Vingt casiers individuels ventilés : casiers individuels",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-casiers--casques": {
+   "type": "objet",
+   "nom": "Vingt casiers individuels ventilés : casques et masques",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-chute-cuisines": {
+   "type": "objet",
+   "nom": "Chute des cuisines, dans l’angle du garage",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-cloison-atelier": {
+   "type": "objet",
+   "nom": "Cloison isolante entre le garage et l’atelier",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "rdc-cloison-garage": {
    "type": "objet",
-   "nom": "Cloison du garage",
+   "nom": "Cloison entre local évolutif et garage",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "rdc-cloison-technique": {
    "type": "objet",
-   "nom": "Cloison du local technique",
+   "nom": "Cloison entre local évolutif et local technique",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-cloison-technique-est": {
+   "type": "objet",
+   "nom": "Cloison entre local technique et garage",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "rdc-coffret-technique-1": {
    "type": "objet",
    "nom": "Coffret technique 1",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "remplace",
+   "remplace_par": [
+    "rdc-tableau-electrique"
+   ],
+   "retire_en": "2.0.0"
   },
   "rdc-coffret-technique-2": {
    "type": "objet",
    "nom": "Coffret technique 2",
    "depuis": "1.0.0",
+   "statut": "remplace",
+   "remplace_par": [
+    "rdc-panoplie"
+   ],
+   "retire_en": "2.0.0"
+  },
+  "rdc-compresseur": {
+   "type": "objet",
+   "nom": "Compresseur d’air, sous l’établi",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-detecteur-1": {
+   "type": "objet",
+   "nom": "Détecteur de fumée interconnecté 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-detecteur-2": {
+   "type": "objet",
+   "nom": "Détecteur de fumée interconnecté 2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-detecteur-3": {
+   "type": "objet",
+   "nom": "Détecteur de fumée interconnecté 3",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-detecteur-4": {
+   "type": "objet",
+   "nom": "Détecteur de fumée interconnecté 4",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-detecteur-5": {
+   "type": "objet",
+   "nom": "Détecteur de chaleur interconnecté, atelier",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-detecteur-fuite": {
+   "type": "objet",
+   "nom": "Détecteur de fuite relié à la coupure d’eau",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-entretien-velos": {
+   "type": "objet",
+   "nom": "Poste d’entretien des vélos : établi, étau, étagère et pompe à pied",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-entretien-velos--etau": {
+   "type": "objet",
+   "nom": "Poste d’entretien des vélos : établi, étau, étagère et pompe à pied : étau à mors parallèles",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-entretien-velos--plateau": {
+   "type": "objet",
+   "nom": "Poste d’entretien des vélos : établi, étau, étagère et pompe à pied : plateau et piétement",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-entretien-velos--tiroirs": {
+   "type": "objet",
+   "nom": "Poste d’entretien des vélos : établi, étau, étagère et pompe à pied : bloc de cinq tiroirs",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "rdc-etabli": {
    "type": "objet",
-   "nom": "Établi",
+   "nom": "Établi de l’atelier, tiroirs et étau",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-etabli--etau": {
+   "type": "objet",
+   "nom": "Établi de l’atelier, tiroirs et étau : étau à mors parallèles",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-etabli--plateau": {
+   "type": "objet",
+   "nom": "Établi de l’atelier, tiroirs et étau : plateau et piétement",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-etabli--tiroirs": {
+   "type": "objet",
+   "nom": "Établi de l’atelier, tiroirs et étau : bloc de cinq tiroirs",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "rdc-etagere-metal-1": {
    "type": "objet",
-   "nom": "Étagère métallique 1",
+   "nom": "Rayonnage haut au-dessus du capot",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "rdc-etagere-metal-2": {
    "type": "objet",
-   "nom": "Étagère métallique 2",
+   "nom": "Rayonnage du fond",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-extincteur-1": {
+   "type": "objet",
+   "nom": "Extincteur du garage",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-extincteur-2": {
+   "type": "objet",
+   "nom": "Extincteur du garage sous terrasse",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-extincteur-3": {
+   "type": "objet",
+   "nom": "Extincteur de l’atelier",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-extraction-atelier": {
+   "type": "objet",
+   "nom": "Extracteur d’air commandé, rejet par la grille haute de façade",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-fraise-neige": {
+   "type": "objet",
+   "nom": "Fraise à neige",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-fraiseuse": {
+   "type": "objet",
+   "nom": "Fraiseuse Ernault-Somua Z1C du propriétaire, à sa place supposée",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-fraiseuse--bati": {
+   "type": "objet",
+   "nom": "Fraiseuse Ernault-Somua Z1C du propriétaire, à sa place supposée : socle, montant coulissant et armoire électrique",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-fraiseuse--commande": {
+   "type": "objet",
+   "nom": "Fraiseuse Ernault-Somua Z1C du propriétaire, à sa place supposée : volants, manivelle et pupitre",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-fraiseuse--protection": {
+   "type": "objet",
+   "nom": "Fraiseuse Ernault-Somua Z1C du propriétaire, à sa place supposée : écran de protection et lampe",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-fraiseuse--table": {
+   "type": "objet",
+   "nom": "Fraiseuse Ernault-Somua Z1C du propriétaire, à sa place supposée : table rainurée, coffre des avances et étau",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-fraiseuse--tete": {
+   "type": "objet",
+   "nom": "Fraiseuse Ernault-Somua Z1C du propriétaire, à sa place supposée : tête universelle, broche et serrage",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-gaine-technique": {
+   "type": "objet",
+   "nom": "Colonne technique principale",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "rdc-garage": {
    "type": "piece",
-   "nom": "Garage",
+   "nom": "Garage du rez-de-chaussée",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-garage-porte-1": {
+   "type": "objet",
+   "nom": "Porte du garage sous terrasse, ouest",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-garage-porte-1--vantail-1": {
+   "type": "objet",
+   "nom": "Porte du garage sous terrasse, ouest : vantail 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-garage-porte-1--vantail-2": {
+   "type": "objet",
+   "nom": "Porte du garage sous terrasse, ouest : vantail 2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-garage-porte-2": {
+   "type": "objet",
+   "nom": "Porte vitrée de l’atelier, au rythme de la porte existante",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-garage-porte-2--vantail-1": {
+   "type": "objet",
+   "nom": "Porte vitrée de l’atelier, au rythme de la porte existante : vantail 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-garage-porte-2--vantail-2": {
+   "type": "objet",
+   "nom": "Porte vitrée de l’atelier, au rythme de la porte existante : vantail 2",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-garages-murs": {
+   "type": "objet",
+   "nom": "Murs des garages sous terrasse, face intérieure",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-garages-poutre": {
+   "type": "objet",
+   "nom": "Poutre béton supposée au droit du trumeau",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-garages-terrasse": {
+   "type": "piece",
+   "nom": "Garage sous terrasse",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "rdc-lanterne": {
    "type": "objet",
    "nom": "Lanterne",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "rdc-lave-linge": {
    "type": "objet",
    "nom": "Lave-linge du local technique",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "rdc-liaisons-pac": {
+   "type": "objet",
+   "nom": "Liaisons isolées de la pompe à chaleur, de la colonne technique au module",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-local-evolutif": {
+   "type": "piece",
+   "nom": "Local à skis",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-luges": {
+   "type": "objet",
+   "nom": "Luges et raquettes",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "rdc-luminaire-1": {
    "type": "objet",
    "nom": "Réglette lumineuse 1",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-luminaire-10": {
+   "type": "objet",
+   "nom": "Réglette lumineuse 10",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-luminaire-11": {
+   "type": "objet",
+   "nom": "Réglette lumineuse 11",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-luminaire-12": {
+   "type": "objet",
+   "nom": "Réglette lumineuse 12",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-luminaire-13": {
+   "type": "objet",
+   "nom": "Réglette lumineuse 13",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "rdc-luminaire-2": {
@@ -2556,6 +5611,42 @@
    "type": "objet",
    "nom": "Réglette lumineuse 4",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-luminaire-5": {
+   "type": "objet",
+   "nom": "Réglette lumineuse 5",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-luminaire-6": {
+   "type": "objet",
+   "nom": "Réglette lumineuse 6",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-luminaire-7": {
+   "type": "objet",
+   "nom": "Réglette lumineuse 7",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-luminaire-8": {
+   "type": "objet",
+   "nom": "Réglette lumineuse 8",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-luminaire-9": {
+   "type": "objet",
+   "nom": "Réglette lumineuse 9",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-module-hydraulique": {
+   "type": "objet",
+   "nom": "Module hydraulique de la pompe à chaleur",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "rdc-mur-est": {
@@ -2582,70 +5673,490 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "rdc-outils-neige": {
+   "type": "objet",
+   "nom": "Pelles à neige, balai et outils de jardin",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "rdc-panier": {
    "type": "objet",
    "nom": "Panier",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "rdc-panneau-atelier": {
+   "type": "objet",
+   "nom": "Panneau d’outils à main",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-panneau-atelier--outils": {
+   "type": "objet",
+   "nom": "Panneau d’outils à main : clés, marteaux, serre-joints, scies, tournevis et pinces",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-panneau-atelier--panneau": {
+   "type": "objet",
+   "nom": "Panneau d’outils à main : panneau",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "rdc-panneau-outils": {
    "type": "objet",
    "nom": "Panneau à outils",
    "depuis": "1.0.0",
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
+  },
+  "rdc-panoplie": {
+   "type": "objet",
+   "nom": "Circulateurs, vannes et compteurs par logement",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-panoplie--panoplie": {
+   "type": "objet",
+   "nom": "Circulateurs, vannes et compteurs par logement : circulateurs, vannes et compteurs",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-panoplie--pot-a-boues": {
+   "type": "objet",
+   "nom": "Circulateurs, vannes et compteurs par logement : pot à boues et filtre",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-passage-garages": {
+   "type": "baie",
+   "nom": "rdc-passage-garages",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-perceuse": {
+   "type": "objet",
+   "nom": "Perceuse à colonne",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "rdc-plafond": {
    "type": "objet",
-   "nom": "Plafond",
+   "nom": "Plafond du rez-de-chaussée : local à skis évolutif",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-pneus": {
+   "type": "objet",
+   "nom": "Pneus de saison sur supports muraux",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-pompe-a-chaleur": {
+   "type": "objet",
+   "nom": "Unité extérieure de la pompe à chaleur",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-pompe-a-chaleur--chassis": {
+   "type": "objet",
+   "nom": "Unité extérieure de la pompe à chaleur : châssis surélevé, contreventé, et plots antivibratiles",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-pompe-a-chaleur--condensats": {
+   "type": "objet",
+   "nom": "Unité extérieure de la pompe à chaleur : bac à condensats chauffé, évacuation hors gel vers le local technique",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-pompe-a-chaleur--unite": {
+   "type": "objet",
+   "nom": "Unité extérieure de la pompe à chaleur : unité extérieure de la pompe à chaleur",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-porte-atelier": {
+   "type": "objet",
+   "nom": "Cloison coulissante entre l’atelier et le garage",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-porte-atelier--vantail-1": {
+   "type": "objet",
+   "nom": "Cloison coulissante entre l’atelier et le garage : vantail coulissant 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-porte-atelier--vantail-2": {
+   "type": "objet",
+   "nom": "Cloison coulissante entre l’atelier et le garage : vantail coulissant 2",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "rdc-porte-atelier-technique": {
    "type": "objet",
-   "nom": "Porte atelier / technique",
+   "nom": "Porte du local technique",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "rdc-porte-atelier-technique--vantail": {
    "type": "objet",
-   "nom": "Porte atelier / technique : vantail",
+   "nom": "Porte du local technique : vantail",
    "depuis": "1.0.0",
    "statut": "actif"
   },
   "rdc-porte-garage": {
    "type": "objet",
-   "nom": "Porte du garage",
+   "nom": "Porte du garage du rez-de-chaussée",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-porte-garage--vantail-1": {
+   "type": "objet",
+   "nom": "Porte du garage du rez-de-chaussée : vantail 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-porte-garage--vantail-2": {
+   "type": "objet",
+   "nom": "Porte du garage du rez-de-chaussée : vantail 2",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "rdc-porte-garage-atelier": {
    "type": "objet",
    "nom": "Porte garage / technique",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "remplace",
+   "remplace_par": [
+    "rdc-porte-local-entree"
+   ],
+   "retire_en": "2.0.0"
   },
   "rdc-porte-garage-atelier--vantail": {
    "type": "objet",
    "nom": "Porte garage / technique : vantail",
    "depuis": "1.0.0",
+   "statut": "remplace",
+   "remplace_par": [
+    "rdc-porte-local-entree--vantail"
+   ],
+   "retire_en": "2.0.0"
+  },
+  "rdc-porte-local-entree": {
+   "type": "objet",
+   "nom": "Porte du local à skis, côté mouillé",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-porte-local-entree--vantail": {
+   "type": "objet",
+   "nom": "Porte du local à skis, côté mouillé : vantail",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-porte-local-sortie": {
+   "type": "objet",
+   "nom": "Porte du local à skis, côté sec",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-porte-local-sortie--vantail": {
+   "type": "objet",
+   "nom": "Porte du local à skis, côté sec : vantail",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-porte-passage-garages": {
+   "type": "objet",
+   "nom": "Porte coupe-feu vers les garages",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-porte-passage-garages--vantail": {
+   "type": "objet",
+   "nom": "Porte coupe-feu vers les garages : vantail",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-preequipement-recharge": {
+   "type": "objet",
+   "nom": "Attente de recharge pour la troisième place",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-ratelier-barres": {
+   "type": "objet",
+   "nom": "Râtelier des barres et profilés, éclairage de l’établi dessous",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-ratelier-planches": {
+   "type": "objet",
+   "nom": "Râtelier des planches et des longueurs, au-dessus de la voiture",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "rdc-ratelier-skis": {
    "type": "objet",
-   "nom": "Râtelier et skis",
+   "nom": "Râtelier : 20 paires de skis et 4 snowboards",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-ratelier-skis--skis": {
+   "type": "objet",
+   "nom": "Râtelier : 20 paires de skis et 4 snowboards : skis et bâtons",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-ratelier-skis--snowboards": {
+   "type": "objet",
+   "nom": "Râtelier : 20 paires de skis et 4 snowboards : snowboards",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-ratelier-skis--support": {
+   "type": "objet",
+   "nom": "Râtelier : 20 paires de skis et 4 snowboards : rails et râtelier",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-rayonnants-atelier": {
+   "type": "objet",
+   "nom": "Panneaux rayonnants électriques, à la demande",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-recharge-velos": {
+   "type": "objet",
+   "nom": "Recharge des batteries de vélos, sur console en acier, sous détecteur de fumée",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-reseaux-plafond": {
+   "type": "objet",
+   "nom": "Nourrices isolées sous plafond",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-scie-onglet": {
+   "type": "objet",
+   "nom": "Scie à onglet, au bout de l’établi",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-seche-chaussures": {
+   "type": "objet",
+   "nom": "Séchoir à chaussures, 24 paires",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-seche-chaussures--chaussures": {
+   "type": "objet",
+   "nom": "Séchoir à chaussures, 24 paires : chaussures de ski",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-seche-chaussures--support": {
+   "type": "objet",
+   "nom": "Séchoir à chaussures, 24 paires : séchoir à chaussures ventilé",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-sechoir-vetements": {
+   "type": "objet",
+   "nom": "Penderie de séchage",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-sechoir-vetements--support": {
+   "type": "objet",
+   "nom": "Penderie de séchage : penderie de séchage",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-sechoir-vetements--vetements": {
+   "type": "objet",
+   "nom": "Penderie de séchage : vestes et gants",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-sechoir-vetements-2": {
+   "type": "objet",
+   "nom": "Second portant de séchage, dans l’angle du séchoir",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-sechoir-vetements-2--support": {
+   "type": "objet",
+   "nom": "Second portant de séchage, dans l’angle du séchoir : penderie de séchage",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-sechoir-vetements-2--vetements": {
+   "type": "objet",
+   "nom": "Second portant de séchage, dans l’angle du séchoir : vestes et gants",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "rdc-sol": {
    "type": "objet",
-   "nom": "Sol béton",
+   "nom": "Sol béton du garage",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-sol-atelier": {
+   "type": "objet",
+   "nom": "Sol peint de l’atelier",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-sol-garages": {
+   "type": "objet",
+   "nom": "Dalle du garage sous terrasse",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-sol-local": {
+   "type": "objet",
+   "nom": "Sol antidérapant du local évolutif",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-sol-technique": {
+   "type": "objet",
+   "nom": "Sol du local technique",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-supports-velos": {
+   "type": "objet",
+   "nom": "Supports des vélos",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-tableau-atelier": {
+   "type": "objet",
+   "nom": "Tableau électrique à clé de l’atelier, arrêt d’urgence et prise de puissance",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-tableau-electrique": {
+   "type": "objet",
+   "nom": "Tableau électrique et baie réseau",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-tabouret-atelier": {
+   "type": "objet",
+   "nom": "Tabouret d’atelier",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-tapis-atelier": {
+   "type": "objet",
+   "nom": "Tapis antifatigue et repérage au sol de la fraiseuse",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-tapis-local": {
+   "type": "objet",
+   "nom": "Tapis gratte-neige",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "rdc-technique": {
    "type": "piece",
-   "nom": "Technique",
+   "nom": "Local technique",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc-tenue-atelier": {
+   "type": "objet",
+   "nom": "Blouse et protections de l’atelier",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-touret": {
+   "type": "objet",
+   "nom": "Touret à meuler et à brosser, près de la porte",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-tri": {
+   "type": "objet",
+   "nom": "Bacs de tri, à côté de la porte du garage",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-trousse-secours": {
+   "type": "objet",
+   "nom": "Armoire de premiers secours",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-vases": {
+   "type": "objet",
+   "nom": "Vases d’expansion chauffage et sanitaire",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-velos": {
+   "type": "objet",
+   "nom": "Vélos : dix-sept places semi-verticales",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-ventilation-garages": {
+   "type": "objet",
+   "nom": "Grille de ventilation haute du garage, au-dessus de la porte ; la basse est dans les vantaux",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-ventilation-local": {
+   "type": "objet",
+   "nom": "Ventilation réglable du local",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-visserie": {
+   "type": "objet",
+   "nom": "Rayonnage de visserie et mallettes d’outils",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-vmc": {
+   "type": "objet",
+   "nom": "Ventilation double flux du logement 1",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-voiture-1": {
+   "type": "objet",
+   "nom": "Voiture 1, citadine (gabarit 4,05 × 1,75 m)",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-voiture-2": {
+   "type": "objet",
+   "nom": "Voiture 2, dans la cour (gabarit 4,40 × 1,82 m)",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-voiture-3": {
+   "type": "objet",
+   "nom": "Voiture 3, compacte (gabarit 4,25 × 1,80 m)",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc-wifi": {
+   "type": "objet",
+   "nom": "Point d’accès Wi-Fi des garages",
+   "depuis": "2.0.0",
    "statut": "actif"
   },
   "rdc_cloison": {
@@ -2670,7 +6181,9 @@
    "type": "couche",
    "nom": "rdc_electromenager",
    "depuis": "1.0.0",
-   "statut": "actif"
+   "statut": "supprime",
+   "retire_en": "2.0.0",
+   "remplace_par": []
   },
   "rdc_equipement": {
    "type": "couche",
@@ -2702,10 +6215,28 @@
    "depuis": "1.0.0",
    "statut": "actif"
   },
+  "rdc_sanitaire": {
+   "type": "couche",
+   "nom": "rdc_sanitaire",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
   "rdc_sol": {
    "type": "couche",
    "nom": "rdc_sol",
    "depuis": "1.0.0",
+   "statut": "actif"
+  },
+  "rdc_structure": {
+   "type": "couche",
+   "nom": "rdc_structure",
+   "depuis": "2.0.0",
+   "statut": "actif"
+  },
+  "rdc_vehicule": {
+   "type": "couche",
+   "nom": "rdc_vehicule",
+   "depuis": "2.0.0",
    "statut": "actif"
   }
  }

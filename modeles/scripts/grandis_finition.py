@@ -96,10 +96,10 @@ for f in [1,-1]:
     x,z=z,x;u=abs(x)
     rough[:]=.225+grainy*.017;metal[:]=.48
     if f>0:
-        q=np.hypot((u-.674)*.865,z-.401)
-        layer(clip(.5+(.105-q)*74),[.47]*3,.29,.48,-.93,True)
-        layer(clip(.5+(.069-q)*155),[.22]*3,.23,.48,.23)
-        layer(q<.062,chrome,.15,.81,.39)
+        q=np.hypot((u-.669)*1.03,z-.401)
+        layer(clip(.5+(.097-q)*68),[.47]*3,.29,.48,-.51,True)
+        layer(clip(.5+(.06-q)*131),[.22]*3,.23,.48,.23)
+        layer(q<.052,chrome,.15,.81,.39)
         layer(abs(q-.044)<.006,[.42,.489,.542],.22,.55)
         layer(q<.028,white,.193,.47)
         inlet=box(0,.381,.531-.48*(z-.299),.091,.058)
@@ -112,7 +112,7 @@ for f in [1,-1]:
         layer(lamp,black,.192,.6,-.13)
         layer(lamp&(z<hi-.008),[.52,.59,.63],.192,.74,.36)
         layer(lamp&(u<.534),[.832,.302,.058],.26,.41,.13)
-        grille=(u>.037+.56*(.754-z))&(u<.407-1.42*(.754-z)**2*7)&(z>.661)&(z<.76)
+        grille=(u>.037+.56*(.754-z))&(u<.374-1.68*(.754-z))&(z>.677)&(z<.749)
         layer(grille,black,.254,.32,-.5)
         layer(grille&(np.cos((u+.4*z)*216)>.31),[.442]*3,.291,.63,.36)
         layer(box(0,.495,.262,.056,.006),white,.38,.16,.29)
@@ -223,7 +223,7 @@ else:
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(glb))
     s=bpy.context.scene
-    s.render.engine='CYCLES';s.cycles.samples=6;s.view_settings.look='AgX - Medium High Contrast'
+    s.render.engine='CYCLES';s.cycles.samples=4;s.view_settings.look='AgX - Medium High Contrast'
     lods=[[bpy.data.objects[name+'_LOD'+str(k)] for name in parts] for k in range(3)]
     studio();show(0)
     if "--distance" in sys.argv:
@@ -241,7 +241,7 @@ else:
     nd=paintmat.node_tree.nodes;lk=paintmat.node_tree.links.new
     img=nd.new('ShaderNodeTexImage');img.image=bpy.data.images.load(str(root/'textures'/'voitures_masque.png'));img.image.colorspace_settings.name='Non-Color'
     base=next(q for q in nd if q.type=='BSDF_PRINCIPLED').inputs['Base Color']
-    mix=nd.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[2].default_value=(.286,.328,.491,1)
+    mix=nd.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[2].default_value=(.347,.366,.543,1)
     lk(base.links[0].from_socket,mix.inputs[1]);lk(img.outputs[0],mix.inputs[0]);lk(mix.outputs[0],base)
     s.render.resolution_x=1440;s.render.resolution_y=900
     s.cycles.samples=7
@@ -280,12 +280,3 @@ else:
     for i in range(3):
         show(i)
         render('03_maillage_LOD'+str(i),(3.55,-4.55,1.14),5.92)
-    
-
-
-
-
-
-
-
-

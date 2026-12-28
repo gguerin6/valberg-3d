@@ -2,5 +2,60 @@
  "_doc": "Cumulatif : contient toutes les migrations depuis 1.0.0. outils/comparer.mjs retient celles situées entre la version installée et la nouvelle, même si plusieurs versions ont été sautées.",
  "schema": "migrations/1.0.0",
  "modele_d_entree": {"de": "1.0.0", "vers": "2.0.0", "identifiants": {"ancien-id": ["nouvel-id"]}, "ancres": ["ancre déplacée et raison"], "repere": null, "etapes": ["action à faire dans le village"]},
- "migrations": []
+ "migrations": [
+  {
+   "de": "1.0.0", "vers": "2.0.0",
+   "identifiants": {
+    "combles-ch1-chevet-nord": ["combles-ch1-chevets"],
+    "combles-ch1-chevet-sud": ["combles-ch1-chevets"],
+    "combles-ch1-lit": ["combles-ch1-lit-2", "combles-ch1-lit-3"],
+    "combles-ch2-chevet-est": ["combles-ch2-chevets"],
+    "combles-ch2-chevet-ouest": ["combles-ch2-chevets"],
+    "combles-ch2-lit-140": ["combles-ch2-lit"],
+    "combles-ch2-lit-90": ["combles-ch1-lit-90"],
+    "combles-mezzanine": ["combles-chambre3", "combles-salle-eau", "combles-palier", "combles-bagagerie"],
+    "ext-terrain-sud": ["ext-terrain", "ext-cour", "ext-route-des-launes"],
+    "int-n2-porte-entree": ["int-n2-porte-entree--vantail"],
+    "int-rdc-porte-garage-atelier--vantail": ["int-rdc-porte-local-entree--vantail"],
+    "n1-buffet-objets": ["n1-objets-cuisine"],
+    "n1-ch2-lit": ["n1-ch2-lits-est", "n1-ch2-lits-nord"],
+    "n1-ch2-penderie": ["n1-ch2-casiers"],
+    "n1-cuisine--objets": ["n1-objets-cuisine"],
+    "n1-lampadaire": ["n1-appliques-salon"],
+    "n1-salle-eau--seche-serviettes": ["n1-seche-serviettes"],
+    "n1-salle-eau--wc": ["n1-wc-cuvette"],
+    "n2-cuisine--objets": ["n2-objets-cuisine"],
+    "n2-placard-escalier-1": ["n2-placard-entree"],
+    "n2-salle-bain--seche-serviettes": ["n2-seche-serviettes"],
+    "n2-salle-bain--wc": ["n2-wc-cuvette"],
+    "n2-table-repas--vase": ["n2-vase-table"],
+    "rdc-atelier": ["rdc-local-evolutif"],
+    "rdc-coffret-technique-1": ["rdc-tableau-electrique"],
+    "rdc-coffret-technique-2": ["rdc-panoplie"],
+    "rdc-porte-garage-atelier": ["rdc-porte-local-entree"],
+    "rdc-porte-garage-atelier--vantail": ["rdc-porte-local-entree--vantail"]
+   },
+   "ancres": [
+    "anc-ouv-rdc-porte-garage et anc-ent-rdc-garage : baie relevée sur les vues de rue, x 7,815 → 7,725, largeur 1,97 → 2,15, hauteur 2,30 → 2,28",
+    "anc-faitage-sud et anc-faitage-nord : faîtage ramené au relevé laser, 11,90 → 11,72 m, pente 41 → 43 %",
+    "anc-terrasse-est : position inchangée, la terrasse se prolonge au nord jusqu’à y = 9,90",
+    "Douze ancres ajoutées : cour, escalier est, route du Camp, seuils des garages et de l’abri à vélos, baies des garages, fenêtres de pignon proposées",
+    "Façade des garages : la porte est (rdc-garage-porte-2) devient vitrée en partie haute et donne dans l’atelier ; baie, vantaux, ancre et identifiants inchangés"
+   ],
+   "repere": null,
+   "etapes": [
+    "Origine, axes, échelle, géoréférence et niveaux inchangés : ne pas replacer la maison.",
+    "L’emprise complète a changé (repere.json, boite_complete) : cour au sud, garages sous terrasse à l’est, plateforme nord. Vérifier le terrain et les objets du village posés dans cette emprise.",
+    "Maisons voisines, relief et routes sont dans la couche terrain_demo : la masquer si le village a déjà les siens.",
+    "Neige : couches neige (sur la maison) et neige_demo (sur les abords), masquées par défaut ; profil maison_hiver pour les afficher.",
+    "Une voiture (rdc-voiture-2) stationne dans la cour, parallèle à la façade, devant les deux portes des garages : 1,38 m libres entre elle et le mur, points d’arrivée extérieurs placés dans ce passage.",
+    "Trois entrées ajoutées : ent-rdc-garages-ouest, ent-rdc-garages-est (atelier), ent-rdc-abri-velos. ent-n2-nord et ent-rdc-garage ont désormais des vantaux animés (n2-porte-entree--vantail, rdc-porte-garage--vantail-1) : retirer les portes provisoires du village à ces deux endroits.",
+    "Escalier du 2e aux combles (n2-escalier) : trémie au centre de l’étage, départ à l’est (x 6,95), arrivée à l’ouest (x 3,68), 16 hauteurs. Reprendre les surfaces de navigation des deux niveaux.",
+    "Toit abaissé de 18 cm au faîtage : reposer les objets du village fixés au toit ou aux pignons.",
+    "Les fenêtres de toit combles-fenetre-toit-1 et -2 n’existent plus ; trois fenêtres de pignon les remplacent, proposées et soumises à autorisation.",
+    "Mobilier, pièces et portes intérieures ont été redistribués : recharger colliders, interactions et pièces, ne pas conserver de positions copiées depuis la version 1.0.0.",
+    "Identifiants retirés sans remplaçant : statut « supprime » dans le registre identifiers.json."
+   ]
+  }
+ ]
 }

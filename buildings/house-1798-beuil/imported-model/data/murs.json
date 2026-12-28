@@ -5,102 +5,334 @@
  "note_porteur": "Seuls les murs extérieurs sont considérés porteurs. Porteurs ou poteaux intérieurs : INCONNUS (les photos et l’étude structurelle manquent).",
  "murs": [
   {
-   "id": "combles-cloison-chambres",
-   "nom": "Cloison des chambres",
+   "id": "combles-cage-est",
+   "nom": "Cage d’escalier / chambre 2",
+   "niveau": "combles",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    6.32,
+    3.085,
+    8.72,
+    6.41,
+    4.84,
+    10.8024
+   ],
+   "segments": [
+    [
+     6.32,
+     3.085,
+     6.41,
+     4.07,
+     8.72,
+     11.37
+    ],
+    [
+     6.32,
+     4.79,
+     6.41,
+     4.84,
+     8.72,
+     11.37
+    ]
+   ],
+   "parametres": []
+  },
+  {
+   "id": "combles-cage-ouest",
+   "nom": "Cloison palier / rangement bas",
+   "niveau": "combles",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    2.6,
+    4.22,
+    8.72,
+    2.69,
+    4.84,
+    10.3767
+   ],
+   "segments": [
+    [
+     2.6,
+     4.22,
+     2.69,
+     4.26,
+     8.72,
+     11.37
+    ],
+    [
+     2.6,
+     4.8,
+     2.69,
+     4.84,
+     8.72,
+     11.37
+    ]
+   ],
+   "parametres": []
+  },
+  {
+   "id": "combles-cage-sud",
+   "nom": "Cloison escalier et palier / chambres 1 et 2",
    "niveau": "combles",
    "categorie": "cloison",
    "porteur": null,
    "boite": [
     0.95,
-    3.53,
+    2.995,
     8.72,
-    9.05,
-    3.62,
-    11.55
+    6.41,
+    3.085,
+    11.37
    ],
    "segments": [
     [
      0.95,
-     3.53,
-     2.9,
-     3.62,
+     2.995,
+     2.98,
+     3.085,
      8.72,
-     11.55
+     11.37
     ],
     [
-     3.6,
-     3.53,
-     6.42,
-     3.62,
+     3.68,
+     2.995,
+     6.41,
+     3.085,
      8.72,
-     11.55
-    ],
+     11.37
+    ]
+   ],
+   "parametres": []
+  },
+  {
+   "id": "combles-cloison-bagagerie",
+   "nom": "Cloison salle d’eau / rangement bas",
+   "niveau": "combles",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    2.96,
+    4.93,
+    8.72,
+    3.05,
+    6.5,
+    10.5315
+   ],
+   "segments": [
     [
-     7.05,
-     3.53,
+     2.96,
+     4.93,
+     3.05,
+     6.5,
+     8.72,
+     11.37
+    ]
+   ],
+   "parametres": []
+  },
+  {
+   "id": "combles-cloison-chambre3",
+   "nom": "Cloison entrée de la chambre 2 / chambre 3",
+   "niveau": "combles",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    7.25,
+    4.36,
+    8.72,
+    7.34,
+    4.84,
+    10.4025
+   ],
+   "segments": [
+    [
+     7.25,
+     4.36,
+     7.34,
+     4.84,
+     8.72,
+     11.37
+    ]
+   ],
+   "parametres": []
+  },
+  {
+   "id": "combles-cloison-chambre3-sud",
+   "nom": "Cloison placards de la chambre 2 / chambre 3",
+   "niveau": "combles",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    7.34,
+    4.36,
+    8.72,
+    9.05,
+    4.45,
+    10.3638
+   ],
+   "segments": [
+    [
+     7.34,
+     4.36,
      9.05,
-     3.62,
+     4.45,
      8.72,
-     11.55
+     11.37
+    ]
+   ],
+   "parametres": []
+  },
+  {
+   "id": "combles-cloison-chambres",
+   "nom": "Cloison chambre 2 / dessous de pente",
+   "niveau": "combles",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    7.25,
+    2.995,
+    8.72,
+    9.05,
+    3.085,
+    10.4025
+   ],
+   "segments": [
+    [
+     7.25,
+     2.995,
+     9.05,
+     3.085,
+     8.72,
+     11.37
     ]
    ],
    "parametres": []
   },
   {
    "id": "combles-cloison-entre-chambres",
-   "nom": "Cloison entre les chambres",
+   "nom": "Cloison entre les chambres 1 et 2",
    "niveau": "combles",
    "categorie": "cloison",
    "porteur": null,
    "boite": [
-    5.6,
+    5.2,
     0.55,
     8.72,
-    5.69,
-    3.53,
-    11.304
+    5.29,
+    2.995,
+    11.284
    ],
    "segments": [
     [
-     5.6,
+     5.2,
      0.55,
-     5.69,
-     3.62,
+     5.29,
+     2.995,
      8.72,
-     11.55
+     11.37
+    ]
+   ],
+   "parametres": []
+  },
+  {
+   "id": "combles-cloison-salle-eau",
+   "nom": "Cloison nord du palier",
+   "niveau": "combles",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    2.6,
+    4.84,
+    8.72,
+    7.34,
+    4.93,
+    11.37
+   ],
+   "segments": [
+    [
+     2.6,
+     4.84,
+     3.7,
+     4.93,
+     8.72,
+     11.37
+    ],
+    [
+     4.36,
+     4.84,
+     5.0,
+     4.93,
+     8.72,
+     11.37
+    ],
+    [
+     5.71,
+     4.84,
+     7.34,
+     4.93,
+     8.72,
+     11.37
+    ]
+   ],
+   "parametres": []
+  },
+  {
+   "id": "combles-cloison-salle-eau-est",
+   "nom": "Cloison salle d’eau / chambre 3",
+   "niveau": "combles",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    4.85,
+    4.93,
+    8.72,
+    4.94,
+    6.5,
+    11.3442
+   ],
+   "segments": [
+    [
+     4.85,
+     4.93,
+     4.94,
+     6.5,
+     8.72,
+     11.37
     ]
    ],
    "parametres": []
   },
   {
    "id": "combles-pied-droit-est",
-   "nom": "Pied-droit est et placards sous pente",
+   "nom": "Pied-droit est",
    "niveau": "combles",
    "categorie": "cloison",
    "porteur": null,
    "boite": [
-    9.032,
+    9.05,
     0.55,
     8.72,
     9.05,
     6.5,
-    9.8895
+    9.6285
    ],
    "segments": [
     [
-     9.0,
+     9.03,
      0.0,
      10.0,
      7.05,
      8.72,
-     11.55
+     11.37
     ]
    ],
    "parametres": []
   },
   {
    "id": "combles-pied-droit-ouest",
-   "nom": "Pied-droit ouest et placards sous pente",
+   "nom": "Pied-droit ouest",
    "niveau": "combles",
    "categorie": "cloison",
    "porteur": null,
@@ -108,18 +340,18 @@
     0.95,
     0.55,
     8.72,
-    0.968,
+    0.95,
     6.5,
-    9.8895
+    9.6285
    ],
    "segments": [
     [
      0.0,
      0.0,
-     1.0,
+     0.97,
      7.05,
      8.72,
-     11.55
+     11.37
     ]
    ],
    "parametres": []
@@ -136,7 +368,7 @@
     8.72,
     9.05,
     6.5,
-    11.55
+    11.37
    ],
    "segments": [
     [
@@ -145,7 +377,7 @@
      10.0,
      7.05,
      8.72,
-     11.55
+     11.37
     ]
    ],
    "parametres": []
@@ -158,11 +390,11 @@
    "porteur": true,
    "boite": [
     0.95,
-    0.0,
+    0.55,
     8.72,
     9.05,
     0.55,
-    11.55
+    11.37
    ],
    "segments": [
     [
@@ -171,57 +403,39 @@
      10.0,
      0.57,
      8.72,
-     11.55
-    ]
-   ],
-   "parametres": []
-  },
-  {
-   "id": "n1-claustra",
-   "nom": "Claustra chêne",
-   "niveau": "n1",
-   "categorie": "cloison",
-   "porteur": null,
-   "boite": [
-    6.4,
-    1.0,
-    2.9,
-    6.45,
-    2.63,
-    5.55
-   ],
-   "segments": [
-    [
-     6.4,
-     1.0,
-     6.45,
-     2.62,
-     2.9,
-     5.3
+     11.37
     ]
    ],
    "parametres": []
   },
   {
    "id": "n1-cloison-alcove",
-   "nom": "Cloison de l’alcôve penderie",
+   "nom": "Cloison au fond du dégagement",
    "niveau": "n1",
    "categorie": "cloison",
    "porteur": null,
    "boite": [
-    3.64,
-    4.42,
+    3.49,
+    5.74,
     2.9,
-    4.63,
-    4.51,
+    4.31,
+    5.83,
     5.55
    ],
    "segments": [
     [
-     3.64,
-     4.42,
-     4.63,
-     4.51,
+     3.49,
+     5.74,
+     3.52,
+     5.83,
+     2.9,
+     5.55
+    ],
+    [
+     3.92,
+     5.74,
+     4.31,
+     5.83,
      2.9,
      5.55
     ]
@@ -229,22 +443,43 @@
    "parametres": [
     {
      "zone": "A",
-     "x0": 3.64,
-     "y0": 4.42,
-     "x1": 4.63,
-     "y1": 4.51,
+     "x0": 3.49,
+     "y0": 5.74,
+     "x1": 4.31,
+     "y1": 5.83,
      "z0": 2.9,
      "z1": 5.55,
-     "op": [],
+     "op": [
+      [
+       3.52,
+       3.92,
+       2.9,
+       4.9399999999999995
+      ]
+     ],
      "neg": [
       [
-       3.64,
-       4.54,
+       3.49,
+       4.31,
        "mur"
       ]
      ],
-     "pos": "mur",
-     "ends": "mur",
+     "pos": [
+      [
+       3.49,
+       3.95,
+       "mur"
+      ],
+      [
+       4.0,
+       4.31,
+       "mur"
+      ]
+     ],
+     "ends": [
+      null,
+      null
+     ],
      "jamb": "mur",
      "lm": 1,
      "cap": true,
@@ -256,39 +491,47 @@
   },
   {
    "id": "n1-cloison-chambre1",
-   "nom": "Cloison chambre 1 et salle d’eau",
+   "nom": "Cloison chambre 1, WC et salle d’eau",
    "niveau": "n1",
    "categorie": "cloison",
    "porteur": null,
    "boite": [
-    3.55,
+    3.4,
     0.55,
     2.9,
-    3.64,
+    3.49,
     6.5,
     5.55
    ],
    "segments": [
     [
-     3.55,
+     3.4,
      0.55,
-     3.64,
+     3.49,
      2.8,
      2.9,
      5.55
     ],
     [
-     3.55,
+     3.4,
      3.5,
-     3.64,
-     3.68,
+     3.49,
+     3.72,
      2.9,
      5.55
     ],
     [
-     3.55,
-     4.38,
-     3.64,
+     3.4,
+     4.42,
+     3.49,
+     4.91,
+     2.9,
+     5.55
+    ],
+    [
+     3.4,
+     5.6,
+     3.49,
      6.5,
      2.9,
      5.55
@@ -297,9 +540,9 @@
    "parametres": [
     {
      "zone": "A",
-     "x0": 3.55,
+     "x0": 3.4,
      "y0": 0.55,
-     "x1": 3.64,
+     "x1": 3.49,
      "y1": 6.5,
      "z0": 2.9,
      "z1": 5.55,
@@ -311,8 +554,14 @@
        4.9399999999999995
       ],
       [
-       3.68,
-       4.38,
+       3.72,
+       4.42,
+       2.9,
+       4.9399999999999995
+      ],
+      [
+       4.91,
+       5.6,
        2.9,
        4.9399999999999995
       ]
@@ -320,11 +569,16 @@
      "neg": [
       [
        0.55,
-       3.57,
+       3.55,
        "mur"
       ],
       [
-       3.66,
+       3.64,
+       4.5,
+       "mur"
+      ],
+      [
+       4.59,
        6.5,
        "mur"
       ]
@@ -332,16 +586,19 @@
      "pos": [
       [
        0.55,
-       4.42,
+       5.74,
        "mur"
       ],
       [
-       4.51,
+       5.83,
        6.5,
        "mur"
       ]
      ],
-     "ends": null,
+     "ends": [
+      null,
+      null
+     ],
      "jamb": "mur",
      "lm": 1,
      "cap": true,
@@ -358,7 +615,7 @@
    "categorie": "cloison",
    "porteur": null,
    "boite": [
-    4.54,
+    4.31,
     3.41,
     2.9,
     7.09,
@@ -367,7 +624,7 @@
    ],
    "segments": [
     [
-     4.54,
+     4.31,
      3.41,
      7.09,
      3.5,
@@ -378,22 +635,31 @@
    "parametres": [
     {
      "zone": "A",
-     "x0": 4.54,
+     "x0": 4.31,
      "y0": 3.41,
      "x1": 7.09,
      "y1": 3.5,
      "z0": 2.9,
      "z1": 5.55,
      "op": [],
-     "neg": "mur",
+     "neg": [
+      [
+       4.31,
+       7.09,
+       "mur"
+      ]
+     ],
      "pos": [
       [
-       4.63,
+       4.4,
        7.0,
        "mur"
       ]
      ],
-     "ends": "mur",
+     "ends": [
+      "mur",
+      "mur"
+     ],
      "jamb": "mur",
      "lm": 1,
      "cap": true,
@@ -437,9 +703,24 @@
      "z0": 2.9,
      "z1": 5.55,
      "op": [],
-     "neg": "teinte",
-     "pos": "mur",
-     "ends": null,
+     "neg": [
+      [
+       3.5,
+       6.5,
+       "teinte"
+      ]
+     ],
+     "pos": [
+      [
+       3.5,
+       6.5,
+       "mur"
+      ]
+     ],
+     "ends": [
+      null,
+      null
+     ],
      "jamb": "mur",
      "lm": 1,
      "cap": true,
@@ -451,32 +732,32 @@
   },
   {
    "id": "n1-cloison-degagement",
-   "nom": "Cloison du dégagement, porte chambre 2",
+   "nom": "Cloison du dégagement, porte de la chambre 2",
    "niveau": "n1",
    "categorie": "cloison",
    "porteur": null,
    "boite": [
-    4.54,
+    4.31,
     3.5,
     2.9,
-    4.63,
-    4.42,
+    4.4,
+    5.83,
     5.55
    ],
    "segments": [
     [
-     4.54,
+     4.31,
      3.5,
-     4.63,
-     3.62,
+     4.4,
+     4.55,
      2.9,
      5.55
     ],
     [
-     4.54,
-     4.32,
-     4.63,
-     4.42,
+     4.31,
+     5.28,
+     4.4,
+     5.83,
      2.9,
      5.55
     ]
@@ -484,23 +765,99 @@
    "parametres": [
     {
      "zone": "A",
-     "x0": 4.54,
+     "x0": 4.31,
      "y0": 3.5,
-     "x1": 4.63,
-     "y1": 4.42,
+     "x1": 4.4,
+     "y1": 5.83,
      "z0": 2.9,
      "z1": 5.55,
      "op": [
       [
-       3.62,
-       4.32,
+       4.55,
+       5.28,
        2.9,
        4.9399999999999995
       ]
      ],
-     "neg": "mur",
-     "pos": "mur",
-     "ends": null,
+     "neg": [
+      [
+       3.5,
+       5.74,
+       "mur"
+      ]
+     ],
+     "pos": [
+      [
+       3.5,
+       5.83,
+       "mur"
+      ]
+     ],
+     "ends": [
+      null,
+      "mur"
+     ],
+     "jamb": "mur",
+     "lm": 1,
+     "cap": true,
+     "grpn": "",
+     "grpp": "",
+     "coll": true
+    }
+   ]
+  },
+  {
+   "id": "n1-cloison-placard",
+   "nom": "Joue du placard ménage",
+   "niveau": "n1",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    3.95,
+    5.83,
+    2.9,
+    4.0,
+    6.5,
+    5.55
+   ],
+   "segments": [
+    [
+     3.95,
+     5.83,
+     4.0,
+     6.5,
+     2.9,
+     5.55
+    ]
+   ],
+   "parametres": [
+    {
+     "zone": "A",
+     "x0": 3.95,
+     "y0": 5.83,
+     "x1": 4.0,
+     "y1": 6.5,
+     "z0": 2.9,
+     "z1": 5.55,
+     "op": [],
+     "neg": [
+      [
+       5.83,
+       6.5,
+       "mur"
+      ]
+     ],
+     "pos": [
+      [
+       5.83,
+       6.5,
+       "mur"
+      ]
+     ],
+     "ends": [
+      null,
+      null
+     ],
      "jamb": "mur",
      "lm": 1,
      "cap": true,
@@ -512,24 +869,32 @@
   },
   {
    "id": "n1-cloison-salle-eau",
-   "nom": "Cloison chambre 1 / salle d’eau",
+   "nom": "Cloison chambre 1 / pièces d’eau",
    "niveau": "n1",
    "categorie": "cloison",
    "porteur": null,
    "boite": [
     0.55,
-    3.57,
-    2.9,
     3.55,
-    3.66,
+    2.9,
+    3.4,
+    3.64,
     5.55
    ],
    "segments": [
     [
      0.55,
-     3.57,
      3.55,
-     3.66,
+     1.38,
+     3.64,
+     2.9,
+     5.55
+    ],
+    [
+     2.02,
+     3.55,
+     3.4,
+     3.64,
      2.9,
      5.55
     ]
@@ -538,15 +903,42 @@
     {
      "zone": "A",
      "x0": 0.55,
-     "y0": 3.57,
-     "x1": 3.55,
-     "y1": 3.66,
+     "y0": 3.55,
+     "x1": 3.4,
+     "y1": 3.64,
      "z0": 2.9,
      "z1": 5.55,
-     "op": [],
-     "neg": "mur",
-     "pos": "mur",
-     "ends": null,
+     "op": [
+      [
+       1.38,
+       2.02,
+       2.9,
+       4.9399999999999995
+      ]
+     ],
+     "neg": [
+      [
+       0.55,
+       3.4,
+       "mur"
+      ]
+     ],
+     "pos": [
+      [
+       0.55,
+       2.05,
+       "mur"
+      ],
+      [
+       2.14,
+       3.4,
+       "mur"
+      ]
+     ],
+     "ends": [
+      null,
+      null
+     ],
      "jamb": "mur",
      "lm": 1,
      "cap": true,
@@ -555,6 +947,247 @@
      "coll": true
     }
    ]
+  },
+  {
+   "id": "n1-cloison-suite",
+   "nom": "Cloison est de la salle d’eau de la chambre 1",
+   "niveau": "n1",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    2.05,
+    3.64,
+    2.9,
+    2.14,
+    5.34,
+    5.55
+   ],
+   "segments": [
+    [
+     2.05,
+     3.64,
+     2.14,
+     5.34,
+     2.9,
+     5.55
+    ]
+   ],
+   "parametres": [
+    {
+     "zone": "A",
+     "x0": 2.05,
+     "y0": 3.64,
+     "x1": 2.14,
+     "y1": 5.34,
+     "z0": 2.9,
+     "z1": 5.55,
+     "op": [],
+     "neg": [
+      [
+       3.64,
+       5.25,
+       "mur"
+      ]
+     ],
+     "pos": [
+      [
+       3.64,
+       4.5,
+       "teinte"
+      ],
+      [
+       4.59,
+       5.34,
+       "mur"
+      ]
+     ],
+     "ends": [
+      null,
+      "mur"
+     ],
+     "jamb": "mur",
+     "lm": 1,
+     "cap": true,
+     "grpn": "",
+     "grpp": "",
+     "coll": true
+    }
+   ]
+  },
+  {
+   "id": "n1-cloison-suite-nord",
+   "nom": "Cloison nord de la salle d’eau de la chambre 1",
+   "niveau": "n1",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    0.55,
+    5.25,
+    2.9,
+    2.05,
+    5.34,
+    5.55
+   ],
+   "segments": [
+    [
+     0.55,
+     5.25,
+     2.05,
+     5.34,
+     2.9,
+     5.55
+    ]
+   ],
+   "parametres": [
+    {
+     "zone": "A",
+     "x0": 0.55,
+     "y0": 5.25,
+     "x1": 2.05,
+     "y1": 5.34,
+     "z0": 2.9,
+     "z1": 5.55,
+     "op": [],
+     "neg": [
+      [
+       0.55,
+       1.47,
+       "zellige"
+      ],
+      [
+       1.47,
+       2.05,
+       "mur"
+      ]
+     ],
+     "pos": [
+      [
+       0.55,
+       1.77,
+       "zellige"
+      ],
+      [
+       1.77,
+       2.05,
+       "mur"
+      ]
+     ],
+     "ends": [
+      null,
+      null
+     ],
+     "jamb": "mur",
+     "lm": 1,
+     "cap": true,
+     "grpn": "",
+     "grpp": "",
+     "coll": true
+    }
+   ]
+  },
+  {
+   "id": "n1-cloison-wc",
+   "nom": "Cloison WC / salle d’eau",
+   "niveau": "n1",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    2.14,
+    4.5,
+    2.9,
+    3.4,
+    4.59,
+    5.55
+   ],
+   "segments": [
+    [
+     2.14,
+     4.5,
+     3.4,
+     4.59,
+     2.9,
+     5.55
+    ]
+   ],
+   "parametres": [
+    {
+     "zone": "A",
+     "x0": 2.14,
+     "y0": 4.5,
+     "x1": 3.4,
+     "y1": 4.59,
+     "z0": 2.9,
+     "z1": 5.55,
+     "op": [],
+     "neg": [
+      [
+       2.14,
+       3.4,
+       "mur"
+      ]
+     ],
+     "pos": [
+      [
+       2.14,
+       3.4,
+       "mur"
+      ]
+     ],
+     "ends": [
+      null,
+      null
+     ],
+     "jamb": "mur",
+     "lm": 1,
+     "cap": true,
+     "grpn": "",
+     "grpp": "",
+     "coll": true
+    }
+   ]
+  },
+  {
+   "id": "n1-gaine-cuisine",
+   "nom": "Gaine de la chute des cuisines",
+   "niveau": "n1",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    9.33,
+    0.55,
+    2.9,
+    9.45,
+    0.67,
+    5.55
+   ],
+   "segments": [],
+   "parametres": []
+  },
+  {
+   "id": "n1-gaine-technique",
+   "nom": "Colonne technique",
+   "niveau": "n1",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    2.8,
+    5.66,
+    2.9,
+    3.4,
+    6.5,
+    5.3
+   ],
+   "segments": [
+    [
+     2.8,
+     5.66,
+     3.4,
+     6.5,
+     2.9,
+     5.55
+    ]
+   ],
+   "parametres": []
   },
   {
    "id": "n1-mur-est",
@@ -681,11 +1314,21 @@
      "neg": [
       [
        0.55,
-       3.55,
+       1.77,
        "zellige"
       ],
       [
-       3.64,
+       1.77,
+       3.4,
+       "mur"
+      ],
+      [
+       3.49,
+       3.95,
+       "mur"
+      ],
+      [
+       4.0,
        7.0,
        "mur"
       ],
@@ -744,11 +1387,21 @@
      "pos": [
       [
        0.55,
-       3.57,
+       3.55,
        "teinte"
       ],
       [
-       3.66,
+       3.64,
+       4.33,
+       "mur"
+      ],
+      [
+       4.33,
+       5.25,
+       "zellige"
+      ],
+      [
+       5.34,
        6.5,
        "zellige"
       ]
@@ -844,11 +1497,11 @@
      "pos": [
       [
        0.55,
-       3.55,
+       3.4,
        "mur"
       ],
       [
-       3.64,
+       3.49,
        9.45,
        "mur"
       ]
@@ -864,24 +1517,243 @@
    ]
   },
   {
-   "id": "n2-cloison-cellier-est",
-   "nom": "Cloison cellier / salle de bain",
+   "id": "n2-cage-escalier-est",
+   "nom": "Cage d’escalier, côté repas",
    "niveau": "n2",
    "categorie": "cloison",
    "porteur": null,
    "boite": [
-    2.71,
-    3.6,
+    3.68,
+    2.995,
     5.8,
-    2.8,
+    5.5,
+    3.085,
+    8.47
+   ],
+   "segments": [
+    [
+     3.68,
+     2.995,
+     5.5,
+     3.085,
+     5.8,
+     8.47
+    ]
+   ],
+   "parametres": [
+    {
+     "zone": "B",
+     "x0": 3.68,
+     "y0": 2.995,
+     "x1": 5.5,
+     "y1": 3.085,
+     "z0": 5.8,
+     "z1": 8.47,
+     "op": [],
+     "neg": [
+      [
+       3.68,
+       5.5,
+       "mur"
+      ]
+     ],
+     "pos": [
+      [
+       3.68,
+       5.5,
+       "mur"
+      ]
+     ],
+     "ends": [
+      null,
+      "mur"
+     ],
+     "jamb": "mur",
+     "lm": 1,
+     "cap": true,
+     "grpn": "",
+     "grpp": "",
+     "coll": true
+    }
+   ]
+  },
+  {
+   "id": "n2-cage-escalier-nord",
+   "nom": "Cage d’escalier, côté entrée",
+   "niveau": "n2",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    3.68,
+    3.965,
+    5.8,
+    7.1,
+    4.05,
+    8.47
+   ],
+   "segments": [
+    [
+     3.68,
+     3.965,
+     7.1,
+     4.05,
+     5.8,
+     8.47
+    ]
+   ],
+   "parametres": [
+    {
+     "zone": "B",
+     "x0": 3.68,
+     "y0": 3.965,
+     "x1": 7.1,
+     "y1": 4.05,
+     "z0": 5.8,
+     "z1": 8.47,
+     "op": [],
+     "neg": [
+      [
+       3.68,
+       7.1,
+       "mur"
+      ]
+     ],
+     "pos": [
+      [
+       3.68,
+       4.41,
+       "mur"
+      ],
+      [
+       4.5,
+       7.1,
+       "mur"
+      ]
+     ],
+     "ends": [
+      null,
+      "mur"
+     ],
+     "jamb": "mur",
+     "lm": 1,
+     "cap": true,
+     "grpn": "",
+     "grpp": "",
+     "coll": true
+    }
+   ]
+  },
+  {
+   "id": "n2-cage-escalier-ouest",
+   "nom": "Bout de la cage d’escalier, côté salon",
+   "niveau": "n2",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    3.59,
+    2.995,
+    5.8,
+    3.68,
+    4.45,
+    8.47
+   ],
+   "segments": [
+    [
+     3.59,
+     2.995,
+     3.68,
+     4.45,
+     5.8,
+     8.47
+    ]
+   ],
+   "parametres": [
+    {
+     "zone": "B",
+     "x0": 3.59,
+     "y0": 2.995,
+     "x1": 3.68,
+     "y1": 4.45,
+     "z0": 5.8,
+     "z1": 8.47,
+     "op": [],
+     "neg": [
+      [
+       2.995,
+       4.36,
+       "chene"
+      ]
+     ],
+     "pos": [
+      [
+       3.085,
+       3.965,
+       "mur"
+      ],
+      [
+       4.05,
+       4.45,
+       "mur"
+      ]
+     ],
+     "ends": [
+      "mur",
+      "mur"
+     ],
+     "jamb": "mur",
+     "lm": 1,
+     "cap": true,
+     "grpn": "",
+     "grpp": "",
+     "coll": true
+    }
+   ]
+  },
+  {
+   "id": "n2-claire-voie-salon",
+   "nom": "Claire-voie et verre dépoli entre le salon et le repas",
+   "niveau": "n2",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    3.59,
+    0.55,
+    5.8,
+    3.68,
+    2.995,
+    8.47
+   ],
+   "segments": [
+    [
+     3.59,
+     0.55,
+     3.68,
+     1.88,
+     5.8,
+     8.47
+    ]
+   ],
+   "parametres": []
+  },
+  {
+   "id": "n2-cloison-cellier-est",
+   "nom": "Cloison cellier / salle d’eau",
+   "niveau": "n2",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    1.8,
+    4.45,
+    5.8,
+    1.89,
     6.5,
     8.47
    ],
    "segments": [
     [
-     2.71,
-     3.6,
-     2.8,
+     1.8,
+     4.45,
+     1.89,
      6.5,
      5.8,
      8.47
@@ -890,27 +1762,36 @@
    "parametres": [
     {
      "zone": "B",
-     "x0": 2.71,
-     "y0": 3.6,
-     "x1": 2.8,
+     "x0": 1.8,
+     "y0": 4.45,
+     "x1": 1.89,
      "y1": 6.5,
      "z0": 5.8,
      "z1": 8.47,
      "op": [],
-     "neg": "mur",
+     "neg": [
+      [
+       4.45,
+       6.5,
+       "mur"
+      ]
+     ],
      "pos": [
       [
-       3.6,
-       4.5,
+       4.45,
+       5.28,
        "mur"
       ],
       [
-       4.59,
+       5.28,
        6.5,
        "zellige"
       ]
      ],
-     "ends": null,
+     "ends": [
+      null,
+      null
+     ],
      "jamb": "mur",
      "lm": 1,
      "cap": true,
@@ -922,32 +1803,32 @@
   },
   {
    "id": "n2-cloison-cellier-sud",
-   "nom": "Cloison sud du cellier",
+   "nom": "Cloison sud du cellier et de la salle d’eau",
    "niveau": "n2",
    "categorie": "cloison",
    "porteur": null,
    "boite": [
     0.55,
-    3.51,
+    4.36,
     5.8,
-    2.8,
-    3.6,
+    3.59,
+    4.45,
     8.47
    ],
    "segments": [
     [
      0.55,
-     3.51,
-     1.7,
-     3.6,
+     4.36,
+     0.88,
+     4.45,
      5.8,
      8.47
     ],
     [
-     2.42,
-     3.51,
-     2.8,
-     3.6,
+     1.58,
+     4.36,
+     3.59,
+     4.45,
      5.8,
      8.47
     ]
@@ -956,22 +1837,245 @@
     {
      "zone": "B",
      "x0": 0.55,
-     "y0": 3.51,
-     "x1": 2.8,
-     "y1": 3.6,
+     "y0": 4.36,
+     "x1": 3.59,
+     "y1": 4.45,
      "z0": 5.8,
      "z1": 8.47,
      "op": [
       [
-       1.7,
-       2.42,
+       0.88,
+       1.58,
        5.8,
        7.84
       ]
      ],
-     "neg": "mur",
-     "pos": "mur",
-     "ends": "mur",
+     "neg": [
+      [
+       0.55,
+       3.59,
+       "mur"
+      ]
+     ],
+     "pos": [
+      [
+       0.55,
+       1.8,
+       "mur"
+      ],
+      [
+       1.89,
+       3.59,
+       "mur"
+      ]
+     ],
+     "ends": [
+      null,
+      null
+     ],
+     "jamb": "mur",
+     "lm": 1,
+     "cap": true,
+     "grpn": "",
+     "grpp": "",
+     "coll": true
+    }
+   ]
+  },
+  {
+   "id": "n2-cloison-entree",
+   "nom": "Cloison entrée / cuisine",
+   "niveau": "n2",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    6.95,
+    2.995,
+    5.8,
+    8.22,
+    3.085,
+    8.47
+   ],
+   "segments": [
+    [
+     6.95,
+     2.995,
+     7.24,
+     3.085,
+     5.8,
+     8.47
+    ],
+    [
+     8.08,
+     2.995,
+     8.22,
+     3.085,
+     5.8,
+     8.47
+    ]
+   ],
+   "parametres": [
+    {
+     "zone": "B",
+     "x0": 6.95,
+     "y0": 2.995,
+     "x1": 8.22,
+     "y1": 3.085,
+     "z0": 5.8,
+     "z1": 8.47,
+     "op": [
+      [
+       7.24,
+       8.08,
+       5.8,
+       7.88
+      ]
+     ],
+     "neg": [
+      [
+       6.95,
+       8.22,
+       "mur"
+      ]
+     ],
+     "pos": [
+      [
+       6.95,
+       8.13,
+       "mur"
+      ]
+     ],
+     "ends": [
+      "mur",
+      "mur"
+     ],
+     "jamb": "mur",
+     "lm": 1,
+     "cap": true,
+     "grpn": "",
+     "grpp": "",
+     "coll": true
+    }
+   ]
+  },
+  {
+   "id": "n2-cloison-placard-ouest",
+   "nom": "Cloison du placard d’entrée, côté escalier",
+   "niveau": "n2",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    8.13,
+    3.085,
+    5.8,
+    8.22,
+    4.31,
+    8.47
+   ],
+   "segments": [
+    [
+     8.13,
+     3.085,
+     8.22,
+     4.31,
+     5.8,
+     8.47
+    ]
+   ],
+   "parametres": [
+    {
+     "zone": "B",
+     "x0": 8.13,
+     "y0": 3.085,
+     "x1": 8.22,
+     "y1": 4.31,
+     "z0": 5.8,
+     "z1": 8.47,
+     "op": [],
+     "neg": [
+      [
+       3.085,
+       4.31,
+       "mur"
+      ]
+     ],
+     "pos": [
+      [
+       3.085,
+       3.6,
+       "mur"
+      ],
+      [
+       3.69,
+       4.31,
+       "mur"
+      ]
+     ],
+     "ends": [
+      null,
+      "mur"
+     ],
+     "jamb": "mur",
+     "lm": 1,
+     "cap": true,
+     "grpn": "",
+     "grpp": "",
+     "coll": true
+    }
+   ]
+  },
+  {
+   "id": "n2-cloison-placard-sud",
+   "nom": "Cloison placard d’entrée / cuisine",
+   "niveau": "n2",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    8.22,
+    3.6,
+    5.8,
+    9.45,
+    3.69,
+    8.47
+   ],
+   "segments": [
+    [
+     8.22,
+     3.6,
+     9.45,
+     3.69,
+     5.8,
+     8.47
+    ]
+   ],
+   "parametres": [
+    {
+     "zone": "B",
+     "x0": 8.22,
+     "y0": 3.6,
+     "x1": 9.45,
+     "y1": 3.69,
+     "z0": 5.8,
+     "z1": 8.47,
+     "op": [],
+     "neg": [
+      [
+       8.22,
+       9.45,
+       "mur"
+      ]
+     ],
+     "pos": [
+      [
+       8.22,
+       9.45,
+       "mur"
+      ]
+     ],
+     "ends": [
+      null,
+      null
+     ],
      "jamb": "mur",
      "lm": 1,
      "cap": true,
@@ -983,31 +2087,39 @@
   },
   {
    "id": "n2-cloison-salle-bain-est",
-   "nom": "Cloison salle de bain / entrée",
+   "nom": "Cloison salle d’eau et WC / entrée",
    "niveau": "n2",
    "categorie": "cloison",
    "porteur": null,
    "boite": [
-    5.94,
-    4.59,
+    4.41,
+    4.05,
     5.8,
-    6.03,
+    4.5,
     6.5,
     8.47
    ],
    "segments": [
     [
-     5.94,
-     4.59,
-     6.03,
-     4.68,
+     4.41,
+     4.05,
+     4.5,
+     4.87,
      5.8,
      8.47
     ],
     [
-     5.94,
-     5.38,
-     6.03,
+     4.41,
+     5.54,
+     4.5,
+     5.75,
+     5.8,
+     8.47
+    ],
+    [
+     4.41,
+     6.41,
+     4.5,
      6.5,
      5.8,
      8.47
@@ -1016,23 +2128,49 @@
    "parametres": [
     {
      "zone": "B",
-     "x0": 5.94,
-     "y0": 4.59,
-     "x1": 6.03,
+     "x0": 4.41,
+     "y0": 4.05,
+     "x1": 4.5,
      "y1": 6.5,
      "z0": 5.8,
      "z1": 8.47,
      "op": [
       [
-       4.68,
-       5.38,
+       4.87,
+       5.54,
+       5.8,
+       7.84
+      ],
+      [
+       5.75,
+       6.41,
        5.8,
        7.84
       ]
      ],
-     "neg": "zellige",
-     "pos": "mur",
-     "ends": null,
+     "neg": [
+      [
+       4.05,
+       5.57,
+       "mur"
+      ],
+      [
+       5.66,
+       6.5,
+       "mur"
+      ]
+     ],
+     "pos": [
+      [
+       4.05,
+       6.5,
+       "mur"
+      ]
+     ],
+     "ends": [
+      null,
+      null
+     ],
      "jamb": "mur",
      "lm": 1,
      "cap": true,
@@ -1043,25 +2181,25 @@
    ]
   },
   {
-   "id": "n2-cloison-salle-bain-sud",
-   "nom": "Cloison sud de la salle de bain",
+   "id": "n2-cloison-wc",
+   "nom": "Cloison salle d’eau / WC",
    "niveau": "n2",
    "categorie": "cloison",
    "porteur": null,
    "boite": [
     2.8,
-    4.5,
+    5.57,
     5.8,
-    6.03,
-    4.59,
+    4.41,
+    5.66,
     8.47
    ],
    "segments": [
     [
      2.8,
-     4.5,
-     6.03,
-     4.59,
+     5.57,
+     4.41,
+     5.66,
      5.8,
      8.47
     ]
@@ -1070,21 +2208,40 @@
     {
      "zone": "B",
      "x0": 2.8,
-     "y0": 4.5,
-     "x1": 6.03,
-     "y1": 4.59,
+     "y0": 5.57,
+     "x1": 4.41,
+     "y1": 5.66,
      "z0": 5.8,
      "z1": 8.47,
      "op": [],
-     "neg": "teinte",
+     "neg": [
+      [
+       2.8,
+       2.85,
+       "zellige"
+      ],
+      [
+       2.85,
+       4.41,
+       "mur"
+      ]
+     ],
      "pos": [
       [
        2.8,
-       5.94,
+       2.85,
        "zellige"
+      ],
+      [
+       3.2,
+       4.41,
+       "mur"
       ]
      ],
-     "ends": "mur",
+     "ends": [
+      "mur",
+      null
+     ],
      "jamb": "mur",
      "lm": 1,
      "cap": true,
@@ -1093,6 +2250,32 @@
      "coll": true
     }
    ]
+  },
+  {
+   "id": "n2-gaine-technique",
+   "nom": "Colonne technique",
+   "niveau": "n2",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    2.8,
+    5.66,
+    5.8,
+    3.2,
+    6.5,
+    8.2
+   ],
+   "segments": [
+    [
+     2.8,
+     5.66,
+     3.2,
+     6.5,
+     5.8,
+     8.47
+    ]
+   ],
+   "parametres": []
   },
   {
    "id": "n2-mur-est",
@@ -1138,6 +2321,11 @@
      "neg": [
       [
        0.55,
+       3.6,
+       "mur"
+      ],
+      [
+       3.69,
        6.5,
        "mur"
       ]
@@ -1211,16 +2399,21 @@
      "neg": [
       [
        0.55,
-       2.71,
+       1.8,
        "mur"
       ],
       [
-       2.8,
-       5.94,
+       1.89,
+       2.85,
        "zellige"
       ],
       [
-       6.03,
+       3.2,
+       4.41,
+       "mur"
+      ],
+      [
+       4.5,
        9.45,
        "mur"
       ]
@@ -1274,11 +2467,11 @@
      "pos": [
       [
        0.55,
-       3.51,
+       4.36,
        "pierre"
       ],
       [
-       3.6,
+       4.45,
        6.5,
        "mur"
       ]
@@ -1365,33 +2558,117 @@
    ]
   },
   {
-   "id": "rdc-cloison-garage",
-   "nom": "Cloison du garage",
+   "id": "rdc-cloison-atelier",
+   "nom": "Cloison isolante entre le garage et l’atelier",
    "niveau": "rdc",
    "categorie": "cloison",
    "porteur": null,
    "boite": [
-    5.3,
+    12.42,
+    0.2,
+    0.0,
+    12.52,
+    5.5,
+    2.5
+   ],
+   "segments": [
+    [
+     12.42,
+     0.2,
+     12.52,
+     1.9,
+     0.0,
+     2.5
+    ],
+    [
+     12.42,
+     4.2,
+     12.52,
+     5.5,
+     0.0,
+     2.5
+    ]
+   ],
+   "parametres": [
+    {
+     "zone": "G",
+     "x0": 12.42,
+     "y0": 0.2,
+     "x1": 12.52,
+     "y1": 5.5,
+     "z0": 0,
+     "z1": 2.5,
+     "op": [
+      [
+       1.9,
+       4.2,
+       0,
+       2.17
+      ]
+     ],
+     "neg": [
+      [
+       0.2,
+       5.5,
+       "mur"
+      ]
+     ],
+     "pos": [
+      [
+       0.2,
+       5.5,
+       "mur"
+      ]
+     ],
+     "ends": [
+      null,
+      null
+     ],
+     "jamb": "mur",
+     "lm": 1,
+     "cap": true,
+     "grpn": "",
+     "grpp": "",
+     "coll": true
+    }
+   ]
+  },
+  {
+   "id": "rdc-cloison-garage",
+   "nom": "Cloison entre local évolutif et garage",
+   "niveau": "rdc",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    5.75,
     0.45,
     0.0,
-    5.4,
-    6.6,
+    5.85,
+    3.95,
     2.65
    ],
    "segments": [
     [
-     5.3,
+     5.75,
      0.45,
-     5.4,
-     3.9,
+     5.85,
+     0.75,
      0.0,
      2.65
     ],
     [
-     5.3,
-     4.8,
-     5.4,
-     6.6,
+     5.75,
+     1.65,
+     5.85,
+     2.95,
+     0.0,
+     2.65
+    ],
+    [
+     5.75,
+     3.75,
+     5.85,
+     3.95,
      0.0,
      2.65
     ]
@@ -1399,23 +2676,44 @@
    "parametres": [
     {
      "zone": "G",
-     "x0": 5.3,
+     "x0": 5.75,
      "y0": 0.45,
-     "x1": 5.4,
-     "y1": 6.6,
+     "x1": 5.85,
+     "y1": 3.95,
      "z0": 0,
      "z1": 2.65,
      "op": [
       [
-       3.9,
-       4.8,
+       0.75,
+       1.65,
+       0,
+       2.04
+      ],
+      [
+       2.95,
+       3.75,
        0,
        2.04
       ]
      ],
-     "neg": "mur",
-     "pos": "betonmur",
-     "ends": null,
+     "neg": [
+      [
+       0.45,
+       3.95,
+       "mur"
+      ]
+     ],
+     "pos": [
+      [
+       0.45,
+       3.95,
+       "betonmur"
+      ]
+     ],
+     "ends": [
+      null,
+      null
+     ],
      "jamb": "mur",
      "lm": 1,
      "cap": true,
@@ -1427,32 +2725,24 @@
   },
   {
    "id": "rdc-cloison-technique",
-   "nom": "Cloison du local technique",
+   "nom": "Cloison entre local évolutif et local technique",
    "niveau": "rdc",
    "categorie": "cloison",
    "porteur": null,
    "boite": [
     0.45,
-    3.55,
+    3.95,
     0.0,
-    5.3,
-    3.65,
+    5.85,
+    4.05,
     2.65
    ],
    "segments": [
     [
      0.45,
-     3.55,
-     3.4,
-     3.65,
-     0.0,
-     2.65
-    ],
-    [
-     4.3,
-     3.55,
-     5.3,
-     3.65,
+     3.95,
+     5.85,
+     4.05,
      0.0,
      2.65
     ]
@@ -1461,23 +2751,289 @@
     {
      "zone": "G",
      "x0": 0.45,
-     "y0": 3.55,
-     "x1": 5.3,
-     "y1": 3.65,
+     "y0": 3.95,
+     "x1": 5.85,
+     "y1": 4.05,
+     "z0": 0,
+     "z1": 2.65,
+     "op": [],
+     "neg": [
+      [
+       0.45,
+       5.75,
+       "mur"
+      ]
+     ],
+     "pos": [
+      [
+       0.45,
+       4.3,
+       "mur"
+      ],
+      [
+       4.4,
+       5.85,
+       "betonmur"
+      ]
+     ],
+     "ends": [
+      null,
+      "mur"
+     ],
+     "jamb": "mur",
+     "lm": 1,
+     "cap": true,
+     "grpn": "",
+     "grpp": "",
+     "coll": true
+    }
+   ]
+  },
+  {
+   "id": "rdc-cloison-technique-est",
+   "nom": "Cloison entre local technique et garage",
+   "niveau": "rdc",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    4.3,
+    4.05,
+    0.0,
+    4.4,
+    6.6,
+    2.65
+   ],
+   "segments": [
+    [
+     4.3,
+     4.05,
+     4.4,
+     4.45,
+     0.0,
+     2.65
+    ],
+    [
+     4.3,
+     5.38,
+     4.4,
+     6.6,
+     0.0,
+     2.65
+    ]
+   ],
+   "parametres": [
+    {
+     "zone": "G",
+     "x0": 4.3,
+     "y0": 4.05,
+     "x1": 4.4,
+     "y1": 6.6,
      "z0": 0,
      "z1": 2.65,
      "op": [
       [
-       3.4,
-       4.3,
+       4.45,
+       5.38,
        0,
        2.04
       ]
      ],
-     "neg": "betonmur",
-     "pos": "mur",
-     "ends": null,
+     "neg": [
+      [
+       4.05,
+       6.6,
+       "mur"
+      ]
+     ],
+     "pos": [
+      [
+       4.05,
+       6.6,
+       "betonmur"
+      ]
+     ],
+     "ends": [
+      null,
+      null
+     ],
      "jamb": "mur",
+     "lm": 1,
+     "cap": true,
+     "grpn": "",
+     "grpp": "",
+     "coll": true
+    }
+   ]
+  },
+  {
+   "id": "rdc-gaine-technique",
+   "nom": "Colonne technique principale",
+   "niveau": "rdc",
+   "categorie": "cloison",
+   "porteur": null,
+   "boite": [
+    2.8,
+    5.6239,
+    0.0,
+    3.4,
+    6.6,
+    2.65
+   ],
+   "segments": [
+    [
+     2.8,
+     5.66,
+     3.4,
+     6.6,
+     0.0,
+     2.65
+    ]
+   ],
+   "parametres": []
+  },
+  {
+   "id": "rdc-garages-murs",
+   "nom": "Murs des garages sous terrasse, face intérieure",
+   "niveau": "rdc",
+   "categorie": "mur-exterieur",
+   "porteur": true,
+   "boite": [
+    10.0,
+    0.0,
+    0.0,
+    15.1,
+    5.5,
+    2.5
+   ],
+   "segments": [
+    [
+     10.0,
+     0.0,
+     10.02,
+     0.2,
+     0.0,
+     2.5
+    ],
+    [
+     12.17,
+     0.0,
+     12.47,
+     0.2,
+     0.0,
+     2.5
+    ],
+    [
+     14.87,
+     0.0,
+     15.3,
+     0.2,
+     0.0,
+     2.5
+    ],
+    [
+     10.0,
+     5.5,
+     15.3,
+     5.7,
+     0.0,
+     2.5
+    ],
+    [
+     15.1,
+     0.2,
+     15.3,
+     5.5,
+     0.0,
+     2.5
+    ]
+   ],
+   "parametres": [
+    {
+     "zone": "G",
+     "x0": 10.0,
+     "y0": 0.0,
+     "x1": 15.3,
+     "y1": 0.2,
+     "z0": 0,
+     "z1": 2.5,
+     "op": [
+      [
+       10.02,
+       12.17,
+       0,
+       2.41
+      ],
+      [
+       12.47,
+       14.87,
+       0,
+       2.41
+      ]
+     ],
+     "neg": null,
+     "pos": [
+      [
+       10.0,
+       12.459999999999999,
+       "betonmur"
+      ],
+      [
+       12.459999999999999,
+       15.100000000000001,
+       "mur"
+      ]
+     ],
+     "ends": null,
+     "jamb": "betonmur",
+     "lm": 1,
+     "cap": true,
+     "grpn": "",
+     "grpp": "",
+     "coll": true
+    },
+    {
+     "zone": "G",
+     "x0": 10.0,
+     "y0": 5.5,
+     "x1": 15.3,
+     "y1": 5.7,
+     "z0": 0,
+     "z1": 2.5,
+     "op": [],
+     "neg": [
+      [
+       10.0,
+       12.459999999999999,
+       "betonmur"
+      ],
+      [
+       12.459999999999999,
+       15.100000000000001,
+       "mur"
+      ]
+     ],
+     "pos": null,
+     "ends": null,
+     "jamb": "betonmur",
+     "lm": 1,
+     "cap": true,
+     "grpn": "",
+     "grpp": "",
+     "coll": true
+    },
+    {
+     "zone": "G",
+     "x0": 15.100000000000001,
+     "y0": 0.2,
+     "x1": 15.3,
+     "y1": 5.5,
+     "z0": 0,
+     "z1": 2.5,
+     "op": [],
+     "neg": "mur",
+     "pos": null,
+     "ends": null,
+     "jamb": "betonmur",
      "lm": 1,
      "cap": true,
      "grpn": "",
@@ -1494,9 +3050,9 @@
    "porteur": true,
    "boite": [
     9.55,
-    0.45,
+    0.2,
     0.0,
-    9.55,
+    10.0,
     6.6,
     2.65
    ],
@@ -1504,6 +3060,14 @@
     [
      9.55,
      0.45,
+     10.0,
+     4.55,
+     0.0,
+     2.65
+    ],
+    [
+     9.55,
+     5.45,
      10.0,
      6.6,
      0.0,
@@ -1519,7 +3083,14 @@
      "y1": 6.6,
      "z0": 0,
      "z1": 2.65,
-     "op": [],
+     "op": [
+      [
+       4.55,
+       5.45,
+       0,
+       2.04
+      ]
+     ],
      "neg": [
       [
        0.45,
@@ -1529,12 +3100,44 @@
      ],
      "pos": null,
      "ends": null,
-     "jamb": "mur",
+     "jamb": "betonmur",
      "lm": 1,
      "cap": true,
      "grpn": "",
      "grpp": "",
      "coll": true
+    },
+    {
+     "zone": "G",
+     "x0": 9.55,
+     "y0": 0.2,
+     "x1": 10.0,
+     "y1": 5.5,
+     "z0": 0,
+     "z1": 2.5,
+     "op": [
+      [
+       4.55,
+       5.45,
+       0,
+       2.04
+      ]
+     ],
+     "neg": null,
+     "pos": [
+      [
+       0.2,
+       5.5,
+       "betonmur"
+      ]
+     ],
+     "ends": null,
+     "jamb": null,
+     "lm": 1,
+     "cap": false,
+     "grpn": "",
+     "grpp": "",
+     "coll": false
     }
    ]
   },
@@ -1575,13 +3178,18 @@
      "neg": [
       [
        0.45,
+       4.3,
+       "mur"
+      ],
+      [
+       4.4,
        9.55,
        "pierre"
       ]
      ],
      "pos": null,
      "ends": null,
-     "jamb": "mur",
+     "jamb": "betonmur",
      "lm": 1,
      "cap": true,
      "grpn": "",
@@ -1628,12 +3236,17 @@
      "pos": [
       [
        0.45,
-       6.6,
+       3.95,
        "pierre"
+      ],
+      [
+       4.05,
+       6.6,
+       "mur"
       ]
      ],
      "ends": null,
-     "jamb": "mur",
+     "jamb": "betonmur",
      "lm": 1,
      "cap": true,
      "grpn": "",
@@ -1660,7 +3273,7 @@
     [
      0.0,
      0.0,
-     6.83,
+     6.65,
      0.45,
      0.0,
      2.65
@@ -1685,22 +3298,27 @@
      "z1": 2.65,
      "op": [
       [
-       6.83,
+       6.65,
        8.8,
        0,
-       2.3
+       2.28
       ]
      ],
      "neg": null,
      "pos": [
       [
        0.45,
+       5.75,
+       "pierre"
+      ],
+      [
+       5.85,
        9.55,
        "pierre"
       ]
      ],
      "ends": null,
-     "jamb": "mur",
+     "jamb": "betonmur",
      "lm": 1,
      "cap": true,
      "grpn": "",

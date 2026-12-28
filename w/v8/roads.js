@@ -1,11 +1,11 @@
 // Réseau routier : champ de distance commun à toutes les voies, terrain terrassé, surface d'un seul tenant
-import{W,H,RD,RN,IMG}from'./data.js';
+import{W,H,RD,RN,IMG}from'./data.js';import{bourg}from'./rues.js';import{degage,DEG}from'./degage.js';export{DEG};
 const HS=24,HN=512;
 export function field({PARK,PLACE,hRaw}){
  const CH=RD.map((a,k)=>{const p=[];for(let i=2;i<a.length;i+=4)p.push([a[i]/10,a[i+1]/10,a[i+2]/100,a[i+3]/100]);{const n=p.length,q=IMG.pi.h[k];let s=0;p.forEach((c,i)=>{if(i)s+=Math.hypot(c[0]-p[i-1][0],c[1]-p[i-1][1]);c[4]=s;c[5]=q?Math.min(c[3],q[i]/100):c[3]});
   // sinuosité lissée : 1 dans les virages où la ligne d'axe devient continue
   const K=p.map((c,i)=>{let a=i,b=i;while(a>0&&c[4]-p[a][4]<14)a--;while(b<n-1&&p[b][4]-c[4]<14)b++;const u=Math.atan2(c[1]-p[a][1],c[0]-p[a][0]),v=Math.atan2(p[b][1]-c[1],p[b][0]-c[0]);return a===i||b===i?0:Math.abs(Math.atan2(Math.sin(v-u),Math.cos(v-u)))/Math.max(8,(p[b][4]-p[a][4])/2)});p.forEach((c,i)=>{let m=0;for(let j=i;j>=0&&c[4]-p[j][4]<22;j--)m=Math.max(m,K[j]);for(let j=i;j<n&&p[j][4]-c[4]<22;j++)m=Math.max(m,K[j]);c[6]=m>1/75?1:0})}
-  return{p,e:[a[0],a[1]],w:2*p.map(q=>q[3]).sort((x,y)=>x-y)[p.length>>1]}});
+  degage(p,IMG.la,k);return{p,e:[a[0],a[1]],w:2*p.map(q=>q[3]).sort((x,y)=>x-y)[p.length>>1]}});
  let n=0;for(const c of CH)n+=c.p.length-1;
  const S=new Float64Array(n*15),SC=new Int32Array(n),SE=new Uint8Array(n),map=new Map(),put=(m,x0,x1,z0,z1,id)=>{for(let i=Math.floor((x0+W/2)/HS);i<=Math.floor((x1+W/2)/HS);i++)for(let j=Math.floor((z0+H/2)/HS);j<=Math.floor((z1+H/2)/HS);j++){const k=j*HN+i;let l=m.get(k);if(!l)m.set(k,l=[]);l.push(id)}};
  let k=0;CH.forEach((c,ci)=>{for(let i=1;i<c.p.length;i++,k++){const a=c.p[i-1],b=c.p[i],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)||.01;S.set([a[0],a[1],dx,dz,1/(L*L),L,a[2],b[2]-a[2],a[3],b[3]-a[3],a[4],a[5],b[5]-a[5],a[6],b[6]-a[6]],k*15);SC[k]=ci;SE[k]=(i===1&&c.e[0]?1:0)|(i===c.p.length-1&&c.e[1]?2:0);
@@ -21,17 +21,20 @@ export function field({PARK,PLACE,hRaw}){
  const smin=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25};
  // sd : distance au bord (négative sur la chaussée), y : altitude, c : écart signé à l'axe, w : demi-largeur, j : carrefour
  const Q={sd:1e3,y:0,c:0,w:0,j:0,dx:1,dz:0,ch:-1,s:0,hr:0,k:0};
- const q=(x,z)=>{const key=Math.floor((z+H/2)/HS)*HN+Math.floor((x+W/2)/HS),l=map.get(key),m=lm.get(key);Q.sd=1e3;Q.w=0;Q.c=9;Q.j=0;Q.ch=-1;Q.s=0;Q.hr=0;Q.k=0;if(!l&&!m)return Q;
-  let sw=0,sy=0,b1=1e9,b2=1e9,cb=1e9,bd=1e9,tot=1e3,cs=1e3,cur=-1;
-  if(l)for(const s of l){const o=s*15,ax=x-S[o],az=z-S[o+1],dx=S[o+2],dz=S[o+3],t0=(ax*dx+az*dz)*S[o+4],t=t0<0?0:t0>1?1:t0,ex=ax-dx*t,ez=az-dz*t,d2=ex*ex+ez*ez,d=Math.sqrt(d2),h=S[o+8]+S[o+9]*t;let v=d-h;const L=S[o+5];
-   if(t0<0&&SE[s]&1)v+=1.6*-t0*L;else if(t0>1&&SE[s]&2)v+=1.6*(t0-1)*L;
-   if(SC[s]!==cur){if(cur>=0)tot=tot>900?cs:smin(tot,cs,3.4);if(cur>=0){if(cb<b2){b2=cb}if(b2<b1){const t=b1;b1=b2;b2=t}}cur=SC[s];cs=1e3;cb=1e9}if(v<cs)cs=v;if(d<cb&&v<1.5)cb=d;
-   const w=L*(Math.exp(-d2/9)+1e-6/(1+d2*d2));sw+=w;sy+=w*(S[o+6]+S[o+7]*t);
-   if(d<bd){bd=d;Q.c=(ax*dz-az*dx)/L>0?-d:d;Q.w=h;Q.dx=dx/L;Q.dz=dz/L;Q.ch=SC[s];Q.s=S[o+10]+L*t;Q.hr=S[o+11]+S[o+12]*t;Q.k=S[o+13]+S[o+14]*t}}
+ // cases en tableaux simples ; l'exponentielle est sautée quand elle est sous la précision du calcul
+ const cases=m=>{const a=new Array(HN*HN).fill(null);for(const[k,l]of m)a[k]=l;return a},aM=cases(map),aL=cases(lm),aN=cases(nm);
+ const q=(x,z)=>{const key=Math.floor((z+H/2)/HS)*HN+Math.floor((x+W/2)/HS),l=aM[key],m=aL[key];Q.sd=1e3;Q.w=0;Q.c=9;Q.j=0;Q.ch=-1;Q.s=0;Q.hr=0;Q.k=0;if(!l&&!m)return Q;
+  let sw=0,sy=0,b1=1e9,b2=1e9,cb=1e9,bd=1e9,tot=1e3,cs=1e3,cur=-1,B=-1,Bt=0,Bh=0;
+  if(l)for(let i=0,n=l.length;i<n;i++){const s=l[i],o=s*15,ax=x-S[o],az=z-S[o+1],dx=S[o+2],dz=S[o+3],t0=(ax*dx+az*dz)*S[o+4],t=t0<0?0:t0>1?1:t0,ex=ax-dx*t,ez=az-dz*t,d2=ex*ex+ez*ez,d=Math.sqrt(d2),h=S[o+8]+S[o+9]*t,L=S[o+5],e=SE[s],c=SC[s];let v=d-h;
+   if(t0<0&&e&1)v+=1.6*-t0*L;else if(t0>1&&e&2)v+=1.6*(t0-1)*L;
+   if(c!==cur){if(cur>=0){tot=tot>900?cs:smin(tot,cs,3.4);if(cb<b2)b2=cb;if(b2<b1){const t=b1;b1=b2;b2=t}}cur=c;cs=1e3;cb=1e9}if(v<cs)cs=v;if(d<cb&&v<1.5)cb=d;
+   const w=L*((d2>700?0:Math.exp(-d2/9))+1e-6/(1+d2*d2));sw+=w;sy+=w*(S[o+6]+S[o+7]*t);
+   if(d<bd){bd=d;B=s;Bt=t;Bh=h}}
+  if(B>=0){const o=B*15,L=S[o+5],dx=S[o+2],dz=S[o+3];Q.c=((x-S[o])*dz-(z-S[o+1])*dx)/L>0?-bd:bd;Q.w=Bh;Q.dx=dx/L;Q.dz=dz/L;Q.ch=SC[B];Q.s=S[o+10]+L*Bt;Q.hr=S[o+11]+S[o+12]*Bt;Q.k=S[o+13]+S[o+14]*Bt}
   if(cur>=0)tot=tot>900?cs:smin(tot,cs,3.4);if(cb<b2){b2=cb}if(b2<b1){const t=b1;b1=b2;b2=t}const amb=b2<1e8?Math.max(0,Math.min(1,1.6-(b2-b1)/1.6)):0;
   if(m)for(const i of m){const v=lsd(lots[i],x,z),g=Math.max(0,v+1),w=3*(Math.exp(-g*g/14)+1e-6/(1+g**4));tot=tot>900?v:smin(tot,v,2.5);sw+=w;sy+=w*lots[i].f(x,z);if(v<0&&bd>Q.w)Q.w=Math.max(0,Q.w*(1-(bd-Q.w)/1.2))}
-  Q.sd=tot;Q.y=sy/sw;const nl=nm.get(key);if(nl)for(const i of nl){const d=Math.hypot(x-RN[i][0],z-RN[i][1]);Q.j=Math.max(Q.j,1-Math.max(0,Math.min(1,(d-3)/6)))}Q.j=Math.max(Q.j,amb);return Q};
+  Q.sd=tot;Q.y=sy/sw;const nl=aN[key];if(nl)for(const i of nl){const d=Math.hypot(x-RN[i][0],z-RN[i][1]);Q.j=Math.max(Q.j,1-Math.max(0,Math.min(1,(d-3)/6)))}Q.j=Math.max(Q.j,amb);return Q};
  // terrassement : plat sous la route et ses accotements, talus au-delà
- const grade=(x,z,h,fin)=>{const r=q(x,z);if(r.sd>14)return h;const t0=fin?.7:2.9,B=fin?Math.max(1,Math.min(3,Math.abs(r.y-h)*.7+.8)):Math.max(3,Math.min(10.4,Math.abs(r.y-h)*2.3+2.4)),t=Math.max(0,Math.min(1,(r.sd-t0)/B)),k=t*t*(3-2*t);return(r.y-.24)*(1-k)+h*k};
+ const grade=(x,z,h,fin)=>{const r=q(x,z);if(r.sd>14)return h;const bg=bourg(x,z)*Math.max(0,Math.min(1,(r.w-2.2)/.5)),t0=(fin?.7:2.9)+(fin?1.6:0)*bg,ty=r.y-.24+.30*bg*(fin?Math.max(0,Math.min(1,(r.sd-.75)/.9)):0),B=fin?Math.max(1,Math.min(3,Math.abs(r.y-h)*.7+.8)):Math.max(3,Math.min(10.4,Math.abs(r.y-h)*2.3+2.4)),t=Math.max(0,Math.min(1,(r.sd-t0)/B)),k=t*t*(3-2*t);return ty*(1-k)+h*k};
  const near=(x,z)=>{const k=Math.floor((z+H/2)/HS)*HN+Math.floor((x+W/2)/HS);return map.has(k)||lm.has(k)};
  return{q,grade,CH,map,lots,inP,near}}

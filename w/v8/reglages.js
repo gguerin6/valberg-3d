@@ -10,17 +10,19 @@ let plan=null;try{navigator.keyboard?.getLayoutMap?.().then(m=>{plan=m}).catch((
 const FR={KeyW:'Z',KeyA:'Q',KeyZ:'W',KeyQ:'A',Semicolon:'M'},NOM={Space:'Espace',ShiftLeft:'Maj',ShiftRight:'Maj droite',ControlLeft:'Ctrl',AltLeft:'Alt',Enter:'Entrée',Tab:'Tab',Backspace:'Retour'};
 export const nomTouche=c=>NOM[c]||(plan?.get(c)||(/^fr/i.test(navigator.language||'')&&FR[c])||c.replace(/^(Key|Digit|Numpad)/,'')).toUpperCase();
 /* ---------- qualité : netteté de l'image réglée sur la fluidité mesurée ---------- */
-export function qualite({mobile,pr,ao}){const max=Math.min(devicePixelRatio||1,2),min=Math.min(max,mobile?.8:.7),cible=mobile?36:20.5,Q={pr:max,ips:0,ao:1};let W=[],calme=0,plafond=max,bloc=0,av=null,vains=0,T0=0,tb=0;
+export function qualite({mobile,pr,ao,eco}){const max=Math.min(devicePixelRatio||1,2),haut=Math.min(max,mobile?.8:.7),bas=mobile?haut:Math.min(max,.5),cible=mobile?36:20.5,Q={pr:max,ips:0,ao:1,eco:0};let min=haut,W=[],calme=0,plafond=max,bloc=0,av=null,vains=0,T0=0,tb=0;
  const met=(p,o=1)=>{p=cl(p,min,max);if(Math.abs(p-Q.pr)>.01){Q.pr=p;pr(p)}if(o!==Q.ao){Q.ao=o;ao(o)}W=[]};
+ const palier=n=>{if(n===Q.eco)return;Q.eco=n;min=n>1?bas:haut;eco&&eco(n);W=[]};
  // après un décrochage : départ à mi-netteté, la mesure remonte si tout va bien
- Q.leger=()=>{if(REG.q!=='auto')return;plafond=Math.max(min,max*.7);met(plafond,1);tb=performance.now()};
- Q.mode=()=>{calme=vains=bloc=0;av=null;plafond=max;met(REG.q==='fluide'?max*.55:REG.q==='moyenne'?max*.78:max,REG.q==='fluide'?0:1)};
+ Q.leger=()=>{if(REG.q!=='auto')return;plafond=Math.max(min,max*.7);palier(1);met(plafond,1);tb=performance.now()};
+ Q.mode=()=>{calme=vains=bloc=0;av=null;plafond=max;palier(REG.q==='fluide'?1:0);met(REG.q==='fluide'?max*.55:REG.q==='moyenne'?max*.78:max,REG.q==='fluide'?0:1)};
  Q.mesure=(ms,now)=>{if(ms>400){W=[];return}T0||=now;W.push(ms);if(W.length<50)return;const m=[...W].sort((a,b)=>a-b)[25];W=[];Q.ips=Math.round(1000/m);if(REG.q!=='auto'||now-T0<2500||now<bloc)return;
-  if(m>cible){calme=0;tb=now;av??={m,p:Q.pr};
-   if(Q.pr>min+.01||Q.ao){if(Q.pr>min+.01){plafond=Math.max(min,Q.pr*.97);return met(Q.pr*.84,1)}return met(min,0)}
+  if(m>cible){calme=0;tb=now;if(!mobile&&!Q.eco)return palier(1);av??={m,p:Q.pr};
+   if(Q.pr>min+.01||Q.ao){if(Q.pr>min+.01){plafond=Math.max(min,Q.pr*.97);return met(Q.pr*.84,Q.eco>1?0:1)}return met(min,0)}
+   if(!mobile&&Q.eco<2&&m>27&&m<av.m*.90){return palier(2)}
    // au plus bas sans aucun gain : la carte graphique n'est pas en cause, on rend l'image nette
-   if(m>av.m*.90){const p=av.p;bloc=now+45e3*2**Math.min(4,vains++);av=null;plafond=max;met(p,1)}}
-  else{av=null;if(m<cible*.88&&++calme>=5){calme=0;if(!Q.ao){if(now-tb>6e4)met(Q.pr,1)}else if(Q.pr<Math.min(max,plafond)-.01)met(Math.min(plafond,Q.pr*1.10),1);else if(plafond<max&&now-tb>3e4)plafond=Math.min(max,plafond*1.04)}}};
+   if(m>av.m*.90){const p=av.p;bloc=now+45e3*2**Math.min(4,vains++);av=null;palier(1);plafond=max;met(p,1)}}
+  else{av=null;if(m<cible*.88&&++calme>=5){calme=0;if(Q.eco>1){if(now-tb>3e4&&Q.pr>=haut-.01){palier(1);met(Q.pr,0)}else if(Q.pr<haut-.01)met(Math.min(haut,Q.pr*1.10),0)}else if(!Q.ao){if(now-tb>6e4)met(Q.pr,1)}else if(Q.pr<Math.min(max,plafond)-.01)met(Math.min(plafond,Q.pr*1.10),1);else if(plafond<max&&now-tb>3e4)plafond=Math.min(max,plafond*1.04)}}};
  return Q}
 /* ---------- manette (disposition standard) ---------- */
 export function manette({ski,clic,menu}){const E=[],P={on:false,nom:''},z=v=>Math.abs(v)<.16?0:(v-Math.sign(v)*.16)/.84;let sens=0,mien={};

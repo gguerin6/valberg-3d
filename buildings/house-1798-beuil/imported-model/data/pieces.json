@@ -4,12 +4,115 @@
  "schema": "pieces/1.0.0",
  "pieces": [
   {
+   "id": "rdc-garage",
+   "nom": "Garage du rez-de-chaussée",
+   "niveau": "rdc",
+   "logement": null,
+   "rectangles": [
+    [
+     5.85,
+     0.45,
+     9.55,
+     6.6
+    ],
+    [
+     4.4,
+     4.05,
+     5.85,
+     6.6
+    ]
+   ],
+   "surface_m2": 26.45,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
+  },
+  {
+   "id": "rdc-local-evolutif",
+   "nom": "Local à skis",
+   "niveau": "rdc",
+   "logement": null,
+   "rectangles": [
+    [
+     0.45,
+     0.45,
+     5.75,
+     3.95
+    ]
+   ],
+   "surface_m2": 18.55,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
+  },
+  {
+   "id": "rdc-technique",
+   "nom": "Local technique",
+   "niveau": "rdc",
+   "logement": null,
+   "rectangles": [
+    [
+     0.45,
+     4.05,
+     4.3,
+     6.6
+    ]
+   ],
+   "surface_m2": 9.82,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
+  },
+  {
+   "id": "rdc-garages-terrasse",
+   "nom": "Garage sous terrasse",
+   "niveau": "rdc",
+   "logement": null,
+   "rectangles": [
+    [
+     10.0,
+     0.2,
+     12.42,
+     5.5
+    ]
+   ],
+   "surface_m2": 12.83,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
+  },
+  {
+   "id": "rdc-atelier-bricolage",
+   "nom": "Atelier de bricolage",
+   "niveau": "rdc",
+   "logement": null,
+   "rectangles": [
+    [
+     12.52,
+     0.2,
+     15.1,
+     5.5
+    ]
+   ],
+   "surface_m2": 13.67,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
+  },
+  {
+   "id": "rdc-abri-velos",
+   "nom": "Abri à vélos",
+   "niveau": "rdc",
+   "logement": null,
+   "rectangles": [
+    [
+     0.31,
+     -3.84,
+     5.59,
+     0.0
+    ]
+   ],
+   "surface_m2": 20.28,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
+  },
+  {
    "id": "n1-sejour-cuisine",
    "nom": "Séjour, cuisine",
    "niveau": "n1",
+   "logement": 1,
    "rectangles": [
     [
-     3.64,
+     3.49,
      0.55,
      9.45,
      3.41
@@ -21,229 +124,573 @@
      6.5
     ]
    ],
-   "surface_m2": 23.91,
+   "surface_m2": 24.34,
    "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
   },
   {
    "id": "n1-chambre1",
    "nom": "Chambre 1",
    "niveau": "n1",
+   "logement": 1,
    "rectangles": [
     [
      0.55,
      0.55,
-     3.55,
-     3.57
+     3.4,
+     3.55
     ]
    ],
-   "surface_m2": 9.06,
+   "surface_m2": 8.55,
    "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
   },
   {
    "id": "n1-chambre2",
-   "nom": "Chambre 2",
+   "nom": "Chambre 2, cabine",
    "niveau": "n1",
+   "logement": 1,
    "rectangles": [
     [
-     3.64,
-     4.51,
+     4.4,
+     3.5,
      7.0,
      6.5
     ],
     [
-     4.63,
-     3.5,
-     7.0,
-     4.51
+     4.0,
+     5.83,
+     4.4,
+     6.5
     ]
    ],
-   "surface_m2": 9.08,
+   "surface_m2": 8.07,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
+  },
+  {
+   "id": "n1-suite",
+   "nom": "Salle d’eau de la chambre 1",
+   "niveau": "n1",
+   "logement": 1,
+   "rectangles": [
+    [
+     0.55,
+     3.64,
+     2.05,
+     5.25
+    ]
+   ],
+   "surface_m2": 2.41,
    "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
   },
   {
    "id": "n1-salle-eau",
    "nom": "Salle d’eau, buanderie",
    "niveau": "n1",
+   "logement": 1,
    "rectangles": [
     [
+     2.14,
+     4.59,
+     3.4,
+     6.5
+    ],
+    [
      0.55,
-     3.66,
-     3.55,
+     5.34,
+     2.14,
      6.5
     ]
    ],
-   "surface_m2": 8.52,
+   "surface_m2": 4.25,
    "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
   },
   {
-   "id": "ext-terrasse-est",
-   "nom": "Terrasse",
-   "niveau": "ext",
+   "id": "n1-wc",
+   "nom": "WC",
+   "niveau": "n1",
+   "logement": 1,
    "rectangles": [
     [
-     9.8,
-     -0.1,
-     15.35,
-     5.7
+     2.14,
+     3.64,
+     3.4,
+     4.5
     ]
    ],
-   "surface_m2": 32.19,
+   "surface_m2": 1.08,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
+  },
+  {
+   "id": "n1-degagement",
+   "nom": "Dégagement",
+   "niveau": "n1",
+   "logement": 1,
+   "rectangles": [
+    [
+     3.49,
+     3.41,
+     4.31,
+     5.74
+    ]
+   ],
+   "surface_m2": 1.91,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
+  },
+  {
+   "id": "n1-placard-menage",
+   "nom": "Placard ménage",
+   "niveau": "n1",
+   "logement": 1,
+   "rectangles": [
+    [
+     3.49,
+     5.83,
+     3.95,
+     6.5
+    ]
+   ],
+   "surface_m2": 0.31,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
+  },
+  {
+   "id": "n2-salon",
+   "nom": "Salon",
+   "niveau": "n2",
+   "logement": 2,
+   "rectangles": [
+    [
+     0.55,
+     0.55,
+     3.59,
+     4.36
+    ]
+   ],
+   "surface_m2": 11.58,
    "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
   },
   {
    "id": "n2-sejour-cuisine",
-   "nom": "Séjour, cuisine",
+   "nom": "Cuisine, repas",
    "niveau": "n2",
+   "logement": 2,
    "rectangles": [
     [
-     0.55,
+     3.59,
      0.55,
      9.45,
-     3.6
+     2.995
     ],
     [
-     2.8,
-     3.51,
+     8.22,
+     2.995,
      9.45,
-     4.5
+     3.6
     ]
    ],
-   "surface_m2": 33.13,
+   "surface_m2": 15.07,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
+  },
+  {
+   "id": "n2-cage-escalier",
+   "nom": "Escalier",
+   "niveau": "n2",
+   "logement": 2,
+   "rectangles": [
+    [
+     3.68,
+     3.085,
+     6.32,
+     3.965
+    ]
+   ],
+   "surface_m2": 2.32,
    "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
   },
   {
    "id": "n2-entree",
    "nom": "Entrée",
    "niveau": "n2",
+   "logement": 2,
    "rectangles": [
     [
-     6.03,
      4.5,
+     4.05,
+     8.13,
+     6.5
+    ],
+    [
+     8.13,
+     4.31,
      9.45,
      6.5
+    ],
+    [
+     8.22,
+     3.69,
+     9.45,
+     4.31
+    ],
+    [
+     6.95,
+     3.085,
+     8.13,
+     4.05
+    ],
+    [
+     6.32,
+     3.085,
+     6.95,
+     3.965
     ]
    ],
-   "surface_m2": 6.84,
+   "surface_m2": 14.24,
    "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
   },
   {
    "id": "n2-salle-bain",
-   "nom": "Salle de bain",
+   "nom": "Salle d’eau",
    "niveau": "n2",
+   "logement": 2,
    "rectangles": [
     [
+     1.89,
+     4.45,
+     4.41,
+     5.57
+    ],
+    [
+     1.89,
+     5.57,
      2.8,
-     4.59,
-     5.94,
+     6.5
+    ],
+    [
+     3.68,
+     4.05,
+     4.41,
+     4.45
+    ]
+   ],
+   "surface_m2": 3.96,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
+  },
+  {
+   "id": "n2-wc",
+   "nom": "WC",
+   "niveau": "n2",
+   "logement": 2,
+   "rectangles": [
+    [
+     3.2,
+     5.66,
+     4.41,
      6.5
     ]
    ],
-   "surface_m2": 6.0,
+   "surface_m2": 1.02,
    "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
   },
   {
    "id": "n2-cellier",
-   "nom": "Cellier",
+   "nom": "Cellier, buanderie",
    "niveau": "n2",
+   "logement": 2,
    "rectangles": [
     [
      0.55,
-     3.6,
-     2.71,
+     4.45,
+     1.8,
      6.5
     ]
    ],
-   "surface_m2": 6.26,
+   "surface_m2": 2.56,
    "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
   },
   {
    "id": "combles-chambre1",
    "nom": "Chambre 1",
    "niveau": "combles",
+   "logement": 2,
    "rectangles": [
     [
      0.95,
      0.55,
-     5.6,
-     3.53
+     5.2,
+     2.995
     ]
    ],
-   "surface_m2": 13.86,
-   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris ; au sol, sans déduire les zones basses"
+   "surface_m2": 10.39,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris ; au sol, zones basses comprises",
+   "surface_180_m2": 5.32
   },
   {
    "id": "combles-chambre2",
-   "nom": "Chambre 2, 3 couchages",
+   "nom": "Chambre 2",
    "niveau": "combles",
+   "logement": 2,
    "rectangles": [
     [
-     5.69,
+     5.29,
      0.55,
      9.05,
-     3.53
+     2.995
+    ],
+    [
+     6.41,
+     2.995,
+     7.25,
+     4.84
+    ],
+    [
+     7.25,
+     3.085,
+     9.05,
+     4.36
     ]
    ],
-   "surface_m2": 10.01,
-   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris ; au sol, sans déduire les zones basses"
+   "surface_m2": 13.04,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris ; au sol, zones basses comprises",
+   "surface_180_m2": 5.17
   },
   {
-   "id": "combles-mezzanine",
-   "nom": "Mezzanine",
+   "id": "combles-chambre3",
+   "nom": "Chambre 3",
    "niveau": "combles",
+   "logement": 2,
    "rectangles": [
     [
-     0.95,
-     3.62,
+     4.94,
+     4.93,
      9.05,
+     6.5
+    ],
+    [
+     7.34,
+     4.45,
+     9.05,
+     4.93
+    ]
+   ],
+   "surface_m2": 7.27,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris ; au sol, zones basses comprises",
+   "surface_180_m2": 3.2
+  },
+  {
+   "id": "combles-salle-eau",
+   "nom": "Salle d’eau",
+   "niveau": "combles",
+   "logement": 2,
+   "rectangles": [
+    [
+     3.05,
+     4.93,
+     4.85,
      6.5
     ]
    ],
-   "surface_m2": 23.33,
-   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris ; au sol, sans déduire les zones basses"
+   "surface_m2": 2.83,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris ; au sol, zones basses comprises",
+   "surface_180_m2": 2.83
   },
   {
-   "id": "rdc-garage",
-   "nom": "Garage",
-   "niveau": "rdc",
+   "id": "combles-bagagerie",
+   "nom": "Rangement bas, ventilation",
+   "niveau": "combles",
+   "logement": 2,
    "rectangles": [
     [
-     5.4,
-     0.45,
-     9.55,
-     6.6
+     0.95,
+     3.085,
+     2.09,
+     6.5
+    ],
+    [
+     2.09,
+     4.22,
+     2.6,
+     6.5
+    ],
+    [
+     2.6,
+     4.93,
+     2.96,
+     6.5
     ]
    ],
-   "surface_m2": 25.52,
+   "surface_m2": 5.62,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris ; au sol, zones basses comprises",
+   "surface_180_m2": 0.0
+  },
+  {
+   "id": "combles-palier",
+   "nom": "Palier",
+   "niveau": "combles",
+   "logement": 2,
+   "rectangles": [
+    [
+     2.69,
+     3.085,
+     3.68,
+     4.84
+    ],
+    [
+     2.09,
+     3.085,
+     2.69,
+     4.22
+    ],
+    [
+     3.68,
+     3.965,
+     6.32,
+     4.84
+    ]
+   ],
+   "surface_m2": 4.73,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris ; au sol, zones basses comprises",
+   "surface_180_m2": 3.46
+  },
+  {
+   "id": "ext-cour",
+   "nom": "Cour",
+   "niveau": "ext",
+   "logement": null,
+   "rectangles": [
+    [
+     -0.2,
+     -5.2,
+     17.0,
+     0.0
+    ]
+   ],
+   "surface_m2": 89.44,
    "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
   },
   {
-   "id": "rdc-atelier",
-   "nom": "Atelier",
-   "niveau": "rdc",
+   "id": "ext-route-des-launes",
+   "nom": "Route des Launes",
+   "niveau": "ext",
+   "logement": null,
    "rectangles": [
     [
-     0.45,
-     0.45,
-     5.3,
-     3.55
+     -8.7,
+     -11.5,
+     21.7,
+     -5.2
     ]
    ],
-   "surface_m2": 15.03,
+   "surface_m2": 191.52,
    "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
   },
   {
-   "id": "rdc-technique",
-   "nom": "Technique",
-   "niveau": "rdc",
+   "id": "ext-escalier-est",
+   "nom": "Escalier extérieur",
+   "niveau": "ext",
+   "logement": null,
    "rectangles": [
     [
-     0.45,
-     3.65,
-     5.3,
-     6.6
+     15.3,
+     -1.35,
+     16.95,
+     3.76
     ]
    ],
-   "surface_m2": 14.31,
+   "surface_m2": 8.43,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
+  },
+  {
+   "id": "ext-passage-est",
+   "nom": "Passage extérieur",
+   "niveau": "ext",
+   "logement": null,
+   "rectangles": [
+    [
+     15.35,
+     3.76,
+     16.62,
+     7.75
+    ]
+   ],
+   "surface_m2": 5.07,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
+  },
+  {
+   "id": "ext-terrasse-est",
+   "nom": "Terrasse",
+   "niveau": "ext",
+   "logement": null,
+   "rectangles": [
+    [
+     9.8,
+     -0.1,
+     15.35,
+     9.9
+    ]
+   ],
+   "surface_m2": 55.5,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
+  },
+  {
+   "id": "ext-balcon-sud",
+   "nom": "Balcon",
+   "niveau": "ext",
+   "logement": null,
+   "rectangles": [
+    [
+     0.0,
+     -1.1,
+     10.0,
+     0.3
+    ]
+   ],
+   "surface_m2": 14.0,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
+  },
+  {
+   "id": "ext-montee-nord-est",
+   "nom": "Montée vers la route du Camp",
+   "niveau": "ext",
+   "logement": null,
+   "rectangles": [
+    [
+     15.35,
+     7.75,
+     16.62,
+     11.1
+    ]
+   ],
+   "surface_m2": 4.25,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
+  },
+  {
+   "id": "ext-route-du-camp",
+   "nom": "Route du Camp",
+   "niveau": "ext",
+   "logement": null,
+   "rectangles": [
+    [
+     3.0,
+     11.05,
+     17.0,
+     14.5
+    ]
+   ],
+   "surface_m2": 48.3,
+   "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
+  },
+  {
+   "id": "ext-arrivee-nord",
+   "nom": "Arrivée nord",
+   "niveau": "ext",
+   "logement": null,
+   "rectangles": [
+    [
+     5.9,
+     6.75,
+     9.25,
+     11.6
+    ]
+   ],
+   "surface_m2": 16.25,
    "surface_note": "Emprise libre entre cloisons, meubles et escalier compris"
   }
  ]

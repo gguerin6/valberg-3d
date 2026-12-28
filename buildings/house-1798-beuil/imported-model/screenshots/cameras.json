@@ -5,366 +5,933 @@
    "fichier": "vue-rdc-1.jpg",
    "nom": "Garage",
    "position_glb": [
-    6,
-    1.62,
-    -1.2
+    6.25,
+    1.36,
+    -0.95
    ],
    "direction_glb": [
-    0.4138,
-    -0.1166,
-    -0.9029
+    0.3602,
+    0,
+    -0.9329
    ],
-   "champ_vertical_deg": 70,
-   "exposition": 4.6,
+   "champ_vertical_deg": 55,
+   "decentrement_vertical": 0.1,
+   "exposition": 5.748,
    "position_maison": [
-    6,
-    1.2,
-    1.62
+    6.25,
+    0.95,
+    1.36
    ]
   },
   {
    "fichier": "vue-rdc-2.jpg",
-   "nom": "Atelier",
+   "nom": "Local à skis, retour des pistes",
    "position_glb": [
-    4.6,
-    1.62,
-    -0.95
+    5.35,
+    1.36,
+    -1.18
    ],
    "direction_glb": [
-    -0.7442,
-    -0.1775,
-    -0.644
+    -0.941,
+    0,
+    -0.3383
    ],
-   "champ_vertical_deg": 70,
-   "exposition": 4.6,
+   "champ_vertical_deg": 55,
+   "decentrement_vertical": 0.1,
+   "exposition": 5.909,
    "position_maison": [
-    4.6,
-    0.95,
+    5.35,
+    1.18,
+    1.36
+   ]
+  },
+  {
+   "fichier": "vue-rdc-3.jpg",
+   "nom": "Local à skis, côté sec",
+   "position_glb": [
+    5.3,
+    1.36,
+    -3.02
+   ],
+   "direction_glb": [
+    -1.0,
+    0,
+    0.005
+   ],
+   "champ_vertical_deg": 55,
+   "decentrement_vertical": 0.1,
+   "exposition": 5.909,
+   "position_maison": [
+    5.3,
+    3.02,
+    1.36
+   ]
+  },
+  {
+   "fichier": "vue-rdc-4.jpg",
+   "nom": "Local technique",
+   "position_glb": [
+    3.95,
+    1.36,
+    -4.8
+   ],
+   "direction_glb": [
+    -0.9285,
+    0,
+    -0.3714
+   ],
+   "champ_vertical_deg": 55,
+   "decentrement_vertical": 0.1,
+   "exposition": 6.835,
+   "position_maison": [
+    3.95,
+    4.8,
+    1.36
+   ]
+  },
+  {
+   "fichier": "vue-rdc-5.jpg",
+   "nom": "Garage sous la terrasse",
+   "position_glb": [
+    10.3,
+    1.36,
+    -5.2
+   ],
+   "direction_glb": [
+    0.3996,
+    0,
+    0.9167
+   ],
+   "champ_vertical_deg": 55,
+   "decentrement_vertical": 0.1,
+   "exposition": 6.835,
+   "position_maison": [
+    10.3,
+    5.2,
+    1.36
+   ]
+  },
+  {
+   "fichier": "vue-rdc-6.jpg",
+   "nom": "Atelier de bricolage",
+   "position_glb": [
+    13.7,
+    1.36,
+    -0.75
+   ],
+   "direction_glb": [
+    -0.1033,
+    0,
+    -0.9946
+   ],
+   "champ_vertical_deg": 55,
+   "decentrement_vertical": 0.1,
+   "exposition": 5.4,
+   "position_maison": [
+    13.7,
+    0.75,
+    1.36
+   ]
+  },
+  {
+   "fichier": "vue-rdc-7.jpg",
+   "nom": "Atelier, vers la cour",
+   "position_glb": [
+    13.12,
+    1.36,
+    -4.02
+   ],
+   "direction_glb": [
+    0.2425,
+    0,
+    0.9701
+   ],
+   "champ_vertical_deg": 55,
+   "decentrement_vertical": 0.1,
+   "exposition": 5.4,
+   "position_maison": [
+    13.12,
+    4.02,
+    1.36
+   ]
+  },
+  {
+   "fichier": "vue-rdc-8.jpg",
+   "nom": "Abri à vélos",
+   "position_glb": [
+    5.2,
+    1.46,
     1.62
+   ],
+   "direction_glb": [
+    -0.9966,
+    0,
+    0.0822
+   ],
+   "champ_vertical_deg": 55,
+   "decentrement_vertical": 0.1,
+   "exposition": 5.59,
+   "position_maison": [
+    5.2,
+    -1.62,
+    1.46
    ]
   },
   {
    "fichier": "vue-n1-1.jpg",
-   "nom": "Séjour",
+   "nom": "Séjour, face à l’écran",
    "position_glb": [
-    5.95,
-    4.52,
-    -2.98
+    7.3,
+    4.32,
+    -1.66
    ],
    "direction_glb": [
-    -0.6832,
-    -0.2289,
-    0.6934
+    -0.9999,
+    0,
+    -0.0158
    ],
-   "champ_vertical_deg": 70,
-   "exposition": 4.4,
+   "champ_vertical_deg": 55,
+   "decentrement_vertical": 0.14,
+   "exposition": 5.3,
    "position_maison": [
-    5.95,
-    2.98,
-    4.52
+    7.3,
+    1.66,
+    4.32
    ]
   },
   {
    "fichier": "vue-n1-2.jpg",
    "nom": "Coin repas",
    "position_glb": [
-    6.75,
-    4.52,
+    7.3,
+    4.26,
     -3.05
    ],
    "direction_glb": [
-    0.7039,
-    -0.2419,
-    0.6678
+    0.739,
+    0,
+    0.6738
    ],
-   "champ_vertical_deg": 70,
-   "exposition": 4.4,
+   "champ_vertical_deg": 55,
+   "decentrement_vertical": 0.1,
+   "exposition": 5.3,
    "position_maison": [
-    6.75,
+    7.3,
     3.05,
-    4.52
+    4.26
    ]
   },
   {
    "fichier": "vue-n1-3.jpg",
    "nom": "Cuisine",
    "position_glb": [
-    8,
-    4.52,
-    -3
+    8.75,
+    4.26,
+    -3.95
    ],
    "direction_glb": [
-    0.0298,
-    -0.1846,
-    -0.9824
+    -0.4079,
+    0,
+    -0.913
    ],
-   "champ_vertical_deg": 70,
-   "exposition": 4.4,
+   "champ_vertical_deg": 55,
+   "decentrement_vertical": 0.1,
+   "exposition": 5.3,
    "position_maison": [
-    8,
-    3,
-    4.52
+    8.75,
+    3.95,
+    4.26
    ]
   },
   {
    "fichier": "vue-n1-4.jpg",
-   "nom": "Chambre 1",
+   "nom": "Entrée et cuisine",
    "position_glb": [
-    3.2,
-    4.52,
-    -0.9
+    7.95,
+    4.26,
+    -3.6
    ],
    "direction_glb": [
-    -0.8218,
-    -0.2465,
-    -0.5136
+    0.6703,
+    0,
+    -0.7421
    ],
-   "champ_vertical_deg": 70,
-   "exposition": 4.4,
+   "champ_vertical_deg": 64,
+   "decentrement_vertical": 0.06,
+   "exposition": 5.3,
    "position_maison": [
-    3.2,
-    0.9,
-    4.52
+    7.95,
+    3.6,
+    4.26
    ]
   },
   {
    "fichier": "vue-n1-5.jpg",
-   "nom": "Chambre 2",
+   "nom": "Chambre 1, lit 160",
    "position_glb": [
-    4.85,
-    4.52,
-    -3.8
+    3.1,
+    4.26,
+    -0.9
    ],
    "direction_glb": [
-    0.5385,
-    -0.2675,
-    -0.799
+    -0.8087,
+    0,
+    -0.5882
    ],
-   "champ_vertical_deg": 70,
-   "exposition": 4.4,
+   "champ_vertical_deg": 55,
+   "decentrement_vertical": 0.1,
+   "exposition": 5.3,
    "position_maison": [
-    4.85,
-    3.8,
-    4.52
+    3.1,
+    0.9,
+    4.26
    ]
   },
   {
    "fichier": "vue-n1-6.jpg",
-   "nom": "Salle d’eau",
+   "nom": "Salle d’eau de la chambre 1",
    "position_glb": [
-    3.25,
-    4.52,
-    -4.72
+    1.83,
+    4.35,
+    -3.86
    ],
    "direction_glb": [
-    -0.7901,
-    -0.2512,
-    -0.5591
+    -0.2391,
+    0,
+    -0.971
    ],
-   "champ_vertical_deg": 70,
-   "exposition": 4.4,
+   "champ_vertical_deg": 68,
+   "decentrement_vertical": 0.1,
+   "exposition": 5.963,
    "position_maison": [
-    3.25,
-    4.72,
-    4.52
+    1.83,
+    3.86,
+    4.35
    ]
   },
   {
    "fichier": "vue-n1-7.jpg",
-   "nom": "Terrasse",
+   "nom": "Chambre 2, quatre couchages",
    "position_glb": [
-    10.6,
-    4.37,
-    -0.8
+    4.72,
+    4.26,
+    -5.02
    ],
    "direction_glb": [
-    0.748,
-    -0.1421,
-    -0.6483
+    0.9999,
+    0,
+    0.0106
+   ],
+   "champ_vertical_deg": 55,
+   "decentrement_vertical": 0.1,
+   "exposition": 7.19,
+   "position_maison": [
+    4.72,
+    5.02,
+    4.26
+   ]
+  },
+  {
+   "fichier": "vue-n1-8.jpg",
+   "nom": "Salle d’eau, buanderie",
+   "position_glb": [
+    3.22,
+    4.35,
+    -5.36
+   ],
+   "direction_glb": [
+    -0.9992,
+    0,
+    0.0408
    ],
    "champ_vertical_deg": 70,
-   "exposition": 1.15,
+   "decentrement_vertical": 0.1,
+   "exposition": 6.088,
    "position_maison": [
-    10.6,
-    0.8,
-    4.37
+    3.22,
+    5.36,
+    4.35
+   ]
+  },
+  {
+   "fichier": "vue-n1-9.jpg",
+   "nom": "WC",
+   "position_glb": [
+    3.24,
+    4.35,
+    -4.02
+   ],
+   "direction_glb": [
+    -0.9983,
+    0,
+    -0.0576
+   ],
+   "champ_vertical_deg": 72,
+   "decentrement_vertical": 0.3,
+   "exposition": 6.525,
+   "position_maison": [
+    3.24,
+    4.02,
+    4.35
+   ]
+  },
+  {
+   "fichier": "vue-n1-10.jpg",
+   "nom": "Séjour, vers le repas",
+   "position_glb": [
+    4.18,
+    4.26,
+    -0.85
+   ],
+   "direction_glb": [
+    0.8518,
+    0,
+    -0.5239
+   ],
+   "champ_vertical_deg": 60,
+   "decentrement_vertical": 0.12,
+   "exposition": 5.3,
+   "position_maison": [
+    4.18,
+    0.85,
+    4.26
    ]
   },
   {
    "fichier": "vue-n2-1.jpg",
    "nom": "Salon",
    "position_glb": [
-    5.9,
-    7.42,
-    -3
+    3.3,
+    7.25,
+    -3.62
    ],
    "direction_glb": [
-    -0.923,
-    -0.1846,
-    0.3377
+    -0.5554,
+    0,
+    0.8316
    ],
-   "champ_vertical_deg": 70,
-   "exposition": 4.4,
+   "champ_vertical_deg": 62,
+   "decentrement_vertical": 0.12,
+   "exposition": 6.525,
    "position_maison": [
-    5.9,
-    3,
-    7.42
+    3.3,
+    3.62,
+    7.25
    ]
   },
   {
    "fichier": "vue-n2-2.jpg",
-   "nom": "Banquette et placards",
+   "nom": "Salon, face à l’écran",
    "position_glb": [
-    2.95,
-    7.42,
-    -2.95
+    2.42,
+    7.16,
+    -1.67
    ],
    "direction_glb": [
-    0.9292,
-    -0.2274,
-    0.2912
+    0.0668,
+    0,
+    -0.9978
    ],
-   "champ_vertical_deg": 70,
-   "exposition": 4.4,
+   "champ_vertical_deg": 62,
+   "decentrement_vertical": 0.1,
+   "exposition": 7.495,
    "position_maison": [
-    2.95,
-    2.95,
-    7.42
+    2.42,
+    1.67,
+    7.16
    ]
   },
   {
    "fichier": "vue-n2-3.jpg",
-   "nom": "Cuisine et repas",
+   "nom": "Cuisine",
    "position_glb": [
-    5.75,
-    7.42,
-    -2.75
+    6.62,
+    7.16,
+    -2.62
    ],
    "direction_glb": [
-    0.9808,
-    -0.1905,
-    0.0426
+    0.9376,
+    0,
+    0.3478
    ],
-   "champ_vertical_deg": 70,
-   "exposition": 4.4,
+   "champ_vertical_deg": 55,
+   "decentrement_vertical": 0.1,
+   "exposition": 5.411,
    "position_maison": [
-    5.75,
-    2.75,
-    7.42
+    6.62,
+    2.62,
+    7.16
    ]
   },
   {
    "fichier": "vue-n2-4.jpg",
-   "nom": "Entrée nord",
+   "nom": "Table de neuf",
    "position_glb": [
-    7.75,
-    7.42,
-    -2.95
+    7.55,
+    7.16,
+    -2.45
    ],
    "direction_glb": [
-    -0.0407,
-    -0.1276,
-    -0.991
+    -0.9274,
+    0,
+    0.3742
    ],
-   "champ_vertical_deg": 70,
-   "exposition": 4.4,
+   "champ_vertical_deg": 55,
+   "decentrement_vertical": 0.1,
+   "exposition": 5.411,
    "position_maison": [
-    7.75,
-    2.95,
-    7.42
+    7.55,
+    2.45,
+    7.16
    ]
   },
   {
    "fichier": "vue-n2-5.jpg",
-   "nom": "Salle de bain",
+   "nom": "Escalier des combles",
    "position_glb": [
-    5.55,
-    7.42,
-    -4.9
+    7.78,
+    7.16,
+    -3.35
    ],
    "direction_glb": [
-    -0.7517,
-    -0.2519,
-    -0.6095
+    -0.9974,
+    0,
+    -0.0718
    ],
-   "champ_vertical_deg": 70,
-   "exposition": 4.4,
+   "champ_vertical_deg": 55,
+   "decentrement_vertical": 0.1,
+   "exposition": 6.945,
    "position_maison": [
-    5.55,
-    4.9,
-    7.42
+    7.78,
+    3.35,
+    7.16
+   ]
+  },
+  {
+   "fichier": "vue-n2-6.jpg",
+   "nom": "Entrée nord",
+   "position_glb": [
+    6,
+    7.16,
+    -5.7
+   ],
+   "direction_glb": [
+    0.9811,
+    0,
+    0.1933
+   ],
+   "champ_vertical_deg": 58,
+   "decentrement_vertical": 0.08,
+   "exposition": 6.945,
+   "position_maison": [
+    6,
+    5.7,
+    7.16
+   ]
+  },
+  {
+   "fichier": "vue-n2-7.jpg",
+   "nom": "Salle d’eau",
+   "position_glb": [
+    3.48,
+    7.25,
+    -5.32
+   ],
+   "direction_glb": [
+    -0.9595,
+    0,
+    0.2818
+   ],
+   "champ_vertical_deg": 66,
+   "decentrement_vertical": 0.1,
+   "exposition": 5.411,
+   "position_maison": [
+    3.48,
+    5.32,
+    7.25
+   ]
+  },
+  {
+   "fichier": "vue-n2-8.jpg",
+   "nom": "WC",
+   "position_glb": [
+    4.27,
+    7.25,
+    -6
+   ],
+   "direction_glb": [
+    -0.9972,
+    0,
+    -0.0746
+   ],
+   "champ_vertical_deg": 72,
+   "decentrement_vertical": 0.3,
+   "exposition": 5.525,
+   "position_maison": [
+    4.27,
+    6,
+    7.25
+   ]
+  },
+  {
+   "fichier": "vue-n2-9.jpg",
+   "nom": "Cellier, buanderie",
+   "position_glb": [
+    1.35,
+    7.16,
+    -4.7
+   ],
+   "direction_glb": [
+    -0.1544,
+    0,
+    -0.988
+   ],
+   "champ_vertical_deg": 55,
+   "decentrement_vertical": 0.1,
+   "exposition": 6.945,
+   "position_maison": [
+    1.35,
+    4.7,
+    7.16
    ]
   },
   {
    "fichier": "vue-combles-1.jpg",
-   "nom": "Chambre 1",
+   "nom": "Chambre 1, trois lits",
    "position_glb": [
-    2.45,
-    10.34,
-    -0.95
+    4.4,
+    10.08,
+    -2.45
    ],
    "direction_glb": [
-    0.8274,
-    -0.2498,
-    -0.5029
+    -0.7372,
+    0,
+    0.6757
    ],
-   "champ_vertical_deg": 70,
-   "exposition": 4.2,
+   "champ_vertical_deg": 68,
+   "decentrement_vertical": 0.1,
+   "exposition": 6.466,
    "position_maison": [
+    4.4,
     2.45,
-    0.95,
-    10.34
+    10.08
    ]
   },
   {
    "fichier": "vue-combles-2.jpg",
-   "nom": "Chambre 2, 3 couchages",
+   "nom": "Chambre 1, vers l’armoire",
    "position_glb": [
-    5.95,
-    10.34,
-    -3.2
+    3.08,
+    10.08,
+    -1.8
    ],
    "direction_glb": [
-    0.6486,
-    -0.3675,
-    0.6666
+    0.9997,
+    0,
+    0.026
    ],
-   "champ_vertical_deg": 70,
-   "exposition": 4.2,
+   "champ_vertical_deg": 55,
+   "decentrement_vertical": 0.1,
+   "exposition": 6.466,
    "position_maison": [
-    5.95,
-    3.2,
-    10.34
+    3.08,
+    1.8,
+    10.08
    ]
   },
   {
    "fichier": "vue-combles-3.jpg",
-   "nom": "Mezzanine",
+   "nom": "Chambre 2, lit 140",
    "position_glb": [
-    7.3,
-    10.34,
-    -4.95
+    6.98,
+    10.08,
+    -2.93
    ],
    "direction_glb": [
-    -0.9758,
-    -0.1694,
-    -0.1381
+    -0.2917,
+    0,
+    0.9565
    ],
-   "champ_vertical_deg": 70,
-   "exposition": 4.2,
+   "champ_vertical_deg": 64,
+   "decentrement_vertical": 0.1,
+   "exposition": 6.648,
    "position_maison": [
-    7.3,
-    4.95,
-    10.34
+    6.98,
+    2.93,
+    10.08
+   ]
+  },
+  {
+   "fichier": "vue-combles-4.jpg",
+   "nom": "Chambre 3, deux lits",
+   "position_glb": [
+    5.4,
+    10.04,
+    -5.18
+   ],
+   "direction_glb": [
+    0.916,
+    0,
+    -0.4013
+   ],
+   "champ_vertical_deg": 66,
+   "decentrement_vertical": 0.08,
+   "exposition": 6.511,
+   "position_maison": [
+    5.4,
+    5.18,
+    10.04
+   ]
+  },
+  {
+   "fichier": "vue-combles-5.jpg",
+   "nom": "Salle d’eau",
+   "position_glb": [
+    3.48,
+    10.08,
+    -5.13
+   ],
+   "direction_glb": [
+    0.7937,
+    0,
+    -0.6083
+   ],
+   "champ_vertical_deg": 66,
+   "decentrement_vertical": 0.1,
+   "exposition": 5.4,
+   "position_maison": [
+    3.48,
+    5.13,
+    10.08
+   ]
+  },
+  {
+   "fichier": "vue-combles-6.jpg",
+   "nom": "Palier et escalier",
+   "position_glb": [
+    3.32,
+    10.08,
+    -4.42
+   ],
+   "direction_glb": [
+    0.9869,
+    0,
+    0.1611
+   ],
+   "champ_vertical_deg": 55,
+   "decentrement_vertical": 0.1,
+   "exposition": 5.4,
+   "position_maison": [
+    3.32,
+    4.42,
+    10.08
+   ]
+  },
+  {
+   "fichier": "vue-ext-1.jpg",
+   "nom": "Cour et garages",
+   "position_glb": [
+    8.2,
+    1.2196,
+    4.6
+   ],
+   "direction_glb": [
+    0.5077,
+    0,
+    -0.8615
+   ],
+   "champ_vertical_deg": 62,
+   "decentrement_vertical": -0.06,
+   "exposition": 1.35,
+   "position_maison": [
+    8.2,
+    -4.6,
+    1.2196
+   ]
+  },
+  {
+   "fichier": "vue-ext-2.jpg",
+   "nom": "Escalier extérieur",
+   "position_glb": [
+    15.95,
+    1.4553,
+    1.75
+   ],
+   "direction_glb": [
+    -0.0087,
+    0,
+    -1.0
+   ],
+   "champ_vertical_deg": 66,
+   "decentrement_vertical": -0.08,
+   "exposition": 1.35,
+   "position_maison": [
+    15.95,
+    -1.75,
+    1.4553
+   ]
+  },
+  {
+   "fichier": "vue-ext-3.jpg",
+   "nom": "Passage vers les entrées",
+   "position_glb": [
+    16.05,
+    4.385,
+    -7.1
+   ],
+   "direction_glb": [
+    -0.068,
+    0,
+    0.9977
+   ],
+   "champ_vertical_deg": 64,
+   "decentrement_vertical": 0.14,
+   "exposition": 1.35,
+   "position_maison": [
+    16.05,
+    7.1,
+    4.385
+   ]
+  },
+  {
+   "fichier": "vue-ext-4.jpg",
+   "nom": "Terrasse",
+   "position_glb": [
+    14.5,
+    4.37,
+    -6.3
+   ],
+   "direction_glb": [
+    -0.764,
+    0,
+    0.6452
+   ],
+   "champ_vertical_deg": 62,
+   "decentrement_vertical": 0.06,
+   "exposition": 1.35,
+   "position_maison": [
+    14.5,
+    6.3,
+    4.37
+   ]
+  },
+  {
+   "fichier": "vue-ext-5.jpg",
+   "nom": "Entrée du logement 2",
+   "position_glb": [
+    7.9,
+    7.36,
+    -10.6
+   ],
+   "direction_glb": [
+    0.0244,
+    0,
+    0.9997
+   ],
+   "champ_vertical_deg": 66,
+   "decentrement_vertical": -0.02,
+   "exposition": 1.35,
+   "position_maison": [
+    7.9,
+    10.6,
+    7.36
+   ]
+  },
+  {
+   "fichier": "vue-ext-6.jpg",
+   "nom": "Route du Camp",
+   "position_glb": [
+    13.2,
+    7.0275,
+    -13.4
+   ],
+   "direction_glb": [
+    -0.6019,
+    0,
+    0.7986
+   ],
+   "champ_vertical_deg": 64,
+   "decentrement_vertical": -0.08,
+   "exposition": 1.35,
+   "position_maison": [
+    13.2,
+    13.4,
+    7.0275
+   ]
+  },
+  {
+   "fichier": "vue-ext-7.jpg",
+   "nom": "Bûcher et pompe à chaleur",
+   "position_glb": [
+    4.4,
+    7.4986,
+    -12.1
+   ],
+   "direction_glb": [
+    -0.6222,
+    0,
+    0.7828
+   ],
+   "champ_vertical_deg": 68,
+   "decentrement_vertical": 0.24,
+   "exposition": 1.35,
+   "position_maison": [
+    4.4,
+    12.1,
+    7.4986
+   ]
+  },
+  {
+   "fichier": "vue-ext-8.jpg",
+   "nom": "Balcon",
+   "position_glb": [
+    8.9,
+    4.44,
+    0.55
+   ],
+   "direction_glb": [
+    -1.0,
+    0,
+    -0.0072
+   ],
+   "champ_vertical_deg": 64,
+   "decentrement_vertical": 0.08,
+   "exposition": 1.35,
+   "position_maison": [
+    8.9,
+    -0.55,
+    4.44
+   ]
+  },
+  {
+   "fichier": "vue-ext-9.jpg",
+   "nom": "Route des Launes",
+   "position_glb": [
+    13.2,
+    1.12,
+    10.9
+   ],
+   "direction_glb": [
+    -0.5426,
+    0,
+    -0.84
+   ],
+   "champ_vertical_deg": 60,
+   "decentrement_vertical": -0.21,
+   "exposition": 1.35,
+   "position_maison": [
+    13.2,
+    -10.9,
+    1.12
    ]
   },
   {
    "fichier": "maquette-rdc.jpg",
    "nom": "Maquette ouverte rdc",
    "position_glb": [
-    6.4208,
-    10.5212,
-    1.4408
+    8.6545,
+    16.1094,
+    5.1123
    ],
    "direction_glb": [
     -0.1204,
@@ -372,20 +939,21 @@
     -0.4187
    ],
    "champ_vertical_deg": 70,
-   "exposition": 3.6,
+   "decentrement_vertical": -0.21,
+   "exposition": 6.6,
    "position_maison": [
-    6.4208,
-    -1.4408,
-    10.5212
+    8.6545,
+    -5.1123,
+    16.1094
    ]
   },
   {
    "fichier": "maquette-n1.jpg",
    "nom": "Maquette ouverte n1",
    "position_glb": [
-    6.4208,
-    13.1212,
-    1.4408
+    5.8629,
+    13.5013,
+    1.3348
    ],
    "direction_glb": [
     -0.1204,
@@ -393,20 +961,21 @@
     -0.4187
    ],
    "champ_vertical_deg": 70,
-   "exposition": 3.6,
+   "decentrement_vertical": -0.21,
+   "exposition": 6.6,
    "position_maison": [
-    6.4208,
-    -1.4408,
-    13.1212
+    5.8629,
+    -1.3348,
+    13.5013
    ]
   },
   {
    "fichier": "maquette-n2.jpg",
    "nom": "Maquette ouverte n2",
    "position_glb": [
-    6.4208,
-    15.9212,
-    1.4408
+    5.8629,
+    16.4013,
+    1.3348
    ],
    "direction_glb": [
     -0.1204,
@@ -414,20 +983,21 @@
     -0.4187
    ],
    "champ_vertical_deg": 70,
-   "exposition": 3.6,
+   "decentrement_vertical": -0.21,
+   "exposition": 6.6,
    "position_maison": [
-    6.4208,
-    -1.4408,
-    15.9212
+    5.8629,
+    -1.3348,
+    16.4013
    ]
   },
   {
    "fichier": "maquette-combles.jpg",
    "nom": "Maquette ouverte combles",
    "position_glb": [
-    6.4208,
-    18.7212,
-    1.4408
+    5.7054,
+    17.299,
+    0.8894
    ],
    "direction_glb": [
     -0.1204,
@@ -435,136 +1005,143 @@
     -0.4187
    ],
    "champ_vertical_deg": 70,
-   "exposition": 3.6,
+   "decentrement_vertical": -0.21,
+   "exposition": 6.6,
    "position_maison": [
-    6.4208,
-    -1.4408,
-    18.7212
+    5.7054,
+    -0.8894,
+    17.299
    ]
   },
   {
    "fichier": "maquette-maison.jpg",
    "nom": "Maquette ouverte maison",
    "position_glb": [
-    14.7442,
-    9.9194,
-    11.591
+    12.1314,
+    11.2793,
+    13.7473
    ],
    "direction_glb": [
-    -0.458,
-    -0.2955,
-    -0.8384
+    -0.2648,
+    -0.4439,
+    -0.856
    ],
    "champ_vertical_deg": 70,
-   "exposition": 0.85,
+   "decentrement_vertical": -0.21,
+   "exposition": 0.95,
    "position_maison": [
-    14.7442,
-    -11.591,
-    9.9194
+    12.1314,
+    -13.7473,
+    11.2793
    ]
   },
   {
    "fichier": "dessus-rdc.jpg",
    "nom": "Vue du dessus rdc",
    "position_glb": [
-    5.0,
-    10.8724,
-    -2.7219
+    6.7111,
+    12.5541,
+    -0.8677
    ],
    "direction_glb": [
-    -0.0,
+    0,
     -0.9975,
     -0.0707
    ],
    "champ_vertical_deg": 70,
-   "exposition": 3.6,
+   "decentrement_vertical": -0.21,
+   "exposition": 6.6,
    "position_maison": [
-    5.0,
-    2.7219,
-    10.8724
+    6.7111,
+    0.8677,
+    12.5541
    ]
   },
   {
    "fichier": "dessus-n1.jpg",
    "nom": "Vue du dessus n1",
    "position_glb": [
-    5.0,
-    13.4724,
-    -2.7219
+    4.6001,
+    15.0332,
+    -2.2788
    ],
    "direction_glb": [
-    -0.0,
+    0,
     -0.9975,
     -0.0707
    ],
    "champ_vertical_deg": 70,
-   "exposition": 3.6,
+   "decentrement_vertical": -0.21,
+   "exposition": 6.6,
    "position_maison": [
-    5.0,
-    2.7219,
-    13.4724
+    4.6001,
+    2.2788,
+    15.0332
    ]
   },
   {
    "fichier": "dessus-n2.jpg",
    "nom": "Vue du dessus n2",
    "position_glb": [
-    5.0,
-    16.2724,
-    -2.7219
+    4.6001,
+    17.9332,
+    -2.2788
    ],
    "direction_glb": [
-    -0.0,
+    0,
     -0.9975,
     -0.0707
    ],
    "champ_vertical_deg": 70,
-   "exposition": 3.6,
+   "decentrement_vertical": -0.21,
+   "exposition": 6.6,
    "position_maison": [
-    5.0,
-    2.7219,
-    16.2724
+    4.6001,
+    2.2788,
+    17.9332
    ]
   },
   {
    "fichier": "dessus-combles.jpg",
    "nom": "Vue du dessus combles",
    "position_glb": [
-    5.0,
-    19.0724,
-    -2.7219
+    4.6919,
+    20.6947,
+    -1.8571
    ],
    "direction_glb": [
-    -0.0,
+    0,
     -0.9975,
     -0.0707
    ],
    "champ_vertical_deg": 70,
-   "exposition": 3.6,
+   "decentrement_vertical": -0.21,
+   "exposition": 6.6,
    "position_maison": [
-    5.0,
-    2.7219,
-    19.0724
+    4.6919,
+    1.8571,
+    20.6947
    ]
   },
   {
    "fichier": "escalier-bas.jpg",
    "nom": "Escalier depuis le bas",
    "position_glb": [
-    8.3,
+    7.7,
     7.42,
-    -3.95
+    -3.525
    ],
    "direction_glb": [
-    -0.9899,
-    0.14,
-    -0.0241
+    -0.9865,
+    0.1635,
+    -0.0
    ],
    "champ_vertical_deg": 70,
-   "exposition": 4.4,
+   "decentrement_vertical": 0,
+   "exposition": 6.945,
    "position_maison": [
-    8.3,
-    3.95,
+    7.7,
+    3.525,
     7.42
    ]
   },
@@ -572,20 +1149,21 @@
    "fichier": "escalier-haut.jpg",
    "nom": "Escalier depuis le haut",
    "position_glb": [
-    3.2,
+    3.23,
     10.34,
-    -4.05
+    -3.525
    ],
    "direction_glb": [
-    0.7261,
-    -0.6876,
+    0.723,
+    -0.6908,
     -0.0
    ],
    "champ_vertical_deg": 70,
-   "exposition": 4.2,
+   "decentrement_vertical": 0,
+   "exposition": 5.4,
    "position_maison": [
-    3.2,
-    4.05,
+    3.23,
+    3.525,
     10.34
    ]
   },
@@ -603,7 +1181,8 @@
     0.9969
    ],
    "champ_vertical_deg": 70,
-   "exposition": 4.4,
+   "decentrement_vertical": 0,
+   "exposition": 5.3,
    "position_maison": [
     4.98,
     1.1,
@@ -624,7 +1203,8 @@
     0.071
    ],
    "champ_vertical_deg": 70,
-   "exposition": 1.15,
+   "decentrement_vertical": 0,
+   "exposition": 1.35,
    "position_maison": [
     11.2,
     4.3,
@@ -645,7 +1225,8 @@
     -0.9908
    ],
    "champ_vertical_deg": 70,
-   "exposition": 4.4,
+   "decentrement_vertical": 0,
+   "exposition": 6.945,
    "position_maison": [
     7.6,
     3.6,

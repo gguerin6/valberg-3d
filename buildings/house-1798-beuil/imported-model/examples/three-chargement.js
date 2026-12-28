@@ -1,6 +1,6 @@
 // EXEMPLE (three.js). À adapter : le village peut utiliser un autre moteur. Aucune dépendance à l'interface de l'application d'origine.
 // Reçoit SA scène et SES classes three : n'introduit pas de second moteur de rendu.
-export async function chargerMaison({THREE, GLTFLoader, base, placement, masquer = ['terrain_demo'], lumierePrecalculee = false}) {
+export async function chargerMaison({THREE, GLTFLoader, base, placement, profil = 'maison_complete', masquer = null, lumierePrecalculee = false}) {
   const json = f => fetch(base + f).then(r => { if (!r.ok) throw Error(f); return r.json(); });
   const [contrat, couches, inter] = await Promise.all([json('contract.json'), json('data/couches.json'), json('data/interactions.json')]);
   const gltf = await new GLTFLoader().loadAsync(base + contrat.modeles.maison);
@@ -10,7 +10,8 @@ export async function chargerMaison({THREE, GLTFLoader, base, placement, masquer
   racine.rotation.y = THREE.MathUtils.degToRad(placement.rotation_y_deg || 0); racine.scale.setScalar(placement.echelle || 1);
   const parId = {}; gltf.scene.traverse(o => { if (o.userData.id) parId[o.userData.id] = o; });
   const couche = (nom, visible) => { for (const n of couches.couches[nom].noeuds) if (parId[n]) parId[n].visible = visible; };
-  masquer.forEach(c => couche(c, false));
+  // Neige et abords de démonstration sont dans le fichier : le profil dit quoi masquer ('maison_hiver' garde la neige de la maison)
+  (masquer ?? couches.profils[profil].masquer).forEach(c => couche(c, false));
   // Portes : une animation glTF par vantail, « ouvrir:<id> »
   const mixer = new THREE.AnimationMixer(gltf.scene), portes = {};
   for (const i of inter.interactions) {

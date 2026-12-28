@@ -4,9 +4,12 @@ __pycache__/
 *.log
 .env*
 .claude/settings.local.json
+buildings/house-1798-beuil/previous-model/
 w/v8/o.js
 w/v8/site/_*
 modeles/rendus/
 modeles/livraison/*.blend
 w/animaux/cuisson/
 modeles/animaux/*.blend
+
+modeles/references/

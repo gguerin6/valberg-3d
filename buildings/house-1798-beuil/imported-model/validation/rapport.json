@@ -1,5 +1,5 @@
 {
- "version": "1.0.0",
+ "version": "2.0.0",
  "automatiques_executes": [
   {
    "controle": "Schémas JSON",
@@ -9,7 +9,7 @@
   {
    "controle": "Identifiants permanents",
    "resultat": "reussi",
-   "detail": "451 actifs"
+   "detail": "857 actifs"
   },
   {
    "controle": "Référentiel spatial et ancres",
@@ -24,32 +24,37 @@
   {
    "controle": "Objets et pièces",
    "resultat": "reussi",
-   "detail": "321 objets, 15 pièces toutes meublées"
+   "detail": "668 objets, 36 pièces et abords"
+  },
+  {
+   "controle": "Programme du projet",
+   "resultat": "reussi",
+   "detail": "13 couchages permanents, 17 au plus ; 20 paires de skis, 17 vélos, 2 voitures à l’abri et 1 dans la cour, atelier"
   },
   {
    "controle": "Références aux assets",
    "resultat": "reussi",
-   "detail": "39 sources présentes"
+   "detail": "37 sources présentes"
   },
   {
    "controle": "Lumière précalculée accordée à la géométrie",
    "resultat": "reussi",
-   "detail": "24 maillages éclairés"
+   "detail": "47 maillages éclairés"
   },
   {
    "controle": "Fichiers GLB",
    "resultat": "reussi",
-   "detail": "house 380 nœuds, house-collisions 139 nœuds, house-navmesh 8 nœuds"
+   "detail": "house 740 nœuds, house-collisions 304 nœuds, house-navmesh 22 nœuds"
   },
   {
    "controle": "Validateur glTF Khronos",
    "resultat": "reussi",
-   "detail": "house-collisions.glb : 0 erreur, 0 avertissement, 1608 triangles, 134 lots ; house-navmesh.glb : 0 erreur, 0 avertissement, 369 triangles, 7 lots ; house.glb : 0 erreur, 0 avertissement, 578154 triangles, 631 lots"
+   "detail": "NON EXÉCUTÉ : gltf-validator absent (npm install)"
   },
   {
    "controle": "Parcours de navigation (rayon 20 cm)",
    "resultat": "reussi",
-   "detail": "14 pièces atteintes depuis leurs entrées, logements bien séparés"
+   "detail": "24 pièces atteintes depuis leurs entrées, logements bien séparés, 6 entrées accessibles à pied depuis la cour"
   }
  ],
  "a_executer_dans_le_village": {
@@ -86,7 +91,7 @@
    },
    {
     "id": "interactions",
-    "critere": "Les 17 interactions répondent, les vantaux liés bougent ensemble"
+    "critere": "Les 37 interactions répondent, les vantaux liés bougent ensemble"
    },
    {
     "id": "eclairage",

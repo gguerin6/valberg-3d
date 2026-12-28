@@ -1,6 +1,7 @@
 """Contrôle automatique d'un modèle livré. Python seul, aucun module à installer.
   python modeles/prompts/controle.py banc            un modèle
   python modeles/prompts/controle.py --lot 1         un lot
+  python modeles/prompts/controle.py --surfaces      les images répétables du lot 10
   python modeles/prompts/controle.py --tout          tout ce qui est attendu
 Code de sortie 0 si tout passe, 1 sinon. Les fichiers sont lus dans modeles/livraison/."""
 import json,math,os,re,struct,sys
@@ -28,6 +29,32 @@ for e in('epicea','meleze'):
 f(5,'epicea_mort',['epicea_mort'],(1200,450,60,8),bas=(-.5,-.3),alpha=1)
 f(6,'moto_cross',MOTO,(45000,8000,2000),mats=2,entraxe=1.48);f(6,'moto_trial',MOTO,(45000,8000,2000),mats=2,entraxe=1.32)
 for t,p in(('ski',['casque','masque']),('moto',['casque']),('cross',['casque','masque']),('rando',['sac'])):f(7,'personnage_'+t,['corps',*p],(40000,8000,1200),(None,None,None),os=OS_,taille=1.78,mats=2)
+# lot 8 : mobilier public (l'avant vers +X, la largeur selon Y)
+M8=(2500,600,80)
+for n,p,l,w,h in(('barriere_bois',[],None,2.66,1.05),('conteneur_grand',['teinte'],None,2.18,None),('conteneur_petit',['teinte'],None,1.50,None),('colonne_tri',['teinte'],None,1.64,None),
+  ('jardiniere_bois',[],.95,1.71,.66),('bac_lavande',[],.70,1.77,.52),('tronc_creuse',[],None,1.90,.72),('corbeille_bois',[],None,None,None),('panneau_info',[],None,2.10,None),
+  ('mat_directionnel',[],None,None,None),('poteau_incendie',[],None,None,None),('boite_lettres',[],None,None,None),('table_pique_nique',[],None,1.90,None),('abribus_bois',[],None,3.40,None)):f(8,n,[n,*p],(6000,1500,200)if n=='abribus_bois'else M8,(l,w,h),tol=.06)
+# lot 9 : pièces de façade (dos à X = 0) et de toit
+for n,w,h,m in(('volet_barres',.5,1.2,1),('volet_lames',.5,1.2,1),('porte_entree',1,2.1,1),('porte_garage',2.4,2.1,1),('fenetre',1,1.2,1),('porte_fenetre',1.4,2.1,1),('balcon_bois',1,1,0),('balcon_poteau',.12,1,0),('balcon_fer',1,1,0),
+  ('console_bois',.14,.7,1),('cheminee_pierre',.7,1.4,0),('cheminee_enduite',.6,1.3,0),('conduit_inox',None,1.2,0),('fenetre_toit',.8,None,0),('arret_neige',1,None,0),('gouttiere',1,None,1),('descente',None,1,1),('parabole',None,None,1),('lanterne',None,None,1),('tas_bois',2,1.3,1)):
+    f(9,n,[n],(1200,250,30)if n in('tas_bois','cheminee_pierre','cheminee_enduite','parabole','lanterne')else(600,150,16),(1.2 if n=='fenetre_toit'else None,w,h),tol=.01 if n in('balcon_bois','balcon_fer','arret_neige','gouttiere','descente')else .05,**({'x0':0}if m else{}),**({'bas':None}if n in('gouttiere','parabole','lanterne')else{}))
+# lot 10 : ruelles du vieux Beuil
+for n,w,h,t,o in(('rampe_bois_fer',1,1,(700,180,20),{'tol':.01}),('rampe_poteau',.14,1.1,(300,80,16),{}),('muret_pierre',1,.6,(1500,350,40),{'tol':.02}),('marche_pierre',1.2,.16,(500,120,16),{'tol':.08}),
+  ('arc_pierre',3,3.2,(3000,700,80),{'x0':0}),('chaine_angle',None,1,(900,220,24),{'tol':.02}),('porte_ancienne',.95,1.9,(900,220,24),{'x0':0,'tol':.08}),('balcon_vieux',1,1.1,(1200,280,30),{'x0':0,'bas':(-.3,.02),'tol':.03}),
+  ('debord_toit',1,None,(700,160,20),{'x0':0,'bas':None,'tol':.01}),('lanterne_potence',None,None,(1200,300,40),{'x0':0,'bas':None}),('applique_globe',None,None,(800,200,30),{'x0':0,'bas':None}),('croix_passion',None,3.6,(2500,600,70),{})):f(10,n,[n],t,(None,w,None if n=='balcon_vieux'else h),**o)
+SURF=['pave_beuil','pierre_beuil','bardeaux_beuil','tole_rouillee']
+def surfaces():
+    ko=0
+    for n in SURF:
+        E=[]
+        for k in('couleur','normales','ORM','hauteur'):
+            p=os.path.join(LIV,'surfaces',f'{n}_{k}.png')
+            if not os.path.exists(p):E.append('fichier absent : '+os.path.basename(p));continue
+            t=taille_image(open(p,'rb').read(64))
+            if t!=(2048,2048):E.append(f'{n}_{k} : {t}, attendu 2048 x 2048 en PNG')
+        ko+=bool(E);print('REFUSÉ' if E else 'ACCEPTÉ',n)
+        for e in E:print('   erreur :',e)
+    return ko
 def mul(a,b):return[[sum(a[i][k]*b[k][j]for k in range(4))for j in range(4)]for i in range(4)]
 def mat(n):
     if'matrix'in n:m=n['matrix'];return[[m[j*4+i]for j in range(4)]for i in range(4)]
@@ -150,6 +177,7 @@ def controle(nom):
 if __name__=='__main__':
     sys.stdout.reconfigure(encoding='utf-8');a=sys.argv[1:]
     if not a:sys.exit(__doc__)
+    if a[0]=='--surfaces':sys.exit(surfaces()>0)
     if a[0]=='--tout':l=list(F)
     elif a[0]=='--lot':l=[k for k in F if F[k]['lot']==int(a[1])]
     else:l=[os.path.basename(x).removesuffix('.glb')for x in a]

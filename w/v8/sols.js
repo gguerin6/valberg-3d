@@ -44,8 +44,9 @@ vec3 goudC(vec2 p,float lat,float s,float hr,float ok,float dd,float net,sampler
  c=mix(c,vec3(.205,.190,.165)*(.7+.6*a.a),smoothstep(hr-.75,hr+.05,al+(k1.g-.5)*.5)*.40);
  return c;}
 // peinture : axe et rives, tirets réglementaires (3 m puis 10 m ; rives 3 m puis 3,5 m), ligne continue dans les virages serrés
-float peinC(float lat,float s,float hr,float k,float dd,float hh,vec3 k3,sampler2D no){float al=abs(lat),px=max(dd*.0011,.0025),a=0.;if(hr>2.42){float d=mod(s,13.);float tz=max(smoothstep(0.,px*2.,d)*(1.-smoothstep(3.,3.+px*2.,d)),smoothstep(.48,.52,k));a=(1.-smoothstep(.06,.06+px,abs(lat)))*tz;}
- if(hr>2.66){float d=mod(s,6.5),tz=smoothstep(0.,px*2.,d)*(1.-smoothstep(3.,3.+px*2.,d));a=max(a,(1.-smoothstep(.09,.09+px,abs(al-hr+.32)))*tz);}
+float peinC(float lat,float s,float hr,float k,float bo,float dd,float hh,vec3 k3,sampler2D no){float al=abs(lat),px=max(dd*.0011,.0025),a=0.,c=floor(k+.5);if(c<.5)return 0.; // code relevé : axe + 3 × rive gauche + 12 × rive droite
+ float ax=mod(c,3.),e=lat>0.?floor(c/12.):mod(floor(c/3.),4.);if(ax>.5){float d=mod(s,13.);a=(1.-smoothstep(.06,.06+px,al))*max(smoothstep(0.,px*2.,d)*(1.-smoothstep(3.,3.+px*2.,d)),step(1.5,ax));}
+ if(e>.5&&hr>1.5&&bo<1.5){float d=mod(s,6.5),tz=smoothstep(0.,px*2.,d)*(1.-smoothstep(3.,3.+px*2.,d));if(e<1.5)a=max(a,(1.-smoothstep(.085,.085+px,abs(al-hr+.32)))*tz);else a=max(a,1.-smoothstep(.07,.07+px,abs(al-hr+.20)));if(e>2.5)a=max(a,(1.-smoothstep(.085,.085+px,abs(al-hr+1.35)))*tz);}
  float us=smoothstep(.20,.62,hh*.75+k3.g*.55);return a*mix(.92,.30+.70*us,1.-smoothstep(15.,60.,dd))*(.80+.2*k3.r);}
 `;
 export const UNSOL=()=>({tG:{value:TX.gou},tT:{value:TX.ter},tP:{value:TX.pas}});

@@ -102,7 +102,7 @@ def fascia(f,u,t,s):
         q=interp(t,[(0,.54),(.058,.84),(.103,.894),(.188,.988),(.31,1),(.405,.948),(.536,.723),(.645,.711),(.702,.69),(.809,.677),(.956,.58),(1,.53)])
         arc=.29*u**2+.71*u**6
         rise=.009*(1-u*u)
-    if current==2 and t==.405:q=1
+    if t==.405 and (current==2 or (current==1 and f<0)):q=1
     return x+f*(2.3825-abs(x))*(1-arc)*q,y*u,z+rise*t
 def sidebody(k):
     n=[19,8,4][k]
@@ -225,7 +225,7 @@ def cabin(k):
         if k<2:
             ledges=[]
             for i in range(4):
-                a=cross(i,.844+.026*i);b=cross(i,1);c=mix(b,rail(3)[i],.44 if i==0 else .31 if i==1 else .27)
+                a=cross(i,.844+.026*i);b=cross(i,1);c=mix(b,rail(3)[i],.71 if i==0 else .55 if i==1 else .38)
                 ledges.append([(a[0]-.009,a[1],a[2]),(b[0]-.009,b[1]+.008*s,b[2]),(c[0]-.003,c[1]+.008*s,c[2])])
             for i in range(3):
                 A,B=ledges[i:i+2]
@@ -243,10 +243,10 @@ def cabin(k):
             panel([A[-1],B[-1],C[-1]],6,(0,s,0))
             if not k:
                 ribbon([(x-.009,y,z-.012) for x,y,z in B[:3]],[(x-.009,y,z-.024) for x,y,z in B[:3]],4,(-1,0,0),'lights_rear')
-                A=[cross(16,u) for u in across[:7]]
-                ribbon([(x-.071,y,z+.06) for x,y,z in A],[(x-.081,y,z+.071) for x,y,z in A],1,(1,0,1))
+                A=[mix(cross(16,u),cross(15,u),.075+.117*u if s>0 else .19-.107*u) for u in [.055,.23,.47,.641,.815]]
+                ribbon([(x+.005,y,z+.004) for x,y,z in A],[(x-.009,y,z+.013) for x,y,z in A],1,(1,0,1))
                 if s==1:
-                    A=[(-2.286+.046*t*t,.52*t,1.103+.028*t) for t in [0,.28,.62,1]]
+                    A=[(-2.279+.043*t*t,.52*t,1.103+.028*t) for t in [0,.28,.62,1]]
                     ribbon(A,[(x,y,z+.014) for x,y,z in A],0,(-1,0,0))
 def frontback(k):
     for f in [1,-1]:
@@ -272,14 +272,20 @@ def frontback(k):
             def strip(seq,code,depth,part=name):
                 ribbon([pos(u,a,depth) for u,a,b in seq],[pos(u,b,depth) for u,a,b in seq],code,(f,.38*s,0),part)
             def optic(u,z,r,part=name,fog=False):
-                n=14 if not k else 8
+                n=16 if not k else 8
                 def ring(r,d):
                     return [pos(u+r*cos(i*2*pi/n)/.87,z+r*sin(i*2*pi/n),d) for i in range(n)]
                 A=ring(r,.019)
-                for scale,d,col in [(.851,.026,8),(.625,.022,10),(.403,.026,2)]:
+                for scale,d,col in [(.852,.026,8),(.64,.022,10),(.434,.026,2)]:
                     B=ring(r*scale,d)
                     ribbon(A,B,col,(f,.45*s,0),part,loop=True);A=B
-                panel(A,14 if fog else 11,(f,.5*s,0),part)
+                panel(A,14 if fog else 12,(f,.5*s,0),part)
+                if not k:
+                    for theta in [.51,2.38,3.8,5.61]:
+                        v=u+.694*r*cos(theta);h=z+.684*r*sin(theta)
+                        panel([pos(v+du*r,h+dz*r,.028) for du,dz in [(-.079,-.055),(.082,-.041),(.063,.067),(-.072,.083)]],14,(f,.5*s,0),part)
+                    A=[pos(u+.31*r*cos(t),z+.34*r*sin(t),.028) for t in [.36,.96,1.56,2.2]]
+                    ribbon(A,[(x,y,h-.0035) for x,y,h in A],8,(f,.5*s,0),part)
             if f>0:
                 # swept triangular lenses with a stack of three reflectors
                 outline=[(.557,.621,.628),(.631,.628,.689),(.729,.636,.757),(.822,.649,.788),(.91,.668,.805),(.966,.681,.815),(1,.696,.828),(1.074,.744,.846),(1.158,.851,.865)]
@@ -294,14 +300,14 @@ def frontback(k):
                     strip([(u,b-.006,b) for u,a,b in outline],1,.022)
                 # Round fog lamps in recessed trim
                 optic(.849,.401,.065,fog=True)
-                grille=[(.047,.751,.754),(.118,.669,.756),(.25,.667,.758),(.37,.686,.762),(.47,.723,.765),(.53,.764,.766)]
-                strip(grille,1,.011,'body')
+                grille=[(.047,.751,.754),(.118,.669,.756),(.25,.667,.758),(.37,.686,.76),(.47,.723,.763),(.53,.76,.764)]
+                strip(grille,1,.012,'body')
                 if not k:
                     strip([(u,a-.008,a) for u,a,b in grille],2,.018,'body')
                     for i in range(11):
                         u=.103+i*.035
                         a=np.interp(u+.041,[q[0] for q in grille],[q[1] for q in grille])
-                        A=[pos(u,.751,.02),pos(u+.046,a,.02)]
+                        A=[pos(u,.751,.019),pos(u+.046,a,.019)]
                         ribbon(A,[(x,y+.006*s,z) for x,y,z in A],10,(1,s*.23,0))
                     A=[pos(u,.599+.066*u*u,.006) for u in us]
                     ribbon(A,[(x,y,z+.005) for x,y,z in A],7,(1,s*.4,0))
@@ -319,13 +325,13 @@ def frontback(k):
         if k==2:continue
         if not k and f<0:
             # tailgate nameplate
-            panel([(-2.307,.541,.799),(-2.324,.362,.799),(-2.324,.362,.837),(-2.307,.541,.837)],[(565,986),(754,986),(754,1024),(565,1024)],(-1,0,0))
+            panel([(-2.299,.541,.799),(-2.315,.362,.799),(-2.315,.362,.837),(-2.299,.541,.837)],[(565,986),(754,986),(754,1024),(565,1024)],(-1,0,0))
             A=[];B=[]
             for j in range(28):
                 t=pi*j/14
                 for pts,r in [(A,.073),(B,.077)]:
                     a=-1.754+r*cos(t);b=.829+r*sin(t)
-                    pts.append((a,skin(a,b,1)[1]+.002,b))
+                    pts.append((a,skin(a,b,1)[1]+.007,b))
             ribbon(A,B,7,(0,1,0),loop=True)
         z=.495 if f>0 else .761
         X=2.3825 if f>0 else 2.344
@@ -339,10 +345,10 @@ def frontback(k):
                 a=i*2*pi/3
                 y=(u*cos(a)-v*sin(a))*(1 if f==1 else .84)
                 z=h+(u*sin(a)+v*cos(a))*(1 if f==1 else .84)
-                return (2.314-.57*(z-h) if f>0 else -2.326+.18*(z-h)),y,z
+                return (2.286-.477*(z-h) if f>0 else -2.305+.157*(z-h)),y,z
             A=[point(a,b) for a,b in [(0,0),(.018,.031),(0,.062),(-.018,.031)]]
             panel(A,8,(f,0,0))
-            ribbon(A,[(x-f*.026,y,z) for x,y,z in A],10,(f,0,0),loop=True)
+            ribbon(A,[(x-f*.018,y,z) for x,y,z in A],10,(f,0,0),loop=True)
 def wheels(k):
     n=[32,16,8][k]
     profile=[[(.294,-.103),(.329,-.078),(.334,.068),(.325,.094),(.293,.107),(.228,.105),(.22,.11),(.212,.103),(.202,.026)],[(.326,-.095),(.334,.082),(.219,.107)],[(.334,-.099),(.334,.099)]][k]
@@ -436,16 +442,3 @@ if preview:
 
 if not preview and '--test' not in sys.argv:
     exec(compile((root/'scripts'/'grandis_finition.py').read_text(encoding='utf-8-sig'),'grandis_finition.py','exec'))
-
-
-
-
-
-
-
-
-
-
-
-
-

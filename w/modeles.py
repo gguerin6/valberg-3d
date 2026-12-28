@@ -2,7 +2,7 @@
 import json,struct,numpy as np
 from PIL import Image
 L='../modeles/livraison/';T='../modeles/textures/';S='v8/site/d/'
-VOIT=['citadine','suv','break'];MOB=['banc','corbeille'];PC={'lights_front':1,'lights_rear':2,'indicator_L':3,'indicator_R':4}
+VOIT=['citadine','suv','break','fourgon'];MOB=['banc','corbeille'];PC={'lights_front':1,'lights_rear':2,'indicator_L':3,'indicator_R':4}
 def lire(n):
     b=open(L+n+'.glb','rb').read();l=struct.unpack('<I',b[12:16])[0];return json.loads(b[20:20+l]),b[28+l:]
 def acc(j,B,i):
@@ -55,6 +55,56 @@ for n in VOIT+MOB:
                     else:cor.append(w)
         range_(f'{n}{lod}',tout)
         if rou:range_(f'{n}_c{lod}',cor);range_(f'{n}_r{lod}',rou)
+# lots suivants : une planche par lot (famille), quantification à l'échelle du modèle ; J : [sommets, indices, demi-étendue, famille, niveaux]
+def rot(q):
+    qx,qy,qz,qw=q;return np.array([[1-2*(qy*qy+qz*qz),2*(qx*qy-qz*qw),2*(qx*qz+qy*qw)],[2*(qx*qy+qz*qw),1-2*(qx*qx+qz*qz),2*(qy*qz-qx*qw)],[2*(qx*qz-qy*qw),2*(qy*qz+qx*qw),1-2*(qx*qx+qy*qy)]])
+CA={}
+def piece(n,pc,nom,fam,nl=3,ne=1,te=None,uv=None,teinte=None,sans=None):
+    j,B=CA.setdefault(n,None) or CA.__setitem__(n,lire(n)) or CA[n];nd=j['nodes'];x=next(x for x in nd if x['name']==pc)
+    for lod in range(nl):
+        P,N,U,I,Z=[],[],[],[],[];o=0
+        for c in x['children']+(next(q for q in nd if q['name']==teinte)['children'] if teinte else []):
+            m=nd[c]
+            if m['name'] not in(f'{pc}_LOD{lod}',f'{teinte}_LOD{lod}'):continue
+            assert not any(m.get(k) for k in('rotation','scale','translation'))
+            for p in j['meshes'][m['mesh']]['primitives']:
+                a=p['attributes'];v=tourne(acc(j,B,a['POSITION']).astype(float));P.append(v);N.append(tourne(acc(j,B,a['NORMAL'])));U.append(acc(j,B,a['TEXCOORD_0']).astype(float));I.append(acc(j,B,p['indices']).astype(int).ravel()+o);o+=len(v);Z.append(np.full(len(v),0 if m['name'].startswith(pc) else 7))
+        P,N,U,I=map(np.concatenate,(P,N,U,I))
+        if sans: # retire des pièces entières (reconnues à leur boîte) sans toucher au .glb
+            _,q=np.unique(np.round(P,4),axis=0,return_inverse=True);q=q.ravel();u=np.arange(q.max()+1);T_=I.reshape(-1,3)
+            while 1:
+                m=u[q[T_]].min(1);w_=u.copy()
+                for c in range(3):np.minimum.at(w_,q[T_[:,c]],m)
+                if (w_==u).all():break
+                u=w_
+            co=u[q];ko=[c for c in np.unique(co) if sans(P[co==c].min(0),P[co==c].max(0))];ga=~np.isin(co,ko);print('  pièces retirées',nom,lod,len(ko));T_=T_[ga[T_[:,0]]];av=np.cumsum(ga)-1;I=av[T_].ravel();P,N,U=P[ga],N[ga],U[ga];Z=[np.concatenate(Z)[ga]]
+        R=float(np.abs(P).max())*1.0005;UV.setdefault(nom,[]).append((U.min(0).round(4).tolist(),U.max(0).round(4).tolist()))
+        if uv:U=(U-[uv[0],uv[1]])/[uv[2]-uv[0],uv[3]-uv[1]]
+        assert U.min()>-.002 and U.max()<1.002,(nom,U.min(0),U.max(0))
+        K=np.where(P[:,1]>te,7,0) if te else np.concatenate(Z);w=neige(P,N,K,False,False) if ne else np.zeros(len(P),int)
+        if ne==2: # rocher : manteau continu, d'après la forme générale
+            Q,iv=np.unique(np.round(P,3),axis=0,return_inverse=True);iv=iv.ravel();S_=np.zeros((len(Q),3));np.add.at(S_,iv,N);S_/=np.linalg.norm(S_,axis=1)[:,None]+1e-9;r_=R*.22;g=np.stack([(np.exp(-((Q-q_)**2).sum(1)/(2*r_*r_))[:,None]*S_).sum(0) for q_ in Q]);g/=np.linalg.norm(g,axis=1)[:,None];t=((g[:,1]-.42)/.45).clip(0,1);w=np.round(t*t*(3-2*t)*255).astype(int)[iv]
+        C=np.c_[np.round((P/R+1)*32767.5).astype(int),np.round(N*127+128).astype(int).clip(0,255),np.round(U.clip(0,1)*65535).astype(int),K,w];C,inv=np.unique(C,axis=0,return_inverse=True);I=inv.ravel()[I].reshape(-1,3)
+        I=I[(I[:,0]!=I[:,1])&(I[:,1]!=I[:,2])&(I[:,0]!=I[:,2])].ravel();assert len(C)<65536
+        for c in(0,1,2,6,7):O.extend([(C[:,c]&255).astype('u1'),(C[:,c]>>8).astype('u1')])
+        for c in(3,4,5,8,9):O.append(C[:,c].astype('u1'))
+        O.extend([(I&255).astype('u1'),(I>>8).astype('u1')]);J[f'{nom}{lod}']=[len(C),len(I),round(R,5),fam];print(nom,lod,len(C),len(I)//3,P.min(0).round(2),P.max(0).round(2))
+UV={};MORT=(.75,0,1,1)
+for n in['glissiere','glissiere_embout','jalon','balise_piste','filet','matelas_pylone','perche_neige','ventilateur_neige']+[f'rocher_{i}' for i in range(1,6)]:piece(n,n,n.replace('rocher_','rocher'),2,ne=2 if 'rocher' in n else 1,te=-1 if n=='balise_piste' else None)
+for n,p,q,ne in[('siege','chair','siege',0),('siege','bar','siege_b',0),('pylone','pied','py_pied',1),('pylone','module','py_mod',0),('pylone','head','py_tete',1),('gare_basse','station','gare_b',1),('gare_haute','station','gare_h',1),('gare_basse','bullwheel','gare_r',0),('gare_basse','hut','gare_c',1)]:piece(n,p,q,3,ne=ne)
+for n,p,q in[('skis','ski_L','ski'),('snowboard','snowboard','surf'),('baton','baton','baton'),('luge','luge','luge'),('luge','brake','luge_f'),('vtt','Frame','v_cad'),('vtt','Fork','v_fou'),('vtt','Wheel_Front','v_rav'),('vtt','Wheel_Rear','v_rar'),('vtt','Crank','v_man'),('vtt','Pedal_L','v_ped')]:piece(n,p,q,4,2,0)
+# lot 8, mobilier public : les modèles pas encore livrés sont ignorés, urbain.js garde alors ses propres formes
+import os
+MOB8=[(n,f,t) for n,f,t in[('barriere_bois',6,0),('jardiniere_bois',6,0),('bac_lavande',6,0),('tronc_creuse',6,0),('corbeille_bois',6,0),('panneau_info',6,0),('mat_directionnel',6,0),('table_pique_nique',6,0),('abribus_bois',6,0),('conteneur_grand',7,1),('conteneur_petit',7,1),('colonne_tri',7,1),('poteau_incendie',7,0),('boite_lettres',7,0)] if os.path.exists(L+n+'.glb')]
+for n,f,t in MOB8:
+    x=next(q for q in lire(n)[0]['nodes'] if q['name']=='teinte') if t else {}
+    assert not any(x.get(k) for k in('translation','rotation','scale')),(n,x)
+    piece(n,n,n,f,teinte='teinte' if t and n!='conteneur_grand' else None,sans=(lambda a,b:b[1]<.24 and b[2]-a[2]>.5) if n=='barriere_bois' else None) # rondins : le long de la barrière en vrai ; grand conteneur : tambour en acier à la place de la trappe (urbain.js)
+piece('epicea_mort','epicea_mort','mort',5,3,0,uv=MORT)
+# lot 9, façades et toits (chalet.js, pieces.js) : h bois, k toit et métal ; fenêtre de toit et parabole non posées, rien ne dit où
+for n in'volet_barres volet_lames fenetre porte_fenetre porte_entree porte_garage balcon_bois balcon_poteau console_bois tas_bois'.split():piece(n,n,n,8,ne=1 if n in('balcon_bois','balcon_poteau','tas_bois') else 0)
+for n in'balcon_fer cheminee_pierre cheminee_enduite conduit_inox arret_neige gouttiere descente lanterne'.split():piece(n,n,n,9,ne=0 if n=='descente' else 1)
+print({k:v[0] for k,v in UV.items() if k=='mort'},UV['mort'])
 b=np.concatenate(O);W=2048;b=np.pad(b,(0,-len(b)%W)).reshape(-1,W);Image.fromarray(b,'L').save(S+'modeles.png',optimize=True);json.dump(J,open(S+'modeles.json','w'),separators=(',',':'))
 # planche du dernier modèle livré : elle contient les précédents ; masque : copie de modeles/textures/voitures_masque.png faite au même moment
 # planches prises dans les .glb livrés (celles de textures/ changent quand Astra ajoute un modèle) ; couleur, normales, et (occlusion, rugosité, teinte 1 / métal .5)
@@ -71,6 +121,20 @@ def pl(glb,dst,masque=None,y0=0,y1=2048):
         o[...,0]=np.where((o[...,2]>90)&(m<128),255,0) # occlusion des voitures bruitée : le rouge porte le métal
     Image.fromarray(np.dstack([o[...,0],o[...,1],b]).astype('u1')).resize((1024,(y1-y0)//2),Image.BOX).save(S+dst+'_m.webp',quality=90,method=6)
 pl(VOIT[-1],'voit','voit_masque.png');pl('corbeille','mob',None,1024,2048)
-import os
+def plf(glb,dst,al=0,bo=(0,0,2048,2048),re=()):
+    j,B=lire(glb)
+    for i in j['images']:
+        v=j['bufferViews'][i['bufferView']];o=v.get('byteOffset',0);m=Image.open(io.BytesIO(B[o:o+v['byteLength']])).crop(bo);k={'normales':'n','ORM':'m'}.get(i['name'].split('_')[-1],'c')
+        if k=='c':
+            for y0,y1,cible in re: # bande de bois ramenée à la couleur lue sur les photos
+                a=np.array(m.convert('RGB')).astype(float);z=a[y0:y1,:1530];z*=np.array(cible)/z.reshape(-1,3).mean(0);m=Image.fromarray(a.clip(0,255).round().astype('u1'))
+            m.convert('RGBA' if al else 'RGB').save(S+dst+'_c.webp',quality=90,method=6)
+        else:
+            m=m.convert('RGB')
+            if k=='m':a=np.array(m);a[...,2]//=2;m=Image.fromarray(a)
+            m.resize((m.width//2,m.height//2),Image.BOX).save(S+dst+f'_{k}.webp',quality=92,method=6)
+plf('filet','as_s',1);plf('siege','as_r');plf('vtt','as_g');plf('epicea_mort','as_a',1,tuple(int(v*2048) for v in MORT))
+plf(next(n for n,f,t in MOB8 if f==6),'as_b',re=[(1709,2048,(156,109,72))]);plf(next(n for n,f,t in MOB8 if f==7),'as_e')
+plf('volet_barres','as_h');plf('balcon_fer','as_k')
 for f in sorted(os.listdir(S)):
-    if f.startswith(('modeles','voit_','mob_')):print(f,os.path.getsize(S+f)//1000,'Ko')
+    if f.startswith(('modeles','voit_','mob_','as_')):print(f,os.path.getsize(S+f)//1000,'Ko')
