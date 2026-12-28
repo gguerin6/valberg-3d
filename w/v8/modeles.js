@@ -32,19 +32,22 @@ else if(vMapUv.x>.752&&vMapUv.x<.873&&vMapUv.y>.745)diffuseColor.rgb=mix(vec3(do
 #endif`:F==='k'?`#ifdef USE_COLOR
 if(vColor.r<.995)diffuseColor.rgb=vColor.rgb*dot(diffuseColor.rgb,vec3(.3333))*2.2;
 else if(vMapUv.x<.752&&vMapUv.y>.33&&vMapUv.y<.5)diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3333))),diffuseColor.rgb,.62)*.9; // terre cuite patinée
+#endif`:F==='l'?`{vec3 fl=texture2D(map,vMapUv,3.5).rgb;float cl_=smoothstep(.14,.28,dot(fl,vec3(.333)));diffuseColor.rgb=mix(diffuseColor.rgb,mix(diffuseColor.rgb,fl,.62)*.84,cl_);} // pierre claire : piqûres adoucies
+#ifdef USE_COLOR
+if(vColor.r<.995)diffuseColor.rgb=vColor.rgb*dot(diffuseColor.rgb,vec3(.3333))*2.6;
 #endif`:''}
 if(ete<.5){float bo=sin(vL.x*9.+vW.x*.7)*.5+sin(vL.z*7.+vL.x*5.+vW.z*.9)*.5;Ne=smoothstep(.10,.34,vU*(1.+bo*.25)-(1.-vG)*(.72+bo*.35)*(1.+mou))*step(.01,vG)*(1.-.45*mou);
 ${V?'float sa=smoothstep(.95,.15,vL.y+bo*.10)*(1.-Ne);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.29,.275),sa*.42);Om.g=mix(Om.g,.85,sa*.7);':''}
 diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.83,.87,.93),Ne);}`).replace('#include <normal_fragment_maps>',`vec3 n0=normal;
 #include <normal_fragment_maps>
 normal=normalize(mix(normal,n0,Ne));`).replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
-${V?`if(vP>.5&&vP<4.5){vec3 t=diffuseColor.rgb;if(vP<1.5)totalEmissiveRadiance+=vec3(1.,.96,.86)*smoothstep(.25,.7,dot(t,vec3(.333)))*vE.x*2.2;else if(vP<2.5)totalEmissiveRadiance+=vec3(1.,.05,.02)*smoothstep(.12,.45,t.r-t.g)*(vE.x*.30+vE.y*2.2);else if((vP<3.5?vE.z:-vE.z)>.5)totalEmissiveRadiance+=vec3(1.,.36,.04)*2.4;}`:F==='k'?`#ifdef USE_COLOR
+${V?`if(vP>.5&&vP<4.5){vec3 t=diffuseColor.rgb;if(vP<1.5)totalEmissiveRadiance+=vec3(1.,.96,.86)*smoothstep(.25,.7,dot(t,vec3(.333)))*vE.x*2.2;else if(vP<2.5)totalEmissiveRadiance+=vec3(1.,.05,.02)*smoothstep(.12,.45,t.r-t.g)*(vE.x*.30+vE.y*2.2);else if((vP<3.5?vE.z:-vE.z)>.5)totalEmissiveRadiance+=vec3(1.,.36,.04)*2.4;}`:F==='k'||F==='l'?`#ifdef USE_COLOR
 if(vColor.b<.6&&vColor.r>.995)totalEmissiveRadiance+=vec3(1.,.66,.30)*smoothstep(.32,.6,dot(diffuseColor.rgb,vec3(.333)))*nuF(sunD)*1.6; // verre de lanterne
 #endif`:''}`).replace('#include <opaque_fragment>',`{float ro=clamp(Om.g,0.,1.),me=${V?'smoothstep(.35,.8,Om.r)':'smoothstep(.16,.42,Om.b)'},li=pow(1.-ro,1.6)*(1.-Ne);${V?'':'outgoingLight*=mix(1.,Om.r,.65);'}
 vec3 V=normalize(cameraPosition-vW),n=inverseTransformDirection(normal,viewMatrix),R=reflect(-V,n);float vi=step(4.5,vP)*step(vP,5.5),F=(mix(.045,.11,vi)+.72*pow(1.-max(dot(V,n),0.),4.5))*li;
 vec3 ci=R.y>0.?skyCol(R,sunD):vec3(.5,.54,.6)*(1.+R.y*.6)*jrF(sunD);outgoingLight=mix(outgoingLight,ci,F);outgoingLight+=ci*diffuseColor.rgb*me*(1.-Ne)*.55;outgoingLight+=vec3(1.,.95,.85)*soC(sunD)*pow(max(dot(R,sunD),0.),mix(260.,14.,ro))*mix(2.5,.06,sqrt(ro))*(1.-Ne);}
 #include <opaque_fragment>`)};return a};
- const M={v:mat(I.vc,I.vn,I.vm,1),m:mat(I.mc,I.mn,I.mm,0),...Object.fromEntries(['s','r','g','a','b','e','h','k'].map(f=>[f,mat(I.as[f+'c'],I.as[f+'n'],I.as[f+'m'],0,f==='b'||f==='e'?'s':f,{s:.42,a:.36}[f]||0)]))},FA=[,,'s','r','g','a','b','e','h','k'],mt=(k,V)=>V?M.v:M[FA[(J[k]||J[k.slice(0,-1)]||J.glissiere0)[3]]]||M.m;
+ const M={v:mat(I.vc,I.vn,I.vm,1),m:mat(I.mc,I.mn,I.mm,0),...Object.fromEntries(['s','r','g','a','b','e','h','k','l'].map(f=>[f,mat(I.as[f+'c'],I.as[f+'n'],I.as[f+'m'],0,f==='b'||f==='e'?'s':f,{s:.42,a:.36}[f]||0)]))},FA=[,,'s','r','g','a','b','e','h','k','l'],mt=(k,V)=>V?M.v:M[FA[(J[k]||J[k.slice(0,-1)]||J.glissiere0)[3]]]||M.m;
  // copie légère : mêmes sommets, attributs propres à l'objet instancié
  const jeu=(g,n,V)=>{const h=new T.BufferGeometry();for(const k in g.attributes)h.setAttribute(k,g.attributes[k]);h.setIndex(g.index);h.boundingSphere=g.boundingSphere;if(V){const a=new T.InstancedBufferAttribute(new Float32Array(n*4),4);a.setUsage(T.DynamicDrawUsage);h.setAttribute('et',a)}return h};
  const inst=(k,n,V=1,om=true,co=V)=>{const m=new T.InstancedMesh(jeu(GE[k],n,V),mt(k,V),n);m.instanceMatrix.setUsage(T.DynamicDrawUsage);if(co){m.setColorAt(0,new T.Color('#fff'));m.instanceColor.setUsage(T.DynamicDrawUsage)}m.count=0;m.frustumCulled=false;m.castShadow=om;m.receiveShadow=true;m.userData.vif=1;return m};

@@ -6,12 +6,13 @@ N=Net(H+'/reseau.json');PH=collections.defaultdict(list)
 # les photos de juillet sont horodatées avec 2,1 s de retard : positions corrigées dans recalage.json
 RC=json.load(open(H+'/recalage.json'))
 for c,s,g,i in json.load(open(H+'/photos.json')):PH[c].append([s,g,'..',i])
-L=[]
+L=[];FX=[]
 for l in open(H+'/bords.txt',encoding='utf8'):
     l=l.split('#')[0].strip()
     if not l:continue
     if l[0]=='L':
         _,c,r,a,v=l.split();s0,s1=map(int,r.split('-'));L.append([int(c),s0,s1,int('0t1'.index(a)),*['0t1v'.index(q) for q in v]]);continue
+    if l[0]=='=':_,c,sd,r,k=l.split();FX.append([int(c),int(sd),*map(int,r.split('-')),k]);continue # tronçon fixé à la main : = voie côté(-1 gauche, 1 droite) début-fin code
     c,r=l.split(':',1)
     for it in r.split():
         s,k=it.split('=');p=min(PH[int(c)],key=lambda p:abs(p[0]-float(s)))
@@ -37,6 +38,13 @@ for c,l in PH.items():
             if R and R[-1][2]==q and (a-R[-1][1]<1 or a-R[-1][1]<130):R[-1][1]=b
             else:R.append([a,b,q])
         for a,b,q in R:B.setdefault(c,[]).append([sd*2-1,round(a),round(b),q]);km[q]+=(b-a)/1000
+for c,sd,s0,s1,k in FX:
+    R=[]
+    for x in B[c]:
+        if x[0]!=sd or x[2]<=s0 or x[1]>=s1:R.append(x);continue
+        if x[1]<s0:R.append([sd,x[1],s0,x[3]])
+        if x[2]>s1:R.append([sd,s1,x[2],x[3]])
+    B[c]=sorted(R+[[sd,s0,s1,k]])
 o='// relevé des bords de route et des marquages, photo par photo (Panoramax, IGN 2026) ; fabriqué par w/releve/bords.py\n// BORDS[voie] : [côté (-1 gauche, 1 droite), début, fin, code] ; LIGNES : [voie, début, fin, axe, rive gauche, rive droite]\n'
 open(H+'/../v8/bords_data.js','w',encoding='utf8').write(o+'export const BORDS='+json.dumps(B,separators=(',',':'))+';\nexport const LIGNES='+json.dumps(L,separators=(',',':'))+';\n')
 print({k:round(v,1) for k,v in km.most_common()},'km ;',sum(map(len,B.values())),'troncons')

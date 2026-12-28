@@ -54,7 +54,9 @@ def floor():block(0,0,-.045,9,10,.09,ground)
 for j in range(6):place(0,(0,j-2.5,0))
 for y in (-3.07,3.07):place(1,(0,y,-.10))
 finish('rampe',(7,-2.8,1.76),(0,0,.49),6.79)
-for j in range(5):place(2,(0,j-2,0))
+for j in range(5):
+    place(2,(0,j-2,0))
+    if j in [1,2,4]:list(s.objects)[-1].rotation_euler.z=pi
 finish('muret',(5,-2.8,2.1),(0,0,.28),5.13)
 floor()
 block(-1.23,-1.85,2,2.46,3.7,4,stone)

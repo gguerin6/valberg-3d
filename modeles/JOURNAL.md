@@ -200,3 +200,57 @@ Les quatre surfaces et les douze GLB sont acceptés par controle.py. Les seize P
 
 Réimportation des GLB, examen des six vues par pièce et des quatre assemblages. Le script beuil_verif.py vérifie aussi les budgets, le matériau, les cartes intégrées, les profils aux raccords horizontaux et des points de passage sous l’arc. Les murs et le fond de voûte des assemblages servent uniquement à la présentation. Des intersections subsistent aux emboîtements. Occlusion approximative sur les zones UV partagées. Le jeu doit mutualiser l’atlas ruelles entre les instances. Pas de mesure des FPS.
 
+
+## Lot 10b — Retouches de Beuil
+
+Sauvegarde dans rendus/lot10_avant. Après comparaison avec les photos et les versions précédentes, les cinq retouches sont conservées. Les douze pièces ont été réexportées. Les sommets des huit autres pièces sont inchangés aux trois niveaux. Notes sur 5 dans l’ordre proportions, matières, silhouette ou relief, ressemblance.
+
+| Élément | État | Triangles | Notes | Limite |
+|---|---|---|---|---|
+| chaine_angle | fini | 600 / 100 / 20 | 5 / 4 / 4 / 4 | Cinq pierres en L, érosion encore plus discrète que sur l’angle photographié. |
+| arc_pierre | fini | 2596 / 468 / 72 | 5 / 4 / 4 / 4 | 29 claveaux, contour plus régulier que l’original. |
+| muret_pierre | fini | 1284 / 332 / 24 | 5 / 4 / 4 / 4 | Moellons sans assises. Motif du module encore perceptible sur 5 m. |
+| balcon_vieux | fini | 1124 / 240 / 26 | 5 / 4 / 4 / 4 | Bois brun unifié, lattes moins déformées par le temps. |
+| pierre_beuil | fini | surface | 5 / 4 / 4 / 4 | Mortier gris et petits moellons arrondis. Densité plus uniforme que sur le mur réel. |
+
+## Lot 6 — motos de terrain
+
+Notes sur cinq, dans l’ordre proportions, matières, silhouette et ressemblance. Contrôle du GLB réimporté, en pose statique. Aucune chaîne, animation ou marque. Les appuis et les axes sont prioritaires sur les dimensions arrondies. Les îlots de même matière partagent les mêmes zones de la planche, ce qui limite la précision de l’occlusion et des griffures localisées.
+
+| Objet | État | Triangles LOD0 / 1 / 2 | Notes | Observations |
+|---|---|---|---|---|
+| moto_cross | fini | 40022 / 5544 / 1832 | 5 / 4 / 4 / 4 | Protège-mains conservés au loin, cadre et guide écartés du trajet de chaîne. Flancs jaunes un peu plats et rayons simplifiés au loin. |
+| moto_trial | fini | 41520 / 5340 / 1680 | 5 / 4 / 4 / 4 | Empattement de 1,315 m d’après les deux axes. Garde-boue arrière relevé et pavés latéraux resserrés. Le collecteur masque une partie du cylindre et les ouïes restent anguleuses. |
+
+Contrôles finaux dans l’ordre demandé avec Python de Blender. Lot 10 accepté 12/12, surfaces acceptées 4/4 et lot 6 accepté 2/2. Trajets tangents testés sur les GLB au repos avec décalages latéraux de 4 mm. Les débattements avec pilote et les performances dans le jeu restent à tester.
+
+## Reprise des carénages et du muret
+
+| Objet | État | Triangles LOD0 / 1 / 2 | Proportions / matières / silhouette / ressemblance | Bilan |
+|---|---|---|---|---|
+| moto_cross | fini | 41166 / 5816 / 1816 | 5 / 4 / 4 / 4 | Flancs galbés et décor intégré. Quelques pans visibles sur la bande sombre. |
+| moto_trial | fini | 42788 / 5620 / 1712 | 5 / 4 / 4 / 4 | Écopes amincies, radiateur dégagé et raccord sous la selle revu. L’usure reste peu localisée. |
+| muret_pierre | fini | 1302 / 332 / 24 | 5 / 4 / 4 / 4 | Deux faces distinctes, moellons traversant le raccord et projection UV corrigée. Le rythme du couronnement reste visible. |
+
+Le comparatif utilise les GLB réimportés. Versions précédentes dans rendus/avant_finition. Pour varier le parement, tourner certaines instances de 180° autour de la verticale, par exemple les modules 2, 3 et 5 de la vue sur cinq mètres. Sans rotation, voir rendus/lot10_muret_droit.png. Le jeu reste inchangé. Sections aux extrémités vérifiées aux trois niveaux. Axes, appuis et passage statique de la chaîne vérifiés. Matériaux, nombre d’images et de primitives inchangés. FPS non mesurés. Contrôles acceptés pour les lots 10, 6 et les surfaces.
+
+## Lot 11 — véhicules de la station et terrasses
+
+Huit GLB et huit fichiers Blender dans livraison/. Référence citadine réimportée et examinée de trois quarts avant et arrière. Volumes, rendu détaillé, puis six vues par GLB réimporté, dont les trois maillages. Planches dans rendus/lot11_planche.png, rendus/lot11_vehicules.png et rendus/lot11_terrasse.png. Pour la comparaison, citadine et fourgon ont été importés en lecture seule. La terrasse réunit deux tables, huit chaises et deux parasols.
+
+| Objet | État du contrôle officiel | Triangles LOD0 / LOD1 / LOD2 | Finition et limites |
+|---|---|---|---|
+| compacte | ACCEPTÉ | 7918 / 1214 / 194 | Pavillon court, phares ronds, cinq portes. Les optiques ressortent encore et la jonction du montant arrière est plus anguleuse que sur la citadine de référence. |
+| navette | ACCEPTÉ | 8842 / 1420 / 230 | Double porte côté droit, girouette vierge, rétroviseurs suspendus. Pare-brise assez plat, bas de caisse sobre. |
+| tracteur | REFUSÉ pour les deux axes arrière | 8820 / 1312 / 300 | Capot plongeant, attelage, roues à barrettes. Les pneus restent polygonaux en gros plan. |
+| chasse_neige | REFUSÉ pour les quatre axes | 9738 / 1258 / 376 | Trémie, grille, épandeur, fanions, lame en biais et vérins. Circuit hydraulique et usure simplifiés. |
+| dameuse | ACCEPTÉ | 12868 / 2140 / 344 | Galets, lame, lisseur, fraise et rampe. Les barrettes en relief restent fixes, la bande peut défiler en U. Lame monobloc sur son pivot, cinématique complète à douze voies non simulée. |
+| table_terrasse | ACCEPTÉ | 880 / 200 / 28 | Chant arrondi et fonte à quatre branches. Veinage assez régulier. |
+| chaise_terrasse | ACCEPTÉ | 1324 / 188 / 40 | Tubes aluminium et lattes. Courbe du dossier simplifiée au centre. |
+| parasol | ACCEPTÉ | 1028 / 260 / 32 | Ourlet, baleines et socle. Toile tendue avec peu de petits plis. |
+
+Les atlas service (2048 px) et terrasse (1024 px), le masque de teinte et les images de chenille (1024 px) sont dans textures/. La réutilisation des mêmes zones UV par matière limite la précision locale des salissures et de l’occlusion. Aucune mesure des FPS ni vérification des animations dans le jeu.
+
+Dernier contrôle officiel via le Python de Blender, 6/8 acceptés. Voir rendus/controle11.txt. Les lignes 158 à 166 de prompts/controle.py imposent les cotes de la fiche à 2 cm près. La ligne 176 impose aussi une hauteur inférieure à 0,45 m sur toutes les roues. Les deux exigences sont incompatibles pour le tracteur à l’arrière (0,65 m) et le chasse-neige (0,50 m). Cotes de la fiche conservées. Aucune modification du contrôleur. Pour lever ces deux refus, la borne générique devrait être réservée aux véhicules sans cotes de roues spécifiques.
+
+Contrôle complémentaire indépendant par scripts/station_verif.py dans rendus/verification11.txt. Les huit GLB respectent les budgets stricts et les hiérarchies attendues. Images PBR embarquées identiques aux PNG externes. Empattements de 2,40 / 4,30 / 2,10 / 3,90 m, roues au sol, axes conformes aux rayons et lames au sol. Cette vérification ne remplace pas le verdict officiel.

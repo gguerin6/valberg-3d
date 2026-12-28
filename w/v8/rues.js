@@ -1,4 +1,5 @@
 // Trottoirs des bourgs : là où les photos de rue en montrent (bords_data.js), sur le vrai bord de chaussée (contour IGN) ; enrobé ou pavé rouge, abaissés aux passages piétons
+import{PAS}from'./placebeuil.js';
 import*as T from'three';import{ETE,MOU,NEV,LUN,NEI,sun}from'./gfx.js';import{UNSOL,VIL}from'./sols.js';import{inQ}from'./zoneq.js';import{MOB}from'./mobilier.js';import{ESC,PAN}from'./rues_data.js';import{P as GPS}from'./data.js';import{bord,TROT}from'./bords.js';import{PANN}from'./panneaux_data.js';
 const B=[[-1470,-1480,470],[3135,-1390,235],[-3261,-3938,90]],cl=(v,a,b)=>v<a?a:v>b?b:v;
 // 1 dans un bourg à trottoirs, 0 dehors
@@ -68,7 +69,7 @@ export function rampes({O,surf,hAt,q,dedans,paintG,merge,G,GH,mC,mobile}){
    let w=.95;for(const k of[1.7,1.3])if([-1,1].every(f=>!dedans(x-dz*f*(k/2+.08),z+dx*f*(k/2+.08)))){w=k;break}
    let y=Math.max(hAt(x,z),hAt(x-dz*w*.4,z+dx*w*.4),hAt(x+dz*w*.4,z-dx*w*.4))+.045;if(pr){const m=y-pr.y;if(Math.abs(m)>.24)y=pr.y+Math.sign(m)*.24;y=Math.max(y,hAt(x,z)+.02)}
    const a=Math.atan2(dx,dz),t=.86+.22*h1(nb+e*7),c=new T.Color(metal?'#7b8286':'#a29b8d').multiplyScalar(t),c2=new T.Color(metal?'#5a6064':'#7d776b').multiplyScalar(t);
-   A.push(bx(w,.07,tr+.03,x,y-.035,z,a,c),bx(w-.05,.75,tr,x,y-.44,z,a,c2));N.push(bx(w-.30,.035,tr*.8,x-dx*.02+dz*.10,y+.012,z-dz*.02-dx*.10,a,'#e9eef5'));MA.push({x,z,dx,dz,y,l:tr/2+.02,w:w/2+.02});
+   const vi=!metal&&location.hash!=='#s10'&&x>2900&&x<3520&&z>-1600&&z<-1050;if(vi){(O.BE??={r:[],q:[],m:[],p:[]}).m.push({m:new T.Matrix4().makeRotationY(a+(h1(nb+3)<.5?Math.PI:0)).scale(new T.Vector3(w/1.2,1,(tr+.03)/.4)).setPosition(x,y-.16,z)});A.push(bx(w-.05,.75,tr,x,y-.53,z,a,c2))}else A.push(bx(w,.07,tr+.03,x,y-.035,z,a,c),bx(w-.05,.75,tr,x,y-.44,z,a,c2));N.push(bx(w-.30,.035,tr*.8,x-dx*.02+dz*.10,y+.012,z-dz*.02-dx*.10,a,'#e9eef5'));MA.push({x,z,dx,dz,y,l:tr/2+.02,w:w/2+.02});
    // main courante d'un côté
    const X=x-dz*(w/2-.07),Z=z+dx*(w/2-.07),po={x:X,z:Z,y,k:nb};if(pr){const p=pr.po,d=Math.hypot(X-p.x,Z-p.z),L2=Math.hypot(d,y-p.y);if(d<2){const m=new T.CylinderGeometry(.021,.021,L2+.03,6).rotateX(Math.PI/2);m.applyMatrix4(new T.Matrix4().lookAt(new T.Vector3(X,y,Z),new T.Vector3(p.x,p.y,p.z),new T.Vector3(0,1,0)));A.push(paintG(m.translate((X+p.x)/2,(y+p.y)/2+.92,(Z+p.z)/2),'#33373a'))}}
    if(!pr||(pr.d+=tr)>1.6){A.push(paintG(new T.CylinderGeometry(.018,.018,1,6).translate(X,y+.42,Z),'#33373a'));pr={d:0,y,po}}else pr={d:pr.d,y,po};nb++}});
@@ -81,6 +82,6 @@ export function rampes({O,surf,hAt,q,dedans,paintG,merge,G,GH,mC,mobile}){
  for(const[g,c]of O.RU?.gc||[])A.push(paintG(g,c)); // garde-corps des ruelles
  if(A.length){const m=new T.Mesh(f(A),mC);m.castShadow=m.receiveShadow=true;G.add(m);if(N.length){const n=new T.Mesh(f(N),mC);n.receiveShadow=true;GH.add(n)}}
  if(F.length)G.add(new T.Mesh(merge(F),mp));
- const cel=new Map();for(const o of MA){const k=Math.floor(o.x/6)*65536+Math.floor(o.z/6);cel.has(k)?cel.get(k).push(o):cel.set(k,[o])}
+ MA.push(...PAS);const cel=new Map();for(const o of MA){const k=Math.floor(o.x/6)*65536+Math.floor(o.z/6);cel.has(k)?cel.get(k).push(o):cel.set(k,[o])}
  O.marche=(x,z)=>{const I=Math.floor(x/6),J=Math.floor(z/6);let b=null;for(let a=-1;a<2;a++)for(let c=-1;c<2;c++){const l=cel.get((I+a)*65536+J+c);if(l)for(const o of l){const u=x-o.x,v=z-o.z;if(Math.abs(u*o.dx+v*o.dz)<=o.l&&Math.abs(u*o.dz-v*o.dx)<=o.w&&(b==null||o.y>b))b=o.y}}return b};
  O.marches=MA;(O.panneaux??=[]).push(...ps);return nb}

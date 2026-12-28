@@ -42,6 +42,18 @@ for n,w,h,m in(('volet_barres',.5,1.2,1),('volet_lames',.5,1.2,1),('porte_entree
 for n,w,h,t,o in(('rampe_bois_fer',1,1,(700,180,20),{'tol':.01}),('rampe_poteau',.14,1.1,(300,80,16),{}),('muret_pierre',1,.6,(1500,350,40),{'tol':.02}),('marche_pierre',1.2,.16,(500,120,16),{'tol':.08}),
   ('arc_pierre',3,3.2,(3000,700,80),{'x0':0}),('chaine_angle',None,1,(900,220,24),{'tol':.02}),('porte_ancienne',.95,1.9,(900,220,24),{'x0':0,'tol':.08}),('balcon_vieux',1,1.1,(1200,280,30),{'x0':0,'bas':(-.3,.02),'tol':.03}),
   ('debord_toit',1,None,(700,160,20),{'x0':0,'bas':None,'tol':.01}),('lanterne_potence',None,None,(1200,300,40),{'x0':0,'bas':None}),('applique_globe',None,None,(800,200,30),{'x0':0,'bas':None}),('croix_passion',None,3.6,(2500,600,70),{})):f(10,n,[n],t,(None,w,None if n=='balcon_vieux'else h),**o)
+# lot 11 : véhicules de la station et terrasses
+_G=['body','glass','lights_front','lights_rear']
+f(11,'compacte',VOIT,(8000,1600,300),(3.70,None,1.50),mats=2,tol=.04,roues=(2.40,.31,.31));f(11,'navette',VOIT,(10000,2000,350),(7.50,None,2.85),mats=2,tol=.04,roues=(4.30,.40,.40))
+f(11,'tracteur',[*_G,*ROUES,'beacon'],(9000,1800,350),(3.90,1.96,2.75),mats=2,tol=.04,roues=(2.10,.42,.65));f(11,'chasse_neige',[*_G,*ROUES,'beacon','blade'],(12000,2400,450),(7.10,3.10,3.10),mats=2,tol=.04,roues=(3.90,.50,.50))
+f(11,'dameuse',[*_G,'track_L','track_R','blade','tiller','beacon'],(14000,2800,500),(9.0,4.30,2.95),mats=3,tol=.04)
+f(11,'table_terrasse',['table_terrasse'],(900,220,30),(None,.70,.74));f(11,'chaise_terrasse',['chaise_terrasse'],(1500,350,40),(None,.46,.84));f(11,'parasol',['parasol'],(1200,300,50),(None,3.0,2.60))
+# lot 12 : façades et mobilier de Valberg
+for n,w,h,t,o in(('devanture_alu',2.4,2.4,(800,200,24),{}),('devanture_bois',2.4,2.4,(1200,280,30),{}),('porte_commerce',1.5,2.2,(900,220,24),{}),('store_banne',1,None,(300,80,12),{'bas':None,'tol':.01}),('store_bras',.08,None,(250,60,12),{'bas':None,'tol':.3}),
+  ('volet_z',.5,1.2,(500,130,16),{}),('balcon_lisses',1,1,(400,100,16),{'tol':.01}),('balcon_planches',1,1,(600,150,16),{'tol':.01}),('poteau_bois',.22,1,(200,50,12),{}),('jambe_force',.16,1.4,(400,100,16),{}),('arcade_pierre',2.6,2.7,(2500,600,70),{})):f(12,n,[n],t,(None,w,h),x0=0,**o)
+for n,l,w,h,t in(('panneau_rando',None,2.2,2.2,(1200,280,30)),('panneau_toit',None,2.4,2.8,(1200,280,30)),('panneau_poteau',None,.95,1.55,(500,120,16)),('panneau_directions',None,1.55,2.75,(1200,280,30)),('panneau_cadre',None,3.4,3,(800,200,24)),('borne_toit',None,.95,2.1,(1000,240,30)),
+  ('totem_bois',None,1.6,3.1,(900,220,24)),('totem_brun',None,1.1,3.35,(900,220,24)),('bac_pierre',1.05,1.85,.75,(1800,420,40)),('fontaine_auge',None,4.2,1.6,(2500,600,60)),('table_planches',1.9,1.8,.77,(1000,240,30)),('banc_rondins',None,1.8,.45,(700,170,20)),('banc_rustique',None,1.8,.85,(900,220,24)),
+  ('corbeille_verte',None,.45,1.1,(900,220,30)),('conteneur_textile',None,1.12,2.05,(1200,280,30)),('abri_tri',1.25,1.95,1.8,(1500,350,40)),('sanitaires',3.7,6.7,3.4,(4000,900,100)),('cadre_photo',None,2.9,3.55,(1000,240,30)),('ecran_acier',None,1.3,1.9,(500,120,16))):f(12,n,[n],t,(l,w,h),tol=.01 if n=='ecran_acier'else .06)
 SURF=['pave_beuil','pierre_beuil','bardeaux_beuil','tole_rouillee']
 def surfaces():
     ko=0
@@ -143,6 +155,15 @@ def controle(nom):
             for c in range(3):
                 d0=L[0]['D'][c]
                 if d0>.2 and abs(D[c]-d0)>max(.05*d0,.03):E.append(f"LOD{k} : silhouette différente du LOD0 en {'XYZ'[c]} ({D[c]:.2f} contre {d0:.2f} m)")
+    if'roues'in s and all(x in noms for x in ROUES):
+        e,*r=s['roues'];O={x:[monde(noms.index(x))[k][3]for k in range(3)]for x in ROUES}
+        for c in'LR':
+            v,w=O['wheel_F'+c],O['wheel_R'+c]
+            if abs(v[0]-w[0]-e)>.02:E.append(f"empattement {v[0]-w[0]:.3f} m, attendu {e} (roue avant côté +X)")
+            if abs(v[0]+w[0])>.02:E.append('essieux à égale distance de l\'origine attendus')
+            for q,z in zip((v,w),r):
+                if abs(q[1]-z)>.02:E.append(f"centre de roue à {q[1]:.3f} m du sol, attendu {z}")
+        if O['wheel_FL'][2]>0:E.append('wheel_FL doit être à gauche (+Y dans Blender)')
     if'entraxe'in s and'Wheel_Front'in noms and'Wheel_Rear'in noms:
         a,c=[monde(noms.index(k))for k in('Wheel_Front','Wheel_Rear')];d=a[0][3]-c[0][3]
         if abs(d-s['entraxe'])>.02:E.append(f"empattement {d:.3f} m, attendu {s['entraxe']} (roue avant côté +X)")

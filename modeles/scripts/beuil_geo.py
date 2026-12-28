@@ -21,6 +21,23 @@ def add(p):
 def face(ids,c,uv=None,sm=False):
     if uv is None:
         uv=[(.5+.47*cos(2*pi*i/len(ids)),.5+.47*sin(2*pi*i/len(ids))) for i in range(len(ids))]
+    if idx==7 and c in range(6):c=2
+    if idx in (2,4,5) and c in (6,7,12,13):
+        pts=np.array([V[l] for l in ids])
+        n=np.cross(pts[1]-pts[0],pts[-1]-pts[0])
+        axes=[j for j in range(3) if j!=np.argmax(abs(n))]
+        coords=pts[:,axes]
+        if idx==2 and min(abs(pts[:,1]))>.36 and 1 in axes and np.ptp(pts[:,1])<.25:
+            coords-=coords.mean(0)
+            coords[:,axes.index(1)]=pts[:,1]-np.sign(pts[0,1])*.5
+            if 0 in axes:coords[:,axes.index(0)]=pts[:,0]
+            if 2 in axes:coords[:,axes.index(2)]=pts[:,2]-.536 if min(pts[:,2])>.44 else pts[:,2]-pts[:,2].mean()
+        else:coords-=coords.mean(0)
+        if idx==2 and max(abs(pts[:,1]))>.49 and np.ptp(pts[:,1])<.001:coords=pts[:,[0,2]]-pts[:,[0,2]].mean(0)
+        if np.ptp(coords[:,0])>np.ptp(coords[:,1]) and idx!=2:coords=coords[:,::-1]
+        scale=min(3.1, .95/max(.01,np.ptp(coords[:,0])),1.86/max(.01,np.ptp(coords[:,1])))
+        if idx==2 and 1 in axes and np.ptp(pts[:,1])>.8:scale=.94
+        uv=np.clip(.5+coords*[scale,scale*.5],.002,.998)
     x,y,a,b=tile(c)
     F.append(list(ids));UV.extend([(x+u*(a-x),y+v*(b-y)) for u,v in uv]);SM.append(sm)
 def band(a,b,c,sm=False,lo=0,hi=1,closed=True):
@@ -142,16 +159,48 @@ def wall():
     if k==2:
         rail(0,.21,-.5,.5,.42,.308,7)
         rail(0,.51,-.5,.5,.18,.35,13);return
-    rail(0,.273,-.499,.499,.546,.277,7,openend=True)
-    for j in range(4):
-        z=[.072,.207,.345,.507][j];h=[.144,.126,.136,.186][j]
-        n=[4,4,5,3][j];u=[.153,.103,.119,.176][j]
-        cuts=np.linspace(-.5+u,.5-u,n)
-        for q in range(1,n-1):cuts[q]+=rng.uniform(-.041,.041)
-        for t in range(n-1):
-            y=(cuts[t]+cuts[t+1])*.5;w=cuts[t+1]-cuts[t]-.003
-            depth=.175 if j==3 else rng.uniform(.151,.166)
-            stone(cut(y,z+rng.uniform(-.005,.005),w,h,.157),-depth,depth,[[13,6,13],[6,13,6],[13,13,12,6],[13,6]][j][t],.016)
+    rail(0,.248,-.5,.5,.496,.293,7,openend=True)
+    for sign in (-1,1):
+        if not k:
+            for border in [-1,1]:
+                path=[(0,.248),(.049,.252),(.078,.282),(.067,.337),(.033,.36),(0,.357)]
+                if sign*border>0:path.reverse()
+                for step in (0,1):
+                    row=[add((sign*(.143+.021*step),border*(.5-u*(1-.18*step)),.304+(v-.304)*(1-.24*step))) for u,v in path]
+                    if step:band(prev,row,13,True,closed=False)
+                    prev=row
+                face(row,13)
+        loc=[];gen=random.Random(301+sign)
+        for trial in range(5000):
+            r=gen.uniform(.075,.112) if trial<100 else gen.uniform(.033,.073)
+            y=gen.uniform(-.5+r,.5-r);z=gen.uniform(.76*r,.482-.71*r)
+            if math.hypot(.5-abs(y),1.25*(z-.304))<r+.079:continue
+            if any(math.hypot(y-u,(z-v)*1.32)<(w+r)*.953 for u,v,w in loc):continue
+            loc.append((y,z,r))
+            if len(loc)==28:break
+        for j,(y,z,r) in enumerate(loc):
+            c=gen.choice([6,13,6,13,13,6,12] if r<.069 else [6,13,13,6])
+            m=7 if r>.069 else 6
+            skew=gen.uniform(-.22,.22);shape=gen.uniform(.63,.93)
+            peak=gen.uniform(.156,.170)
+            base=[]
+            for l in range(m):
+                t=sign*(l+.41)*2*pi/m;R=r*gen.uniform(.91,1.05)
+                f=lambda a:math.copysign(abs(a)**shape,a)
+                base.append((R*f(cos(t)),R*(.75*f(sin(t))+skew*cos(t)),gen.uniform(-.002,.002)))
+            if k and j>=10:break
+            if k:base=base[:2]+base[3:5]+base[5:6]
+            for p,(x,scale) in enumerate([(.143,1.06),(peak,.78)]):
+                row=[add((sign*(x+dx),max(-.499,min(.499,y+u*scale)),max(.002,z+v*scale))) for u,v,dx in base]
+                if p:band(old,row,c,True)
+                old=row
+            face(row,c)
+    for j in [3]:
+        z=.536;h=.128;u=.138
+        cuts=[-.362,-.164,.106,.362]
+        for t in range(3):
+            y=(cuts[t]+cuts[t+1])*.5;w=cuts[t+1]-cuts[t]-.001
+            stone(cut(y,z+[-.007,0,-.003][t],w,h,.27),-.175,.175,[13,6,13][t],.021)
         # a single coping block straddles the boundary, with matching profiles and UVs
         d=.177 if j==3 else .164
         for sign in (-1,1):
@@ -182,16 +231,17 @@ def step():
         old=row
     face(row,13)
 def arch():
-    n=choice(19,13,6);m=choice(9,7,1)
+    n=choice(29,15,6);m=choice(11,7,1)
     for s in (-1,1):
+        cuts=np.r_[0,np.cumsum([rng.uniform(.10,.29) for j in range(m)])];cuts*=2.04/cuts[-1]
         for j in range(m):
-            h=2.04/m
-            stone(cut(s*1.35,(j+.5)*h,.3,h,.063),0,.25 if k else rng.uniform(.232,.25),[6,12,6,13][j%4])
+            h=cuts[j+1]-cuts[j]
+            stone(cut(s*1.35,cuts[j]+h/2,.3,h,.115),0,.25 if k else rng.uniform(.232,.25),rng.choice([6,6,12,13]))
     def curve(t,outer):
         return ((1.5 if outer else 1.2)*sin(t),2.04+(1.16 if outer else .76)*cos(t))
     ts=list(np.linspace(-pi/2,pi/2,n+1))
     if not k:
-        for j in range(1,n):ts[j]+=rng.uniform(-.027,.027)
+        for j in range(1,n):ts[j]+=rng.uniform(-.034,.034)
         ts[n//2]=-pi/(2*n);ts[n//2+1]=pi/(2*n)
     if k==2:
         for j,t in enumerate(ts):
@@ -205,24 +255,33 @@ def arch():
             stone([curve(l,0),curve(l,1),curve(r,1),curve(r,0)][::-1],0,.25,6,0)
         else:
             t=(l+r)/2
-            stone([curve(l,0),curve(t,0),curve(r,0),curve(r,1),curve(t,1),curve(l,1)],0,rng.uniform(.225,.247),[6,12,13,6][j%4],.011)
+            stone([curve(l,0),curve(t,0),curve(r,0),curve(r,1),curve(t,1),curve(l,1)],0,rng.uniform(.225,.247),rng.choice([6,6,6,12,13]),.011)
 def corner():
     if k==2:
         rows=[[add((x,y,z)) for x,y in [(-.45,-.01),(-.01,-.01),(-.01,-.45),(.03,-.45),(.03,.03),(-.45,.03)]] for z in [0,1]]
         band(*rows,6);face(rows[0][::-1],6);face(rows[1],6);return
-    for j in range(4 if k<2 else 2):
-        h=.25 if k<2 else .5
-        for t in (0,1):
-            w=.45 if (j+t)%2==0 else .243
-            start=len(V)
-            stone(cut(-w/2,h*(j+.5),w,h,.096),-.016,.030,6 if j%3 else 12,.007)
-            if t:
-                V[start:]=[(y,x,z) for x,y,z in V[start:]]
-                for f in reversed(F):
-                    if min(f)<start:break
-                    f.reverse()
-        if not k:box(.004,.004,(j+.5)*h,.046,.046,h-.006,6)
-
+    # continuous L-shaped stones with individually chipped outer corners
+    cuts=[0,.18,.424,.556,.806,1.]
+    for j,(lo,hi) in enumerate(zip(cuts,cuts[1:])):
+        u,v=[(.45,.192),(.213,.368),(.317,.155),(.18,.45),(.393,.246)][j]
+        c=[6,12,13,6,6][j];r=rng.uniform(.021,.030)
+        if k:
+            P=[(-u,-.008),(-.008,-.008),(-.008,-v),(r,-v),(r,r),(-u,r)]
+        else:
+            P=[(-u,-.008),(-.008,-.008),(-.008,-v),(r-.009,-v),(r,-v+.02),(r,r-.017),(r-.006,r-.006),(r-.017,r),(-u+.018,r),(-u,r-.009)]
+        for t,(z,bv) in enumerate([(lo+.004,.008),(lo+.019,0),((lo+hi)*.5,0),(hi-.017,0),(hi-.003,.009)] if not k else [(lo,0),(hi,0)]):
+            row=[]
+            for x,y in P:
+                dx=-bv if x>.001 else (bv*2 if x<-.05 else 0)
+                dy=-bv if y>.001 else (bv*2 if y<-.05 else 0)
+                row.append(add((x+dx+rng.uniform(-.004,.003),y+dy+rng.uniform(-.004,.003),z+rng.uniform(-.003,.003))))
+            if t:band(old,row,c)
+            else:face(row[::-1],c)
+            old=row
+        face(row,c)
+        if not k:
+            box(-u*.466,.001,(lo+hi)/2,u*.95,.018,hi-lo+.002,7,0)
+            box(.001,-v*.47,(lo+hi)/2,.019,v*.955,hi-lo+.002,7,0)
 def door():
     if k==2:
         for j in range(7):zbar(.022,(j-3)*.131,0,1.9,.13,.06,3 if j%2 else 4,flat=True)
@@ -356,4 +415,6 @@ def rooster():
     else:
         if k==2:profile=profile[:3]+profile[4:5]+profile[6::2]
         stone(profile,-.047,.047,3,0)
+
+
 

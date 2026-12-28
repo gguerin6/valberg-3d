@@ -104,6 +104,9 @@ piece('epicea_mort','epicea_mort','mort',5,3,0,uv=MORT)
 # lot 9, façades et toits (chalet.js, pieces.js) : h bois, k toit et métal ; fenêtre de toit et parabole non posées, rien ne dit où
 for n in'volet_barres volet_lames fenetre porte_fenetre porte_entree porte_garage balcon_bois balcon_poteau console_bois tas_bois'.split():piece(n,n,n,8,ne=1 if n in('balcon_bois','balcon_poteau','tas_bois') else 0)
 for n in'balcon_fer cheminee_pierre cheminee_enduite conduit_inox arret_neige gouttiere descente lanterne'.split():piece(n,n,n,9,ne=0 if n=='descente' else 1)
+# lot 10, ruelles du vieux Beuil (ruelles.js, chalet.js, bords.js) : famille l ; balcon_vieux_g : garde-corps seul, pour les retours
+for n in'rampe_bois_fer rampe_poteau muret_pierre marche_pierre arc_pierre chaine_angle porte_ancienne balcon_vieux debord_toit lanterne_potence applique_globe croix_passion'.split():piece(n,n,n,10,ne=1 if n in('rampe_bois_fer','rampe_poteau','muret_pierre','balcon_vieux','croix_passion') else 0)
+piece('balcon_vieux','balcon_vieux','balcon_vieux_g',10,sans=lambda a,b:a[2]<.6)
 print({k:v[0] for k,v in UV.items() if k=='mort'},UV['mort'])
 b=np.concatenate(O);W=2048;b=np.pad(b,(0,-len(b)%W)).reshape(-1,W);Image.fromarray(b,'L').save(S+'modeles.png',optimize=True);json.dump(J,open(S+'modeles.json','w'),separators=(',',':'))
 # planche du dernier modèle livré : elle contient les précédents ; masque : copie de modeles/textures/voitures_masque.png faite au même moment
@@ -135,6 +138,6 @@ def plf(glb,dst,al=0,bo=(0,0,2048,2048),re=()):
             m.resize((m.width//2,m.height//2),Image.BOX).save(S+dst+f'_{k}.webp',quality=92,method=6)
 plf('filet','as_s',1);plf('siege','as_r');plf('vtt','as_g');plf('epicea_mort','as_a',1,tuple(int(v*2048) for v in MORT))
 plf(next(n for n,f,t in MOB8 if f==6),'as_b',re=[(1709,2048,(156,109,72))]);plf(next(n for n,f,t in MOB8 if f==7),'as_e')
-plf('volet_barres','as_h');plf('balcon_fer','as_k')
+plf('rampe_bois_fer','as_l');plf('volet_barres','as_h');plf('balcon_fer','as_k')
 for f in sorted(os.listdir(S)):
     if f.startswith(('modeles','voit_','mob_','as_')):print(f,os.path.getsize(S+f)//1000,'Ko')

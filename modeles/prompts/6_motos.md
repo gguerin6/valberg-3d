@@ -38,7 +38,25 @@ Hiérarchie articulée, noms exacts :
 - `Wheel_Rear`, enfant de `Swingarm`, origine au centre de la roue ;
 - `Shock`, enfant de `Chassis`.
 
-Roue avant côté +X, axes des roues selon Y, bas des pneus à Z = 0. Rayons, chaîne, durites et leviers en géométrie au LOD0. 2 matériaux au plus.
+Roue avant côté +X, axes des roues selon Y, bas des pneus à Z = 0. Rayons, durites et leviers en géométrie au LOD0. 2 matériaux au plus.
+
+### Le pilote du jeu doit tomber juste
+Positions relevées dans le jeu, en mètres (X avant, Y gauche, Z haut), à 1 cm près. X = 0 est à peu près au milieu, entre les roues.
+
+| Point | `moto_cross` | `moto_trial` |
+|---|---|---|
+| Axe de la roue avant | 0,760 ; 0 ; 0,350 | 0,665 ; 0 ; 0,345 |
+| Axe de la roue arrière | −0,720 ; 0 ; 0,340 | −0,650 ; 0 ; 0,340 |
+| Axe du bras oscillant | −0,160 ; 0 ; 0,422 | −0,165 ; 0 ; 0,400 |
+| Milieu des poignées | 0,295 ; ±0,372 ; 1,185 | 0,318 ; ±0,385 ; 1,108 |
+| Dessus des repose-pieds | −0,115 ; ±0,205 ; 0,400 | −0,128 ; ±0,176 ; 0,358 |
+| Pignon de sortie : centre et rayon | −0,098 ; 0,062 ; 0,428, rayon 0,034 | −0,103 ; 0,052 ; 0,406, rayon 0,026 |
+| Couronne : rayon | 0,122 | 0,088 |
+
+- **Pas de chaîne** : le jeu l'ajoute et la fait défiler, à gauche, à Y = 0,062 (cross) ou 0,052 (trial). Laisse son passage libre et modélise pignon, couronne et guide-chaîne.
+- La moto est vue à 3 m derrière, puis de tout près à l'arrêt : l'arrière, les roues, le moteur et le guidon comptent le plus.
+- Ce qui fait la différence avec un jouet : tubes et platines soudés, ailettes de radiateur et de cylindre, durites et câbles qui partent et arrivent au bon endroit, vis visibles, plastiques fins aux bords arrondis avec leurs plis, selle en matière antidérapante, pot aux couleurs de chauffe.
+- Usure : plastiques griffés aux genoux et aux bottes, repose-pieds polis, pneus mats. Pas de boue : le jeu l'ajoute.
 
 ## Vérification
 1. Rends chaque objet dans `rendus/` : trois quarts avant, trois quarts arrière, gros plan d'un détail, et le maillage de chaque LOD. Regarde vraiment ces images, compare-les à l'objet réel et corrige ce qui sonne faux (proportions, épaisseurs, matières).

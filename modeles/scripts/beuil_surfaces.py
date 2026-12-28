@@ -53,21 +53,20 @@ def model_bake(title,h):
     bpy.data.objects.remove(obj,do_unlink=True);bpy.data.meshes.remove(me)
     return res
 def stone():
-    # Anisotropic, weighted, jittered cells, including small packing pieces
-    u=10*X+.09*noise(6)+.047*noise(21)+.024*noise(69)+.011*noise(184)
-    v=16*Y+.114*noise(7)+.072*noise(24)+.034*noise(63)+.017*noise(143)
-    ix=np.floor(u);iy=np.floor(v)
-    best=np.full_like(u,99);second=best.copy();id0=best.copy()
-    for i in [-1,0,1]:
-        for j in [-1,0,1]:
-            a=(ix+i)%10;b=(iy+j)%16
-            key=hash2(a,b)
-            dx=abs(u-ix-i-.5-.40*hash2(a+2,b+6))
-            dy=abs(v-iy-j-.5-.37*hash2(a+5,b+9))
-            d=(dx**3+dy**3)**.333333-.224*key
-            id0=np.where(d<best,a+b*10,id0)
-            second=np.minimum(second,np.maximum(best,d));best=np.minimum(best,d)
-    return (second-best)*.5,id0
+    rng=np.random.default_rng(5351)
+    circles=[];field=np.full((N,N),-1,'f');key=np.zeros_like(field)
+    for it in range(6100):
+        r=rng.uniform(.076,.124) if it<600 else rng.uniform(.041,.085)
+        x,y=rng.uniform(0,3,2)
+        if any(min(abs(x-a),3-abs(x-a))**2+min(abs(y-b),3-abs(y-b))**2<(.941*(r+c)+.009)**2 for a,b,c in circles):continue
+        circles.append((x,y,r));u,v=np.mgrid[-122:123,-122:123].astype('f')*(3/2047)
+        angle=rng.uniform(-.57,.57);cs=np.cos(angle);sn=np.sin(angle)
+        m=rng.uniform(2.15,3.8)
+        d=r-((abs(cs*v+sn*u)/rng.uniform(.98,1.22))**m+(abs(cs*u-sn*v)/rng.uniform(.62,1.0))**m)**(1/m)
+        xy=np.ix_((np.arange(-122,123)+round(y*2047/3))%2047,(np.arange(-122,123)+round(x*2047/3))%2047)
+        key[xy]=np.where(d>field[xy],len(circles),key[xy]);field[xy]=np.maximum(field[xy],d)
+    field[-1]=field[0];field[:,-1]=field[:,0];key[-1]=key[0];key[:,-1]=key[:,0]
+    return field+.007*noise(38)+.004*noise(104)+.002*noise(338),key
 def bake(i):
     name=names[i];print(name,flush=True)
     broad=noise(5);med=noise(22);n=noise(76);fine=noise(238);dust=noise(1821);sand=noise(883)
@@ -88,16 +87,16 @@ def bake(i):
         rgb-= (1-t)[:,:,None]*[52,47,45]
         ao=.69+.31*t;rough=.82
     elif i==1:
-        d,key=stone();t=clip((d-.036+.006*fine)/.062)
+        d,key=stone();t=clip((d-.001+.0015*fine)/.010)
         tone=hash2(key,2);ochre=clip(.36+.67*hash2(key,5));tilt=hash2(key,11)
-        h=model_bake(name,t*(10+4*tone+2*n+1.6*med-4*clip((.16-d)*6)))+.69*fine+.39*sand+.22*dust
+        h=model_bake(name,t*(7+2*tone+1.7*n+1.2*med-3*clip((.027-d)*38)))+.69*fine+.39*sand+.22*dust
         pits=clip((-1.2*sand-.7*dust-.6*fine-1.75)*2)
         h-=1.1*pits
-        col=148+tone*21+6*broad+8*med+6*n+7*fine+9*sand+7*dust-26*pits
-        rgb=np.stack([col+27*ochre,col+4*ochre,col-26*ochre],2)
-        mortar=157+7*n+6*med+10*sand+8*dust
-        rgb=mix(np.stack([mortar+6,mortar+2,mortar-6],2),rgb,t[:,:,None])
-        ao=.79+.21*t-.12*pits;rough=.83
+        col=159+tone*18+6*broad+8*med+6*n+7*fine+9*sand+7*dust-26*pits
+        rgb=np.stack([col+20*ochre,col+4*ochre,col-25*ochre],2)
+        mortar=128+6*n+5*med+9*sand+8*dust
+        rgb=mix(np.stack([mortar+2,mortar+1,mortar-2],2),rgb,t[:,:,None])
+        ao=.89+.11*t-.12*pits;rough=.83
     elif i==2:
         rows=10;hh=np.full_like(X,-10);tone=np.zeros_like(X);wood=tone.copy();edge=tone.copy();lap=tone.copy()
         fibre=noise(681,9);slit=noise(1123,21)

@@ -1,5 +1,5 @@
 // Réseau routier : champ de distance commun à toutes les voies, terrain terrassé, surface d'un seul tenant
-import{W,H,RD,RN,IMG}from'./data.js';import{bourg}from'./rues.js';import{degage,DEG}from'./degage.js';export{DEG};
+import{W,H,RD,RN,IMG}from'./data.js';import{bourg}from'./rues.js';import{devant}from'./devant.js';import{PARVIS}from'./parvis.js';import{degage,DEG}from'./degage.js';export{DEG};
 const HS=24,HN=512;
 export function field({PARK,PLACE,hRaw}){
  const CH=RD.map((a,k)=>{const p=[];for(let i=2;i<a.length;i+=4)p.push([a[i]/10,a[i+1]/10,a[i+2]/100,a[i+3]/100]);{const n=p.length,q=IMG.pi.h[k];let s=0;p.forEach((c,i)=>{if(i)s+=Math.hypot(c[0]-p[i-1][0],c[1]-p[i-1][1]);c[4]=s;c[5]=q?Math.min(c[3],q[i]/100):c[3]});
@@ -14,16 +14,16 @@ export function field({PARK,PLACE,hRaw}){
  const nm=new Map();RN.forEach((p,i)=>put(nm,p[0]-12,p[0]+12,p[1]-12,p[1]+12,i));
  // places et parkings : même surface que la rue, posée sur le plan moyen du terrain
  const inP=(x,z,r)=>{let k=false;for(let i=0,j=r.length-1;i<r.length;j=i++)if(r[i][1]>z!==r[j][1]>z&&x<(r[j][0]-r[i][0])*(z-r[i][1])/(r[j][1]-r[i][1])+r[i][0])k=!k;return k};
- const lots=[...PARK.map(r=>({r})),...PLACE.filter(([c,R])=>CH.some(h=>h.p.some(p=>Math.hypot(p[0]-c[0],p[1]-c[1])<R+2))).map(([c,R])=>({c,R}))],lm=new Map();lots.forEach((l,i)=>{const xs=l.r?l.r.map(p=>p[0]):[l.c[0]-l.R,l.c[0]+l.R],zs=l.r?l.r.map(p=>p[1]):[l.c[1]-l.R,l.c[1]+l.R],x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs);
+ const lots=[...PARK.map(r=>({r})),...PARVIS.map(r=>({r,pv:1})),...PLACE.filter(([c,R])=>CH.some(h=>h.p.some(p=>Math.hypot(p[0]-c[0],p[1]-c[1])<R+2))).map(([c,R])=>({c,R}))],lm=new Map();lots.forEach((l,i)=>{const xs=l.r?l.r.map(p=>p[0]):[l.c[0]-l.R,l.c[0]+l.R],zs=l.r?l.r.map(p=>p[1]):[l.c[1]-l.R,l.c[1]+l.R],x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs);
   let s=[0,0,0,0,0,0,0,0,0],m=0;const ox=(x0+x1)/2,oz=(z0+z1)/2;for(let a=0;a<=14;a++)for(let b=0;b<=14;b++){const x=x0+(x1-x0)*a/14,z=z0+(z1-z0)*b/14;if(l.r?!inP(x,z,l.r):Math.hypot(x-ox,z-oz)>l.R)continue;const u=x-ox,v=z-oz,y=hRaw(x,z);m++;s[0]+=u;s[1]+=v;s[2]+=y;s[3]+=u*u;s[4]+=v*v;s[5]+=u*v;s[6]+=u*y;s[7]+=v*y}
   const uu=s[3]-s[0]*s[0]/m,vv=s[4]-s[1]*s[1]/m,uv=s[5]-s[0]*s[1]/m,uy=s[6]-s[0]*s[2]/m,vy=s[7]-s[1]*s[2]/m,D=uu*vv-uv*uv||1,A=(uy*vv-vy*uv)/D,B=(vy*uu-uy*uv)/D;l.f=(x,z)=>(s[2]-A*s[0]-B*s[1])/m+A*(x-ox)+B*(z-oz);put(lm,x0-27,x1+27,z0-27,z1+27,i)});
  const lsd=(l,x,z)=>{if(l.R)return Math.hypot(x-l.c[0],z-l.c[1])-l.R;const r=l.r;let d=1e9;for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[j],b=r[i],ex=b[0]-a[0],ez=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*ex+(z-a[1])*ez)/(ex*ex+ez*ez||1)));d=Math.min(d,Math.hypot(x-a[0]-ex*t,z-a[1]-ez*t))}return inP(x,z,r)?-d:d};
  const smin=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25};
  // sd : distance au bord (négative sur la chaussée), y : altitude, c : écart signé à l'axe, w : demi-largeur, j : carrefour
- const Q={sd:1e3,y:0,c:0,w:0,j:0,dx:1,dz:0,ch:-1,s:0,hr:0,k:0};
+ const Q={sr:1e3,sd:1e3,y:0,c:0,w:0,j:0,dx:1,dz:0,ch:-1,s:0,hr:0,k:0};
  // cases en tableaux simples ; l'exponentielle est sautée quand elle est sous la précision du calcul
  const cases=m=>{const a=new Array(HN*HN).fill(null);for(const[k,l]of m)a[k]=l;return a},aM=cases(map),aL=cases(lm),aN=cases(nm);
- const q=(x,z)=>{const key=Math.floor((z+H/2)/HS)*HN+Math.floor((x+W/2)/HS),l=aM[key],m=aL[key];Q.sd=1e3;Q.w=0;Q.c=9;Q.j=0;Q.ch=-1;Q.s=0;Q.hr=0;Q.k=0;if(!l&&!m)return Q;
+ const q=(x,z)=>{const key=Math.floor((z+H/2)/HS)*HN+Math.floor((x+W/2)/HS),l=aM[key],m=aL[key];Q.sd=Q.sr=1e3;Q.w=0;Q.c=9;Q.j=0;Q.ch=-1;Q.s=0;Q.hr=0;Q.k=0;if(!l&&!m)return Q;
   let sw=0,sy=0,b1=1e9,b2=1e9,cb=1e9,bd=1e9,tot=1e3,cs=1e3,cur=-1,B=-1,Bt=0,Bh=0;
   if(l)for(let i=0,n=l.length;i<n;i++){const s=l[i],o=s*15,ax=x-S[o],az=z-S[o+1],dx=S[o+2],dz=S[o+3],t0=(ax*dx+az*dz)*S[o+4],t=t0<0?0:t0>1?1:t0,ex=ax-dx*t,ez=az-dz*t,d2=ex*ex+ez*ez,d=Math.sqrt(d2),h=S[o+8]+S[o+9]*t,L=S[o+5],e=SE[s],c=SC[s];let v=d-h;
    if(t0<0&&e&1)v+=1.6*-t0*L;else if(t0>1&&e&2)v+=1.6*(t0-1)*L;
@@ -32,9 +32,10 @@ export function field({PARK,PLACE,hRaw}){
    if(d<bd){bd=d;B=s;Bt=t;Bh=h}}
   if(B>=0){const o=B*15,L=S[o+5],dx=S[o+2],dz=S[o+3];Q.c=((x-S[o])*dz-(z-S[o+1])*dx)/L>0?-bd:bd;Q.w=Bh;Q.dx=dx/L;Q.dz=dz/L;Q.ch=SC[B];Q.s=S[o+10]+L*Bt;Q.hr=S[o+11]+S[o+12]*Bt;Q.k=S[o+13]+S[o+14]*Bt}
   if(cur>=0)tot=tot>900?cs:smin(tot,cs,3.4);if(cb<b2){b2=cb}if(b2<b1){const t=b1;b1=b2;b2=t}const amb=b2<1e8?Math.max(0,Math.min(1,1.6-(b2-b1)/1.6)):0;
-  if(m)for(const i of m){const v=lsd(lots[i],x,z),g=Math.max(0,v+1),w=3*(Math.exp(-g*g/14)+1e-6/(1+g**4));tot=tot>900?v:smin(tot,v,2.5);sw+=w;sy+=w*lots[i].f(x,z);if(v<0&&bd>Q.w)Q.w=Math.max(0,Q.w*(1-(bd-Q.w)/1.2))}
-  Q.sd=tot;Q.y=sy/sw;const nl=aN[key];if(nl)for(const i of nl){const d=Math.hypot(x-RN[i][0],z-RN[i][1]);Q.j=Math.max(Q.j,1-Math.max(0,Math.min(1,(d-3)/6)))}Q.j=Math.max(Q.j,amb);return Q};
+  let sr=tot;if(m)for(const i of m){const pv=lots[i].pv,v=lsd(lots[i],x,z)-(pv?2*Math.max(0,Math.min(1,1-(bd-Bh)/2.5)):0),g=Math.max(0,v+1),w=3*(Math.exp(-g*g/14)+1e-6/(1+g**4));tot=tot>900?v:smin(tot,v,2.5);if(!pv)sr=sr>900?v:smin(sr,v,2.5);sw+=w;sy+=w*lots[i].f(x,z);if(!pv&&v<0&&bd>Q.w)Q.w=Math.max(0,Q.w*(1-(bd-Q.w)/1.2))}
+  Q.sd=tot;Q.sr=sr;Q.y=sy/sw;const nl=aN[key];if(nl)for(const i of nl){const d=Math.hypot(x-RN[i][0],z-RN[i][1]);Q.j=Math.max(Q.j,1-Math.max(0,Math.min(1,(d-3)/6)))}Q.j=Math.max(Q.j,amb);return Q};
  // terrassement : plat sous la route et ses accotements, talus au-delà
- const grade=(x,z,h,fin)=>{const r=q(x,z);if(r.sd>14)return h;const bg=bourg(x,z)*Math.max(0,Math.min(1,(r.w-2.2)/.5)),t0=(fin?.7:2.9)+(fin?1.6:0)*bg,ty=r.y-.24+.30*bg*(fin?Math.max(0,Math.min(1,(r.sd-.75)/.9)):0),B=fin?Math.max(1,Math.min(3,Math.abs(r.y-h)*.7+.8)):Math.max(3,Math.min(10.4,Math.abs(r.y-h)*2.3+2.4)),t=Math.max(0,Math.min(1,(r.sd-t0)/B)),k=t*t*(3-2*t);return ty*(1-k)+h*k};
+ const grade=(x,z,h,fin)=>{h=devant(x,z,h);const r=q(x,z);if(r.sd>14)return h;const bg=bourg(x,z)*Math.max(0,Math.min(1,(r.w-2.2)/.5)),t0=(fin?.7:2.9)+(fin?1.6:0)*bg,ty=r.y-.24+.30*bg*(fin?Math.max(0,Math.min(1,(r.sd-.75)/.9)):0),B=fin?Math.max(1,Math.min(3,Math.abs(r.y-h)*.7+.8)):Math.max(3,Math.min(10.4,Math.abs(r.y-h)*2.3+2.4)),t=Math.max(0,Math.min(1,(r.sd-t0)/B)),k=t*t*(3-2*t);return ty*(1-k)+h*k};
+ const pv=(x,z)=>{const m=lm.get(Math.floor((z+H/2)/HS)*HN+Math.floor((x+W/2)/HS));return!!m&&m.some(i=>lots[i].pv&&lsd(lots[i],x,z)<3)};
  const near=(x,z)=>{const k=Math.floor((z+H/2)/HS)*HN+Math.floor((x+W/2)/HS);return map.has(k)||lm.has(k)};
- return{q,grade,CH,map,lots,inP,near}}
+ return{q,pv,grade,CH,map,lots,inP,near}}

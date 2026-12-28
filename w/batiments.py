@@ -1,6 +1,6 @@
 # Bâtiments des Launes : contours et toits au laser (releve/toits_launes.json), façades relevées sur photo
 # (releve/facades_launes.txt ; relevé précédent : releve/launes_v1.json), autres façades selon des règles communes. Depuis w/ : python batiments.py
-import json,math,base64,re,os,sys,numpy as np
+import json,math,base64,re,os,sys,ajouts,numpy as np
 V1=json.load(open('releve/launes_v1.json'));PLAN=json.load(open('v8/site/d/plan.json'))['bat']
 SECT=dict(launes=(480,-1440,1400),valberg=(-2060,-2220,1400),beuil=(1960,-1920,1300),h1=(-3650,-4000,0),h2=(2520,-1720,0),h3=(-2160,-2260,0),h4=(1890,-750,0),h5=(-4780,-850,0),h6=(400,-1250,0),h7=(2760,-3020,0)) # h : hameaux, sans relevé de façade ; coin nord-ouest du relevé, altitude de base du sol
 SECT.update({k:(*v,0) for k,v in json.load(open('releve/zones.json')).items()}) # bâtiments isolés
@@ -9,7 +9,7 @@ def terrain(z,base):
     a=np.load(f'releve/sol_{z}.npz');return a['s'].astype('f4')/100+float(a['b'])
 def charge(z):
     global T,SOL,FA,OX,OZ,SEC
-    SEC=z;OX,OZ,base=SECT[z];T=json.load(open(f'releve/toits_{z}.json')) if os.path.exists(f'releve/toits_{z}.json') else {};SOL=terrain(z,base);f=f'releve/facades_{z}.txt';FA=[l.rstrip('\n') for l in open(f,encoding='utf8')] if os.path.exists(f) else []
+    SEC=z;OX,OZ,base=SECT[z];T=json.load(open(f'releve/toits_{z}.json')) if os.path.exists(f'releve/toits_{z}.json') else {};SOL=terrain(z,base);AJ=getattr(ajouts,z,dict)();[t['f'].remove(k) for t in T.values() for k in AJ if k in t['f']];T.update(AJ);getattr(ajouts,'corrige',lambda z,T:0)(z,T);f=f'releve/facades_{z}.txt';FA=[l.rstrip('\n') for l in open(f,encoding='utf8')] if os.path.exists(f) else []
 R_=lambda v,n=2:round(float(v),n)
 def sol(x,z):
     i=min(SOL.shape[1]-1.001,max(0,x-OX));j=min(SOL.shape[0]-1.001,max(0,z-OZ));a=int(i);b=int(j);u=i-a;v=j-b;return float(SOL[b,a]*(1-u)*(1-v)+SOL[b,a+1]*u*(1-v)+SOL[b+1,a]*(1-u)*v+SOL[b+1,a+1]*u*v)
@@ -47,6 +47,7 @@ def h01(k,n):return (int(k)*7919+n*104729)%9973/9973 if str(k).isdigit() else .3
 def style(k,c,A):
     l=sorted(REL,key=lambda r:float(np.hypot(*(r[0]-c)))+18*abs(math.log(max(30,r[1]['A'])/max(30,A))));return l[int(h01(k,3)*3)][1]
 def regle(k,b,q,ins,TT,A,vol=None):
+    if 'te' in T.get(k,{}):return [[] for _ in q]
     GR=SEC!='launes' and A>230# façades vues sur aucune photo : ouvertures alignées, étages communs, un seul modèle de fenêtre
     C=cotes(q);n=len(q);G=[[sol(*(p+d*l*f+o*.5)) for f in np.linspace(0,1,9)] for p,r,l,d,o in C];bas=min(min(g) for g in G);W=[[] for _ in q]
     if A<26:
@@ -101,7 +102,7 @@ def hexa(m):return m
 # « f1,3,1.2,2.1*6,3.1*4,2.7 » : 6 colonnes tous les 3,1 m, 4 étages tous les 2,7 m
 def grille(t):
     if '*' not in t:return[t]
-    t,_,c=t.partition('#');t,h,*v=t.split('*');n,px=h.split(',');m,py=v[0].split(',') if v else(1,0);u,y,*r=t[1:].split(',')
+    m=re.search('#[0-9a-f]{6}',t);c=m[0][1:] if m else '';t=re.sub('#[0-9a-f]{6}','',t);t,h,*v=t.split('*');n,px=h.split(',');m,py=v[0].split(',') if v else(1,0);u,y,*r=t[1:].split(',')
     return[t[0]+','.join([f'{float(u)+i*float(px):.2f}',f'{float(y)+j*float(py):.2f}',*r])+('#'+c if c else '') for j in range(int(m)) for i in range(int(n))]
 # « Eb3,4,2.7,3.3 » : balcons filants (b bois, i fer) sur 4 étages dès 3 m, tous les 2,7 m, portes-fenêtres tous les 3,3 m
 # « Fs1,4,2.7,3,1,1.2 » : rangées d'ouvertures (ici s) de 1 x 1,2 m, 4 étages dès 1 m, une travée tous les 3 m
@@ -123,11 +124,45 @@ def releve():
         if not l.strip() or l[0]=='#':continue
         if l[0]=='+':# complète un relevé existant
             a=l[1:].split('|');REV[a[0]][1].update({int(q):w.split() for c in a[1:] for j,_,w in [c.partition(':')] for q in j.split(',')});continue
-        a=l.split('|');k=a[0].split()[0];o=dict(x.split('=') for x in a[0].split()[1:]);e={}
+        comp=l[0]=='~';a=l.lstrip('~').split('|');k=a[0].split()[0];o=dict(x.split('=') for x in a[0].split()[1:]);e={}
         for c in filter(str.strip,a[2:]):
             j,_,w=c.partition(':');e.update({int(q):w.split() for q in j.split(',')})
+        if comp:o['~']=1
         REV[k]=(a[1].split(),e,o)
     return REV
+def retraits(o,ins):# « r=4:1.7,6:1.5 » : murs en retrait sous le toit, derrière leurs balcons
+    for x in filter(None,o.get('r','').split(',')):j,v=x.split(':');ins[int(j)]=float(v)
+    return ins
+def poser(z,d,W,q,C,G,ins,TT,e,o):# façades relevées, côté par côté
+    n=len(q)
+    for j,l in e.items():
+        p,r,L,D,O=C[j];a,b_=mur(q,ins,j);fin=float((b_-p)@D);gl=min(sol(*(a+(b_-a)*f+O*.5)) for f in np.linspace(0,1,7));W[j]=[]
+        for x in l: # « MS#857b6c,P#dcdad4@3 » : matières propres à ce côté
+            if x[0]=='M':d.setdefault('me',[None]*n)[j]=matieres(x[1:].split(','))
+        for x in etages(l,L):
+            c=None
+            if '#' in x:x,c=x.split('#');c='#'+c
+            if x[0]=='z':# pan d'une autre matière : zW u,h,largeur,hauteur#teinte
+                f=[float(t_) for t_ in x[2:].split(',')];zo=d.setdefault('zo',[None]*n);zo[j]=zo[j] or [];zo[j].append([x[1],c,R_(max(0,fin-f[0]-f[2])),R_(fin-f[0]),R_(gl+f[1]-G[j]) if f[1]>.05 else 0,R_(gl+f[1]+f[3]-G[j])]);continue
+            f=[float(t_) for t_ in x[1:].split(',')]
+            if x[0]=='k':W[j].append(['k',R_(fin-f[0]-f[2]),R_(gl+f[1]),f[2],f[3],c or o.get('b') or o.get('v','#4a3022'),f[4],f[5] if len(f)>5 else f[2]]);continue # poteau, voile
+            if x[0]=='j':W[j].append(['j',R_(fin-f[0]-.12),R_(gl+f[1]),f[4] if len(f)>4 else .13,f[3],c or o.get('b') or o.get('v','#4a3022'),f[2],0]);continue # jambe de force : u,h,avancée,montée
+            if x[0]=='q':W[j].append(['q',R_(fin-f[0]-f[2]),R_(gl+f[1]),f[2],0,c or '#2b3038',f[3] if len(f)>3 else 1.2,0]);continue # garde-corps vitré : u,h,longueur,avancée
+            if x[0]=='x':W[j].append(['x',R_(fin-f[0]-f[2]),R_(gl+f[1]),f[2],f[4],c or '',f[3],0]);continue # vitrage en biais : u,h,largeur,hauteur à gauche, à droite
+            if x[0]=='p':W[j].append(['p',R_(fin-f[0]-f[2]),R_(gl+f[1]),f[2],f[3],c or o.get('b') or o.get('v','#4a3022'),f[4],f[5]]);continue # pan incliné : u,h,largeur,hauteur, avancée en bas, en haut
+            if 'te' in d and x[0]=='y':W[j].append(['y',R_(fin-f[0]-f[2]),R_(gl+f[1]),R_(f[2]),0,c or o.get('b') or o.get('v','#4a3022'),f[3],0]);continue
+            if 'te' in d and x[0]in'bi':W[j].append([x[0],R_(fin-f[0]-f[2]),R_(gl+f[1]),R_(f[2]),f[3],c or o.get('b') or o.get('v','#4a3022')]);continue # garde-corps d'une terrasse
+            if z!='launes' and x[0]in'bi' or x[0]=='y':
+                # balcon coupé là où le toit descend ; teinte des boiseries
+                N_=max(2,int(f[2]/.3));ok=[gl+f[1]+1.05<TT.y(*(p+D*(fin-f[0]-f[2]*(m+.5)/N_)-O*.12))-.1 for m in range(N_)]
+                if not any(ok):continue
+                a0=ok.index(True);a1=N_-ok[::-1].index(True)
+                if a0 or a1<N_:f=[f[0]+f[2]*a0/N_,f[1],f[2]*(a1-a0)/N_]
+                if x[0]=='y':W[j].append(['y',R_(fin-f[0]-f[2]),R_(gl+f[1]),R_(f[2]),0,c or o.get('b') or o.get('v','#4a3022'),f[3] if len(f)>3 else 1.3,0]);continue
+                cb=o.get('b') or o.get('v','#4a3022');W[j].append([x[0],R_(fin-f[0]-f[2]),R_(gl+f[1]),R_(f[2]),f[3] if len(f)>3 else 0]+([c or cb] if x[0]=='b' or c else []));continue
+            P_=p+D*(fin-f[0]-f[2]/2)-O*.12
+            if z!='launes' and gl+f[1]+(1.05 if x[0] in'bi' else f[3] if len(f)>3 else 0)>TT.y(*P_)-.1:continue
+            W[j].append([x[0],R_(fin-f[0]-f[2]),R_(gl+f[1]),f[2],f[3] if len(f)>3 else 0]+([c or '',f[4] if len(f)>4 else 1.3] if x[0]=='l' else [c] if c else [])) # l : balcon en creux, 5e nombre : profondeur
 def matieres(l):
     o=[]
     for t in l:
@@ -171,29 +206,11 @@ def secteur(z):
     NEUF.extend(k for k in T if 'x' in T[k]);FOND.extend(f for t in T.values() for f in t['f'])
     for k in EXCLU:T.pop(k,None)
     for k,t in T.items():
-        v=V.get(k) or V.get(t.get('x') or '') or dict(s=0,a=0,q=int(k)*7919%9973,rf=0,m=[['S','#8f877c',0.0],['W','#5a4636',1.2]],sh='#4a3022',w=[],i=[],r=[]);q=np.array(t['r']).reshape(-1,2);n=len(q);TT=Toit(t['T']);A=abs(float((q[:,0]*np.roll(q[:,1],-1)-np.roll(q[:,0],-1)*q[:,1]).sum()/2));C=cotes(q);base=.62 if A>70 else .45 if A>34 else .15;ins=[base]*n
+        v=V.get(k) or V.get(t.get('x') or '') or dict(s=0,a=0,q=int(k)*7919%9973,rf=0,m=[['S','#8f877c',0.0],['W','#5a4636',1.2]],sh='#4a3022',w=[],i=[],r=[]);q=np.array(t['r']).reshape(-1,2);n=len(q);TT=Toit(t['T']);A=abs(float((q[:,0]*np.roll(q[:,1],-1)-np.roll(q[:,0],-1)*q[:,1]).sum()/2));C=cotes(q);base=.12 if 'te' in t else .62 if A>70 else .45 if A>34 else .15;ins=[base]*n
         src=[x for x in [v]+[V[f] for f in t['f']] if x['a']];G=[min(sol(*(p+d*l*f+o*.5)) for f in np.linspace(0,1,9))-.1 for p,r,l,d,o in C]
-        d=dict(s=v['s'],r=t['r'],k=4,t=t['T'][0],z=R_(max(TT.y(*p) for p in q)),p=0,o=0,T=t['T'],pc=t['pc'],pt=t['pt'],ch=t['ch'])
-        if k in REV:
-            m,e,o=REV[k];d['m']=matieres(m);ins=[float(o.get('i',base))]*n;W=regle(k,v,q,ins,TT,A,o.get('t'))
-            for j,l in e.items():
-                p,r,L,D,O=C[j];a,b_=mur(q,ins,j);fin=float((b_-p)@D);gl=min(sol(*(a+(b_-a)*f+O*.5)) for f in np.linspace(0,1,7));W[j]=[]
-                for x in l: # « MS#857b6c,P#dcdad4@3 » : matières propres à ce côté
-                    if x[0]=='M':d.setdefault('me',[None]*n)[j]=matieres(x[1:].split(','))
-                for x in etages(l,L):
-                    c=None
-                    if '#' in x:x,c=x.split('#');c='#'+c
-                    f=[float(t_) for t_ in x[1:].split(',')]
-                    if z!='launes' and x[0]in'bi':
-                        # balcon coupé là où le toit descend ; teinte des boiseries
-                        N_=max(2,int(f[2]/.3));ok=[gl+f[1]+1.05<TT.y(*(p+D*(fin-f[0]-f[2]*(m+.5)/N_)-O*.12))-.1 for m in range(N_)]
-                        if not any(ok):continue
-                        a0=ok.index(True);a1=N_-ok[::-1].index(True)
-                        if a0 or a1<N_:f=[f[0]+f[2]*a0/N_,f[1],f[2]*(a1-a0)/N_]
-                        cb=o.get('b') or o.get('v','#4a3022');W[j].append([x[0],R_(fin-f[0]-f[2]),R_(gl+f[1]),R_(f[2]),0]+([cb] if x[0]=='b' else []));continue
-                    P_=p+D*(fin-f[0]-f[2]/2)-O*.12
-                    if z!='launes' and gl+f[1]+(1.05 if x[0] in'bi' else f[3] if len(f)>3 else 0)>TT.y(*P_)-.1:continue
-                    W[j].append([x[0],R_(fin-f[0]-f[2]),R_(gl+f[1]),f[2],f[3] if len(f)>3 else 0]+([c] if c else []))
+        d=dict(s=v['s'],r=t['r'],k=4,t=t['T'][0],z=R_(max(TT.y(*p) for p in q)),p=0,o=0,T=t['T'],pc=t['pc'],pt=t['pt'],ch=t['ch'],**({'te':1} if 'te' in t else {}))
+        if k in REV and '~' not in REV[k][2]:
+            m,e,o=REV[k];d['m']=matieres(m);ins=retraits(o,[float(o.get('i',base))]*n);W=regle(k,v,q,ins,TT,A,o.get('t'));poser(z,d,W,q,C,G,ins,TT,e,o)
             d['sh']=o.get('v','#4a3022');stat[0]+=1;d['a']=2 if z in('beuil','valberg') else 1
         elif src and any(map(len,src[0]['w'])):
             W,ins,nb,ME=reprise(src,q,ins);d['m']=src[0]['m'];d['sh']=src[0]['sh'];stat[1]+=1;d['a']=1
@@ -210,6 +227,14 @@ def secteur(z):
                     d['me']=[None if noir(m) else m for m in d['me']]
         else:
             s=v if v['a'] or z!='launes' else style(k,q.mean(0),A) if A>26 else v;d['m']=s['m'];d['sh']=s['sh'];W=regle(k,v,q,ins,TT,A);stat[2]+=1;d['a']=0
+        if k in REV and '~' in REV[k][2]:
+            m,e,o=REV[k];M_=matieres(m);ins=retraits(o,list(ins));T_={('W' if t in'HVW' else t):c for t,c,_ in M_};vt=lambda l:l and [[t,T_.get('W' if t in'HVW' else t,c),h] for t,c,h in l]
+            d['m']=[m for i,m in enumerate(M_) if not i or m[2]];d['me']=[vt(x) for x in d.get('me') or [None]*n];d['zo']=[x or None for x in d.get('zo') or [None]*n]
+            for j in e:d['me'][j]=None;d['zo'][j]=None
+            poser(z,d,W,q,C,G,ins,TT,e,o);d['sh']=o.get('v',d['sh']);d['a']=1
+        if k in REV and 'toit' in REV[k][2]:v=dict(v,rf=int(REV[k][2]['toit']))
+        if k in REV:d.update({n_:REV[k][2][c_] for n_,c_ in(('rv','rive'),('rs','ress'),('mb','mb')) if c_ in REV[k][2]})
+        if k in REV and 'tc' in REV[k][2]:d['pc']=[c if p else REV[k][2]['tc'] for c,p in zip(t['pc'],t.get('pt') or [0]*len(t['pc']))] # tc= teinte de la tôle du toit
         d.update(i=[R_(x) for x in ins],w=W,g=[R_(g) for g in G],A=round(A),c=t['pc'][0][1:],rf=v['rf'],q=v['q']);out[k]=d
 def vif(c):v=[int(c[i:i+2],16) for i in(1,3,5)];return max(v)-min(v)>52 # couleur propre à une maison
 def voisines(z):# hameau : une maison vue sur aucune photo prend les matières d'une voisine relevée
@@ -241,6 +266,7 @@ if __name__=='__main__':
         b['m']=vx(b['m'])
         if b.get('me'):b['me']={i:vx(m) for i,m in b['me'].items()} if isinstance(b['me'],dict) else [vx(m) if m else m for m in b['me']]
     out['2344']['clo']=[3234.1,-1341.8,.554,4.2,1474.2,5.9];out['2344']['T'][8][3]=[0,0,1468.] # clocher de Beuil : flèche mesurée au laser et sur photo
+    import mitoyens;mitoyens.colle(out,Toit)
     # arcades : la rue passe dessous, pas de fente à ciel ouvert entre la maison et sa voisine
     for k,i,dx,dz in(('2362',4,-.17,.36),('2362',5,-.46,1.0),('1374',2,-.16,.47),('1374',3,-.33,.95)):
         r=out[k]['r'];r[2*i]=round(r[2*i]+dx,2);r[2*i+1]=round(r[2*i+1]+dz,2)

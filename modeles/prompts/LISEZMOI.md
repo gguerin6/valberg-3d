@@ -14,6 +14,9 @@ Ouvre Codex **dans le dossier `modeles`** : il lit les fiches lui-même, il n'y 
 | 8 | `8_mobilier_public.md` | Mobilier public de Valberg et Beuil |
 | 9 | `9_facades_toits.md` | Pièces de façade et de toit |
 | 10 | `10_ruelles_beuil.md` | Ruelles du vieux Beuil : pièces et quatre surfaces |
+| 10 bis | `10b_retouches.md` | Lot 10 : cinq retouches |
+| 11 | `11_vehicules_terrasses.md` | Véhicules de la station (compacte, navette, tracteur, chasse-neige, dameuse) et terrasses |
+| 12 | `12_facades_mobilier_valberg.md` | Devantures, pièces de façade et mobilier de Valberg |
 
 Commande pour l'ouvrir au bon endroit (choisis ensuite Astra avec `/model`) :
 ```powershell

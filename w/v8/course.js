@@ -1,5 +1,5 @@
 // Vie du terrain des Launes : départ à la grille, adversaires, commissaires, public, juges de trial
-import*as T from'three';import{mergeGeometries}from'three/examples/jsm/utils/BufferGeometryUtils.js';import{machine}from'./motos2.js';import{REG}from'./reglages.js';
+import*as T from'three';import{mergeGeometries}from'three/examples/jsm/utils/BufferGeometryUtils.js';import{moto}from'./motos2.js';import{REG}from'./reglages.js';
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),wrap=a=>{a=(a+Math.PI)%(Math.PI*2);return(a<0?a+Math.PI*2:a)-Math.PI};
 export const TOURS=3,LIVREES=['#1443a6','#1d8a4a','#e0a516','#d6491a','#7a4aa0'],NOMS=['bleu','vert','jaune','orange','violet'];
 export function makeCourse({TR,S,F,mat,sc,Hh,surf,mobile,paintG,ui,SN,gerbe}){const A=TR.A,L=A.L,N=mobile?3:5,G=new T.Group();sc.add(G);G.visible=false;
@@ -7,7 +7,7 @@ export function makeCourse({TR,S,F,mat,sc,Hh,surf,mobile,paintG,ui,SN,gerbe}){co
  const n=Math.round(L/2),V=[],K=[];for(let i=0;i<n;i++){let k=0;for(let j=-2;j<=2;j++)k+=Math.abs(A.at((i+j)*2).k);K.push(k/5);V.push(cl(Math.sqrt(11.5/Math.max(.004,k/5)),6.2,17.5))}for(let q=0;q<2;q++){for(let i=n*2-1;i>=0;i--){const a=i%n,b=(i+1)%n;V[a]=Math.min(V[a],Math.sqrt(V[b]**2+2*6.5*2))}for(let i=0;i<n*2;i++){const a=(i+1)%n,b=i%n;V[a]=Math.min(V[a],Math.sqrt(V[b]**2+2*5.2*2))}}
  const vit=s=>V[((Math.round(s/2)%n)+n)%n];
  // motos allégées : un appel pour les plastiques teintés, un pour le reste
- const g=machine('cross',mobile,1),mk=q=>{const m=new T.InstancedMesh(q,mat,N);m.frustumCulled=false;m.castShadow=m.receiveShadow=true;G.add(m);return m},corps=mk(g.G.ch),plast=mk(g.G.pl);for(let i=0;i<N;i++){plast.setColorAt(i,new T.Color(LIVREES[i]))}
+ const g=moto('cross',mobile,1),mk=q=>{const m=new T.InstancedMesh(q,mat,N);m.frustumCulled=false;m.castShadow=m.receiveShadow=true;G.add(m);return m},corps=mk(g.G.ch),plast=mk(g.G.pl);for(let i=0;i<N;i++){plast.setColorAt(i,new T.Color(LIVREES[i]))}
  const LK=LIVREES.map(c=>F.look('mx',{z:1+[24,5,88,33,61][LIVREES.indexOf(c)]/1000,v:'#e4e6e8',w:c,g:c,c:c,acc:['casque','visiere']})),R=[];let go=0,grille=0,fini=0,cla=[];
  const place=i=>(i-(N>>1)-.0)*1.42+(i>=(N+1>>1)?1.42:0),lane=()=>((N+1>>1)-(N>>1))*1.42;// une case reste libre pour le joueur
  const neuf=()=>{R.length=0;fini=0;cla=[];grille=1;go=0;for(let i=0;i<N;i++)R.push({i,s:TR.dep,lat:place(i),l0:(i-(N-1)/2)*1.05,v:0,y:null,vy:0,air:0,th:0,ro:0,q:.90+.035*((i*7)%5),t:0,cr:0,cp:.3,re:.10+.05*((i*3)%4)});G.visible=true};
