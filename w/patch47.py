@@ -1,0 +1,22 @@
+# lot 11 d'Astra : terrasses (t), véhicules de la station (w), chenilles (c) ; compactes garées, dameuses
+p='v8/app.js';s=open(p,encoding='utf8').read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(p,s.count(a),a[:80]);s=s.replace(a,b)
+r("[...'srgabehklfu'].flatMap","[...'srgabehklfutwc'].flatMap")
+r("for(const f of'srgabehk')for(const q of'cnm')delete IMG","for(const f of'srgabehklfutwc')for(const q of'cnm')delete IMG")
+r("VG={citadine:[],suv:[],break:[],fourgon:[]}","VG={citadine:[],suv:[],break:[],fourgon:[],compacte:[]}")
+r("h>.45&&h<.50?'fourgon':'citadine'","h>.45&&h<.50?'fourgon':h>.50&&h<.65&&location.hash!=='#s11'?'compacte':'citadine'")
+r("import{GAREES}from'./parvis.js';","import{GAREES}from'./parvis.js';import{dameuses}from'./dameuse.js';")
+r("let MAI=null,NET=null,TRA=null,","let DAM=null,MAI=null,NET=null,TRA=null,")
+r("setTimeout(vieNait,mobile?2500:1200);","DAM=O.DAM=dameuses({sc,O,PV:O.PV,GL:ski.GL,surf,arbre:ski.GL.arbre,route:(x,z)=>RF.q(x,z).sr,murs:()=>ski.murs(),cam});setTimeout(vieNait,mobile?2500:1200);")
+r("HA.maj(cam.position);MB.maj(","if(DAM)DAM.maj(dt,ski.on?ski:ctl.target,saison,ski);HA.maj(cam.position);MB.maj(")
+# parking de terre au bord d'une piste : vide l'hiver (c[3]) ; remontées à l'arrêt après la fermeture (O.arret)
+r("c[2]=GAB[k];dummy","c[2]=GAB[k];c[3]=RF.q(p[0],p[1]).sd>2?1:0;dummy")
+r("g=new T.Group();\n","g=new T.Group(),ge=new T.Group(),VE={};ge.userData.ete=1;\n")
+r("VG[k].push({m:dummy","(c[3]?VE[k]??=[]:VG[k]).push({m:dummy")
+r("G.deco.add(g);G.cars=[g];","for(const k in VE)PV.semis(k,VE[k],ge,{fin:mobile?900:1500});G.deco.add(g,ge);G.cars=[g,ge];")
+r("m.visible=y<700&&!(i&&ETE.value)","m.visible=y<700&&!(m.userData.ete?!ETE.value:i&&ETE.value)")
+r("let last=performance.now(),T0=0;","let last=performance.now(),T0=0,TL=0;")
+r("moveLifts(T0,dt)","if(!O.arret||saison||ski.on&&ski.lift)TL+=dt;moveLifts(TL,dt)")
+open(p,'w',encoding='utf8',newline='').write(s)

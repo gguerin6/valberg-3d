@@ -21,7 +21,7 @@ export function makeRemontees({O,F,NE,surf,arbre,murs,dh,trace,mobile,surRoute})
  const place=(L,i)=>L.ch?[L.fi.L-.5-Math.floor(i/2)*1.75,(i&1?-.46:.46)]:[L.fi.L-.4-i*1.85,0];
  const queue=L=>{const[u,l]=place(L,L.q.length),p=sur(L.fi,Math.max(0,u));return[p[0]+p[3]*l,p[1]-p[2]*l]};
  // une personne qui arrive prend la dernière place ; faux si la file est pleine
- const rejoint=(L,g,x,z,ya)=>{if(!L.on||L.q.length>=L.fi.max)return false;L.q.push({...g,x,z,ya,v:.8,u:null,t:RD()*9,ph:0});return true};
+ const rejoint=(L,g,x,z,ya)=>{if(O.damOn||!L.on||L.q.length>=L.fi.max)return false;L.q.push({...g,x,z,ya,v:.8,u:null,t:RD()*9,ph:0});return true};
  // vers la cible à petits pas glissés
  const avance=(g,tx,tz,yv,dt,vm)=>{const dx=tx-g.x,dz=tz-g.z,d=Math.hypot(dx,dz),vt=d<.06?0:Math.min(vm,d*1.6);g.v+=cl(vt-g.v,-dt*4,dt*1.8);if(d>.01){const s=Math.min(d,g.v*dt);g.x+=dx/d*s;g.z+=dz/d*s}const y=d>.5&&g.v>.35?Math.atan2(dx,dz):yv;g.ya+=wrap(y-g.ya)*Math.min(1,dt*(g.v>.3?5:2.2));if(g.v>.12)g.ph+=dt*(.35+g.v*.42)};
  const pose=(g,x,y,z,pi=0,ro=0)=>{const m=g.v>.16;F.met(x,y,z,g.ya,pi,ro,g.ta,g.k===3?'surfd':m?'pousse':'skid',g.k===3?g.t*.12+g.h:m?g.ph:g.t*.12+g.h,g.lk)};
@@ -34,11 +34,11 @@ export function makeRemontees({O,F,NE,surf,arbre,murs,dh,trace,mobile,surRoute})
  let tP=null;
  /* ---------- marche d'ensemble ; quitte(L,g,x,z,ya) remet la personne sur les pistes ---------- */
  const maj=(t,J,quitte,amene)=>{const dt=tP==null?0:cl(t-tP,0,.1);tP=t;F.debut(1);na=0;
-  for(const L of LI){const d=Math.hypot(L.bas[0]-J.x,L.bas[1]-J.z),dh_=Math.hypot(L.haut[0]-J.x,L.haut[1]-J.z);if(!L.on&&d<LOIN){if(!L.fi)couloir(L);L.on=1;L.q=[];L.pr=[];const n=Math.min(L.fi.max-2,(L.ch?5:2)+Math.floor(RD()*(L.ch?9:5)));for(let i=0;i<n;i++){const[u,l]=place(L,i),p=sur(L.fi,u);L.q.push({...gens(),x:p[0]+p[3]*l,z:p[1]-p[2]*l,ya:Math.atan2(p[2],p[3]),v:0,u,t:RD()*9,ph:0})}}else if(L.on&&d>LOIN+60){L.on=0;L.q=[];L.pr=[]}
+  for(const L of LI){const d=Math.hypot(L.bas[0]-J.x,L.bas[1]-J.z),dh_=Math.hypot(L.haut[0]-J.x,L.haut[1]-J.z);if(!L.on&&d<LOIN){if(!L.fi)couloir(L);L.on=1;L.q=[];L.pr=[];const n=O.damOn?0:Math.min(L.fi.max-2,(L.ch?5:2)+Math.floor(RD()*(L.ch?9:5)));for(let i=0;i<n;i++){const[u,l]=place(L,i),p=sur(L.fi,u);L.q.push({...gens(),x:p[0]+p[3]*l,z:p[1]-p[2]*l,ya:Math.atan2(p[2],p[3]),v:0,u,t:RD()*9,ph:0})}}else if(L.on&&d>LOIN+60){L.on=0;L.q=[];L.pr=[]}
    // passage des sièges et des perches
-   let best=1e9;for(const c of L.cab){const a=c.dp,n=c.d;c.dp=n;if(a==null||n<a-3||Math.abs(n-a)>8){if(a==null||Math.abs(n-a)>8&&!(n<a-3&&a>L.len-9)){c.oc=n>L.dB+L.b&&n<L.dA?Array.from({length:L.nb},(_,j)=>RD()<(L.ch?.60:.72)?{...gens(),t:RD()*9,m:1}:null):null}else c.oc=null}
+   let best=1e9;for(const c of L.cab){const a=c.dp,n=c.d;c.dp=n;if(a==null||n<a-3||Math.abs(n-a)>8){if(a==null||Math.abs(n-a)>8&&!(n<a-3&&a>L.len-9)){c.oc=!O.damOn&&n>L.dB+L.b&&n<L.dA?Array.from({length:L.nb},(_,j)=>RD()<(L.ch?.60:.72)?{...gens(),t:RD()*9,m:1}:null):null}else c.oc=null}
      const B=L.dB+L.b;let r=(B-n+L.len)%L.len;if(r<best)best=r;if(a==null)continue;
-     if(a<B&&n>=B&&n-a<8){if(L.on){const oc=Array(L.nb).fill(null);let k=0;L.pr=L.pr.filter(g=>{const p=pt(L,L.dB,c.off+(L.ch?(g.j-(L.nb-1)/2)*.52:0));if(Math.hypot(g.x-p[0],g.z-p[1])>.75)return true;oc[g.j]={k:g.k,lk:g.lk,ta:g.ta,h:g.h,t:g.t,m:0};k++;return false});c.oc=k?oc:null}else c.oc=Array.from({length:L.nb},()=>RD()<(L.ch?.60:.72)?{...gens(),t:RD()*9,m:1}:null)}
+     if(a<B&&n>=B&&n-a<8){if(L.on){const oc=Array(L.nb).fill(null);let k=0;L.pr=L.pr.filter(g=>{const p=pt(L,L.dB,c.off+(L.ch?(g.j-(L.nb-1)/2)*.52:0));if(Math.hypot(g.x-p[0],g.z-p[1])>.75)return true;oc[g.j]={k:g.k,lk:g.lk,ta:g.ta,h:g.h,t:g.t,m:0};k++;return false});c.oc=k?oc:null}else c.oc=O.damOn?null:Array.from({length:L.nb},()=>RD()<(L.ch?.60:.72)?{...gens(),t:RD()*9,m:1}:null)}
      if(a<L.dA&&n>=L.dA&&c.oc){if(dh_<430)c.oc.forEach((g,j)=>{if(!g)return;const q=O.ligne(c,L.dA-L.b),l=c.off+(L.ch?(j-(L.nb-1)/2)*.52:0);quitte(L,g,q[0]+c.nx*l,q[2]+c.nz*l,c.a,j)});c.oc=null}
      if(c.oc&&Math.hypot(c.x-J.x,c.z-J.z)<(mobile?300:460))assis(L,c,0,dt,J)}
    if(!L.on)continue;const v=L.cab[0].v,tt=best/v,cad=L.len/L.cab.length/v;
@@ -56,4 +56,6 @@ export function makeRemontees({O,F,NE,surf,arbre,murs,dh,trace,mobile,surRoute})
  const apres=C=>{if(C.ap!==undefined)return C.ap;const p=C.at(C.L-3),y=surf(p.x,p.z),A=[];for(const L of LI){const d=Math.hypot(L.bas[0]-p.x,L.bas[1]-p.z);if(d<170&&surf(...L.bas)<y+5)A.push([d,{L}])}if(!A.length)for(const D of cs()){if(D===C)continue;const[d,s]=proche(D,p.x,p.z);if(d<75&&D.L-s>110){const q=D.at(s+12);if(surf(q.x,q.z)<y+3)A.push([d+60,{C:D,s:s+10}])}}A.sort((a,b)=>a[0]-b[0]);return C.ap=A.length?A.slice(0,3).map(a=>a[1]):null};
  const depuis=L=>{if(L.dep)return L.dep;const A=[],y=surf(...L.haut);for(const C of cs()){const[d,s]=proche(C,...L.haut);if(d<190&&C.L-s>150){const q=C.at(s+16);if(surf(q.x,q.z)<y+4)A.push([d,{C,s:s+14}])}}A.sort((a,b)=>a[0]-b[0]);const m=A.length?A[0][0]:0;return L.dep=A.filter(a=>a[0]<m+90).slice(0,5).map(a=>a[1])};
  const vide=()=>{F.vide(1)};
- return{LI,maj,rejoint,queue,apres,depuis,vide,gens}}
+ /** pistes fermées : plus personne dans les files ni sur les câbles */
+ const ferme=()=>{for(const L of LI){L.on=0;L.q=[];L.pr=[];for(const c of L.cab){c.oc=null;c.dp=null}}F.vide(1)};
+ return{LI,maj,rejoint,queue,apres,depuis,vide,ferme,gens}}

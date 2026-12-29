@@ -79,6 +79,14 @@ def place_beuil(T):# 2 place des Combattants en AFN (310), sa voisine (2389) et 
      ('2389',maison([(3202.47,-1385.0),(3210.36,-1387.59),(3212.83,-1383.53),(3206.71,-1377.75)],[.12,.85,0,.8],t,B,bas(*B),['#8a6f66','#6b5f5c'],[])),
      ('310',maison([(3206.71,-1377.75),(3212.83,-1383.53),(3215.75,-1378.75),(3210.1,-1371.95)],[0,.35,0,.8],t,C,bas(*C),['#6a3a34','#7a5a50'],[]))])
     for k,b in N.items():T[k].update(b)
+    # boulevard : pignon gauche de la maison beige (2387) ramené à sa place, mairie à arcades (820) dégagée des arbres que le laser prenait pour le toit
+    q=np.array(T['2387']['r']).reshape(-1,2);recoupe(T['2387'],[q[0],q[1],(3200.72,-1367.74),(3204.36,-1365.72),(3201.06,-1359.47),q[7],q[8],q[9]],[0]*8)
+    recoupe(T['820'],[(3184.08,-1409.35),(3191.27,-1416.48),(3203.43,-1404.23),(3196.23,-1397.32)],[.5,.6,.5,.65])
+def recoupe(b,mur,deb):# nouveau contour, mêmes pans de toit (le plus bas l'emporte)
+    t,u0,w0=b['T'][:3];c,s=math.cos(t),math.sin(t);m=np.array(mur,float);n=len(m);O=[]
+    for i in range(n):e=m[(i+1)%n]-m[i];e/=np.hypot(*e);O.append(np.array([e[1],-e[0]]))
+    q=[np.linalg.solve(np.array([O[i-1],O[i]]),[O[i-1]@m[i]+deb[i-1],O[i]@m[i]+deb[i]]) if abs(O[i-1][0]*O[i][1]-O[i-1][1]*O[i][0])>.05 else m[i]+O[i]*deb[i] for i in range(n)]
+    P=[(a,e,k-a*u0-e*w0) for a,e,k in b['T'][8]];N=toit(q,t,P,lambda u,w:min(range(len(P)),key=lambda i:P[i][0]*u+P[i][1]*w+P[i][2]),b['pc'][0]);N.pop('ch');N['pc']=b['pc'];b.update(N)
 def beuil():return{'2679':dict(terrasse([(3203.1,-1390.95),(3202.35,-1391.1),(3201.75,-1396),(3205.4,-1396.3),(3206.9,-1393.3)],1461.05,'#8a7f6c'),x='')} # terrasse en pierre de la Pomme de Pin
 def corrige(z,T):
     if z=='beuil':place_beuil(T)

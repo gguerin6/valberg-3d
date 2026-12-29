@@ -173,7 +173,7 @@ def controle(nom):
         q={r:monde(noms.index(r))for r in ROUES}
         if not(q['wheel_FL'][0][3]>q['wheel_RL'][0][3]+1.5 and q['wheel_FL'][2][3]<q['wheel_FR'][2][3]-1):E.append('roues mal placées : avant vers +X, gauche vers +Y dans Blender, origine au centre de chaque roue')
         for r in ROUES:
-            if not .2<q[r][1][3]<.45:E.append(f'{r} : origine pas au centre de la roue (hauteur {q[r][1][3]:.2f} m)')
+            if not .2<q[r][1][3]<(.45 if'roues'not in s else max(s['roues'][1:])+.02):E.append(f'{r} : origine pas au centre de la roue (hauteur {q[r][1][3]:.2f} m)')
     if'os'in s:
         if not skin or not J.get('skins'):E.append('squelette absent')
         else:

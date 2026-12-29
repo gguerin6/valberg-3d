@@ -2,7 +2,9 @@
 import json,struct,numpy as np
 from PIL import Image
 L='../modeles/livraison/';T='../modeles/textures/';S='v8/site/d/'
-VOIT=['citadine','suv','break','fourgon'];MOB=['banc','corbeille'];PC={'lights_front':1,'lights_rear':2,'indicator_L':3,'indicator_R':4}
+VOIT=['citadine','suv','break','fourgon'];MOB=['banc','corbeille'];PC={'lights_front':1,'lights_rear':2,'indicator_L':3,'indicator_R':4,'beacon':3}
+# lot 11 : véhicules de la station, planche « service » (famille w) ; largeur enneigée du toit
+SER={'compacte':.80,'navette':1.02,'tracteur':.6,'chasse_neige':1.05}
 def lire(n):
     b=open(L+n+'.glb','rb').read();l=struct.unpack('<I',b[12:16])[0];return json.loads(b[20:20+l]),b[28+l:]
 def acc(j,B,i):
@@ -11,34 +13,46 @@ def acc(j,B,i):
     return np.frombuffer(B,ty,a['count']*n,v.get('byteOffset',0)+a.get('byteOffset',0)).reshape(-1,n)
 def tourne(p):return np.c_[-p[:,2],p[:,1],p[:,0]] # avant +X -> +z du jeu, gauche -> +x
 O=[];J={}
-def neige(P,N,K,voit,rou):
+def morceaux(P,I): # numéro de pièce de chaque sommet (surfaces qui se touchent)
+    Q,q=np.unique(np.round(P,4),axis=0,return_inverse=True);q=q.ravel();u=np.arange(len(Q));t=q[I]
+    while 1:
+        m=u[t].min(1);w=u.copy()
+        for c in range(3):np.minimum.at(w,t[:,c],m)
+        if (w==u).all():return u[q]
+        u=w
+# compacte : ailettes du pare-chocs et plaques doublant les montants arrière, qui dépassaient ; retirées ici, le .glb reste intact
+def depasse(a,b):
+    lx,hx=sorted((abs(a[0]),abs(b[0])));return a[0]*b[0]>0 and (a[2]>1.68 and lx>.5 and hx<.73 and b[1]<.42 or a[2]>-1.78 and b[2]<-1.40 and lx>.58 and hx>.725 and a[1]>.85 and b[1]<1.30)
+def neige(P,N,K,voit,rou,LX=.86):
     # épaisseur de neige : fonction de la position seule, pour que les pièces voisines montent ensemble
     st=lambda a,b,x:(lambda t:t*t*(3-2*t))(((x-a)/(b-a)).clip(0,1));w=np.where(K==5,st(.92,.975,N[:,1]),st(.74,.93,N[:,1]))
-    if voit:w=w*(P[:,1]>.62)*(K<5.5)*(np.abs(P[:,0])<.86);w=w if not rou else w*0
+    if voit:w=w*(P[:,1]>.62)*(K<5.5)*(np.abs(P[:,0])<LX);w=w if not rou else w*0
     r=.10 if voit else .012;Q,inv=np.unique(np.round(P,3),axis=0,return_inverse=True);inv=inv.ravel();m=np.ones(len(Q));np.minimum.at(m,inv,w)
     if not voit:m=np.zeros(len(Q));np.maximum.at(m,inv,w)
     o=np.empty(len(Q))
     for a in range(0,len(Q),500):
         g=np.exp(-((Q[a:a+500,None]-Q[None])**2).sum(2)/(2*(r/2)**2));o[a:a+500]=(g*m).sum(1)/g.sum(1)
     return np.round((o if voit else w)[inv if voit else slice(None)]*255).astype(int)
-def range_(nom,PA):
+def range_(nom,PA,R=0,fam=0,LX=.86):
     P,N,U,K,I=[],[],[],[],[];o=0
     for p,n,u,k,i in PA:P.append(p);N.append(n);U.append(u);K.append(np.full(len(p),k));I.append(i+o);o+=len(p)
-    P,N,U,K,I=map(np.concatenate,(P,N,U,K,I));q=np.round((P+4)*8000).astype(int);assert q.min()>=0 and q.max()<65536
-    U=np.round(U.clip(0,1)*65535).astype(int);C=np.c_[q,np.round(N*127+128).astype(int),U,K,neige(P,N,K,nom.startswith(tuple(VOIT)),'_r' in nom)]
+    P,N,U,K,I=map(np.concatenate,(P,N,U,K,I));R=R and float(np.abs(P).max())*1.0005;q=np.round((P/R+1)*32767.5 if R else (P+4)*8000).astype(int);assert q.min()>=0 and q.max()<65536
+    U=np.round(U.clip(0,1)*65535).astype(int);C=np.c_[q,np.round(N*127+128).astype(int),U,K,neige(P,N,K,nom.startswith((*VOIT,*SER,'dameuse')),any(k in nom for k in('_r','_q','_t')),LX)]
     C,inv=np.unique(C,axis=0,return_inverse=True);I=inv.ravel()[I].reshape(-1,3)
     I=I[(I[:,0]!=I[:,1])&(I[:,1]!=I[:,2])&(I[:,0]!=I[:,2])].ravel();assert len(C)<65536
     for c in(0,1,2,6,7):O.extend([(C[:,c]&255).astype('u1'),(C[:,c]>>8).astype('u1')])
     for c in(3,4,5,8,9):O.append(C[:,c].astype('u1'))
-    O.extend([(I&255).astype('u1'),(I>>8).astype('u1')]);J[nom]=[len(C),len(I)];print(nom,len(C),'sommets',len(I)//3,'triangles',P.min(0).round(3),P.max(0).round(3))
-for n in VOIT+MOB:
+    O.extend([(I&255).astype('u1'),(I>>8).astype('u1')]);J[nom]=[len(C),len(I)]+([round(R,5),fam] if R else []);print(nom,len(C),'sommets',len(I)//3,'triangles',P.min(0).round(3),P.max(0).round(3))
+for n in VOIT+MOB+list(SER):
     j,B=lire(n);nd=j['nodes'];by={x['name']:x for x in nd};z0=0
-    if n in VOIT:
+    if n in VOIT or n in SER:
         e=[by['wheel_'+k]['translation'] for k in('FL','RL','FR')];z0=(e[0][0]+e[1][0])/2 # origine ramenée au milieu des essieux
         J[n]=dict(e=round((e[0][0]-e[1][0])/2,4),v=round(-e[0][2],4),r=round(e[0][1],4))
+        if n in SER:J[n]['s']=1
+        if n=='tracteur':J[n].update(v2=round(-e[1][2],4),r2=round(e[1][1],4))
     for lod in range(3):
-        dv=(lambda u:u) if n in VOIT else (lambda u:np.c_[u[:,0],u[:,1]*2-1])
-        cor,rou,tout=[],[],[]
+        dv=(lambda u:u) if n in VOIT or n in SER else (lambda u:np.c_[u[:,0],u[:,1]*2-1])
+        cor,rou,tout,arr=[],[],[],[]
         for x in nd:
             if 'children' not in x:continue
             t=np.array(x.get('translation',[0,0,0]));qx,qy,qz,qw=x.get('rotation',[0,0,0,1]);RO=np.array([[1-2*(qy*qy+qz*qz),2*(qx*qy-qz*qw),2*(qx*qz+qy*qw)],[2*(qx*qy+qz*qw),1-2*(qx*qx+qz*qz),2*(qy*qz-qx*qw)],[2*(qx*qz-qy*qw),2*(qy*qz+qx*qw),1-2*(qx*qx+qy*qy)]]);assert not x.get('scale')
@@ -49,12 +63,39 @@ for n in VOIT+MOB:
                 for p in j['meshes'][m['mesh']]['primitives']:
                     a=p['attributes'];v=acc(j,B,a['POSITION']).astype(float);r=x['name'].startswith('wheel');k=PC.get(x['name'],5 if j['materials'][p['material']]['name']=='vitres' else 6 if r else 0)
                     g=(v,tourne(acc(j,B,a['NORMAL'])),dv(acc(j,B,a['TEXCOORD_0']).astype(float)),k,acc(j,B,p['indices']).astype(int).reshape(-1,3))
-                    w=(tourne(v@RO.T+t-[z0,0,0]),tourne(acc(j,B,a['NORMAL'])@RO.T),*g[2:]);tout.append(w)
+                    w=(tourne(v@RO.T+t-[z0,0,0]),tourne(acc(j,B,a['NORMAL'])@RO.T),*g[2:])
+                    if n=='compacte' and x['name']=='body':
+                        co=morceaux(w[0],w[4]);ko=[c for c in np.unique(co) if depasse(w[0][co==c].min(0),w[0][co==c].max(0))];print('  compacte, retirées',len(ko));ga=~np.isin(co,ko);w=(*w[:4],w[4][ga[w[4][:,0]]])
+                    tout.append(w)
                     if r:
                         if x['name']=='wheel_FL':rou.append((tourne(v),*g[1:]))
+                        elif x['name']=='wheel_RL' and n=='tracteur':arr.append((tourne(v),*g[1:]))
                     else:cor.append(w)
-        range_(f'{n}{lod}',tout)
-        if rou:range_(f'{n}_c{lod}',cor);range_(f'{n}_r{lod}',rou)
+        LX=SER.get(n,.86)
+        if n not in SER or n=='compacte':range_(f'{n}{lod}',tout,LX=LX)
+        if rou:range_(f'{n}_c{lod}',cor,LX=LX);range_(f'{n}_r{lod}',rou)
+        if arr:range_(f'{n}_q{lod}',arr)
+# dameuse : caisse (barrettes des chenilles : repère 9, le shader les fait tourner autour du train) et bandes (matière chenille, famille c)
+def barrettes(P,I,k):
+    co=morceaux(P,I);d=np.hypot(P[:,2]-P[:,2].clip(-2.09,2.09),P[:,1]-.519);b=[c for c in np.unique(co) if d[co==c].min()>.42 and np.abs(P[co==c][:,0]).min()>.79 and d[co==c].max()<.60 and np.ptp(P[co==c][:,0])>.9]
+    print('  barrettes',len(b));return np.where(np.isin(co,b),9,k)
+def deroule(P,U): # les U livrés avancent d'autant par facette, longue ou courte : ramenés à la vraie longueur le long de la bande
+    k,iv=np.unique(U[:,0].round(4),return_inverse=True);iv=iv.ravel();c=np.array([P[iv==i][:,1:].mean(0) for i in range(len(k))]);l=np.r_[0,np.cumsum(np.hypot(*np.diff(c,axis=0).T))];print('  bande',l[-1].round(2),'m');return np.c_[(l/l[-1])[iv],U[:,1]]
+j,B=lire('dameuse');nd=j['nodes']
+for lod in range(3):
+    cor,ch=[],[]
+    for x in nd:
+        if 'children' not in x:continue
+        assert not x.get('rotation') and not x.get('scale');t=np.array(x.get('translation',[0,0,0]))
+        for c in x['children']:
+            m=nd[c]
+            if not m['name'].endswith(f'LOD{lod}'):continue
+            for p in j['meshes'][m['mesh']]['primitives']:
+                a=p['attributes'];v=tourne(acc(j,B,a['POSITION']).astype(float)+t);I=acc(j,B,p['indices']).astype(int).reshape(-1,3);ma=j['materials'][p['material']]['name'];k=PC.get(x['name'],5 if ma=='vitres' else 0)
+                if ma=='service' and x['name']=='body':k=barrettes(v,I,k)
+                (ch if ma=='chenille' else cor).append((v,tourne(acc(j,B,a['NORMAL'])),acc(j,B,a['TEXCOORD_0']).astype(float),k,I))
+                if ma=='chenille':ch[-1]=(*ch[-1][:2],deroule(v,ch[-1][2]),*ch[-1][3:])
+    range_(f'dameuse_c{lod}',cor,1,14,1.0);range_(f'dameuse_t{lod}',ch,1,15)
 # lots suivants : une planche par lot (famille), quantification à l'échelle du modèle ; J : [sommets, indices, demi-étendue, famille, niveaux]
 def rot(q):
     qx,qy,qz,qw=q;return np.array([[1-2*(qy*qy+qz*qz),2*(qx*qy-qz*qw),2*(qx*qz+qy*qw)],[2*(qx*qy+qz*qw),1-2*(qx*qx+qz*qz),2*(qy*qz-qx*qw)],[2*(qx*qz-qy*qw),2*(qy*qz+qx*qw),1-2*(qx*qx+qy*qy)]])
@@ -107,6 +148,11 @@ for n in'balcon_fer cheminee_pierre cheminee_enduite conduit_inox arret_neige go
 # lot 10, ruelles du vieux Beuil (ruelles.js, chalet.js, bords.js) : famille l ; balcon_vieux_g : garde-corps seul, pour les retours
 for n in'rampe_bois_fer rampe_poteau muret_pierre marche_pierre arc_pierre chaine_angle porte_ancienne balcon_vieux debord_toit lanterne_potence applique_globe croix_passion'.split():piece(n,n,n,10,ne=1 if n in('rampe_bois_fer','rampe_poteau','muret_pierre','balcon_vieux','croix_passion') else 0)
 piece('balcon_vieux','balcon_vieux','balcon_vieux_g',10,sans=lambda a,b:a[2]<.6)
+# lot 12, façades (f, 11 : chalet.js, pieces.js) et mobilier (u, 12 : urbain.js) de Valberg
+for n in'devanture_alu devanture_bois porte_commerce store_banne store_bras volet_z balcon_lisses balcon_planches poteau_bois jambe_force arcade_pierre'.split():piece(n,n,n,11,ne=1 if n in('store_banne','balcon_lisses','balcon_planches') else 0)
+for n in'panneau_rando panneau_toit panneau_poteau panneau_directions panneau_cadre borne_toit totem_bois totem_brun bac_pierre fontaine_auge table_planches banc_rondins banc_rustique corbeille_verte conteneur_textile abri_tri sanitaires cadre_photo ecran_acier'.split():piece(n,n,n,12)
+# lot 11, terrasses (vie.js)
+for n in'table_terrasse chaise_terrasse parasol'.split():piece(n,n,n,13,ne=1 if n=='parasol' else 0)
 print({k:v[0] for k,v in UV.items() if k=='mort'},UV['mort'])
 b=np.concatenate(O);W=2048;b=np.pad(b,(0,-len(b)%W)).reshape(-1,W);Image.fromarray(b,'L').save(S+'modeles.png',optimize=True);json.dump(J,open(S+'modeles.json','w'),separators=(',',':'))
 # planche du dernier modèle livré : elle contient les précédents ; masque : copie de modeles/textures/voitures_masque.png faite au même moment
@@ -123,10 +169,11 @@ def pl(glb,dst,masque=None,y0=0,y1=2048):
         m=np.array(Image.open(masque).convert('L').filter(F.MaxFilter(11)).filter(F.MinFilter(11)));b=np.where(m>127,255,0) # joints de portières teintés avec la tôle
         o[...,0]=np.where((o[...,2]>90)&(m<128),255,0) # occlusion des voitures bruitée : le rouge porte le métal
     Image.fromarray(np.dstack([o[...,0],o[...,1],b]).astype('u1')).resize((1024,(y1-y0)//2),Image.BOX).save(S+dst+'_m.webp',quality=90,method=6)
-pl(VOIT[-1],'voit','voit_masque.png');pl('corbeille','mob',None,1024,2048)
+pl(VOIT[-1],'voit','voit_masque.png');pl('compacte','as_w',T+'service_masque.png');pl('corbeille','mob',None,1024,2048)
 def plf(glb,dst,al=0,bo=(0,0,2048,2048),re=()):
     j,B=lire(glb)
     for i in j['images']:
+        if glb=='dameuse' and not i['name'].startswith('chenille'):continue
         v=j['bufferViews'][i['bufferView']];o=v.get('byteOffset',0);m=Image.open(io.BytesIO(B[o:o+v['byteLength']])).crop(bo);k={'normales':'n','ORM':'m'}.get(i['name'].split('_')[-1],'c')
         if k=='c':
             for y0,y1,cible in re: # bande de bois ramenée à la couleur lue sur les photos
@@ -138,6 +185,6 @@ def plf(glb,dst,al=0,bo=(0,0,2048,2048),re=()):
             m.resize((m.width//2,m.height//2),Image.BOX).save(S+dst+f'_{k}.webp',quality=92,method=6)
 plf('filet','as_s',1);plf('siege','as_r');plf('vtt','as_g');plf('epicea_mort','as_a',1,tuple(int(v*2048) for v in MORT))
 plf(next(n for n,f,t in MOB8 if f==6),'as_b',re=[(1709,2048,(156,109,72))]);plf(next(n for n,f,t in MOB8 if f==7),'as_e')
-plf('rampe_bois_fer','as_l');plf('volet_barres','as_h');plf('balcon_fer','as_k')
+plf('table_terrasse','as_t',bo=(0,0,1024,1024));plf('dameuse','as_c',bo=(0,0,1024,1024));plf('store_banne','as_f');plf('panneau_rando','as_u',re=[(1792,2048,(166,108,62))]);plf('rampe_bois_fer','as_l');plf('volet_barres','as_h');plf('balcon_fer','as_k')
 for f in sorted(os.listdir(S)):
     if f.startswith(('modeles','voit_','mob_','as_')):print(f,os.path.getsize(S+f)//1000,'Ko')

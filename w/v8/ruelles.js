@@ -6,13 +6,19 @@ const pic=(i,j,b)=>D[(b*RU.h+j)*RU.w+i];
 // distance signée au bord du pavage (m, positive dedans), ou -9
 export const bordRuelle=(x,z)=>{if(!D)return-9;const u=(x-RU.x)/RU.p-.5,v=(z-RU.z)/RU.p-.5;if(u<0||v<0||u>=RU.w-1||v>=RU.h-1)return-9;const i=u|0,j=v|0,s=u-i,t=v-j;return((pic(i,j,0)*(1-s)+pic(i+1,j,0)*s)*(1-t)+(pic(i,j+1,0)*(1-s)+pic(i+1,j+1,0)*s)*t-128)/80};
 export const enRuelle=(x,z,m=0)=>{const d=bordRuelle(x,z);return d>-Math.min(m,1.4)&&d>-9};
+// place Joseph Garnier : pavée d'un mur à l'autre, la chaussée du plan n'y existe pas en vrai
+const PLJ=[[3207,-1375.6],[3203.3,-1369.6],[3205.2,-1367.6],[3201,-1359.2],[3212.77,-1355.36],[3212.03,-1353.12],[3218.13,-1351.08],[3220.17,-1351.42],[3232.27,-1341.45],[3233.1,-1349.9],[3233.2,-1355.8],[3226.6,-1361],[3226.6,-1363.2],[3224.6,-1364.4],[3222.8,-1361.9],[3210.4,-1372.3],[3208.6,-1376.2]];
+export const surPlace=(x,z)=>{let c=0;for(let i=0,j=PLJ.length-1;i<PLJ.length;j=i++)if((PLJ[i][1]>z)!==(PLJ[j][1]>z)&&x<(PLJ[j][0]-PLJ[i][0])*(z-PLJ[i][1])/(PLJ[j][1]-PLJ[i][1])+PLJ[i][0])c^=1;return c};
+// hauteur des pavés : au-dessus de la chaussée là où le plan en met une, fondu d'un mètre autour
+let PLH=null;const solP=(x,z,y)=>PLH?PLH(x,z,y):y;
 export function ruelles({PA,hAt,shade,litAt,tx,LYR,NB,NZ,head,mesh,O,q,sc}){
  const p=PA.find(p=>p.fin);if(!p||!D)return;
  // image pour la carte graphique : distance au bord, distance aux murs, axe des pavés
  const px=new Uint8Array(RU.w*RU.h*4);for(let k=0;k<RU.w*RU.h;k++){px[k*4]=D[k];px[k*4+1]=D[RU.w*RU.h+k];px[k*4+2]=D[2*RU.w*RU.h+k];px[k*4+3]=255}
  const tR=new T.DataTexture(px,RU.w,RU.h);tR.magFilter=tR.minFilter=T.LinearFilter;tR.needsUpdate=true;
- const t={pos:[],nor:[],col:[],aR:[],idx:[]},N=new Map(),som=(i,j)=>{const k=j*p.w+i;let n=N.get(k);if(n!=null)return n;const x=p.x0+i*p.dx,z=p.z0+j*p.dz,e=.9,gx=(hAt(x-e,z)-hAt(x+e,z))/(2*e),gz=(hAt(x,z-e)-hAt(x,z+e))/(2*e),l=Math.hypot(gx,1,gz);n=t.pos.length/3;t.pos.push(x,p.z[k]+.03,z);t.nor.push(gx/l,1/l,gz/l);t.col.push(...shade(litAt(x,z)));t.aR.push(0,0,0,0);N.set(k,n);return n};
- for(let j=0;j<p.h-1;j++)for(let i=0;i<p.w-1;i++){const x=p.x0+(i+.5)*p.dx,z=p.z0+(j+.5)*p.dz;if(bordRuelle(x,z)<-.65||q(x,z).sd<.1)continue;const a=som(i,j),b=som(i+1,j),c=som(i,j+1),d=som(i+1,j+1);t.idx.push(a,c,b,b,c,d)}
+ PLH=(x,z,y)=>{const r=q(x,z),d=r.sd,h=r.y+.05;if(!surPlace(x,z)||d>1.5)return y;const f=cl((1.5-d)/1.2,0,1);return y+Math.max(0,h-y)*f};
+ const t={pos:[],nor:[],col:[],aR:[],idx:[]},N=new Map(),som=(i,j)=>{const k=j*p.w+i;let n=N.get(k);if(n!=null)return n;const x=p.x0+i*p.dx,z=p.z0+j*p.dz,e=.9,gx=(hAt(x-e,z)-hAt(x+e,z))/(2*e),gz=(hAt(x,z-e)-hAt(x,z+e))/(2*e),l=Math.hypot(gx,1,gz);n=t.pos.length/3;t.pos.push(x,solP(x,z,p.z[k]+.03),z);t.nor.push(gx/l,1/l,gz/l);t.col.push(...shade(litAt(x,z)));t.aR.push(0,0,0,0);N.set(k,n);return n};
+ for(let j=0;j<p.h-1;j++)for(let i=0;i<p.w-1;i++){const x=p.x0+(i+.5)*p.dx,z=p.z0+(j+.5)*p.dz;if(bordRuelle(x,z)<-.65||q(x,z).sd<.1&&!surPlace(x,z))continue;{const e=.42,H=[hAt(x-e,z-e),hAt(x+e,z-e),hAt(x-e,z+e),hAt(x+e,z+e)];if(Math.max(...H)-Math.min(...H)>(surPlace(x,z)?.5:.72))continue}const a=som(i,j),b=som(i+1,j),c=som(i,j+1),d=som(i+1,j+1);t.idx.push(a,c,b,b,c,d)}
  const M=new T.MeshLambertMaterial({color:'#fff',vertexColors:true,polygonOffset:true,polygonOffsetFactor:-1.2,polygonOffsetUnits:-3});M.customProgramCacheKey=()=>'ruelle';
  M.onBeforeCompile=s=>{Object.assign(s.uniforms,UNSOL(),{tR:{value:tR},uR:{value:new T.Vector4(RU.x,RU.z,RU.w*RU.p,RU.h*RU.p)},mn:LYR.mn,tr:NEI.tr,uT:NEI.uT,uVi:VIL,no:{value:tx.noise},sn:{value:tx.snow},sunD:{value:sun},ete:ETE,mou:MOU,nev:NEV});head(s);
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vNw;uniform sampler2D tG,tR;uniform vec4 uR;float gNe;vec2 gGr;float hs(float a){return fract(sin(a*127.1)*43758.5453);}float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'+NZ+NB).replace('#include <map_fragment>',`

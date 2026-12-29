@@ -86,3 +86,6 @@ L 15 0-30 t 11
 = 27 -1 386-402 .
 = 27 -1 410-499 m
 = 27 1 294-354 .
+# place Joseph Garnier (Beuil) : entièrement pavée, ni glissière ni trottoir (Street View, juil. 2015)
+= 17 -1 366-401 .
+= 17 1 366-401 .

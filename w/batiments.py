@@ -137,8 +137,12 @@ def poser(z,d,W,q,C,G,ins,TT,e,o):# façades relevées, côté par côté
     n=len(q)
     for j,l in e.items():
         p,r,L,D,O=C[j];a,b_=mur(q,ins,j);fin=float((b_-p)@D);gl=min(sol(*(a+(b_-a)*f+O*.5)) for f in np.linspace(0,1,7));W[j]=[]
+        al=dict((x.split(':') if ':' in x else (str(j),x)) for x in o['alt'].split(',')).get(str(j)) if 'alt' in o else None # alt= : hauteurs comptées depuis cette altitude, pour tout le bâtiment ou un côté
+        if al:gl=float(al)
         for x in l: # « MS#857b6c,P#dcdad4@3 » : matières propres à ce côté
             if x[0]=='M':d.setdefault('me',[None]*n)[j]=matieres(x[1:].split(','))
+        if al and d.get('me') and d['me'][j]:
+            for t_ in d['me'][j]:t_[2]=R_(t_[2]+gl-G[j]) if t_[2] else 0
         for x in etages(l,L):
             c=None
             if '#' in x:x,c=x.split('#');c='#'+c
@@ -160,7 +164,7 @@ def poser(z,d,W,q,C,G,ins,TT,e,o):# façades relevées, côté par côté
                 if a0 or a1<N_:f=[f[0]+f[2]*a0/N_,f[1],f[2]*(a1-a0)/N_]
                 if x[0]=='y':W[j].append(['y',R_(fin-f[0]-f[2]),R_(gl+f[1]),R_(f[2]),0,c or o.get('b') or o.get('v','#4a3022'),f[3] if len(f)>3 else 1.3,0]);continue
                 cb=o.get('b') or o.get('v','#4a3022');W[j].append([x[0],R_(fin-f[0]-f[2]),R_(gl+f[1]),R_(f[2]),f[3] if len(f)>3 else 0]+([c or cb] if x[0]=='b' or c else []));continue
-            P_=p+D*(fin-f[0]-f[2]/2)-O*.12
+            P_=p+D*(fin-f[0]-f[2]/2)-O*(.12+(ins[j] if al else 0))
             if z!='launes' and gl+f[1]+(1.05 if x[0] in'bi' else f[3] if len(f)>3 else 0)>TT.y(*P_)-.1:continue
             W[j].append([x[0],R_(fin-f[0]-f[2]),R_(gl+f[1]),f[2],f[3] if len(f)>3 else 0]+([c or '',f[4] if len(f)>4 else 1.3] if x[0]=='l' else [c] if c else [])) # l : balcon en creux, 5e nombre : profondeur
 def matieres(l):
@@ -252,7 +256,7 @@ if __name__=='__main__':
     for k,b in out.items():# vieux Beuil : enduits tachés (E), moellons apparents pour les maisons que rien ne montre
         if k[0]=='_' or not b.get('m') or 'q' not in b:continue
         x,z=b['r'][0],b['r'][1]
-        if not(3090<x<3345 and -1372<z<-1284) or k in'784 2401 2353 1378 1371 2341 2403 811 305 2394 1414 309 2344 2380 2379'.split():continue
+        if not(3090<x<3345 and -1372<z<-1284) or k in'784 2401 2353 1378 1371 2341 2403 811 305 2394 1414 309 2344 2380 2379 2358 2352'.split():continue
         h=(b['q']*7919+int(k)*31)%100;vu=b.get('a')==1
         def vx(m):
             o=[]

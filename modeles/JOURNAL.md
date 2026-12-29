@@ -254,3 +254,80 @@ Les atlas service (2048 px) et terrasse (1024 px), le masque de teinte et les im
 Dernier contrôle officiel via le Python de Blender, 6/8 acceptés. Voir rendus/controle11.txt. Les lignes 158 à 166 de prompts/controle.py imposent les cotes de la fiche à 2 cm près. La ligne 176 impose aussi une hauteur inférieure à 0,45 m sur toutes les roues. Les deux exigences sont incompatibles pour le tracteur à l’arrière (0,65 m) et le chasse-neige (0,50 m). Cotes de la fiche conservées. Aucune modification du contrôleur. Pour lever ces deux refus, la borne générique devrait être réservée aux véhicules sans cotes de roues spécifiques.
 
 Contrôle complémentaire indépendant par scripts/station_verif.py dans rendus/verification11.txt. Les huit GLB respectent les budgets stricts et les hiérarchies attendues. Images PBR embarquées identiques aux PNG externes. Empattements de 2,40 / 4,30 / 2,10 / 3,90 m, roues au sol, axes conformes aux rayons et lames au sol. Cette vérification ne remplace pas le verdict officiel.
+
+## Lot 12 — Valberg, façades et mobilier
+
+11 pièces de façade puis 19 éléments de mobilier. 30 couples GLB et Blend, trois niveaux chacun, un matériau par modèle. Deux jeux de textures procédurales 2048 px avec couleur, ORM et normales. Le masque séparé de façade sert à teinter les surfaces neutres. Les photos de references/valberg/ (Panoramax, IGN 2026, Licence Ouverte 2.0) ont servi uniquement à juger les formes et matières.
+
+Les 30 fichiers sont acceptés par prompts/controle.py --lot 12. Les budgets par niveau, les extrémités des modules et des points de passage dans les ouvertures ont également été vérifiés sur les GLB. Voir [contrôle](rendus/controle12.txt), [mesures](rendus/verif12.txt) et [planche](rendus/lot12_planche.png). Pas de mesure des FPS dans le navigateur. Les images communes sont embarquées dans chaque GLB. Pour afficher de nombreuses instances, mutualiser les textures au chargement.
+
+Six vues par GLB réimporté, dont les trois maillages. Comparatifs avec les photos [1](rendus/valberg12_comparatif_0.png), [2](rendus/valberg12_comparatif_1.png), [3](rendus/valberg12_comparatif_2.png), [4](rendus/valberg12_comparatif_3.png), [5](rendus/valberg12_comparatif_4.png) et [6](rendus/valberg12_comparatif_5.png). Reprises du capot de la corbeille, des contrastes du bois, du montant sous la couverture du panneau et du tracé des nervures des sanitaires.
+
+Pour la [devanture de 7 m](rendus/lot12_devanture.png), seules les deux instances de 2,40 m passent à 2,75 m de large autour de la porte de 1,50 m. Les fichiers sources gardent les cotes prescrites. [Balcons](rendus/lot12_balcons.png) avec cinq modules par niveau et dalles de présentation. [Fenêtre du lot 9](rendus/lot12_fenetre.png) avec deux volets. [Mobilier](rendus/lot12_mobilier.png) avec repère de 1,75 m.
+
+Notes visuelles sur cinq, dans l’ordre proportions, matières, silhouette et ressemblance. Les LOD2 privilégient le contour, avec pièces minces parfois planes, ferrures absentes et intervalles simplifiés. Le rapprochement des pièces de bois ou de métal peut laisser des faces masquées aux jonctions.
+
+| Modèle | État | Triangles LOD0 / 1 / 2 | Notes | Limite ou choix |
+|---|---|---|---|---|
+| devanture_alu | fini | 656 / 84 / 16 | 5 / 4 / 4 / 4 | Profilés et feuillures propres, peu de traces de manipulation. |
+| devanture_bois | fini | 1068 / 144 / 18 | 5 / 4 / 5 / 4 | Patine du soubassement plus régulière que sur place. |
+| porte_commerce | fini | 856 / 168 / 14 | 5 / 4 / 5 / 4 | Poignées simplifiées, pas de mécanisme intérieur. |
+| store_banne | fini | 228 / 56 / 12 | 5 / 4 / 4 / 4 | Le tissu tendu ne restitue pas toutes les ondulations. |
+| store_bras | fini | 220 / 56 / 12 | 5 / 4 / 4 / 4 | Articulations fixes, axes simplifiés. |
+| volet_z | fini | 428 / 120 / 12 | 5 / 4 / 5 / 4 | Deux Z clairs. Veinage répétitif sur les lames. |
+| balcon_lisses | fini | 392 / 84 / 14 | 5 / 4 / 4 / 5 | Embouts et assemblages de bois peu marqués. |
+| balcon_planches | fini | 568 / 144 / 16 | 5 / 4 / 4 / 5 | La répétition des planches se voit sur cinq mètres. |
+| poteau_bois | fini | 34 / 12 / 12 | 5 / 4 / 4 / 4 | Chanfreins discrets, peu de singularités du bois. |
+| jambe_force | fini | 232 / 24 / 14 | 5 / 4 / 4 / 4 | Ferrures simplifiées à distance. |
+| arcade_pierre | fini | 2256 / 472 / 60 | 5 / 4 / 4 / 4 | Claveaux plus réguliers et moins érodés que sur la photo. |
+| panneau_rando | fini | 598 / 118 / 12 | 5 / 4 / 5 / 4 | Profil de crêtes simplifié, bois miel assez uniforme. |
+| panneau_toit | fini | 976 / 96 / 14 | 5 / 4 / 4 / 4 | Couverture très propre, rives simplifiées. |
+| panneau_poteau | fini | 290 / 82 / 14 | 5 / 4 / 4 / 4 | Fixations arrière simplifiées. |
+| panneau_directions | fini | 1034 / 162 / 22 | 5 / 4 / 5 / 4 | Six lames bien distinctes de près, intervalles réduits de loin. |
+| panneau_cadre | fini | 686 / 86 / 12 | 5 / 4 / 5 / 4 | Plots en béton peu tachés. |
+| borne_toit | fini | 670 / 98 / 18 | 5 / 4 / 4 / 4 | Rives de couverture plus droites que sur place. |
+| totem_bois | fini | 376 / 64 / 12 | 5 / 4 / 4 / 5 | Bois moins patiné, panneau noir mat sur les deux faces. |
+| totem_brun | fini | 864 / 64 / 24 | 5 / 4 / 4 / 4 | Pierre du socle régulière, brun uniforme sur les deux faces. |
+| bac_pierre | fini | 1792 / 288 / 24 | 5 / 4 / 4 / 4 | Assises de moellons trop régulières, terre nue prévue pour le jeu. |
+| fontaine_auge | fini | 2230 / 326 / 38 | 5 / 4 / 5 / 4 | Eau plane statique, grisaillement du bois assez uniforme. |
+| table_planches | fini | 812 / 156 / 24 | 5 / 4 / 4 / 5 | Usure des chants discrète, fil du bois répétitif. |
+| banc_rondins | fini | 652 / 76 / 20 | 5 / 4 / 4 / 5 | Sections des rondins plus rondes que sur place. |
+| banc_rustique | fini | 388 / 84 / 22 | 5 / 4 / 4 / 4 | Léger manque de déformation des planches. |
+| corbeille_verte | fini | 672 / 150 / 28 | 5 / 4 / 4 / 4 | Ouverture creusée dans le capot. Vert assez soutenu, section simplifiée de loin. |
+| conteneur_textile | fini | 690 / 110 / 26 | 5 / 4 / 5 / 4 | Tôle peu bosselée, serrure simplifiée. |
+| abri_tri | fini | 1386 / 170 / 28 | 5 / 4 / 4 / 4 | Un module. Vieillissement des lames peu contrasté. |
+| sanitaires | fini | 3470 / 222 / 38 | 5 / 4 / 5 / 4 | Quatre portes, nervures parallèles. Inox moins réfléchissant que sur la photo. |
+| cadre_photo | fini | 472 / 100 / 14 | 5 / 4 / 5 / 4 | Tranche rouge visible de biais, attaches du pupitre simplifiées. |
+| ecran_acier | fini | 316 / 60 / 16 | 5 / 4 / 4 / 4 | Oxydation nuancée mais peu de coulures au bas du cadre. |
+
+### Surfaces réservées aux dessins du jeu
+
+Mesures locales sur le LOD0, en mètres, avant conversion glTF. X vers l’avant, Y vers la gauche, Z vers le haut. Largeur suivant Y et hauteur sur la surface. Inclinaison depuis la verticale, haut vers −X. La dernière colonne indique la face exposée. Lames numérotées de bas en haut. Fonds blanc cassé sauf le titre sombre et les deux totems noir et brun, conformément aux descriptions individuelles.
+
+| Modèle | Zone | Centre X, Y, Z (m) | Largeur × hauteur (m) | Inclinaison | Face |
+|---|---|---|---|---|---|
+| panneau_rando | Face | 0.0274, 0.0000, 1.2740 | 1.7740 × 1.1670 | 0.00° | +X |
+| panneau_toit | Face | 0.0360, 0.0000, 1.6236 | 1.9501 × 1.3967 | 0.00° | +X |
+| panneau_toit | Dos | -0.0414, 0.0000, 1.6236 | 1.9501 × 1.3967 | 0.00° | −X |
+| panneau_poteau | Face | 0.0786, 0.0000, 1.1505 | 0.9320 × 0.5483 | 11.15° | +X |
+| panneau_directions | Lame 1 | 0.0262, 0.0000, 1.3620 | 1.2218 × 0.1470 | 0.00° | +X |
+| panneau_directions | Lame 2 | 0.0262, 0.0000, 1.5370 | 1.2218 × 0.1470 | 0.00° | +X |
+| panneau_directions | Lame 3 | 0.0262, 0.0000, 1.7120 | 1.2218 × 0.1470 | 0.00° | +X |
+| panneau_directions | Lame 4 | 0.0262, 0.0000, 1.8870 | 1.2218 × 0.1470 | 0.00° | +X |
+| panneau_directions | Lame 5 | 0.0262, 0.0000, 2.0620 | 1.2218 × 0.1470 | 0.00° | +X |
+| panneau_directions | Lame 6 | 0.0262, 0.0000, 2.2370 | 1.2218 × 0.1470 | 0.00° | +X |
+| panneau_directions | Titre | 0.0362, 0.0000, 2.5250 | 1.2318 × 0.3100 | 0.00° | +X |
+| panneau_cadre | Face | 0.0305, 0.0000, 1.9460 | 3.1200 × 1.8800 | 0.00° | +X |
+| borne_toit | Face | 0.0579, 0.0000, 1.4597 | 0.6795 × 0.6759 | 0.00° | +X |
+| totem_bois | Face | 0.0606, 0.0000, 2.0990 | 1.3030 × 1.8710 | 0.00° | +X |
+| totem_bois | Dos | -0.0644, 0.0000, 2.0990 | 1.3030 × 1.8710 | 0.00° | −X |
+| totem_brun | Face | 0.0460, 0.0000, 1.9440 | 0.6140 × 2.8060 | 0.00° | +X |
+| totem_brun | Dos | -0.0583, 0.0000, 1.9440 | 0.6140 × 2.8060 | 0.00° | −X |
+| corbeille_verte | Plaquette | 0.2141, 0.0000, 0.5810 | 0.1210 × 0.1890 | 0.00° | +X |
+| conteneur_textile | Étiquette D | 0.4694, -0.2510, 1.1900 | 0.3850 × 0.3280 | 0.00° | +X |
+| conteneur_textile | Étiquette G | 0.4694, 0.2510, 1.1900 | 0.3850 × 0.3280 | 0.00° | +X |
+| conteneur_textile | Consignes | 0.4703, 0.0000, 0.6880 | 0.6220 × 0.5890 | 0.00° | +X |
+| abri_tri | Bandeau | 0.6186, 0.0000, 0.9380 | 0.3078 × 1.6040 | 0.00° | +X |
+| sanitaires | Panneau | 1.5973, 1.0580, 1.1563 | 0.5659 × 1.6487 | 0.00° | +X |
+| cadre_photo | Bandeau | -0.1985, 0.0000, 3.3330 | 2.8380 × 0.3847 | 8.14° | +X |
+| cadre_photo | Pupitre | 0.2627, 0.0000, 1.2314 | 2.2610 × 0.3646 | 53.89° | +X |

@@ -77,7 +77,7 @@ def plank(a,b,w,t,c=0,e=.003,flat=False,openend=False,up=None):
     v=d.cross(u).normalized();u=v.cross(d)
     if abs(d.x)<.001 and abs(d.y)>.001 and abs(d.z)>.001:
         v=Vec((1,0,0));u=v.cross(d)
-    w/=2;t/=2
+    w=float(w)/2;t=float(t)/2
     e=min(e,w*.4,t*.4) if not k else 0
     wood=c<4
     row=rng.randrange(3)
@@ -321,8 +321,9 @@ def signs(i):
     if k==2:
         if i in (11,12,15,17):
             for y in [-b+.065,b-.065]:
-                rect(.08,y,H*.48,.13,.96*H,0)
-                plane([(-D/2,y,0),(D/2,y,0),(D/2,y,H*.96),(-D/2,y,H*.96)],0)
+                ht=H*(.883 if i==12 else .96)
+                rect(.08,y,ht/2,.13,ht,0)
+                plane([(-D/2,y,0),(D/2,y,0),(D/2,y,ht),(-D/2,y,ht)],0)
             rect(.033,0,H*.571,W-.14,H*.654,5 if i==17 else 4)
             if i==12:
                 for s in [-1,1]:plane([(-D/2,0,H),(D/2,0,H),(D/2,b*s,H-.31),(-D/2,b*s,H-.31)],4)
@@ -360,7 +361,7 @@ def signs(i):
             for y in [-.847,.847]:post(.034,y,.733,1.091,.011,.015,1)
     if i==12:
         for y in [-1.041,1.041]:
-            post(0,y,0,2.445,.164,.135,2,.008)
+            post(0,y,0,2.368,.164,.135,2,.008)
             if not k:feet(y,.192,x=0,r=.077)
         billboard(0,1.617,1.966,1.397,.076,4,True)
         for z in [.885,2.335]:sill(0,0,z,.136,2.086,.075,2)
@@ -453,7 +454,7 @@ def outdoor(i):
                         for m in range(start,len(V)):
                             x,y,z=V[m]
                             V[m]=(x*sign,y*sign,z) if not axis else (-sign*y,sign*(x+.402),z)
-            n=5 if not k else 2
+            n=3 if not k else 2
             for j in range(n):sill(.446*sign,(j+.5-n/2)*1.85/n,.687,.158,1.85/n-.003,.126,8,.014)
             box(0,.852*sign,.687,.735,.146,.126,8,.014)
         box(0,0,.643,.751,1.58,.073,11)
@@ -497,7 +498,7 @@ def outdoor(i):
                 for y in [-.617,.617]:plane([(x-d*.416,y,0),(x+d*.416,y,0),(x+d*.416,y,z),(x-d*.416,y,z)],3)
                 rect(x+d/2,0,z-.045,1.8,.09,2)
                 continue
-            for j in range(n):sill(x+d*((j+.5)/n-.5),0,z-.048,d/n-.009,1.8,.096,2 if j!=1 else 3,.01)
+            for j in range(n):sill(x+d*((j+.5)/n-.5),0,z-.048,d/n-.009,1.8,.096,2,.01)
             for y in [-.622,.622]:
                 box(x,y,(z-.095)/2,d*.81,.187,z-.095,3,.011)
                 if not k:
@@ -538,17 +539,19 @@ def outdoor(i):
         vertical(-.182,0,[(0,.039),(.854,.039)],choice(10,6,4),5)
         start=len(V)
         P=[(.176,.099),(.193,.157),(.235,.184),(.328,.198),(.714,.219),(.796,.223),(.801,.225),(.834,.225),(.849,.207),(.89,.209),(.967,.195),(1.044,.156),(1.083,.095),(1.10,.048)] if not k else [(.176,.157),(.25,.189),(.796,.225),(.871,.225),(1.048,.136),(1.10,.059)]
+        f0,u0=len(F),len(UV)
         lathe((.038,0,0),(0,0,1),P,choice(20,10,4),[12]*(6 if not k else 2)+[5]*10)
         for j in range(start,len(V)):
             x,y,z=V[j];V[j]=(.038+(x-.038)*.84,y,z)
         if not k:
             for z in [.324,.727]:box(-.144,0,z,.117,.102,.056,5)
-        for a,b1,c in [(.149,.067,5),(.133,.051,11)]:
-            pts=[]
-            for j in range(12):
-                t=2*pi*j/12;v=b1*sin(t)
-                pts.append((.19-.68*v-.037*cos(t)**2+(.003 if c==11 else 0),a*cos(t),.947+v))
-            plane(pts,c)
+        n,a,b2,r=(20,9,11,3) if not k else (10,3,4,1)
+        for t in sorted([l*n+j%n for l in range(a,b2) for j in range(-r,r)],reverse=True):
+            del F[f0+t],SM[f0+t],UV[u0+4*t:u0+4*t+4]
+        ring=[start+l*n+j%n for l,j in ([(a,j) for j in range(-r,r)]+[(l,r) for l in range(a,b2)]+[(b2,j) for j in range(r,-r,-1)]+[(l,-r) for l in range(b2,a,-1)])]
+        back=[add((.04,V[v][1],V[v][2])) for v in ring]
+        band(ring,back,5)
+        face(back,11)
         display('Plaquette',.221,0,.581,.121,.189)
     if i==25:
         if k==2:
@@ -590,8 +593,8 @@ def large(i):
             for z in [.106,1.763]:sill(.584*s,0,z,.075,1.951,.074,6)
             if not k:
                 for z in [.106,1.763]:box(0,.928*s,z,1.15,.082,.071,6)
-                for j in range(10):box(0,.933*s,.221+j*.154,1.121,.056,.148,2+j%2,0)
-                for j in range(8):sill(.581,0,.216+j*.151,.044,1.837,.144,2+j%2)
+                for j in range(10):box(0,.933*s,.221+j*.154,1.121,.056,.148,2 if j not in (2,7) else 3,0)
+                for j in range(8):sill(.581,0,.216+j*.151,.044,1.837,.144,2 if j not in (2,7) else 3)
                 for y in [-.526,.526]:box(.573,y,1.531,.037,.684,.314,5)
             else:box(.579,0,.751,.05,1.83,1.19,2)
             box(0,.691*s,.043,1.12,.141,.086,6)
@@ -609,21 +612,23 @@ def large(i):
             q=(j+1)%4
             plane([A[j],A[q]]+([P[j//2]] if j%2==0 else P[::1 if j==3 else -1]),6)
             plane([A[j],(*A[j][:2],2.467),(*A[q][:2],2.467),A[q]],6)
-        plane(A[::-1],1)
+        plane([(x,y,2.467) for x,y,z in A[::-1]],1)
         if k!=2:
             box(0,0,2.347,3.43,6.51,.254,0)
             for s in [-1,1]:
                 for y in [-2.929,2.929]:box(s*1.468,y,1.132,.134,.139,2.264,1)
-                sill(s*1.762,0,2.483,.08,6.628,.077,1)
+                sill(s*1.807,0,2.409,.08,6.628,.186,1)
                 if not k:
                     for j in range(15):
                         box(0,s*2.965,.083+j*.144,2.961,.074,.098,1)
                         sill(s*1.487,0,.083+j*.144,.072,5.918,.102,1)
                     for j in range(19):
                         y=(j-9)*.349
-                        plank((s*1.849,y,2.59),(0,max(-1.55,min(1.55,y)),3.4),.026,.036,6,e=0,up=(0,1,0))
+                        f=min(1.,(3.35-abs(y))/1.8)
+                        plank((s*1.849,y,2.59),(s*1.85*(1-f),y,2.59+.81*f),.026,.036,6,e=0,up=(0,1,0))
                     for j in range(7):
-                        plank(((j-3)*.455,s*3.35,2.59),(0,s*1.55,3.396),.029,.025,6,e=0,up=(1,0,0))
+                        x=(j-3)*.455;f=1-abs(x)/1.85
+                        plank((x,s*3.35,2.59),(x,s*(3.35-1.8*f),2.59+.81*f),.029,.025,6,e=0,up=(1,0,0))
         for y in [-2.181,-1.051,.105,2.15]:
             if k==2:rect(1.511,y,1.044,.98,2.088,6);continue
             box(1.541,y,1.042,.057,1.041,2.084,5)

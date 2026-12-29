@@ -18,6 +18,25 @@ def lis(R,X,Z):
     u=(X-1960)*2-.5;v=(Z+1920)*2-.5;i=np.floor(u).astype(int);j=np.floor(v).astype(int);s=u-i;t=v-j
     return(R[j,i]*(1-s)+R[j,i+1]*s)*(1-t)+(R[j+1,i]*(1-s)+R[j+1,i+1]*s)*t
 X,Z=np.meshgrid(x0+np.arange(w)*dx,z0+np.arange(h)*dz);G=lis(R,X,Z)
+# place Joseph Garnier : le lissage du relief déborde au pied des murs de soutènement ; sol ramené à sa vraie altitude jusque sous le mur
+def dans(l):
+    c=np.zeros(X.shape,bool)
+    for(ax,az),(bx,bz) in zip(l,l[1:]+l[:1]):
+        if az!=bz:c^=((az>Z)!=(bz>Z))&(X<(bx-ax)*(Z-az)/(bz-az)+ax)
+    return c
+def replat(G):
+    for l,y in(([(3214,-1361.5),(3222.5,-1361.8),(3225.9,-1362),(3233.7,-1356.3),(3233.4,-1349.5),(3228,-1350.5),(3222,-1352),(3214,-1356.5)],1456.32),([(3222.6,-1363),(3224.6,-1367.6),(3229,-1364.6),(3226.4,-1361.9)],1457.0)):
+        m=dans(l);G=np.where(m,np.minimum(G,y),G)
+    # sous l'agence postale (309) : le sol prolonge la place au lieu de remonter contre le mur
+    A,B=(3221.17,-1359.97),(3208.83,-1370.27);L_=math.hypot(B[0]-A[0],B[1]-A[1]);u=((B[0]-A[0])/L_,(B[1]-A[1])/L_);t=(X-A[0])*u[0]+(Z-A[1])*u[1];e=(X-A[0])*-u[1]+(Z-A[1])*u[0]
+    if (3216-A[0])*-u[1]+(-1370-A[1])*u[0]<0:e=-e
+    m=(e>.3)&(e<4.6)&(t>-.6)&(t<L_+.4)
+    s_=1 if (3216-A[0])*-u[1]+(-1370-A[1])*u[0]>0 else -1;qx=X-(-u[1]*s_)*(e+.3);qz=Z-(u[0]*s_)*(e+.3)
+    i=np.clip(np.round((qx-x0)/dx).astype(int),0,G.shape[1]-1);j=np.clip(np.round((qz-z0)/dz).astype(int),0,G.shape[0]-1);G=np.where(m,np.minimum(G,G[j,i]+.02),G)
+    # le long de l'escalier : le sol suit les marches jusque sous le mur des W.C.
+    u=(.8504,.5261);t=(X-3225)*u[0]+(Z+1363.1)*u[1];e=(X-3225)*u[1]-(Z+1363.1)*u[0];m=(t>-3.8)&(t<11)&(e>-.9)&(e<2.7);G=np.where(m,np.minimum(G,1456.98+np.clip(t,0,11.4)*.262),G)
+    return G
+G=replat(G)
 def ecrit(G,n,u):
     q=np.round(G*u).astype(np.int64);d=np.zeros_like(q);k=np.pad(q,((1,0),(1,0)));d=q-k[1:,:-1]-k[:-1,1:]+k[:-1,:-1]
     e=np.where(d<0,-2*d-1,2*d);assert e.max()<65536
@@ -32,6 +51,16 @@ im=Image.new('L',(mw*K,mh*K))
 for k_,c in L.items():
     if k_[0]=='_':continue
     r=c['r'];r=[(r[i],r[i+1]) for i in range(0,len(r),2)] if not isinstance(r[0],list) else r
+    I_=c.get('i') or []
+    if len(I_)==len(r) and max(I_)>1.2: # mur très en retrait sous son toit (309) : le pavage va jusqu'au mur
+        n=len(r);sg_=1 if sum(r[i][0]*r[(i+1)%n][1]-r[(i+1)%n][0]*r[i][1] for i in range(n))>0 else -1;D_=[]
+        for i in range(n):
+            (ax,az),(bx,bz)=r[i],r[(i+1)%n];q=math.hypot(bx-ax,bz-az);u=((bx-ax)/q,(bz-az)/q);D_.append((ax-u[1]*I_[i]*sg_,az+u[0]*I_[i]*sg_,*u))
+        q=[]
+        for i in range(n):
+            (ax,az,ux,uz),(bx,bz,vx_,vz)=D_[i-1],D_[i];k=ux*vz-uz*vx_
+            q.append(r[i] if abs(k)<.05 else (ax+ux*((bx-ax)*vz-(bz-az)*vx_)/k,az+uz*((bx-ax)*vz-(bz-az)*vx_)/k))
+        r=q
     if x0-30<r[0][0]<x0+w*dx+30 and z0-30<r[0][1]<z0+h*dz+30:poly(r,255,im)
 B=red(im)>127
 def dist(M):# distance (m) au plus proche point vrai, exacte par balayage
@@ -95,6 +124,7 @@ for ax,az,bx,bz,w_,_ in json.load(open('releve/passages_beuil.json')).values():
     L=math.hypot(bx-ax,bz-az);u,v=(bx-ax)/L,(bz-az)/L;t=(X-ax)*u+(Z-az)*v;o=np.abs(-(X-ax)*v+(Z-az)*u);h=[]
     for e in(-1.2,L+1.2):m=(np.hypot(X-ax-u*e,Z-az-v*e)<.9);h.append(float(G[m].mean()))
     k=np.clip((w_/2+1.7-o)/.9,0,1)*np.clip((np.minimum(t,L-t)+2.4)/1.4,0,1);G=G*(1-k)+(h[0]+(h[1]-h[0])*np.clip((t+1.2)/(L+2.4),0,1))*k
+G=replat(G)
 ecrit(G-1400,'v8/site/d/village4.png',100) # mètres au-dessus de 1400, au centimètre
 sd=np.where(S2,dist(~S2),-dist(S2))
 o=np.vstack([np.clip(128+sd*80,0,255),np.clip(dB*100,0,255),AN/math.pi*255]).astype(np.uint8)
