@@ -17,6 +17,8 @@ def colle(out,Toit):
                 p=A[i]*(1-f)+A[i+1]*f;U=B[1:]-B[:-1];s=np.clip(((p-B[:-1])*U).sum(1)/np.maximum(1e-9,(U*U).sum(1)),0,1)
                 if np.hypot(*(p-B[:-1]-U*s[:,None]).T).min()<.12:t+=np.hypot(*(A[i+1]-A[i]))/10
         return t
+    try:FO={(a,i,b,j) for a,i,b,j in json.load(open('releve/colles_beuil.json'))}
+    except OSError:FO=set()
     L=[]
     for k,b in out.items():
         if k[0]=='_' or 'T' not in b or 'i' not in b or 'te' in b or 'ru' in b:continue
@@ -32,20 +34,22 @@ def colle(out,Toit):
             v=None
             for i,a,u,l,o in c:
                 for j,a2,u2,l2,o2 in c2:
-                    if o@o2>-.97:continue
+                    fo=(k,i,k2,j) in FO or (k2,j,k,i) in FO
+                    if o@o2>(-.92 if fo else -.97):continue
                     g=(float((a2-a)@o)+float((a2+u2*l2-a)@o))/2;s=sorted([float((a2-a)@u),float((a2+u2*l2-a)@u)]);ov=min(l,s[1])-max(0,s[0]);trou=g+b['i'][i]+b2['i'][j]
-                    if ov<1 or not -.7<g<1 or trou<.06:continue
+                    if ov<1 or not -.7<g<(2 if fo else 1) or trou<.06:continue
                     if v is None:v=touche(k,k2)
-                    if v>=1:F.append((k,i,k2,j,g,ov/l,ov/l2,trou))
+                    if v>=1 or fo:F.append((k,i,k2,j,g,ov/l,ov/l2,trou,abs(float((a2-a)@o)-float((a2+u2*l2-a)@o)) if fo else 0))
     n=nj=0;vus=set()
     F.sort(key=lambda f:-max(f[5],f[6]))
-    for k,i,k2,j,g,p,p2,_ in F:
+    for k,i,k2,j,g,p,p2,_,bi in F:
         b,b2=out[k],out[k2];trou=g+b['i'][i]+b2['i'][j] # déjà rapproché par un autre voisin ?
         if trou<.06:continue
         vus.add((k,i,k2,j));vus.add((k2,j,k,i))
         # le mur presque tout couvert par la voisine avance, sans dépasser de son toit de plus de 35 cm ; sinon un raccord bouche la seule partie commune
         A=None
-        if min(p,p2)>.8 and trou/2+.01<=min(b['i'][i],b2['i'][j])+.35:A=[(b,i,trou/2+.01),(b2,j,trou/2+.01)]
+        if bi>.6:pass # mur en biais : coins ajustés plus bas
+        elif min(p,p2)>.8 and trou/2+.01<=min(b['i'][i],b2['i'][j])+.35:A=[(b,i,trou/2+.01),(b2,j,trou/2+.01)]
         elif p>.8 and trou+.02<=b['i'][i]+.35:A=[(b,i,trou+.02)]
         elif p2>.8 and trou+.02<=b2['i'][j]+.35:A=[(b2,j,trou+.02)]
         if A:
@@ -57,7 +61,9 @@ def colle(out,Toit):
         T1,T2=Toit(b['T']),Toit(b2['T']);J=b.setdefault('jo',[]);nb=max(1,round((s1-s0)/1.5));w=(s1-s0)/nb
         for t in range(nb):
             S=[s0+w*(t+f) for f in(.05,.5,.95)];y=min(min(T1.y(*(q[i]+u*x-o*.1)),T2.y(*(q[i]+u*x+o*(g+.1)))) for x in S)
-            J.append([i,round(s0+w*t-a0,2),round(w,2),round(trou+.05,2),round(float(y)-.12,2)])
+            v2=(q2[(j+1)%m2]-q2[j]);v2=v2/np.hypot(*v2);o3=np.array([v2[1],-v2[0]]);lo=lambda x:float((q2[j]-q[i]-u*x)@o3/(o@o3))+b['i'][i]+b2['i'][j] # écart à cet endroit du mur
+            if bi and max(lo(S[0]),lo(S[2]))>2.4:continue
+            J.append([i,round(s0+w*t-a0,2),round(w,2),round((max(.05,lo(S[1])) if bi>.3 else trou)+.05,2),round(float(y)-.12,2)])
         nj+=1
     ot=0
     for k,i,k2,j in vus:
@@ -68,3 +74,8 @@ def colle(out,Toit):
             W.append(w)
         b['w'][i]=W
     print('murs mitoyens recollés',n,'; raccords',nj,'; ouvertures cachées retirées',ot)
+    # le raccord du 801 dépassait dans le passage voûté voisin
+    for k,b in out.items():
+        if str(k)=='801':
+            for J in b.get('jo',[]):
+                if J[0]==0:J[3]=round(J[3]-.5,2)

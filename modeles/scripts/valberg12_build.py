@@ -170,8 +170,61 @@ def bake_family(title):
         else:
             tone+=.019*m*field(x,y,92,1)
             if j==7:tone+=.075*cloud+.05*field(x,y,5,4)
+        tint=np.zeros((1,1,3))
+        state=rng.bit_generator.state
+        if j<4:
+            # Local checking, latewood ridges and sun-bleached patches
+            patina=field(x,warp,186,14)+.49*field(x,warp,52,5)
+            faded=clip(.28+.33*patina+.08*fine+.09*fiber)
+            band=(v*3)%1
+            edge=clip((abs(band-.5)-.38)*12+fiber*.17)
+            ends=np.exp(-np.minimum(abs(u),abs(1-u))*13)
+            fissure=np.zeros_like(u)
+            for q in range(22):
+                cy=16+((q*71+j*45)%225)
+                cx=82+((317*q+j*123)%1360)
+                reach=(58+q*7)
+                dist=abs(warp-cy-1.6*np.sin(x*.024+q)-.18*fiber)
+                fissure=np.maximum(fissure,clip(1.55-dist*(1.12+.26*(q%3))-(abs(x-cx)/reach)**1.37))
+            wear=.64 if facade else .96 if j<2 else 1.15
+            tone+=wear*(.071*patina+.043*line-.058-.09*ends+.10*edge-.47*fissure-.11*crack)
+            bump+=wear*(.043*line-.34*fissure-.06*edge)
+            rough+=wear*(.053*faded+.09*fissure-.094*edge)
+            if not facade:
+                tint=faded[:,:,None]*([.014,.055,.094] if j<2 else [.016,.032,.053])
+        elif j in (8,9,10):
+            # Mineral mottling, narrow veins and chipped recesses
+            layers=field(x,y+.21*x,42,13)
+            vein=clip(1-abs(field(x+rock*2,y+cloud*4,68,61)+.14*rock)*12)
+            chips=clip(-rock-.41*chip-1.07)
+            tone+=.044*layers+.024*rock-.071*chips+.094*vein-.037
+            bump+=.16*layers+.136*vein-.245*chips
+            rough+=.052*chips-.061*vein
+            tint=(.013*layers[:,:,None])*np.array([.56,.12,-.66])
+            if not facade and j==9:base=[153,125,94]
+        elif not facade and j==6:
+            # Dedicated brushed inox strip, U vertical, V across door
+            steel=y>128
+            brush=field(x,y,1,44);wipe=field(x,y,27,17)
+            edge=clip((abs((y-189)/53)-.91)*12)
+            m=np.where(steel,.94,m)
+            rough=np.where(steel,.303+.014*brush+.009*fine+.019*wipe+.09*edge+.086*clip((.14-u)*9),rough)
+            tone=np.where(steel,.209+.012*brush+.009*fine+.010*wipe-.10*edge,tone)
+            bump=np.where(steel,.008*brush+.004*fine+.045*edge+.11*field(x,y,35,16),bump)
+            tint=steel[:,:,None]*np.array([-.018,.004,.021])
+        if j==10 and not facade:
+            disc=(x>251)&(y>251)
+            X=x-364;Y=y-386
+            theta=np.arctan2(Y,X)
+            rad=np.hypot(X,Y)*(1+.033*np.sin(theta*4)+.04*np.cos(theta*3))+.92*rock
+            rings=clip((np.sin(rad*1.17+.59*np.cos(rad*.34))-.21)*1.6)
+            split=clip(1.3-abs(theta+.67+.036*rock)*25)*clip((rad-32)/16)
+            tone=np.where(disc,.08-.17*rings-.59*split+.061*fine+.06*cloud,tone)
+            tint[disc]=[.016,-.021,-.046]
+            bump=np.where(disc,.111*fine-.11*rings-.42*split,bump)
+        rng.bit_generator.state=state
         if facade and j in [0,1,2,4,7]:mask[ix]=1
-        rgb[ix]=np.round(clip(np.array(base)/255*(1+tone[:,:,None])+scratch[:,:,None]*.036)*120)/120
+        rgb[ix]=np.round(clip(np.array(base)/255*(1+tone[:,:,None])+scratch[:,:,None]*.036+tint)*120)/120
         orm[ix]=np.round(np.stack([1-.23*(1-ao[ix])*(ao[ix]>0),clip(rough),0*x+m],-1)*32)/32
         dy,dx=np.gradient(bump)
         norm[ix]=np.round(clip(np.stack([.5-.5*dx,.5-.5*dy,1-.25*(dx**2+dy**2)],-1))*64)/64

@@ -2,7 +2,13 @@
 // Tout est dessiné ici d'après ce qui se voit sur les vues de rue (2024, regard seulement) : aucune image n'en est reprise.
 // Un mur est une « peau » percée de ses ouvertures : couleur peinte en mètres dans une planche commune, grain donné par des tuiles.
 import*as T from'three';import{sun,SKY}from'./gfx.js';import{Tas}from'./tas.js';
-export const COTES={afn:[1,3],voisine:[1,3],pomme:[0,1,3]},RET=.18; // côtés habillés : le mur du chalet y recule de RET, la peau prend sa place
+export const COTES={afn:[1,3],voisine:[1,3],pomme:[0,1,3],orange:[1,2],tour:[0],ginette:[0],ginouest:[0],ginest:[0],escapade:[0,1,3],grise:[1,2],
+ e818:[1,2,6],e818g:[2],e818a:[1,2],e317:[1,2],e317o:[2,3],e1398:[2],
+ f2306:[0,1],f2305:[0,3],f2303:[0,1,2,3],f1397:[0,1,2,3],f822:[0,3],f321:[0,1],
+ g_creme:[1,2,3,4,5],g_cabanon:[1,2,3],g_resto:[0,1,2,3],g_rouge:[0,1],
+ c305:[0,3],ctour:[0,1],c811:[0],c2380:[0,2],c2379:[1],c2394:[0,1,3],c784:[0],c2367:[1],c2365:[0],c787:[0,2,5],
+ n2424:[1,2,4],n1403:[1,2,3,5],n315:[8],n2409:[2,3],n2406:[4],n1404:[1,2,4,6],n2403:[1,2],n824:[3],n2418:[3,4],n325:[0],n318:[2,3],n323:[2],
+ kmerc:[1,4],kcoin:[1,2],kgarage:[9],koffice:[3,4],kterrasse:[7],kpost:[3],kpierre:[2,3],kroute:[0,1],kbleue:[0,1,2]},RET=.18; // côtés habillés : le mur du chalet y recule de RET, la peau prend sa place
 const CREPI=0,CIMENT=1,BOIS=2,METAL=3,PIERRE=4,PEAU=5,MOEL=6,GL=8,lin=h=>{const c=new T.Color(h);return[c.r,c.g,c.b]},sc=(c,k)=>[c[0]*k,c[1]*k,c[2]*k];
 let gr=1;const rn=()=>(gr=gr*16807%2147483647)/2147483647,graine=n=>{gr=n*7919+13};
 const A={P:new Tas(Float32Array),N:new Tas(Int8Array),D:new Tas(Int8Array),C:new Tas(Uint8Array),U:new Tas(Float32Array),V:new Tas(Float32Array),L:new Tas(Uint8Array)},REG=[];let n0=0;
@@ -10,12 +16,13 @@ const oc=v=>Math.min(255,Math.round(Math.sqrt(Math.max(0,v))*255));
 // quadrilatère a b c d, matière l, couleur k ; uv en mètres (v suit le fil du bois), at : place dans la planche
 const Q=(a,b,c,d,l,k,uv,at,k2,nn)=>{const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],X=d[0]-a[0],Y=d[1]-a[1],Z=d[2]-a[2],lx=Math.hypot(x,y,z)||1e-6,ly=Math.hypot(X,Y,Z)||1e-6;let i=y*(c[2]-a[2])-z*(c[1]-a[1]),j=z*(c[0]-a[0])-x*(c[2]-a[2]),e=x*(c[1]-a[1])-y*(c[0]-a[0]);const m=Math.hypot(i,j,e)||1;i/=m;j/=m;e/=m;
  let t=[x/lx,y/lx,z/lx];if(!uv){const o=l===BOIS?rn()*9:0;if(l===BOIS&&lx>ly){uv=[[o,o],[o,o+lx],[o+ly,o+lx],[o+ly,o]];t=[X/ly,Y/ly,Z/ly]}else{const h=Math.abs(y)<.5*lx&&Math.abs(Y)>.5*ly,p=h?a[0]*t[0]+a[2]*t[2]:(a[0]*x+a[2]*z)/lx+o,q=h?a[1]:o+(a[0]*X+a[2]*Z)/ly;uv=[[p,q],[p+lx,q],[p+lx,q+ly],[p,q+ly]]}}
- at??=[[0,0],[0,0],[0,0],[0,0]];k2??=k;const p=[a,b,c,d];for(const s of[0,1,2,0,2,3]){const g=s<2?k:k2;A.P.p3(...p[s]);if(nn)A.N.p3(...nn[s].map(v=>Math.round(v*127)));else A.N.p3(Math.round(i*127),Math.round(j*127),Math.round(e*127));A.D.p3(Math.round(t[0]*127),Math.round(t[1]*127),Math.round(t[2]*127));A.C.p3(oc(g[0]),oc(g[1]),oc(g[2]));A.U.p2(...uv[s]);A.V.p2(...at[s]);A.L.p1(l);n0++}};
+ at??=[[0,0],[0,0],[0,0],[0,0]];k2??=k;const p=[a,b,c,d];for(const s of c===d?[0,1,2]:[0,1,2,0,2,3]){const g=s<2?k:k2;A.P.p3(...p[s]);if(nn)A.N.p3(...nn[s].map(v=>Math.round(v*127)));else A.N.p3(Math.round(i*127),Math.round(j*127),Math.round(e*127));A.D.p3(Math.round(t[0]*127),Math.round(t[1]*127),Math.round(t[2]*127));A.C.p3(oc(g[0]),oc(g[1]),oc(g[2]));A.U.p2(...uv[s]);A.V.p2(...at[s]);A.L.p1(l);n0++}};
 const boite=(o,u,w,L,D,y0,y1,l,k,y0b,y1b)=>{y0b??=y0;y1b??=y1;const p=(a,b,y)=>[o[0]+u[0]*a+w[0]*b,y,o[1]+u[1]*a+w[1]*b],B=p(L,0,y0b),C=p(L,D,y0b),E=p(0,D,y0),F=p(0,0,y0),a=p(0,0,y1),b=p(L,0,y1b),c=p(L,D,y1b),e=p(0,D,y1);Q(E,C,c,e,l,k);Q(B,F,a,b,l,k);Q(F,E,e,a,l,k);Q(C,B,b,c,l,k);Q(e,c,b,a,l,k);Q(F,B,C,E,l,sc(k,.8))};
 // mêmes outils que ceux de chalet.js : bois, peinture et métal passent par les matières d'ici, la neige et les vitres restent là-bas
 export const branche=K=>{let dt=0,f=null;const M=[CREPI,-1,BOIS,BOIS,METAL,-1,BOIS,-1,-1,CIMENT],r=l=>f!=null&&l===9?f:M[l]??-1;
  const quad=(a,b,c,d,l,k,...s)=>{const m=r(l);if(m<0)K.quad(a,b,c,d,l,k,...s);else if(dt!==2)Q(a,b,c,d,m,k)},b_=n=>(o,u,w,L,D,y0,y1,l,k,a,c)=>{const m=r(l);if(m<0)K[n](o,u,w,L,D,y0,y1,l,k,a,c);else if(dt!==2)boite(o,u,w,L,D,y0,y1,m,k,a,c)};
  const R={...K,quad,box:b_('box'),box0:b_('box0'),rang:(n,g)=>{for(let j=0;j<n;j++)g(j)},dtx:v=>{dt=v;K.dtx(v)},force:Object.assign(v=>{f=v;R.force.v=v},{v:null}),K0:K};return R};
+export const TUI={value:null}; // tuiles de grain, reprises par chalet.js pour les murs du vieux Beuil
 const MU=[];// à dessiner dans la planche
 // peau : ho = ouvertures {u,w,y,h,d profondeur,c teinte du tableau}
 const peau=(M,o)=>{const{u0,u1,y0,top,ho=[],s,dessin,ret}=o,V=M.V,y1=Math.max(...[...Array(41)].map((_,i)=>top(u0+(u1-u0)*i/40)))+.05,W=Math.ceil((u1-u0)*s)+4,H=Math.ceil((y1-y0)*s)+4,R={W,H,s,u0,y0,y1,dessin};MU.push(R);const q=[];
@@ -82,7 +89,7 @@ export function peaux(G){if(!n0&&!MU.length)return;
  // planche : rangées de hauteur décroissante
  const TW=3328;MU.sort((a,b)=>b.H-a.H);let x=0,y=0,h=0;for(const r of MU){if(x+r.W>TW){x=0;y+=h;h=0}r.X=x;r.Y=y;x+=r.W;h=Math.max(h,r.H)}const TH=y+h,c=document.createElement('canvas'),m=document.createElement('canvas');c.width=TW;c.height=TH;m.width=TW/2;m.height=TH/2;const g=c.getContext('2d'),e=m.getContext('2d');e.fillStyle='#f00';e.fillRect(0,0,TW,TH);
  for(const r of MU){for(const[q,f]of[[g,1],[e,.5]]){q.save();q.setTransform(1,0,0,1,0,0);q.beginPath();q.rect(r.X*f,r.Y*f,r.W*f,r.H*f);q.clip();q.setTransform(r.s*f,0,0,-r.s*f,(r.X+2-r.u0*r.s)*f,(r.Y+2+r.y1*r.s)*f)}graine(r.W);r.dessin(pinceau(g,e),r);g.restore();e.restore();r.pose(r.X,r.Y,TW,TH)}
- const tx=(k,s)=>{const t=new T.CanvasTexture(k);if(s)t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.onUpdate=()=>{k.width=k.height=1;t.onUpdate=null};return t},U={at:{value:tx(c,1)},mk:{value:tx(m)},ti:{value:tuiles()},sunD:{value:sun}};
+ const tx=(k,s)=>{const t=new T.CanvasTexture(k);if(s)t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.onUpdate=()=>{k.width=k.height=1;t.onUpdate=null};return t},U={at:{value:tx(c,1)},mk:{value:tx(m)},ti:(TUI.value??=tuiles(),TUI),sunD:{value:sun}};
  const mt=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,shadowSide:T.DoubleSide});mt.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 ta;attribute vec2 um,ua;attribute float lay;varying vec3 vP,vTa;varying vec2 vM,vA;varying float vL;').replace('#include <begin_vertex>','#include <begin_vertex>\nvP=position;vL=lay;vM=um;vA=ua;vTa=normalMatrix*ta;').replace('#include <color_vertex>','vColor=color*color;');
   s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
@@ -96,4 +103,4 @@ precision highp sampler2DArray;varying vec3 vP,vTa;varying vec2 vM,vA;varying fl
  {vec3 q=diffuseColor.rgb;float l=dot(q,vec3(.3,.59,.11));diffuseColor.rgb=L==2?mix(vec3(l),q,.80)*mix(vec3(1.),vec3(.95,1.08,.72),smoothstep(.45,.85,1.-q.b/max(q.r,.001))):L==3?mix(vec3(l),q,.8):L==6?mix(vec3(l),q,.62):mix(vec3(l),q,.80)*vec3(1.05,.985,.94);}`)
   .replace('#include <opaque_fragment>',`{vec3 V=normalize(cameraPosition-vP),w=normalize((vec4(normal,0.)*viewMatrix).xyz),R=reflect(-V,w),H=normalize(V+sunD);float F=pow(1.-max(dot(V,w),0.),5.),li=clamp(reflectedLight.directDiffuse.g/max(diffuseColor.g,.02),0.,1.);vec3 sk=R.y>0.?skyCol(R,sunD):vec3(.36,.36,.36)*jrF(sunD);outgoingLight+=sk*gS*(.35+1.4*F)+vec3(1.,.93,.82)*pow(max(dot(w,H),0.),L==3?60.:28.)*li*gS*4.;outgoingLight+=diffuseColor.rgb*vec3(.115,.120,.130)*jrF(sunD);}
  #include <opaque_fragment>`)};
- const ge=new T.BufferGeometry(),at=(n,k,s,z)=>ge.setAttribute(n,new T.BufferAttribute(A[k].fin(),s,z));at('position','P',3);at('normal','N',3,true);at('ta','D',3,true);at('color','C',3,true);at('um','U',2);at('ua','V',2);at('lay','L',1);const o=new T.Mesh(ge,mt);o.castShadow=o.receiveShadow=true;o.userData.vif=1;o.name='immeuble';G.add(o);MU.length=0;n0=0}
+ const ge=new T.BufferGeometry(),at=(n,k,s,z)=>ge.setAttribute(n,new T.BufferAttribute(A[k].fin(),s,z));at('position','P',3);at('normal','N',3,true);at('ta','D',3,true);at('color','C',3,true);at('um','U',2);at('ua','V',2);at('lay','L',1);const o=new T.Mesh(ge,mt);o.castShadow=o.receiveShadow=true;{const l=ge.attributes.lay.array;o.userData.det=Uint8Array.from({length:l.length/3},(_,t)=>l[t*3]===4?1:0)}o.name='immeuble';G.add(o);MU.length=0;n0=0}

@@ -1,4 +1,4 @@
-import*as T from'three';import{REG}from'./reglages.js';import{sun,LUM,OMB,MOU,NEV,SAI,BRU,BRC,ETE,HAZE,VEN,DRI,OMN}from'./gfx.js';
+import{LAMPES}from'./be_abords.js';import*as T from'three';import{REG}from'./reglages.js';import{sun,LUM,OMB,MOU,NEV,SAI,BRU,BRC,ETE,HAZE,VEN,DRI,OMN}from'./gfx.js';
 // Heure, soleil, lune, météo, saisons intermédiaires et éclairage de nuit
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),sm=(a,b,v)=>{v=cl((v-a)/(b-a),0,1);return v*v*(3-2*v)},FI=44.09*Math.PI/180,RAD=Math.PI/180,mel=(a,b,t)=>a+(b-a)*t;
 // déclinaison et heure solaire déduites des deux lumières d'origine : à l'heure par défaut l'image est exactement celle d'avant
@@ -13,7 +13,7 @@ export function makeTemps({sc,hl,dl,post,cam,O,S,mobile,RB,SN,surf,saison,tra,vi
  const L0=new T.Color(),C=new T.Color(),D=new T.Vector3(),M=new T.Vector3(.42,.62,-.66).normalize(),A={c:0,p:0,b:0,v:.1,mou:0,nei:0},Tm={h:null,nuit:0,meteo:0,A};let T0=0,tl=0,jv=1,tj=4;
  const base=[{hc:'#9db8e6',hg:'#c2c6cf',hi:1.0,dc:'#fff0dd',di:4.5},{hc:'#c4d6f0',hg:'#8b8b66',hi:1.80,dc:'#fff3e0',di:4.3}];
  /* ---------- lampadaires : têtes et halos ---------- */
- const LP=RB.lamps.map(p=>[p[0]+Math.sin(p[3])*1.12,p[1]+6.66,p[2]+Math.cos(p[3])*1.12]),gp=new T.BufferGeometry();gp.setAttribute('position',new T.Float32BufferAttribute(LP.flat(),3));
+ const LP=RB.lamps.map(p=>[p[0]+Math.sin(p[3])*1.12,p[1]+6.66,p[2]+Math.cos(p[3])*1.12]).concat(LAMPES),gp=new T.BufferGeometry();gp.setAttribute('position',new T.Float32BufferAttribute(LP.flat(),3));
  const mp=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false,uniforms:{n:{value:0},h:{value:900},b:{value:0}},vertexShader:'uniform float h,n;varying float k;void main(){vec4 p=modelViewMatrix*vec4(position,1.);float d=length(p.xyz);k=n*(1.-smoothstep(2500.,9000.,d)*.6);gl_PointSize=n<.01?0.:clamp(h*1.5/d,2.2,h*.13);gl_Position=projectionMatrix*p;gl_Position.z-=.0006*gl_Position.w;}',fragmentShader:'varying float k;uniform float b;void main(){float r=length(gl_PointCoord-.5)*2.;float g=exp(-r*r*5.)*(.40+.5*b)+smoothstep(.22,.05,r)*2.2;gl_FragColor=vec4(vec3(1.,.70,.38)*g*k*(1.-smoothstep(.7,1.,r)),1.);}'}),PT=new T.Points(gp,mp);PT.frustumCulled=false;PT.visible=false;sc.add(PT);
  /* ---------- pluie et neige : boîte qui suit la caméra ---------- */
  const NP=mobile?4500:12000,B=mobile?18:22,gs=(k)=>{const p=[],e=[];for(let i=0;i<NP;i++){const a=[Math.random(),Math.random(),Math.random()],q=Math.random();for(let j=0;j<k;j++){p.push(...a);e.push(j,q)}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('e',new T.Float32BufferAttribute(e,2));return g},ub={t:{value:0},c:{value:new T.Vector3()},w:{value:new T.Vector3()},f:{value:0},l:{value:1},h:{value:900}},

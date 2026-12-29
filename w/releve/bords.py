@@ -40,7 +40,7 @@ for c,l in PH.items():
         for a,b,q in R:B.setdefault(c,[]).append([sd*2-1,round(a),round(b),q]);km[q]+=(b-a)/1000
 for c,sd,s0,s1,k in FX:
     R=[]
-    for x in B[c]:
+    for x in B.setdefault(c,[]):
         if x[0]!=sd or x[2]<=s0 or x[1]>=s1:R.append(x);continue
         if x[1]<s0:R.append([sd,x[1],s0,x[3]])
         if x[2]>s1:R.append([sd,s1,x[2],x[3]])

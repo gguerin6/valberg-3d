@@ -66,5 +66,6 @@ def objets():
             F.append([t,round(x,1),round(z,1),round((a+math.pi)%(2*math.pi)-math.pi,2),c,round(min(l,9),1),n])
     return F
 if __name__=='__main__':
-    F=objets();s='// fabriqué par w/releve/mobilier.py : type, x, z, orientation, variante, longueur, photo (relevé sur Panoramax 2026 et BD ORTHO, IGN)\nexport const MOBI='+json.dumps(F,separators=(',',':'))+';\n'
+    # faux relevés de Beuil, contredits par les photos : totem devant le Mercantour, tronc devant Le Restaurant
+    F=[f for f in objets() if (f[0],f[1],f[2]) not in(('tot',2903.9,-1569.6),('tron',3012.4,-1454.7))];s='// fabriqué par w/releve/mobilier.py : type, x, z, orientation, variante, longueur, photo (relevé sur Panoramax 2026 et BD ORTHO, IGN)\nexport const MOBI='+json.dumps(F,separators=(',',':'))+';\n'
     open(H+'/../v8/mobilier_data.js','w',encoding='utf8').write(s);print(len(F),collections.Counter(f[0] for f in F).most_common())

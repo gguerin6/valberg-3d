@@ -1,5 +1,6 @@
 // Collisions : murs, marches, terrasses, garde-corps, glissières, poteaux, voitures garées
 // Tout est ramené à des segments verticaux (murs), des cercles (poteaux) et des sols praticables
+import{CHOCS}from'./placebeuil.js';
 const PAS=.64,TETE=1.65,C=6,F=2;
 export function makeMurs({O,geos,rails=[],poteaux=[],voitures=[],maison=null}){
  const S=[],G=new Map(),R=[],K=new Map(),SG=[],SK=new Map();
@@ -8,6 +9,7 @@ export function makeMurs({O,geos,rails=[],poteaux=[],voitures=[],maison=null}){
  const poly=[];for(const b of O.builds){if(b.PA)continue;const p=b.L&&b.L.W||b.r,n=p.length;if(n<3)continue;poly.push(p);for(let i=0;i<n;i++){const a=p[i],c=p[(i+1)%n];const L=Math.hypot(a[0]-c[0],a[1]-c[1]);if(L<.05)continue;const T=b.L&&b.L.pT;if(T){/* passage voûté : le mur s'ouvre */const ux=(c[0]-a[0])/L,uz=(c[1]-a[1])/L,X=T[2]-T[0],Z=T[3]-T[1],D=ux*Z-uz*X,s=((T[0]-a[0])*Z-(T[1]-a[1])*X)/D,f=((T[0]-a[0])*uz-(T[1]-a[1])*ux)/D,A=T[4]/2*Math.hypot(X,Z)/Math.abs(D);if(s>0&&s<L&&f>-.1&&f<1.1&&A<T[4]){if(s-A>.05)seg(a[0],a[1],a[0]+ux*(s-A),a[1]+uz*(s-A),-1e9,1e9,'mur');if(s+A<L-.05)seg(a[0]+ux*(s+A),a[1]+uz*(s+A),c[0],c[1],-1e9,1e9,'mur');continue}}seg(a[0],a[1],c[0],c[1],-1e9,1e9,'mur')}const T=b.L&&b.L.pT;if(T){const l=Math.hypot(T[2]-T[0],T[3]-T[1]),X=-(T[3]-T[1])/l*T[4]/2,Z=(T[2]-T[0])/l*T[4]/2;for(const g of[-1,1])seg(T[0]+X*g,T[1]+Z*g,T[2]+X*g,T[3]+Z*g,-1e9,1e9,'mur')}}
  for(const s of O.murs||[])seg(...s,'mur');for(const s of O.PI?.murs||[])seg(...s,'mur');for(const s of O.RU?.murs||[])seg(...s,'rail');
  for(const s of O.ARS?.segs||[]){const y=O.ARS.h((s[0]+s[2])/2,(s[1]+s[3])/2);seg(...s,y-3,y+.8,'mur')}
+ for(const s of CHOCS)seg(...s,'mur');
  for(const s of O.MOB?.segs||[])seg(...s,'mur');
  for(const r of rails)seg(r[0],r[1],r[2],r[3],r[4]+.1,r[4]+(r[5]||.95),'rail');
  for(const[x,z,r]of poteaux){const i=R.push([x,z,r])-1,k=Math.floor(x/C)*65536+Math.floor(z/C),l=K.get(k);l?l.push(i):K.set(k,[i])}

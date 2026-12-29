@@ -1,7 +1,8 @@
 // Chaussées écartées des murs relevés au laser : l'axe IGN passe par endroits à moins d'une demi-largeur d'une façade
 const C=24,G=new Map(),K=(x,z)=>Math.floor(x/C)*65536+Math.floor(z/C);let pret=0;
 const prepare=LA=>{pret=1;for(const k in LA){const b=LA[k],r=b.r;if(!r||k[0]==='_')continue;const n=r.length/2;let cx=0,cz=0;for(let i=0;i<n;i++){cx+=r[2*i]/n;cz+=r[2*i+1]/n}for(let i=0;i<n;i++){const j=(i+1)%n,ax=r[2*i],az=r[2*i+1],bx=r[2*j],bz=r[2*j+1],m=Math.max(1,Math.ceil(Math.hypot(bx-ax,bz-az)/.8));for(let t=0;t<m;t++){const x=ax+(bx-ax)*t/m,z=az+(bz-az)*t/m,q=K(x,z);let l=G.get(q);if(!l)G.set(q,l=[]);l.push([x,z,cx,cz])}}}};
-export const DEG=[];
+// chaussée poussée à la main : [abscisse, côté, mètres] par voie (axe IGN décalé)
+export const DEG=[],POUSSE={119:[[22,1,1]],13:[[12,-1,1.5],[20,-1,1.5],[28,-1,1.5],[34,-1,1.2]]};
 // p : points [x,z,y,demi-largeur,s,…] d'une voie ; modifiés sur place
 const R=14;
 // endroits où une façade mord sur la chaussée : [distance le long de la voie, côté où s'écarter, de combien]
@@ -12,7 +13,7 @@ const force=(H,s,g)=>{let P=0;for(const h of H)if(!g||h[1]===g){const u=Math.max
 const pousse=(N,H)=>{const T=N.at(-1)[4];return long(N.map((c,i)=>{const e=Math.min(1,c[4]/8,(T-c[4])/8),d=(force(H,c[4],1)-force(H,c[4],-1))*e,a=N[Math.max(0,i-1)],b=N[Math.min(N.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,o=c.slice();o[0]-=(b[1]-a[1])/l*d;o[1]+=(b[0]-a[0])/l*d;return o}))};
 const serre=(N,H)=>N.map(c=>{const o=c.slice(),r=force(H,c[4]);if(r){o[3]=Math.max(Math.min(1.25,c[3]),c[3]-r);o[5]=Math.min(c[5],o[3])}return o});
 // p : points [x,z,y,demi-largeur,s,…] d'une voie, modifiés sur place : on écarte, on resserre, ou les deux, selon ce qui dégage le mieux
-export function degage(p,LA,ci){if(!pret)prepare(LA);const H=mord(p),m0=pire(H);if(m0<.45)return;
+export function degage(p,LA,ci){if(!pret)prepare(LA);const H=[...mord(p),...(POUSSE[ci]||[])],m0=pire(H);if(m0<.45)return;
  const N=[p[0]];for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],L=b[4]-a[4],m=H.some(h=>h[0]>a[4]-R&&h[0]<b[4]+R)?Math.ceil(L/3):1;for(let k=1;k<m;k++)N.push(a.map((v,j)=>v+(b[j]-v)*k/m));N.push(b)}
  const A=pousse(N,H),B=serre(N,H),D=serre(A,mord(A)),L=[[A,0],[D,.12],[B,.2]].map(([n,c])=>[n,pire(mord(n))+c]).sort((a,b)=>a[1]-b[1])[0];
  DEG.push([ci,+m0.toFixed(1),+L[1].toFixed(1)]);if(L[1]>m0-.1)return;p.length=0;p.push(...L[0])}

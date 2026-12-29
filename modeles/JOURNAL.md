@@ -331,3 +331,13 @@ Mesures locales sur le LOD0, en mètres, avant conversion glTF. X vers l’avant
 | sanitaires | Panneau | 1.5973, 1.0580, 1.1563 | 0.5659 × 1.6487 | 0.00° | +X |
 | cadre_photo | Bandeau | -0.1985, 0.0000, 3.3330 | 2.8380 × 0.3847 | 8.14° | +X |
 | cadre_photo | Pupitre | 0.2627, 0.0000, 1.2314 | 2.2610 × 0.3646 | 53.89° | +X |
+
+## Lot 12 — Reprise pierre, bois et inox
+
+30 GLB et leurs fichiers Blender réexportés pour conserver deux jeux de textures partagés. Les versions précédentes sont dans rendus/avant12b/. Le masque de teinte reste identique octet pour octet. Comparaison des GLB réimportés dans Cycles au même cadrage et sous le même éclairage, sans extraction de texture depuis les références.
+
+- [Bac, banc et sanitaires](rendus/lot12_avant_apres.png). Le bac passe à 1 576 / 288 / 24 triangles grâce au retrait des fonds des pierres enterrés dans le mortier. Assises ondulées, largeurs variables, faces bombées et ocre adouci. Fibres blanchies, gerces, cernes en coupe sur les rondins. Portes des sanitaires avec zone dédiée dans la texture du mobilier, rugosité et normales pour le brossage. La tôle du toit conserve son propre traitement.
+- [Arcade, panneau et abreuvoir](rendus/lot12_avant_apres_details.png). Arêtes des claveaux plus irrégulières, grain minéral nuancé, bois miel et bois grisé patinés. Décalage du fil sur la paroi de l’abreuvoir. Les pièces teintables gardent une base neutre.
+- [Mesures avant et après](rendus/cout12b.txt). Pour un exemplaire de chaque pièce, 25 312 → 25 096 triangles au LOD0, 3 876 au LOD1 et 606 au LOD2 inchangés. Sommets exportés au LOD0 de 46 368 à 47 336 en raison des ruptures de normales et d’UV. Un matériau par objet, six images PBR distinctes de 2048 × 2048 pour tout le lot, toujours embarquées dans chaque GLB concerné. Taille cumulée des GLB de 412,7 à 418,4 Mo. Les FPS dans le navigateur restent à mesurer.
+- [Contrôle](rendus/controle12.txt) 30 sur 30 acceptés. Limites visibles en gros plan, couronnement encore rectiligne, certains motifs de fibres répétés et aspect de l’inox tributaire des reflets de la scène. Les notes et mesures de la première livraison sont conservées ci-dessus comme historique.
+

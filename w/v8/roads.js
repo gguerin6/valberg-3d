@@ -35,7 +35,7 @@ export function field({PARK,PLACE,hRaw}){
   let sr=tot;if(m)for(const i of m){const pv=lots[i].pv,v=lsd(lots[i],x,z)-(pv?2*Math.max(0,Math.min(1,1-(bd-Bh)/2.5)):0),g=Math.max(0,v+1),w=3*(Math.exp(-g*g/14)+1e-6/(1+g**4));tot=tot>900?v:smin(tot,v,2.5);if(!pv)sr=sr>900?v:smin(sr,v,2.5);sw+=w;sy+=w*lots[i].f(x,z);if(!pv&&v<0&&bd>Q.w)Q.w=Math.max(0,Q.w*(1-(bd-Q.w)/1.2))}
   Q.sd=tot;Q.sr=sr;Q.y=sy/sw;const nl=aN[key];if(nl)for(const i of nl){const d=Math.hypot(x-RN[i][0],z-RN[i][1]);Q.j=Math.max(Q.j,1-Math.max(0,Math.min(1,(d-3)/6)))}Q.j=Math.max(Q.j,amb);return Q};
  // terrassement : plat sous la route et ses accotements, talus au-delà
- const grade=(x,z,h,fin)=>{h=devant(x,z,h);const r=q(x,z);if(r.sd>14)return h;const bg=bourg(x,z)*Math.max(0,Math.min(1,(r.w-2.2)/.5)),t0=(fin?.7:2.9)+(fin?1.6:0)*bg,ty=r.y-.24+.30*bg*(fin?Math.max(0,Math.min(1,(r.sd-.75)/.9)):0),B=fin?Math.max(1,Math.min(3,Math.abs(r.y-h)*.7+.8)):Math.max(3,Math.min(10.4,Math.abs(r.y-h)*2.3+2.4)),t=Math.max(0,Math.min(1,(r.sd-t0)/B)),k=t*t*(3-2*t);return ty*(1-k)+h*k};
+ const grade=(x,z,h,fin)=>{h=devant(x,z,h);const r=q(x,z);if(r.sd>14)return h;const bg=bourg(x,z)*Math.max(0,Math.min(1,(r.w-2.2)/.5)),t0=(fin?.7:2.9)+(fin?1.6:0)*bg,ty=r.y-.24+.30*bg*(fin?Math.max(0,Math.min(1,(r.sd-.75)/.9)):0),B=fin?Math.max(1,Math.min(3,Math.abs(r.y-h)*.7+.8)):Math.max(3,Math.min(10.4-6.4*(x>2700?bourg(x,z):0),Math.abs(r.y-h)*2.3+2.4)),t=Math.max(0,Math.min(1,(r.sd-t0)/B)),k=t*t*(3-2*t);return ty*(1-k)+h*k};
  const pv=(x,z)=>{const m=lm.get(Math.floor((z+H/2)/HS)*HN+Math.floor((x+W/2)/HS));return!!m&&m.some(i=>lots[i].pv&&lsd(lots[i],x,z)<3)};
  const near=(x,z)=>{const k=Math.floor((z+H/2)/HS)*HN+Math.floor((x+W/2)/HS);return map.has(k)||lm.has(k)};
  return{q,pv,grade,CH,map,lots,inP,near}}

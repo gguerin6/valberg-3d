@@ -10,7 +10,7 @@ const LI={};for(const l of LIGNES)(LI[l[0]]??=[]).push(l);
 // marquage : axe + 3 × rive gauche + 12 × rive droite (0 rien, 1 tirets, 2 continue, 3 bande cyclable)
 export const ligne=(ch,s,hr,k)=>{if(LI[ch])for(const l of LI[ch])if(s>=l[1]&&s<=l[2])return l[3]+3*l[4]+12*l[5];if(IX[ch]||hr<=2.42)return 0;return(k>.5?2:1)+(hr>2.66?15:0)};
 export const ILOT=[2896.1,-1545.6];
-export const TROT='trRTq',estTrot=k=>k&&TROT.includes(k);
+export const TROT='trRTqG',estTrot=k=>k&&TROT.includes(k);
 const alea=v=>{const f=Math.sin(v*91.7)*4375.5;return f-Math.floor(f)};
 // moellons : cellules de Voronoï raccordées, 2 m de côté
 const pierre=()=>{const n=512,m=9,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),d=g.createImageData(n,n),P=[];for(let j=0;j<m;j++)for(let i=0;i<m;i++){const k=j*m+i;P.push([(i+.15+.7*alea(k+1)+(j%2)*.5)/m*n,(j+.22+.56*alea(k+77))/m*n,.62+.42*alea(k+311),alea(k+9)])}
@@ -56,8 +56,8 @@ export function batiBords({RF,O,G,q,hAt,bd,inside,inV,shade,litAt,walk,RUE,cross
   for(const co of[0,1]){fin();D=0;walk(c,2,(x,z,ux,uz,h)=>{D+=2;let k=bord(ch,D,s);
    if(k===null){if(co||h<2.2||c.w<4.6)return fin();const nx=-uz*s,nz=ux*s,y=q(x,z).y,dp=y-Math.min(hAt(x+nx*(h+9),z+nz*(h+9)),hAt(x+nx*(h+12),z+nz*(h+12)));if(dp>(inV(x,z)?3.4:2.3))k='m';else return fin()}
    // second passage : ce qui s'ajoute au trottoir ou à la bande pavée
-   if(co){if(k!=='R'&&k!=='T'&&k!=='B')return fin();if(k==='B')k='b2'}else if(!(k in ECA)||k==='R'||k==='T')return fin();
-   const nx=-uz*s,nz=ux*s;let o=k==='b2'?(k='b',1.75):ECA[k];const tr=RUE.rue(x+nx*(h+.62),z+nz*(h+.62))!=null;if(k==='T'&&!tr)o=.7;if(k==='R'&&!tr)return fin();if(tr&&'mbpPgn'.includes(k))o=1.85;if(tr&&k==='d')return fin();
+   if(co){if(k!=='R'&&k!=='T'&&k!=='B'&&k!=='G')return fin();if(k==='B')k='b2'}else if(!(k in ECA)||k==='R'||k==='T')return fin();
+   const nx=-uz*s,nz=ux*s;let o=k==='b2'?(k='b',1.75):k==='G'?(k='g',ECA.g):ECA[k];const tr=RUE.rue(x+nx*(h+.62),z+nz*(h+.62))!=null;if(k==='T'&&!tr)o=.7;if(k==='R'&&!tr)return fin();if(tr&&'mbpPgn'.includes(k))o=1.85;if(tr&&k==='d')return fin();
    const X=x+nx*(h+o),Z=z+nz*(h+o),r=q(X,Z);if(r.sr<o-.42-(k==='B'?.3:0)||r.j>.12||!inside(X,Z,20)||inQ(X,Z,.6)||bd(X,Z)<(k==='d'?.2:.35)+(k==='B'?1.4:0)||k!=='d'&&k!=='B'&&cross.some(p=>Math.hypot(p[0]-X,p[1]-Z)<h+2.4))return fin();
    if(k==='w'&&AU.some(m=>Math.hypot(m[1]-X,m[2]-Z)<3.4))return fin();
    const y0=q(x,z).y;let y=cl(q(X,Z).y,y0-.25,y0+.25);const P={x:X,z:Z,nx:-nx,nz:-nz};if(k==='T'||k==='R')y=RUE.rue(X-nx*.15,Z-nz*.15)??y;else if(k==='f')y=hAt(X,Z);P.y=y;

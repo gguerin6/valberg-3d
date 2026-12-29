@@ -25,9 +25,27 @@ def face(ids,c,uv=None,sm=False):
     if c in (8,9,10,11,14,15) and len(ids)>2:
         pts=np.array([V[l] for l in ids]);n=np.cross(pts[1]-pts[0],pts[-1]-pts[0])
         coords=np.delete(pts,np.argmax(abs(n)),axis=1)
-        coords-=coords.mean(0)
-        uv=.5+coords*(.47/max(.25,abs(coords).max()))
+        if c in (8,9,10) and idx in (10,18,19) and not k and len(ids)<=8:
+            # World-space rock grain continuous across facets of a block
+            phase=len(V)*.784
+            coords=coords*1.39
+            coords+=np.array([.14*sin(phase),.13*cos(phase)])-coords.mean(0) if len(ids)>3 or idx!=19 else np.array([-.15*sin(phase),-.12*cos(phase)])-np.array(V[ids[-1]][1:])*1.39
+        else:coords-=coords.mean(0)
+        uv=.5+coords*(.47/max(.55 if idx==19 and len(ids)==3 else .25,abs(coords).max()))
     x,y,a,b=tile(c)
+    if idx==22 and c in (2,3) and len(ids)>=9:
+        x,y,a,b=1290,1290,1508,1508
+        pts=np.array([V[l] for l in ids])[:,1:]
+        uv=.5+(pts-pts.mean(0))/.365
+    if c==10 and idx>=11:
+        # upper right quadrant reserved for end grain
+        if idx==20 and np.ptp(np.array(uv)[:,1])<.4:
+            uv=np.array(uv);uv[:,1]+=.238-uv[:,1].mean()
+        else:a=x+211;b=y+211
+    if c==6 and idx>=11:
+        if idx==27 and min(V[l][0] for l in ids)>1.55 and max(V[l][2] for l in ids)<2.06 and max(V[l][2] for l in ids)-min(V[l][2] for l in ids)>1.94 and max(V[l][1] for l in ids)-min(V[l][1] for l in ids)>.86:
+            y+=123
+        else:b-=123
     F.append(list(ids));UV.extend([(x+u*(a-x),y+v*(b-y)) for u,v in uv]);SM.append(sm)
 def band(a,b,c,sm=False,lo=0,hi=1,closed=True):
     n=len(a)
@@ -85,6 +103,10 @@ def plank(a,b,w,t,c=0,e=.003,flat=False,openend=False,up=None):
     if not wood:l,h=.01,.99
     elif rng.random()<.5:l,h=h,l
     start,stop=(.0,1.) if openend or abs(d.z)>.9 else (rng.uniform(.01,.13),rng.uniform(.86,.99))
+    if idx==20 and wood and abs(d.z)>.9:
+        gap=.23*(.5+.5*sin(a.y*95))
+        start,stop=gap,.79+gap*.85
+        if sin(a.y*37)<0:start,stop=stop,start
     if flat:
         order=-1 if u.cross(d).x<0 else 1
         face([add(p+u*r) for p,r in [(a,-w),(a,w),(b,w),(b,-w)]][::order],c,[(start,l),(start,h),(stop,h),(stop,l)][::order]);return
@@ -127,19 +149,37 @@ def extrusion(pts,x,X,c):
     face(rows[0][::-1],c);face(rows[1],c)
 def stone(outline,x,X,c,e=.012):
     arr=np.array(outline);mid=arr.mean(0);rg=np.maximum(np.ptp(arr,axis=0),.005)
+    grain=random.Random(len(V)*323+idx)
+    if not k and idx==19:
+        for p in arr:
+            yy,z=p
+            p[1]=max(.002,min(.629,z+(.027*sin(8*yy+z*13)+.014*sin(19*yy+z*7))*sin(z*4.98)+grain.uniform(-.009,.009)))
+            p[0]+=grain.uniform(-.008,.008)
+        mid=arr.mean(0)
     n=len(arr);e=min(e,(X-x)*.31,rg.min()*.21)
     a=rng.uniform(.01,.25);b=rng.uniform(.01,.31)
     for j,(xx,scale) in enumerate([(x,e),(x+e,0),(X-e,0),(X,e)] if k==0 and e else [(x,0),(X,0)]):
         row=[add((xx,*(mid+(pt-mid)*(1-2*scale/rg)))) for pt in arr]
+        if not k and xx==X:
+            for l,r0 in enumerate(row):
+                xx0,y0,z0=V[r0]
+                if idx==19:
+                    V[r0]=(xx0-grain.uniform(0,.015),y0,z0)
+                else:
+                    V[r0]=(xx0-grain.uniform(0,.006),y0+(mid[0]-y0)*grain.uniform(-.01,.066),z0+(mid[1]-z0)*grain.uniform(-.01,.06))
         if j:
             for l in range(n):
                 q=(l+1)%n;length=np.linalg.norm(arr[q]-arr[l])
                 U=.05+(l*.182)%.29;U1=U+min(.62,length*1.65)
                 v0=.1+(V[old[l]][0]-x)*.79/(X-x);v1=.1+(xx-x)*.79/(X-x)
                 face([old[l],old[q],row[q],row[l]],c,[(U,v0),(U1,v0),(U1,v1),(U,v1)])
-        else:face(row[::-1],c,[(a+.69*u,b+.58*v) for u,v in ((arr-arr.min(0))/rg)[::-1]])
+        elif idx!=19 or k:face(row[::-1],c,[(a+.69*u,b+.58*v) for u,v in ((arr-arr.min(0))/rg)[::-1]])
         old=row
-    face(row,c,[(a+.69*u,b+.58*v) for u,v in (arr-arr.min(0))/rg])
+    if idx==19 and not k:
+        # Convex crown of each cobble. Rear is buried inside the mortar core.
+        center=add((min(X+.004,.524),*mid))
+        for l in range(n):face([row[l-1],row[l],center],c)
+    else:face(row,c,[(a+.69*u,b+.58*v) for u,v in (arr-arr.min(0))/rg])
 def cut(y,z,w,h,rag=.12):
     l=y-w/2;r=y+w/2;d=z-h/2;t=z+h/2
     if k:return [(l,d),(r,d),(r,t),(l,t)]
@@ -281,10 +321,10 @@ def arc():
         return
     if not k:
         for j in range(1,n):
-            if j!=n//2:ts[j]+=rng.uniform(-.026,.026)
+            if j!=n//2:ts[j]+=rng.uniform(-.043,.043)
     for j in range(n):
         l,r=ts[j],ts[j+1];t=(l+r)/2
-        stone([curve(l,0),curve(t,0),curve(r,0),curve(r,1),curve(t,1),curve(l,1)],0,rng.uniform(.134,.15),rng.choice([8,8,8,9,10]),.009)
+        stone([curve(l,0),curve(t,0),curve(r,0),curve(r,1),curve(t,1),curve(l,1)],0,rng.uniform(.128,.15),rng.choice([8,8,8,9,10]),.013)
 
 slots={};panels={}
 def display(tag,x,y,z,w,h,ang=0,c=4,side=1):
@@ -437,20 +477,20 @@ def outdoor(i):
         for sign in [-1,1]:
             for j in range(3 if not k else 1):
                 for axis in (0,1):
-                    length=1.783 if not axis else .939
+                    length=1.824 if not axis else 1.004
                     count=(6 if not axis else 3) if not k else (5 if not axis else 3)
-                    cuts=np.cumsum([0]+[rng.uniform(.72,1.29) for q in range(count)])
+                    cuts=np.cumsum([0]+[rng.uniform(.49,1.56) for q in range(count)])
                     cuts=length*(cuts/cuts[-1]-.5)
                     for a,bp in zip(cuts,cuts[1:]):
                         mid=(a+bp)/2
-                        c=rng.choice([9,8,8,10,9])
+                        c=rng.choice([8,10,8,10,9])
                         if k:
                             if axis:box(mid,sign*.893,.328,bp-a-.008,.034,.609,c)
                             else:box(sign*.501,mid,.328,.04,bp-a-.008,.607,c)
                             continue
                         start=len(V)
-                        poly=cut(mid,.107+j*.212,bp-a-.004,.215,.308)
-                        stone(poly,.478,rng.uniform(.508,.523),c,0)
+                        poly=cut(mid,.107+j*.212,bp-a-.009,.207,.181)
+                        stone(poly,.478,rng.uniform(.511,.523),c,0)
                         for m in range(start,len(V)):
                             x,y,z=V[m]
                             V[m]=(x*sign,y*sign,z) if not axis else (-sign*y,sign*(x+.402),z)

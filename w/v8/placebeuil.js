@@ -1,13 +1,14 @@
 // Beuil, place des Combattants en AFN et boulevard du Colonel Marcel Pourchier : dctail propre à ces maisons, mesuré sur Street View
 // (nov. 2024 et visite de juin 2024 ; regard seulement) et au laser. Appelé par chalet.js pour les maisons qui portent mb=.
 // m(i) : repère du côté i ; u depuis la gauche vu de dehors, y altitude, k avancée vers la rue.
-import{POTS}from'./feuillus.js';import{branche,peaux,COTES,outil}from'./immeuble.js';import{faces}from'./facades3.js';import*as T from'three';
+import{POTS,PARA,CHAI}from'./feuillus.js';import{branche,peaux,COTES,outil}from'./immeuble.js';import{faces}from'./facades3.js';import{boulevard,dessine,RB,HB}from'./boulevard.js';import{ginette,dessineG,RG}from'./bd_ginette.js';import{escapade,dessineH,RH}from'./bd_escapade.js';import{murs17}from'./bd_murs.js';import{sud17}from'./bd_sud.js';import*as be_haut from'./be_haut.js';import*as be_comte from'./be_comte.js';import*as be_bas from'./be_bas.js';import*as be_castel from'./be_castel.js';import*as be_nice from'./be_nice.js';import*as be_entree from'./be_entree.js';import*as be_ruelles from'./be_ruelles.js';import{abords}from'./be_abords.js';const BE=[be_haut,be_comte,be_bas,be_castel,be_nice,be_entree,be_ruelles];import*as T from'three';
+export const CHOCS=[]; // murs et clôtures hors maisons [ax,az,bx,bz,bas,haut], repris par murs.js
 export const PAS=[]; // marches praticables, reprises par rues.js
 const PL=0,ST=1,HP=2,ME=4,SN=5,SH=6,PT=9,SOM=[.13,.125,.12];
 const NOIR='#24211f',ZINC='#8d8f8e',BOIS='#5a2a20',CIM='#8f8a82',BRUN='#4a2c20';
 // une planche pour toutes les enseignes : relevées telles quelles
 let PLA=null;const SG=[];
-const R_={pin:[0,0,1024,150],pin2:[0,150,768,120],cad:[768,150,256,60],sou:[768,210,256,60],proxi:[0,270,512,320],kodak:[512,270,150,320],afn:[662,270,362,200],fl:[0,590,1024,434],hot:[0,1024,1024,150],bar:[0,1180,512,76],mot:[520,1180,340,150],prx:[0,1266,256,256],bou:[264,1266,250,190],reg:[520,1340,500,66],pos:[520,1414,250,110],ho2:[776,1414,244,110],plq:[264,1462,250,64],wc:[870,1190,150,46],cha:[0,1536,800,1300]},PH=2848;
+const R_={pin:[0,0,1024,150],pin2:[0,150,768,120],cad:[768,150,256,60],sou:[768,210,256,60],proxi:[0,270,512,320],kodak:[512,270,150,320],afn:[662,270,362,200],fl:[0,590,1024,434],hot:[0,1024,1024,150],bar:[0,1180,512,76],mot:[520,1180,340,150],prx:[0,1266,256,256],bou:[264,1266,250,190],reg:[520,1340,500,66],pos:[520,1414,250,110],ho2:[776,1414,244,110],plq:[264,1462,250,64],wc:[870,1190,150,46],cha:[0,1536,800,1300]},Y0=2848,Y1=Y0+HB,Y2=Y1+260,YB=BE.reduce((l,b)=>[...l,l.at(-1)+b.H],[Y2+180]),PH=YB.at(-1);for(const[B,Y]of[[RB,Y0],[RG,Y1],[RH,Y2],...BE.map((b,i)=>[b.R,YB[i]])])for(const n in B){const[x,y,w,h]=B[n];R_[n]=[x,y+Y,w,h]}
 // façade peinte de la chapelle des Pénitents Blancs, redessinée d'après photo : 100 points par mètre, de 1460 à 1473 m ; CHA : hauteur du mur à gauche, au faîte, à droite
 let CHA=null;
 const peint=g=>{const X=u=>u*100,Y=y=>1536+(1473-y)*100,L=CHA.L,bo=(u,y,w,h,k)=>{g.fillStyle=k;g.fillRect(X(u),Y(y+h),w*100,h*100)},ci=(u,y,r,k,ry=r)=>{g.fillStyle=k;g.beginPath();g.ellipse(X(u),Y(y),r*100,ry*100,0,0,7);g.fill()},cin=(u,y,w,h,k,e=1)=>{g.fillStyle=k;g.beginPath();g.moveTo(X(u),Y(y));g.lineTo(X(u),Y(y+h));g.ellipse(X(u+w/2),Y(y+h),w*50,w*50*e,0,Math.PI,2*Math.PI);g.lineTo(X(u+w),Y(y));g.fill()};let q=9;const r=()=>(q=q*16807%2147483647)/2147483647;
@@ -52,7 +53,7 @@ const planche=()=>{const c=document.createElement('canvas');c.width=1024;c.heigh
  bo(870,1190,150,46,'#54382a');t('W.C',945,1214,'700 40px Arial,sans-serif','#e9e4d6',120);
  bo(776,1414,244,110,'#d8cfc0');t('HOTEL',898,1472,'900 60px Arial,sans-serif','#a8413a',210);
  bo(264,1462,250,64,'#d9d2c2');t('BOULEVARD DU COLONEL',389,1480,'700 17px Georgia,serif','#4a4238',236);t('MARCEL POURCHIER',389,1506,'700 20px Georgia,serif','#4a4238',230);
- if(CHA)peint(g);
+ if(CHA)peint(g);dessine(g,Y0);dessineG(g,Y1);dessineH(g,Y2);BE.forEach((b,i)=>b.dessine(g,YB[i]));
  const x=new T.CanvasTexture(c);x.colorSpace=T.SRGBColorSpace;x.anisotropy=8;return x};
 export function enseignes(G){peaux(G);if(!SG.length)return;const P=[],N=[],U=[];for(const[a,b,c,d,r]of SG){const q=R_[r[0]].slice(),n=r[1];if(n!=null){q[1]+=n*54;q[3]=50}const u0=q[0]/1024,u1=(q[0]+q[2])/1024,v0=1-(q[1]+q[3])/PH,v1=1-q[1]/PH,A=new T.Vector3(...a),n3=new T.Vector3(...b).sub(A).cross(new T.Vector3(...d).sub(A)).normalize();for(const[p,u,v]of[[a,u0,v0],[b,u1,v0],[c,u1,v1],[a,u0,v0],[c,u1,v1],[d,u0,v1]]){P.push(...p);N.push(n3.x,n3.y,n3.z);U.push(u,v)}}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));PLA=planche();const m=new T.Mesh(g,new T.MeshLambertMaterial({map:PLA,alphaTest:.5}));m.receiveShadow=true;G.add(m);SG.length=0}
@@ -64,7 +65,9 @@ export function detail(b,K){if(COTES[b.mb])K=branche(K);const{quad,box,box0,hex,
    // plan vu de face, boîte (u,largeur,avancée de k0 à k1,y0,y1), boîte à deux altitudes (gauche, droite)
    r:(u,w,y0,y1,k,l,c)=>quad(V(u+w,y0,k),V(u,y0,k),V(u,y1,k),V(u+w,y1,k),l,typeof c==='string'?H(c):c),
    b:(u,w,k0,k1,y0,y1,l,c,g0,g1)=>{const kc=typeof c==='string'?H(c):c;(Math.min(w,k1-k0,y1-y0)<.3?box:box0)(at(u+w,k0),f.d,f.o,w,k1-k0,g0??y0,g1??y1,l,kc,y0,y1)},
-   ens:(u,w,y0,y1,k,n)=>SG.push([V(u,y0,k),V(u+w,y0,k),V(u+w,y1,k),V(u,y1,k),n])}};
+   ens:(u,w,y0,y1,k,n)=>SG.push([V(u,y0,k),V(u+w,y0,k),V(u+w,y1,k),V(u,y1,k),n]),
+   // panneau perpendiculaire au mur, lisible des deux côtés (oriflamme)
+   croix:(u,k,y0,y1,w,n)=>{const a=V(u,y0,k),b=V(u,y0,k+w),c=V(u,y1,k+w),d=V(u,y1,k);SG.push([a,b,c,d,n],[b,a,d,c,n])}}};
  const fin=f=>{dtx(1);f();dtx(0)},c_=k=>typeof k==='string'?H(k):k;
  // tuyau : suite de points, rayon ; ouv : demi-rond ouvert vers le haut (gouttière)
  const tube=(p,r,k,ouv,n=8)=>fin(()=>{const F0=K.force&&K.force.v;if(F0==null)K.force?.(3);const kc=c_(k);const F=p.map((a,i)=>{const q=p[Math.max(0,i-1)],s=p[Math.min(p.length-1,i+1)],t=new T.Vector3(s[0]-q[0],s[1]-q[1],s[2]-q[2]).normalize(),x=new T.Vector3(0,1,0).cross(t);if(x.lengthSq()<1e-4)x.set(1,0,0);x.normalize();const y=new T.Vector3().crossVectors(t,x);return{a,x,y}});const an=j=>ouv?Math.PI+Math.PI*j/n:2*Math.PI*j/n,q=(f,j,R=r)=>{const A=an(j),c=Math.cos(A)*R,s=Math.sin(A)*R;return[f.a[0]+f.x.x*c+f.y.x*s,f.a[1]+f.x.y*c+f.y.y*s,f.a[2]+f.x.z*c+f.y.z*s]};
@@ -209,12 +212,7 @@ export function detail(b,K){if(COTES[b.mb])K=branche(K);const{quad,box,box0,hex,
   for(const x of[1.95,4.8,7.65,10.5,13.35]){M.b(x-.1,1.02,0,.1,1463.32,1463.4,PT,cl);M.b(x-.08,.94,0,.09,1467.48,1467.55,PT,cl);fin(()=>{for(const[u,w,y,h,n]of[[x,.82,1463.4,2.1,4],[x+.02,.78,1467.55,1.3,3]]){for(const v of[u,u+w/2-.03,u+w-.05])M.b(v,.055,-.09,-.05,y,y+h,HP,'#5a2424');for(let j=0;j<=n;j++)M.b(u,w,-.09,-.06,y+(h-.05)*j/n,y+(h-.05)*j/n+.045,HP,'#5a2424')}})}
   // arcs : anneau d'enduit clair, pilier entre deux baies, ombre de la galerie
   for(const[u,w]of[[2.2,1.5],[4.3,2.2],[7.15,2],[10.2,2.15],[13.2,2]])arc(M,u+w/2,1462.05-w/2,w/2,w/2+.09,.02,16,PL,()=>H('#d8b173'));
-  const e=(u)=>K.yR(...M.at(u,.3))-.1;tube([M.V(.05,e(.5),.62),M.V(L,e(L-.5),.62)],.075,'#6a5a48',1);tube([M.V(L-.1,e(L-.5)-.1,.55),M.V(L-.1,e(L-.5)-.5,.1),M.V(L-.1,1459.5,.08)],.05,'#77797a');
-  // terrasse sur le boulevard : muret de pierre, piliers, lisses de bois et pots de fleurs (Street View, juil. 2024)
-  const o=5,s=u=>K.hAt(...M.at(u,o)),n=6,u0=1.2,w=(13-u0)/n;for(let j=0;j<n;j++){const u=u0+j*w,a=s(u)+.5,b=s(u+w)+.5;M.b(u,w,o-.35,o,a-1.6,a,ST,'#958d7e',a-1.6,b);M.b(u,w,o-.39,o+.04,a,a+.07,PT,'#a59d8d',b,b+.07);neige(M,u,w,o-.35,o,Math.min(a,b)+.07,.1);
-   for(const v of[.42,.78])M.b(u+.1,w-.1,o-.2,o-.14,a+v,a+v+.11,HP,'#6d452e',b+v,b+v+.11)}
-  for(let j=0;j<=n;j++){const u=u0+j*w,a=s(u)+.5;M.b(u-.2,.4,o-.42,o+.05,a-1.6,a+.98,ST,'#8f8778');M.b(u-.24,.48,o-.46,o+.09,a+.98,a+1.05,PT,'#a59d8d')}
-  fin(()=>{const C=['#8f342e','#a88f45','#4a6a80','#b5ad9e','#5f7448','#96582f'];for(let j=0;j<n;j++)for(let i=0;i<2;i++){const u=u0+(j+.32+i*.36)*w,a=s(u)+.57,p=M.at(u,o-.19);M.b(u-.11,.22,o-.3,o-.08,a,a+.2,PT,C[(j*2+i)%6]);POTS.push([p[0],p[1],a+.1,.42,.24,FL[(j+i)%4]])}})},
+  const e=(u)=>K.yR(...M.at(u,.3))-.1;tube([M.V(.05,e(.5),.62),M.V(L,e(L-.5),.62)],.075,'#6a5a48',1);tube([M.V(L-.1,e(L-.5)-.1,.55),M.V(L-.1,e(L-.5)-.5,.1),M.V(L-.1,1459.5,.08)],.05,'#77797a')},
  chapelle(){// chapelle des Pénitents Blancs : façade peinte, corniches et encadrement en léger relief
   const M=m(2),L=M.L,h=[];for(let i=0;i<=24;i++){const u=L*i/24;h.push([u,K.yR(...M.at(u,.05))-.1])}CHA={L,h};SG.push([M.V(0,1460,.03),M.V(8,1460,.03),M.V(8,1473,.03),M.V(0,1473,.03),['cha']]);
   M.b(0,3.2,0,.09,1463.09,1463.22,PT,'#cfc2a8');M.b(5.06,L-5.06,0,.09,1463.09,1463.22,PT,'#cfc2a8');for(const u of[.44,5.8])M.b(u,2.17,0,.12,1467.5,1467.6,PT,'#d3c7ae');
@@ -331,4 +329,6 @@ export function detail(b,K){if(COTES[b.mb])K=branche(K);const{quad,box,box0,hex,
   for(const s of[2.3,4.55])box0(p(s,.08),d,[-o[0],-o[1]],.12,.12,yt-.05,yt+1.0,HP,H('#6e4c36'));for(const y of[.18,.5,.82])box(p(.45,.1),d,[-o[0],-o[1]],4.3,.07,yt+y,yt+y+.14,HP,H('#7a563c'));box(p(.45,.06),d,[-o[0],-o[1]],4.3,.16,yt+.98,yt+1.03,HP,H('#7a563c'));box(p(.45,.06),d,[-o[0],-o[1]],4.3,.16,yt+1.02,yt+1.1,SN,SOM);
   {const q=[3201.35,-1393.2],e=[-.35,.937],n=[-.937,-.35],g=K.hAt(...q);box0([q[0]-.05,q[1]-.05],[1,0],[0,1],.1,.1,g-.3,g+2.75,HP,H('#5a3226'));for(let i=0;i<8;i++){const y=g+2.68-i*.17,w=.62,P=(s,yy)=>[q[0]+e[0]*s+n[0]*.075,yy,q[1]+e[1]*s+n[1]*.075];box([q[0]-e[0]*w+n[0]*.04,q[1]-e[1]*w+n[1]*.04],e,n,w*2,.03,y-.145,y,HP,H('#4c2a20'));SG.push([P(-w,y-.143),P(w,y-.143),P(w,y-.002),P(-w,y-.002),['fl',i]])}}
  }};
+ const X2={...X,ensV:(a,b,c,d,n)=>SG.push([a,b,c,d,n]),lanterne:K.lanterne,choc:(M,p,y0,y1)=>{for(let i=1;i<p.length;i++)CHOCS.push([...M.at(...p[i-1]),...M.at(...p[i]),y0,y1])},vol,para:PARA,chai:CHAI,pots:(M,u,w,k,y,r)=>{for(let j=0,n=Math.max(2,Math.round(w/.3));j<n;j++){const p=M.at(u+w*(j+.5)/n,k);POTS.push([p[0],p[1],y,...(Array.isArray(r)?r:[.5,.28,FL[r?1:j%4]])])}}};
+ for(const f of[boulevard,ginette,escapade,murs17,...BE.map(b=>b.maisons)])Object.assign(G,f(K,X2,m));{const r=G.g_resto;G.g_resto=()=>{r();G.resto_nord()}}{const v=G.veranda;G.veranda=()=>{v();sud17(K,X2,m);abords(K,X2,m);be_ruelles.vieux(K,X2)}}
  G[b.mb]?.()}

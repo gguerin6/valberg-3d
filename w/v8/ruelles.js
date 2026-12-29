@@ -18,26 +18,28 @@ export function ruelles({PA,hAt,shade,litAt,tx,LYR,NB,NZ,head,mesh,O,q,sc}){
  const tR=new T.DataTexture(px,RU.w,RU.h);tR.magFilter=tR.minFilter=T.LinearFilter;tR.needsUpdate=true;
  PLH=(x,z,y)=>{const r=q(x,z),d=r.sd,h=r.y+.05;if(!surPlace(x,z)||d>1.5)return y;const f=cl((1.5-d)/1.2,0,1);return y+Math.max(0,h-y)*f};
  const t={pos:[],nor:[],col:[],aR:[],idx:[]},N=new Map(),som=(i,j)=>{const k=j*p.w+i;let n=N.get(k);if(n!=null)return n;const x=p.x0+i*p.dx,z=p.z0+j*p.dz,e=.9,gx=(hAt(x-e,z)-hAt(x+e,z))/(2*e),gz=(hAt(x,z-e)-hAt(x,z+e))/(2*e),l=Math.hypot(gx,1,gz);n=t.pos.length/3;t.pos.push(x,solP(x,z,p.z[k]+.03),z);t.nor.push(gx/l,1/l,gz/l);t.col.push(...shade(litAt(x,z)));t.aR.push(0,0,0,0);N.set(k,n);return n};
- for(let j=0;j<p.h-1;j++)for(let i=0;i<p.w-1;i++){const x=p.x0+(i+.5)*p.dx,z=p.z0+(j+.5)*p.dz;if(bordRuelle(x,z)<-.65||q(x,z).sd<.1&&!surPlace(x,z))continue;{const e=.42,H=[hAt(x-e,z-e),hAt(x+e,z-e),hAt(x-e,z+e),hAt(x+e,z+e)];if(Math.max(...H)-Math.min(...H)>(surPlace(x,z)?.5:.72))continue}const a=som(i,j),b=som(i+1,j),c=som(i,j+1),d=som(i+1,j+1);t.idx.push(a,c,b,b,c,d)}
+ for(let j=0;j<p.h-1;j++)for(let i=0;i<p.w-1;i++){const x=p.x0+(i+.5)*p.dx,z=p.z0+(j+.5)*p.dz;const bR=bordRuelle(x,z);if(bR<-.65||q(x,z).sd<.1&&!surPlace(x,z))continue;if(bR<.15||surPlace(x,z)){const e=.42,H=[hAt(x-e,z-e),hAt(x+e,z-e),hAt(x-e,z+e),hAt(x+e,z+e)];if(Math.max(...H)-Math.min(...H)>(surPlace(x,z)?.5:.72))continue}const a=som(i,j),b=som(i+1,j),c=som(i,j+1),d=som(i+1,j+1);t.idx.push(a,c,b,b,c,d)}
  const M=new T.MeshLambertMaterial({color:'#fff',vertexColors:true,polygonOffset:true,polygonOffsetFactor:-1.2,polygonOffsetUnits:-3});M.customProgramCacheKey=()=>'ruelle';
  M.onBeforeCompile=s=>{Object.assign(s.uniforms,UNSOL(),{tR:{value:tR},uR:{value:new T.Vector4(RU.x,RU.z,RU.w*RU.p,RU.h*RU.p)},mn:LYR.mn,tr:NEI.tr,uT:NEI.uT,uVi:VIL,no:{value:tx.noise},sn:{value:tx.snow},sunD:{value:sun},ete:ETE,mou:MOU,nev:NEV});head(s);
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vNw;uniform sampler2D tG,tR;uniform vec4 uR;float gNe;vec2 gGr;float hs(float a){return fract(sin(a*127.1)*43758.5453);}float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'+NZ+NB).replace('#include <map_fragment>',`
  float dd=length(vViewPosition),px=max(dd*.0011,.0015),pr=1.-smoothstep(14.,46.,dd);
  vec3 n1=texture2D(no,vP.xz/17.).rgb,n2=texture2D(no,vP.xz/4.7).rgb,n3=texture2D(no,vP.xz/1.13).rgb,n4=texture2D(no,vP.zx/.31).rgb;vec4 gt=texture2D(tG,vP.xz/1.5);
  vec2 mU=(vP.xz-uR.xy)/uR.zw;vec4 R_=texture2D(tR,mU);float bo_=(R_.r*255.-128.)/80.,mur=R_.g*2.55;
- if(bo_+(n3.g-.5)*.10<0.)discard;
+ if(bo_+(n3.g-.5)*.10+.5*(1.-smoothstep(.55,1.05,mur))<0.)discard;bo_+=.5*(1.-smoothstep(.55,1.05,mur));
  float an=texelFetch(tR,ivec2(mU*vec2(textureSize(tR,0))),0).b*3.14159;vec2 A=vec2(cos(an),sin(an)),q=vec2(dot(vP.xz,A),dot(vP.xz,vec2(-A.y,A.x)));
  // pavés autobloquants à bords ondulés, 22 x 11 cm, posés en travers de la ruelle
- vec2 b=vec2(q.y,q.x)/vec2(.225,.1125);float on=.13*sin(b.x*12.566);float ro=floor(b.y+on);b.x+=.5*mod(ro,2.);vec2 id=vec2(floor(b.x+.10*sin((b.y+on)*6.283)),ro),f=vec2(fract(b.x+.10*sin((b.y+on)*6.283)),fract(b.y+on));
+ vec2 b=vec2(q.y,q.x)/vec2(.225,.1125);float on=.09*sin(b.x*12.566);float ro=floor(b.y+on);b.x+=.5*mod(ro,2.);vec2 id=vec2(floor(b.x+.10*sin((b.y+on)*6.283)),ro),f=vec2(fract(b.x+.10*sin((b.y+on)*6.283)),fract(b.y+on));
  vec2 e=min(f,1.-f)*vec2(.225,.1125);float jo=min(e.x,e.y),J=(1.-smoothstep(.003,.0045+px,jo));
- vec3 c=mix(vec3(.365,.325,.285),vec3(.43,.395,.355),h2(id)*pr+.5*(1.-pr))*(.86+.16*n1.g+.12*n2.g);c*=mix(1.,.76+.46*gt.a,pr);
+ vec3 c=mix(vec3(.42,.365,.315),vec3(.50,.45,.395),h2(id)*pr+.5*(1.-pr))*(.86+.16*n1.g+.12*n2.g);c*=mix(1.,.76+.46*gt.a,pr);
  c*=mix(.90,1.-.50*J,pr);c=mix(c,c*vec3(1.05,.93,.84),smoothstep(.5,.75,n1.r*.6+n2.b*.4)*.6);
  gGr=(gt.rg-.5)*.8+(f-.5)*pow(max(abs(f.x-.5),abs(f.y-.5))*2.,6.)*1.3*(1.-smoothstep(5.,18.,dd))*vec2(1.);
  // reprises au ciment, plaques d'égout, salissures et herbe au pied des murs
  c=mix(c,vec3(.27,.265,.25)*(.8+.4*n3.g),smoothstep(.735,.75,n2.r*.55+n1.b*.45)*.85);
  {vec2 g=floor(vP.xz/vec2(13.,11.)),o=(g+.25+.5*vec2(h2(g),h2(g+7.3)))*vec2(13.,11.),w=vP.xz-o;w=vec2(dot(w,A),dot(w,vec2(-A.y,A.x)));float m=max(abs(w.x)-.36,abs(w.y)-.30);if(h2(g+2.1)>.45&&m<.04&&bo_>.7){float d=length(w),st=step(.5,fract((w.x+w.y)/.055))*.5+step(.5,fract((w.x-w.y)/.055))*.5;c=m>0.?vec3(.30,.295,.28):vec3(.085,.08,.075)*(.8+.5*st*pr)*(1.-.6*(1.-smoothstep(.006,.006+px,abs(d-.27)))*pr);gGr*=.3;}}
  float pi_=1.-smoothstep(.0,.42,mur+(n3.r-.5)*.35);c*=1.-.40*pi_;c*=1.-.20*smoothstep(.5,.85,n2.g*.5+n3.b*.5);
- c=mix(c,vec3(.055,.075,.024)*(.6+.9*n4.g),ete*max(pi_*smoothstep(.63,.72,n2.b*.5+n4.r*.5)*.7,(1.-smoothstep(.02,.14,bo_))*smoothstep(.50,.64,n3.b*.5+n4.r*.5)*.8*smoothstep(.3,.6,mur)));
+ c=mix(c,vec3(.055,.075,.024)*(.6+.9*n4.g),ete*max(pi_*smoothstep(.68,.76,n2.b*.5+n4.r*.5)*.6,(1.-smoothstep(.02,.14,bo_))*smoothstep(.50,.64,n3.b*.5+n4.r*.5)*.8*smoothstep(.3,.6,mur)));
+ // trop raide pour des pavés : maçonnerie de moellons
+ {float rd=smoothstep(.30,.42,1.-normalize(vNw).y);if(rd>.01){vec2 w=vec2(dot(vP.xz,normalize(vec2(-vNw.z,vNw.x)+1e-5)),vP.y)*vec2(3.2,4.6)+n3.rg*.6;vec2 g=floor(w);float a=9.,b2=9.,h=0.;for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){vec2 o=g+vec2(i,j),p=o+.2+.6*vec2(h2(o),h2(o+3.7));float d=distance(p,w);if(d<a){b2=a;a=d;h=h2(o+9.1);}else b2=min(b2,d);}float jt=smoothstep(.04,.16,b2-a);c=mix(c,mix(vec3(.27,.25,.22),mix(vec3(.24,.225,.20),vec3(.42,.385,.32),h),jt)*(.75+.5*n4.g),rd);}}
  c*=1.-.36*mou;gWet=mou*.5;
  // hiver : passage tassé au milieu, neige contre les murs
  vec3 u1=texture2D(no,vP.xz/190.).rgb,u2=texture2D(no,vP.xz/23.).rgb;vec3 Nb=normalize(vNw);gO=vec2(0.);gSh=gAo=1.;gCav=vec3(1.);gDa=0.;gNe=0.;
