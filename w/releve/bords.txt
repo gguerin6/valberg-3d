@@ -116,3 +116,4 @@ L 15 0-30 t 11
 = 11 -1 24-36 g
 # mur de pierre entre la rue haute et l'avenue, photo 9e31b920
 = 17 -1 50-84 w
+= 88 -1 670-733 .

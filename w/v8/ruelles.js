@@ -1,5 +1,5 @@
 // Ruelles et places pavées du vieux Beuil : posées sur le relief laser de 0,83 m, tracé tiré d'OpenStreetMap et des murs relevés (w/ruelles.py)
-import*as T from'three';import{ETE,MOU,NEV,LUN,NEI,sun}from'./gfx.js';import{UNSOL,VIL}from'./sols.js';import{RU}from'./ruelles_data.js';
+import{surRampe}from'./rampe.js';import*as T from'three';import{ETE,MOU,NEV,LUN,NEI,sun}from'./gfx.js';import{UNSOL,VIL}from'./sols.js';import{RU}from'./ruelles_data.js';
 const cl=(v,a,b)=>v<a?a:v>b?b:v;let D=null;
 export const prepRuelles=i=>{D=i.d};
 const pic=(i,j,b)=>D[(b*RU.h+j)*RU.w+i];
@@ -11,7 +11,7 @@ const PLJ=[[3207,-1375.6],[3203.3,-1369.6],[3205.2,-1367.6],[3201,-1359.2],[3212
 // place San-Bastia : pavée elle aussi (vues à pied de 2015), limite ouest supposée
 const PSB=[[3139.5,-1358],[3150,-1358],[3158,-1357.5],[3157,-1347],[3150,-1345],[3139.5,-1349.5]];
 const dansP=(P,x,z)=>{let c=0;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>z)!==(P[j][1]>z)&&x<(P[j][0]-P[i][0])*(z-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c^=1;return c};
-export const surPlace=(x,z)=>dansP(PLJ,x,z)||dansP(PSB,x,z);
+export const surPlace=(x,z)=>dansP(PLJ,x,z)||dansP(PSB,x,z)||surRampe(x,z);
 // hauteur des pavés : au-dessus de la chaussée là où le plan en met une, fondu d'un mètre autour
 let PLH=null;const solP=(x,z,y)=>PLH?PLH(x,z,y):y;
 export function ruelles({PA,hAt,shade,litAt,tx,LYR,NB,NZ,head,mesh,O,q,sc}){
@@ -19,7 +19,7 @@ export function ruelles({PA,hAt,shade,litAt,tx,LYR,NB,NZ,head,mesh,O,q,sc}){
  // image pour la carte graphique : distance au bord, distance aux murs, axe des pavés
  const px=new Uint8Array(RU.w*RU.h*4);for(let k=0;k<RU.w*RU.h;k++){px[k*4]=D[k];px[k*4+1]=D[RU.w*RU.h+k];px[k*4+2]=D[2*RU.w*RU.h+k];px[k*4+3]=255}
  const tR=new T.DataTexture(px,RU.w,RU.h);tR.magFilter=tR.minFilter=T.LinearFilter;tR.needsUpdate=true;
- PLH=(x,z,y)=>{const r=q(x,z),d=r.sd,h=r.y+.05;if(!surPlace(x,z)||d>1.5)return y;const f=cl((1.5-d)/1.2,0,1);return y+Math.max(0,h-y)*f};
+ PLH=(x,z,y)=>{const r=q(x,z),d=r.sd,h=r.y+.05;if(!surPlace(x,z)||d>1.5||h-y>.6)return y;const f=cl((1.5-d)/1.2,0,1);return y+Math.max(0,h-y)*f};
  const t={pos:[],nor:[],col:[],aR:[],idx:[]},N=new Map(),som=(i,j)=>{const k=j*p.w+i;let n=N.get(k);if(n!=null)return n;const x=p.x0+i*p.dx,z=p.z0+j*p.dz,e=.9,gx=(hAt(x-e,z)-hAt(x+e,z))/(2*e),gz=(hAt(x,z-e)-hAt(x,z+e))/(2*e),l=Math.hypot(gx,1,gz);n=t.pos.length/3;t.pos.push(x,solP(x,z,p.z[k]+.03),z);t.nor.push(gx/l,1/l,gz/l);t.col.push(...shade(litAt(x,z)));t.aR.push(0,0,0,0);N.set(k,n);return n};
  for(let j=0;j<p.h-1;j++)for(let i=0;i<p.w-1;i++){const x=p.x0+(i+.5)*p.dx,z=p.z0+(j+.5)*p.dz;const bR=bordRuelle(x,z);if(bR<-.65||q(x,z).sd<.1&&!surPlace(x,z))continue;if(bR<.15||surPlace(x,z)){const e=.42,H=[hAt(x-e,z-e),hAt(x+e,z-e),hAt(x-e,z+e),hAt(x+e,z+e)];if(Math.max(...H)-Math.min(...H)>(dansP(PLJ,x,z)?.5:1.25))continue}const a=som(i,j),b=som(i+1,j),c=som(i,j+1),d=som(i+1,j+1);t.idx.push(a,c,b,b,c,d)}
  const M=new T.MeshLambertMaterial({color:'#fff',vertexColors:true,polygonOffset:true,polygonOffsetFactor:-1.2,polygonOffsetUnits:-3});M.customProgramCacheKey=()=>'ruelle';
@@ -40,7 +40,7 @@ export function ruelles({PA,hAt,shade,litAt,tx,LYR,NB,NZ,head,mesh,O,q,sc}){
  c*=1.-.26*smoothstep(.55,.70,n2.b*.55+n3.g*.45);c*=1.-.16*smoothstep(.50,.8,n4.r)*pr;
  // dalles de pierre en haut de San-Bastia et rue du Four, calade de galets devant la maison du Soleïaire
  {vec2 p=vP.xz-vec2(3149.2,-1357.75),s_=vec2(dot(p,vec2(.961,.276)),dot(p,vec2(-.276,.961)));float da=step(5.75,s_.x)*step(s_.x,13.)*step(-4.,s_.y)*step(s_.y,2.9)+step(0.,s_.x)*step(s_.x,5.75)*step(s_.y,-.2)*step(-6.,s_.y);
- float ca=step(3174.5,vP.x)*step(vP.x,3183.4)*step(-1331.4+(3178.8-vP.x)*.45+1.35,vP.z)*step(vP.z,-1326.2);
+ float ca=0.;
  if(da+ca>.5){vec2 w=vP.xz*(ca>.5?8.5:1.55)+n3.rg*(ca>.5?.35:.25),g=floor(w);float a=9.,b2=9.,h=0.;for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){vec2 o=g+vec2(i,j),q_=o+.2+.6*vec2(h2(o),h2(o+3.7));float d=distance(q_,w);if(d<a){b2=a;a=d;h=h2(o+9.1);}else b2=min(b2,d);}float jt=smoothstep(.02,ca>.5?.22:.07,b2-a);
   c=ca>.5?mix(vec3(.20,.19,.17),mix(vec3(.30,.30,.30),vec3(.47,.46,.44),h),mix(.75,jt,pr)):mix(vec3(.29,.28,.255),mix(vec3(.37,.355,.33),vec3(.47,.45,.41),h),jt);c*=(.78+.22*n2.g+.16*n4.g);gGr=(gt.rg-.5)*.6;}}c=mix(c,c*vec3(1.05,.93,.84),smoothstep(.5,.75,n1.r*.6+n2.b*.4)*.6);
  gGr=(gt.rg-.5)*.8+(f-.5)*pow(max(abs(f.x-.5),abs(f.y-.5))*2.,6.)*1.3*(1.-smoothstep(5.,18.,dd))*vec2(1.);
@@ -62,7 +62,8 @@ export function ruelles({PA,hAt,shade,litAt,tx,LYR,NB,NZ,head,mesh,O,q,sc}){
  const m=mesh(t,M);m.renderOrder=2.5;
  // garde-corps : lisse en bois sur barreaux de fer, comme sur les photos ; place supposée d'après la pente
  const S={murs:[],mesh:m,tris:t.idx.length/3},G=[],BE=O.BE??={r:[],q:[],m:[],p:[]},A10=location.hash!=='#s10',bx=(a,b,y0,y1,w,c)=>{const L=Math.hypot(b[0]-a[0],b[2]-a[2],b[1]-a[1]),g=new T.BoxGeometry(w,y1-y0,L+.02),X=(a[0]+b[0])/2,Y=(a[1]+b[1])/2,Z=(a[2]+b[2])/2;g.applyMatrix4(new T.Matrix4().lookAt(new T.Vector3(...a),new T.Vector3(...b),new T.Vector3(0,1,0)));g.translate(X,Y+(y0+y1)/2,Z);G.push([g,c])};
- for(const l of RU.gc){const P=l.map(([x,z])=>[x,hAt(x,z)+.02,z]);for(let i=0;i<P.length;i++){const a=P[i];if(q(a[0],a[2]).sd<.15)continue;const b=P[i+1];{const v=b||P[i-1],t=Math.atan2(-(v[2]-a[2]),v[0]-a[0]);if(A10)BE.q.push({m:new T.Matrix4().makeRotationY(t).setPosition(a[0],a[1]-.03,a[2])});else G.push([new T.BoxGeometry(.05,1,.05).translate(a[0],a[1]+.45,a[2]),'#5b3a2c'])}if(!b||q(b[0],b[2]).sd<.15)continue;if(Math.abs(b[1]-a[1])>1.2)continue;
+ const GC=[];for(const l of RU.gc){let c=[];const fin=()=>{let L=0;for(let i=1;i<c.length;i++)L+=Math.hypot(c[i][0]-c[i-1][0],c[i][1]-c[i-1][1]);if(L>=2.4)GC.push(c);c=[]};for(const p of l){if(q(p[0],p[1]).sd<.15)fin();else c.push(p)}fin()}
+ for(const l of GC){const P=l.map(([x,z])=>[x,hAt(x,z)+.02,z]);{const y=P.map(p=>p[1]);for(let i=1;i<P.length-1;i++)P[i][1]=Math.max(y[i],Math.min(y[i]+.45,(y[i-1]+y[i+1])/2-.06))}for(let i=0;i<P.length;i++){const a=P[i];if(q(a[0],a[2]).sd<.15)continue;const b=P[i+1];{const v=b||P[i-1],t=Math.atan2(-(v[2]-a[2]),v[0]-a[0]);if(A10)BE.q.push({m:new T.Matrix4().makeRotationY(t).setPosition(a[0],a[1]-.03,a[2])});else G.push([new T.BoxGeometry(.05,1,.05).translate(a[0],a[1]+.45,a[2]),'#5b3a2c'])}if(!b||q(b[0],b[2]).sd<.15)continue;if(Math.abs(b[1]-a[1])>1.2)continue;
    if(A10){const D=Math.hypot(b[0]-a[0],b[2]-a[2]),n=Math.max(1,Math.round(D)),u=[(b[0]-a[0])/n,(b[1]-a[1])/n,(b[2]-a[2])/n],w=[-(b[2]-a[2])/D,(b[0]-a[0])/D];for(let k=0;k<n;k++){const f=k+.5;BE.r.push({m:new T.Matrix4().set(u[0],0,w[0],a[0]+u[0]*f,u[1],1,0,a[1]+u[1]*f,u[2],0,w[1],a[2]+u[2]*f,0,0,0,1)})}}else{bx(a,b,.94,1.03,.10,'#6b4630');bx(a,b,.86,.90,.03,'#5b3a2c');bx(a,b,.10,.14,.03,'#5b3a2c');const L=Math.hypot(b[0]-a[0],b[2]-a[2]),n=Math.round(L/.13);for(let k=1;k<n;k++){const f=k/n;G.push([new T.BoxGeometry(.016,.76,.016).translate(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f+.49,a[2]+(b[2]-a[2])*f),'#5b3a2c'])}}
    S.murs.push([a[0],a[2],b[0],b[2],Math.min(a[1],b[1])-.2,Math.max(a[1],b[1])+1.0])}}
  S.gc=G;O.RU=S;return S}

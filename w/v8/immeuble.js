@@ -2,19 +2,27 @@
 // Tout est dessiné ici d'après ce qui se voit sur les vues de rue (2024, regard seulement) : aucune image n'en est reprise.
 // Un mur est une « peau » percée de ses ouvertures : couleur peinte en mètres dans une planche commune, grain donné par des tuiles.
 import*as T from'three';import{sun,SKY}from'./gfx.js';import{Tas}from'./tas.js';
-export const COTES={afn:[1,3],voisine:[1,3],pomme:[0,1,3],orange:[1,2],tour:[0],ginette:[0],ginouest:[0],ginest:[0],escapade:[0,1,3],grise:[1,2],
+export const COTES={afn:[1,3],voisine:[1,3],pomme:[0,1,3],orange:[1,2],tour:[0],ginette:[0],mairie:[1],ginouest:[0,2],ginest:[0,2],escapade:[0,1,3],grise:[1,2],
  e818:[1,2,6],e818g:[2],e818a:[1,2],e317:[1,2],e317o:[2,3],e1398:[2],
  f2306:[0,1],f2305:[0,3],f2303:[0,1,2,3],f1397:[0,1,2,3],f822:[0,3],f321:[0,1],
- g_creme:[1,2,3,4,5],g_cabanon:[1,2,3],g_resto:[0,1,2,3],g_rouge:[0,1],
+ g_creme:[0,1,2,3,4,5],g_cabanon:[1,2,3],g_resto:[0,1,2,3],g_rouge:[0,1],
  c305:[0,3],ctour:[0,1],c811:[0],c2380:[0,2],c2379:[1],c2394:[0,1,3],c784:[0],c2367:[1],c2365:[0],c787:[0,2,5],
  n2424:[1,2,4],n1403:[1,2,3,5],n315:[8],n2409:[2,3],n2406:[4],n1404:[1,2,4,6],n2403:[1,2],n824:[3],n2418:[3,4],n325:[0],n318:[2,3],n323:[2],
- kmerc:[1,4],kcoin:[1,2],kgarage:[9],koffice:[3,4],kterrasse:[7],kpost:[3],kpierre:[2,3],kroute:[0,1],kbleue:[0,1,2]},RET=.18; // côtés habillés : le mur du chalet y recule de RET, la peau prend sa place
+ kmerc:[1,4],kcoin:[1,2],kgarage:[9],koffice:[3,4],kterrasse:[7],kpost:[3],kpierre:[2,3],kroute:[0,1],kbleue:[0,1,2],
+ ze_placette:[0],ze_bordeaux:[1],ze_demilune:[2],ze_troisbaies:[2],ze_perron:[2],ze_volutes:[2],ze_soleiaire:[2],ze_vert:[2],ze_pignon:[0,1],ze_grise:[2,3],ze_conduit:[1],ze_arc:[0],ze_moellons:[2],
+ zc_788:[0,1,2,3],zc_pignon:[2],zc_blanche:[4,6],zc_brune:[1,2],
+ zi_2276:[0,3],zi_2293:[0,3],
+ zb_313:[1,2,3],zb_312:[1],zb_2393:[3],zb_2275:[3],zb_2429:[0,2,3],zb_2436:[1,2],zb_1393:[],
+ zg_creme:[4],zg_brise:[2],zg_galeries:[2],zg_parapet:[4,5],zg_recoin:[2],zg_loge:[3,4],zg_planches:[2],zg_vitree:[2],zg_cabane:[2,3],
+ zd_2390:[0,1,2],zd_2391:[2,3],zd_324:[0,1],zd_327:[4],zd_2434:[1,2,3],zd_2433:[0,2,3],zd_819:[0,1,2,3],zd_2648:[2,3],zd_270:[1,2],
+ za_madrier:[],za_loggia:[],za_chalet:[],za_blanche:[0,1],za_grange:[1,2],za_escalier:[0,1,2],za_pompiers:[3],za_garages:[3,4],za_residence:[2,4],za_creme:[0,3],za_pignon:[1,2,3],za_parpaing:[1]},RET=.18; // côtés habillés : le mur du chalet y recule de RET, la peau prend sa place
 const CREPI=0,CIMENT=1,BOIS=2,METAL=3,PIERRE=4,PEAU=5,MOEL=6,GL=8,lin=h=>{const c=new T.Color(h);return[c.r,c.g,c.b]},sc=(c,k)=>[c[0]*k,c[1]*k,c[2]*k];
 let gr=1;const rn=()=>(gr=gr*16807%2147483647)/2147483647,graine=n=>{gr=n*7919+13};
 const A={P:new Tas(Float32Array),N:new Tas(Int8Array),D:new Tas(Int8Array),C:new Tas(Uint8Array),U:new Tas(Float32Array),V:new Tas(Float32Array),L:new Tas(Uint8Array)},REG=[];let n0=0;
 const oc=v=>Math.min(255,Math.round(Math.sqrt(Math.max(0,v))*255));
 // quadrilatère a b c d, matière l, couleur k ; uv en mètres (v suit le fil du bois), at : place dans la planche
-const Q=(a,b,c,d,l,k,uv,at,k2,nn)=>{const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],X=d[0]-a[0],Y=d[1]-a[1],Z=d[2]-a[2],lx=Math.hypot(x,y,z)||1e-6,ly=Math.hypot(X,Y,Z)||1e-6;let i=y*(c[2]-a[2])-z*(c[1]-a[1]),j=z*(c[0]-a[0])-x*(c[2]-a[2]),e=x*(c[1]-a[1])-y*(c[0]-a[0]);const m=Math.hypot(i,j,e)||1;i/=m;j/=m;e/=m;
+export const QUI={mb:''};
+const Q=(a,b,c,d,l,k,uv,at,k2,nn)=>{if(!isFinite(a[0]+a[1]+a[2]+b[0]+b[1]+b[2]+c[0]+c[1]+c[2]+d[0]+d[1]+d[2])){if(window.__verif)(window.__nan??={})[QUI.mb]=[(window.__nan[QUI.mb]?.[0]??0)+1,new Error().stack.split('\n').slice(2,6).join(' ')];return}const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],X=d[0]-a[0],Y=d[1]-a[1],Z=d[2]-a[2],lx=Math.hypot(x,y,z)||1e-6,ly=Math.hypot(X,Y,Z)||1e-6;let i=y*(c[2]-a[2])-z*(c[1]-a[1]),j=z*(c[0]-a[0])-x*(c[2]-a[2]),e=x*(c[1]-a[1])-y*(c[0]-a[0]);const m=Math.hypot(i,j,e)||1;i/=m;j/=m;e/=m;
  let t=[x/lx,y/lx,z/lx];if(!uv){const o=l===BOIS?rn()*9:0;if(l===BOIS&&lx>ly){uv=[[o,o],[o,o+lx],[o+ly,o+lx],[o+ly,o]];t=[X/ly,Y/ly,Z/ly]}else{const h=Math.abs(y)<.5*lx&&Math.abs(Y)>.5*ly,p=h?a[0]*t[0]+a[2]*t[2]:(a[0]*x+a[2]*z)/lx+o,q=h?a[1]:o+(a[0]*X+a[2]*Z)/ly;uv=[[p,q],[p+lx,q],[p+lx,q+ly],[p,q+ly]]}}
  at??=[[0,0],[0,0],[0,0],[0,0]];k2??=k;const p=[a,b,c,d];for(const s of c===d?[0,1,2]:[0,1,2,0,2,3]){const g=s<2?k:k2;A.P.p3(...p[s]);if(nn)A.N.p3(...nn[s].map(v=>Math.round(v*127)));else A.N.p3(Math.round(i*127),Math.round(j*127),Math.round(e*127));A.D.p3(Math.round(t[0]*127),Math.round(t[1]*127),Math.round(t[2]*127));A.C.p3(oc(g[0]),oc(g[1]),oc(g[2]));A.U.p2(...uv[s]);A.V.p2(...at[s]);A.L.p1(l);n0++}};
 const boite=(o,u,w,L,D,y0,y1,l,k,y0b,y1b)=>{y0b??=y0;y1b??=y1;const p=(a,b,y)=>[o[0]+u[0]*a+w[0]*b,y,o[1]+u[1]*a+w[1]*b],B=p(L,0,y0b),C=p(L,D,y0b),E=p(0,D,y0),F=p(0,0,y0),a=p(0,0,y1),b=p(L,0,y1b),c=p(L,D,y1b),e=p(0,D,y1);Q(E,C,c,e,l,k);Q(B,F,a,b,l,k);Q(F,E,e,a,l,k);Q(C,B,b,c,l,k);Q(e,c,b,a,l,k);Q(F,B,C,E,l,sc(k,.8))};

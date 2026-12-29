@@ -1,7 +1,7 @@
 // Beuil, place des Combattants en AFN et boulevard du Colonel Marcel Pourchier : dctail propre à ces maisons, mesuré sur Street View
 // (nov. 2024 et visite de juin 2024 ; regard seulement) et au laser. Appelé par chalet.js pour les maisons qui portent mb=.
 // m(i) : repère du côté i ; u depuis la gauche vu de dehors, y altitude, k avancée vers la rue.
-import{POTS,PARA,CHAI}from'./feuillus.js';import{branche,peaux,COTES,outil}from'./immeuble.js';import{faces}from'./facades3.js';import{boulevard,dessine,RB,HB}from'./boulevard.js';import{ginette,dessineG,RG}from'./bd_ginette.js';import{escapade,dessineH,RH}from'./bd_escapade.js';import{murs17}from'./bd_murs.js';import{sud17}from'./bd_sud.js';import*as be_haut from'./be_haut.js';import*as be_comte from'./be_comte.js';import*as be_bas from'./be_bas.js';import*as be_castel from'./be_castel.js';import*as be_nice from'./be_nice.js';import*as be_entree from'./be_entree.js';import*as be_ruelles from'./be_ruelles.js';import{abords}from'./be_abords.js';const BE=[be_haut,be_comte,be_bas,be_castel,be_nice,be_entree,be_ruelles];import*as T from'three';
+import{POTS,PARA,CHAI}from'./feuillus.js';import{branche,peaux,COTES,outil,QUI}from'./immeuble.js';import{faces}from'./facades3.js';import{boulevard,dessine,RB,HB}from'./boulevard.js';import{ginette,dessineG,RG}from'./bd_ginette.js';import{escapade,dessineH,RH}from'./bd_escapade.js';import{murs17}from'./bd_murs.js';import{sud17}from'./bd_sud.js';import*as be_haut from'./be_haut.js';import*as be_comte from'./be_comte.js';import*as be_bas from'./be_bas.js';import*as be_castel from'./be_castel.js';import*as be_nice from'./be_nice.js';import*as be_entree from'./be_entree.js';import*as be_ruelles from'./be_ruelles.js';import{abords}from'./be_abords.js';import*as b2_e from'./b2_e.js';import*as b2_c from'./b2_c.js';import*as b2_b from'./b2_b.js';import*as b2_g from'./b2_g.js';import*as b2_d from'./b2_d.js';import*as b2_h from'./b2_h.js';import*as b2_a from'./b2_a.js';import*as b2_i from'./b2_i.js';const BE=[be_haut,be_comte,be_bas,be_castel,be_nice,be_entree,be_ruelles,b2_e,b2_c,b2_b,b2_g,b2_d,b2_h,b2_a,b2_i];import*as T from'three';
 export const CHOCS=[]; // murs et clôtures hors maisons [ax,az,bx,bz,bas,haut], repris par murs.js
 export const PAS=[]; // marches praticables, reprises par rues.js
 const PL=0,ST=1,HP=2,ME=4,SN=5,SH=6,PT=9,SOM=[.13,.125,.12];
@@ -59,7 +59,7 @@ export function enseignes(G){peaux(G);if(!SG.length)return;const P=[],N=[],U=[];
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));PLA=planche();const m=new T.Mesh(g,new T.MeshLambertMaterial({map:PLA,alphaTest:.5}));m.receiveShadow=true;G.add(m);SG.length=0}
 // vert, rose, jaune, blanc
 const FL=[[.34,.52,.2],[1.7,.42,.75],[1.7,1.15,.3],[.42,.6,.24]];
-export function detail(b,K){if(COTES[b.mb])K=branche(K);const{quad,box,box0,hex,sc,dtx}=K,H=hex;
+export function detail(b,K){QUI.mb=b.mb;if(COTES[b.mb])K=branche(K);const{quad,box,box0,hex,sc,dtx}=K,H=hex;
  const m=i=>{const f=K.cote(i),D=[-f.d[0],-f.d[1]],at=(u,k=0)=>f.at(f.L-u,k),V=(u,y,k=0)=>{const c=at(u,k);return[c[0],y,c[1]]};
   return{L:f.L,o:f.o,D,at,V,
    // plan vu de face, boîte (u,largeur,avancée de k0 à k1,y0,y1), boîte à deux altitudes (gauche, droite)
@@ -330,5 +330,7 @@ export function detail(b,K){if(COTES[b.mb])K=branche(K);const{quad,box,box0,hex,
   {const q=[3201.35,-1393.2],e=[-.35,.937],n=[-.937,-.35],g=K.hAt(...q);box0([q[0]-.05,q[1]-.05],[1,0],[0,1],.1,.1,g-.3,g+2.75,HP,H('#5a3226'));for(let i=0;i<8;i++){const y=g+2.68-i*.17,w=.62,P=(s,yy)=>[q[0]+e[0]*s+n[0]*.075,yy,q[1]+e[1]*s+n[1]*.075];box([q[0]-e[0]*w+n[0]*.04,q[1]-e[1]*w+n[1]*.04],e,n,w*2,.03,y-.145,y,HP,H('#4c2a20'));SG.push([P(-w,y-.143),P(w,y-.143),P(w,y-.002),P(-w,y-.002),['fl',i]])}}
  }};
  const X2={...X,ensV:(a,b,c,d,n)=>SG.push([a,b,c,d,n]),lanterne:K.lanterne,choc:(M,p,y0,y1)=>{for(let i=1;i<p.length;i++)CHOCS.push([...M.at(...p[i-1]),...M.at(...p[i]),y0,y1])},vol,para:PARA,chai:CHAI,pots:(M,u,w,k,y,r)=>{for(let j=0,n=Math.max(2,Math.round(w/.3));j<n;j++){const p=M.at(u+w*(j+.5)/n,k);POTS.push([p[0],p[1],y,...(Array.isArray(r)?r:[.5,.28,FL[r?1:j%4]])])}}};
- for(const f of[boulevard,ginette,escapade,murs17,...BE.map(b=>b.maisons)])Object.assign(G,f(K,X2,m));{const r=G.g_resto;G.g_resto=()=>{r();G.resto_nord()}}{const v=G.veranda;G.veranda=()=>{v();sud17(K,X2,m);abords(K,X2,m);be_ruelles.vieux(K,X2)}}
+ for(const f of[boulevard,ginette,escapade,murs17,...BE.map(b=>b.maisons)])Object.assign(G,f(K,X2,m));
+ for(const[a,b]of[['mairie','zh_mairie'],['ginouest','zh_ginouest'],['ginest','zh_ginest'],['g_creme','zh_creme'],['c787','zh_787'],['kroute','zh_jardin257'],['f1397','zh_1397'],['c2365','zh_2365'],['n1404','zh_1404'],['sideral','zh_2320'],['zb_2275','zi_rampe'],['n2424','zi_parc']]){const v=G[a];if(!v||!G[b])throw Error('façade absente '+a+' '+b);G[a]=()=>{v();G[b]()}}
+ {const r=G.g_resto;G.g_resto=()=>{r();G.resto_nord()}}{const v=G.veranda;G.veranda=()=>{v();sud17(K,X2,m);abords(K,X2,m);be_ruelles.vieux(K,X2)}}
  G[b.mb]?.()}

@@ -107,8 +107,11 @@ export const vieux=(K,X)=>{const{tube,fin,ensV,lanterne}=X;if(!K.K0)K=branche(K)
  // --- câbles torsadés posés sur les façades, jardinières, bancs ---
  const F=(x,z,a,b)=>rep([x,z],[a,b]),lon=(M,u0,u1,h)=>{const n=Math.max(2,Math.round((u1-u0)/.8)),y=K.hAt(...M.at((u0+u1)/2,.6))+h;tube([...Array(n*2+1)].map((_,i)=>{const t=i/n/2;return M.V(u0+(u1-u0)*t,y-(i%2?.05:0),.035)}),.012,'#1f1e1c',0,4)};
  for(const[M,a,b,h]of[[F(3256.88,-1316.24,.961,.276),.2,8,4.2],[F(3246.09,-1313.82,.908,.419),.2,8.8,4],[F(3273.94,-1294.47,.994,.109),.3,9.4,3.6],[F(3274.83,-1302.5,-.109,.994),.3,7.8,4],[F(3277.67,-1315.17,.231,.973),.4,11,4.4],[F(3249,-1298.86,.928,.372),.1,2.5,3.9],[F(3182.95,-1327.84,-.334,.943),.3,8.8,4.6]])lon(M,a,b,h);
- X.pots(F(3245.51,-1301.78,.893,.449),.35,.9,.12,K.hAt(3246,-1301)+3.1,[.3,.35,[.34,.52,.2]]);X.pots(F(3249,-1298.86,.928,.372),.5,1.3,.12,1444.75,[.3,.35,[.34,.52,.2]]);
+ X.pots(F(3249,-1298.86,.928,.372),.5,1.3,.12,1444.75,[.3,.35,[.34,.52,.2]]);
  for(const[x,z,a,b]of[[3296.4,-1319.9,.99,.05]]){const g=K.hAt(x,z);tube([[x-a*.95,g+.42,z-b*.95],[x+a*.95,g+.42,z+b*.95]],.17,'#7d6146',1,10);for(const s of[-.6,.6])tube([[x+a*s,g-.1,z+b*s],[x+a*s,g+.3,z+b*s]],.13,'#6a5039',0,8)}
+ // banc et pots devant le 2334 (vus en 2015, place le long du mur approchée)
+ {const M=F(3256.55,-1314.02,-.909,-.418),y=(u,k)=>K.hAt(...M.at(u,k))+.45,p=(u,k,h=0)=>M.V(u,y(u,.45)+h,k);for(const k of[.32,.47,.62])tube([p(5.1,k),p(6.7,k)],.055,'#7a5a3e',1,7);for(const h of[.24,.4])tube([p(5.1,.2,h),p(6.7,.2,h)],.05,'#7a5a3e',1,7);for(const u of[5.25,6.55]){tube([p(u,.3,-.55),p(u,.3,0)],.05,'#5f4631',0,6);tube([p(u,.62,-.55),p(u,.62,0)],.05,'#5f4631',0,6);tube([p(u,.26,-.1),p(u,.17,.45)],.04,'#5f4631',0,6)}
+  for(const u of[2.09,3.65,6.95]){const g=y(u,.4)-.45;tube([M.V(u,g-.05,.4),M.V(u,g+.32,.4)],.17,'#a5583a',1,12);X.pots(M,u-.12,.24,.4,g+.32,[.34,.3,u>4&&u<5?[1.5,.4,.55]:[.36,.55,.2]])}}
  // --- lanternes à leur vraie place, câbles ---
  for(const[x,z,ux,uz,h]of LAN){const o=[-uz,ux],px=x+ux*.12,pz=z+uz*.12;lanterne?.(px,K.hAt(x+o[0]*.8,z+o[1]*.8)+h,pz,[-ux,-uz])}
  for(const[a,q,f]of CAB)tube([...Array(9)].map((_,i)=>{const t=i/8;return[a[0]+(q[0]-a[0])*t,a[1]+(q[1]-a[1])*t-4*f*t*(1-t),a[2]+(q[2]-a[2])*t]}),.014,'#1c1b1a',0,4);

@@ -15,7 +15,9 @@ const serre=(N,H)=>N.map(c=>{const o=c.slice(),r=force(H,c[4]);if(r){o[3]=Math.m
 // p : points [x,z,y,demi-largeur,s,…] d'une voie, modifiés sur place : on écarte, on resserre, ou les deux, selon ce qui dégage le mieux
 // chaussée relevée à sa vraie hauteur (laser) : [abscisse, mètres] par voie ; 119 : bout de la rue sur la place San-Bastia
 const HAUT={119:[[0,.56],[2.2,.5],[4.5,.36],[6.7,.2],[9.1,0]]};
-export function degage(p,LA,ci){const Y=HAUT[ci];if(Y)for(const c of p)for(let i=1;i<Y.length;i++){const[a,h]=Y[i-1],[b,k]=Y[i];if(c[4]>=a&&c[4]<b){c[2]+=h+(k-h)*(c[4]-a)/(b-a);break}}if(!pret)prepare(LA);const H=[...mord(p),...(POUSSE[ci]||[])],m0=pire(H);if(m0<.45)return;
+// demi-largeur corrigée : [abscisse, demi-largeur] ; 88 : rampe piétonne de l'entrée de Beuil
+const LARG={88:[[752,1.45],[764,1.45],[776,3]]};
+export function degage(p,LA,ci){const G_=LARG[ci];if(G_)for(const c of p)for(let i=1;i<G_.length;i++){const[a,h]=G_[i-1],[b,k]=G_[i];if(c[4]>=a&&c[4]<b){c[3]=Math.min(c[3],h+(k-h)*(c[4]-a)/(b-a));c[5]=Math.min(c[5],c[3])}}const Y=HAUT[ci];if(Y)for(const c of p)for(let i=1;i<Y.length;i++){const[a,h]=Y[i-1],[b,k]=Y[i];if(c[4]>=a&&c[4]<b){c[2]+=h+(k-h)*(c[4]-a)/(b-a);break}}if(!pret)prepare(LA);const H=[...mord(p),...(POUSSE[ci]||[])],m0=pire(H);if(m0<.45)return;
  const N=[p[0]];for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],L=b[4]-a[4],m=H.some(h=>h[0]>a[4]-R&&h[0]<b[4]+R)?Math.ceil(L/3):1;for(let k=1;k<m;k++)N.push(a.map((v,j)=>v+(b[j]-v)*k/m));N.push(b)}
  const A=pousse(N,H),B=serre(N,H),D=serre(A,mord(A)),L=[[A,0],[D,.12],[B,.2]].map(([n,c])=>[n,pire(mord(n))+c]).sort((a,b)=>a[1]-b[1])[0];
  DEG.push([ci,+m0.toFixed(1),+L[1].toFixed(1)]);if(L[1]>m0-.1)return;p.length=0;p.push(...L[0])}

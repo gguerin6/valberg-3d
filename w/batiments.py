@@ -9,7 +9,7 @@ def terrain(z,base):
     a=np.load(f'releve/sol_{z}.npz');return a['s'].astype('f4')/100+float(a['b'])
 def charge(z):
     global T,SOL,FA,OX,OZ,SEC
-    SEC=z;OX,OZ,base=SECT[z];T=json.load(open(f'releve/toits_{z}.json')) if os.path.exists(f'releve/toits_{z}.json') else {};SOL=terrain(z,base);AJ=getattr(ajouts,z,dict)();[t['f'].remove(k) for t in T.values() for k in AJ if k in t['f']];T.update(AJ);getattr(ajouts,'corrige',lambda z,T:0)(z,T);f=f'releve/facades_{z}.txt';FA=[l.rstrip('\n') for l in open(f,encoding='utf8')] if os.path.exists(f) else []
+    SEC=z;OX,OZ,base=SECT[z];T=json.load(open(f'releve/toits_{z}.json')) if os.path.exists(f'releve/toits_{z}.json') else {};SOL=terrain(z,base);AJ=getattr(ajouts,z,dict)();[t['f'].remove(k) for t in T.values() for k in AJ if k in t['f']];T.update(AJ);F0={k:list(t['f']) for k,t in T.items()};getattr(ajouts,'corrige',lambda z,T:0)(z,T);[t.update(f=[f for f in F0.get(k,[]) if f not in T]) for k,t in T.items() if not t['f']];f=f'releve/facades_{z}.txt';FA=[l.rstrip('\n') for l in open(f,encoding='utf8')] if os.path.exists(f) else []
 R_=lambda v,n=2:round(float(v),n)
 def sol(x,z):
     i=min(SOL.shape[1]-1.001,max(0,x-OX));j=min(SOL.shape[0]-1.001,max(0,z-OZ));a=int(i);b=int(j);u=i-a;v=j-b;return float(SOL[b,a]*(1-u)*(1-v)+SOL[b,a+1]*u*(1-v)+SOL[b+1,a]*(1-u)*v+SOL[b+1,a+1]*u*v)

@@ -1,6 +1,7 @@
 // Parvis et parkings goudronnés le long des rues, lus sur la photo aérienne de l'IGN (mètres : x est, z sud).
 // Chaque polygone est posé sur le plan moyen du terrain : couper les longues bandes tous les 30 à 40 m.
 export const PARVIS=[
+ [[3146,-1441],[3151.5,-1442],[3152,-1436],[3146,-1435.2]],[[3146,-1435.2],[3152,-1436],[3151.5,-1430.5],[3145.8,-1430.6]],
 // Beuil, avenue du Comté et entrée ouest
 [[3172.9,-1446.6],[3179.7,-1439.8],[3176.1,-1436.4],[3172.1,-1440.0],[3172.1,-1442.6]],
 [[3179.7,-1439.8],[3188.1,-1431.2],[3186.1,-1429.3],[3183.0,-1431.9],[3179.6,-1434.1],[3176.1,-1436.4]],

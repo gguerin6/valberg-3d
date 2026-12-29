@@ -1,5 +1,5 @@
 // Réseau routier : champ de distance commun à toutes les voies, terrain terrassé, surface d'un seul tenant
-import{W,H,RD,RN,IMG}from'./data.js';import{bourg}from'./rues.js';import{devant}from'./devant.js';import{PARVIS}from'./parvis.js';import{degage,DEG}from'./degage.js';export{DEG};
+import{W,H,RD,RN,IMG}from'./data.js';import{bourg}from'./rues.js';import{devant}from'./devant.js';import{zone,ignore,sol as solRampe}from'./rampe.js';import{PARVIS}from'./parvis.js';import{degage,DEG}from'./degage.js';export{DEG};
 const HS=24,HN=512;
 export function field({PARK,PLACE,hRaw}){
  const CH=RD.map((a,k)=>{const p=[];for(let i=2;i<a.length;i+=4)p.push([a[i]/10,a[i+1]/10,a[i+2]/100,a[i+3]/100]);{const n=p.length,q=IMG.pi.h[k];let s=0;p.forEach((c,i)=>{if(i)s+=Math.hypot(c[0]-p[i-1][0],c[1]-p[i-1][1]);c[4]=s;c[5]=q?Math.min(c[3],q[i]/100):c[3]});
@@ -23,9 +23,9 @@ export function field({PARK,PLACE,hRaw}){
  const Q={sr:1e3,sd:1e3,y:0,c:0,w:0,j:0,dx:1,dz:0,ch:-1,s:0,hr:0,k:0};
  // cases en tableaux simples ; l'exponentielle est sautée quand elle est sous la précision du calcul
  const cases=m=>{const a=new Array(HN*HN).fill(null);for(const[k,l]of m)a[k]=l;return a},aM=cases(map),aL=cases(lm),aN=cases(nm);
- const q=(x,z)=>{const key=Math.floor((z+H/2)/HS)*HN+Math.floor((x+W/2)/HS),l=aM[key],m=aL[key];Q.sd=Q.sr=1e3;Q.w=0;Q.c=9;Q.j=0;Q.ch=-1;Q.s=0;Q.hr=0;Q.k=0;if(!l&&!m)return Q;
+ const q=(x,z)=>{const key=Math.floor((z+H/2)/HS)*HN+Math.floor((x+W/2)/HS),l=aM[key],m=aL[key];Q.sd=Q.sr=1e3;Q.w=0;Q.c=9;Q.j=0;Q.ch=-1;Q.s=0;Q.hr=0;Q.k=0;if(!l&&!m)return Q;const ZR=zone(x,z);if(ZR&&ZR.c>1&&ZR.sd>=0){Q.sd=Q.sr=ZR.c===3?1e3:ZR.sd;Q.y=ZR.y;return Q}
   let sw=0,sy=0,b1=1e9,b2=1e9,cb=1e9,bd=1e9,tot=1e3,cs=1e3,cur=-1,B=-1,Bt=0,Bh=0;
-  if(l)for(let i=0,n=l.length;i<n;i++){const s=l[i],o=s*15,ax=x-S[o],az=z-S[o+1],dx=S[o+2],dz=S[o+3],t0=(ax*dx+az*dz)*S[o+4],t=t0<0?0:t0>1?1:t0,ex=ax-dx*t,ez=az-dz*t,d2=ex*ex+ez*ez,d=Math.sqrt(d2),h=S[o+8]+S[o+9]*t,L=S[o+5],e=SE[s],c=SC[s];let v=d-h;
+  if(l)for(let i=0,n=l.length;i<n;i++){const s=l[i];if(ZR&&ignore(ZR,SC[s]))continue;const o=s*15,ax=x-S[o],az=z-S[o+1],dx=S[o+2],dz=S[o+3],t0=(ax*dx+az*dz)*S[o+4],t=t0<0?0:t0>1?1:t0,ex=ax-dx*t,ez=az-dz*t,d2=ex*ex+ez*ez,d=Math.sqrt(d2),h=S[o+8]+S[o+9]*t,L=S[o+5],e=SE[s],c=SC[s];let v=d-h;
    if(t0<0&&e&1)v+=1.6*-t0*L;else if(t0>1&&e&2)v+=1.6*(t0-1)*L;
    if(c!==cur){if(cur>=0){tot=tot>900?cs:smin(tot,cs,3.4);if(cb<b2)b2=cb;if(b2<b1){const t=b1;b1=b2;b2=t}}cur=c;cs=1e3;cb=1e9}if(v<cs)cs=v;if(d<cb&&v<1.5)cb=d;
    const w=L*((d2>700?0:Math.exp(-d2/9))+1e-6/(1+d2*d2));sw+=w;sy+=w*(S[o+6]+S[o+7]*t);
@@ -33,9 +33,12 @@ export function field({PARK,PLACE,hRaw}){
   if(B>=0){const o=B*15,L=S[o+5],dx=S[o+2],dz=S[o+3];Q.c=((x-S[o])*dz-(z-S[o+1])*dx)/L>0?-bd:bd;Q.w=Bh;Q.dx=dx/L;Q.dz=dz/L;Q.ch=SC[B];Q.s=S[o+10]+L*Bt;Q.hr=S[o+11]+S[o+12]*Bt;Q.k=S[o+13]+S[o+14]*Bt}
   if(cur>=0)tot=tot>900?cs:smin(tot,cs,3.4);if(cb<b2){b2=cb}if(b2<b1){const t=b1;b1=b2;b2=t}const amb=b2<1e8?Math.max(0,Math.min(1,1.6-(b2-b1)/1.6)):0;
   let sr=tot;if(m)for(const i of m){const pv=lots[i].pv,v=lsd(lots[i],x,z)-(pv?2*Math.max(0,Math.min(1,1-(bd-Bh)/2.5)):0),g=Math.max(0,v+1),w=3*(Math.exp(-g*g/14)+1e-6/(1+g**4));tot=tot>900?v:smin(tot,v,2.5);if(!pv)sr=sr>900?v:smin(sr,v,2.5);sw+=w;sy+=w*lots[i].f(x,z);if(!pv&&v<0&&bd>Q.w)Q.w=Math.max(0,Q.w*(1-(bd-Q.w)/1.2))}
-  Q.sd=tot;Q.sr=sr;Q.y=sy/sw;const nl=aN[key];if(nl)for(const i of nl){const d=Math.hypot(x-RN[i][0],z-RN[i][1]);Q.j=Math.max(Q.j,1-Math.max(0,Math.min(1,(d-3)/6)))}Q.j=Math.max(Q.j,amb);return Q};
+  if(ZR)tot=Math.max(tot,.66-Math.abs(ZR.k));Q.sd=tot;Q.sr=sr;Q.y=sw?sy/sw:ZR?ZR.y:0;const nl=aN[key];if(nl)for(const i of nl){const d=Math.hypot(x-RN[i][0],z-RN[i][1]);Q.j=Math.max(Q.j,1-Math.max(0,Math.min(1,(d-3)/6)))}Q.j=Math.max(Q.j,amb);return Q};
+ // altitude de l'avenue au pied du mur de la rampe
+ const avenue=(x,z)=>{let b=1e9,y=0;for(const p of CH[17].p){const d=(p[0]-x)**2+(p[1]-z)**2;if(d<b){b=d;y=p[2]}}{let d1=1e9;const p=CH[17].p;for(let i=1;i<p.length;i++){const a=p[i-1],c=p[i],ex=c[0]-a[0],ez=c[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*ex+(z-a[1])*ez)/(ex*ex+ez*ez||1))),d=Math.hypot(x-a[0]-ex*t,z-a[1]-ez*t);if(d<d1){d1=d;y=a[2]+(c[2]-a[2])*t}}}return y-.12};
  // terrassement : plat sous la route et ses accotements, talus au-delà
- const grade=(x,z,h,fin)=>{h=devant(x,z,h);const r=q(x,z);if(r.sd>14)return h;const bg=bourg(x,z)*Math.max(0,Math.min(1,(r.w-2.2)/.5)),t0=(fin?.7:2.9)+(fin?1.6:0)*bg,ty=r.y-.24+.30*bg*(fin?Math.max(0,Math.min(1,(r.sd-.75)/.9)):0),B=fin?Math.max(1,Math.min(3,Math.abs(r.y-h)*.7+.8)):Math.max(3,Math.min(10.4-6.4*(x>2700?bourg(x,z):0),Math.abs(r.y-h)*2.3+2.4)),t=Math.max(0,Math.min(1,(r.sd-t0)/B)),k=t*t*(3-2*t);return ty*(1-k)+h*k};
+ const grade=(x,z,h,fin)=>{const ZR=zone(x,z);if(ZR){const c=ZR.c,d=ZR.k;if(c>1||d<.9){const u=c===1||d>-.85?avenue(x,z):0;return solRampe(x,z,h,u)}}return grade0(x,z,h,fin)};
+ const grade0=(x,z,h,fin)=>{h=devant(x,z,h);const r=q(x,z);if(r.sd>14)return h;const bg=bourg(x,z)*Math.max(0,Math.min(1,(r.w-2.2)/.5)),t0=(fin?.7:2.9)+(fin?1.6:0)*bg,ty=r.y-.24+.30*bg*(fin?Math.max(0,Math.min(1,(r.sd-.75)/.9)):0),B=fin?Math.max(1,Math.min(3,Math.abs(r.y-h)*.7+.8)):Math.max(3,Math.min(10.4-6.4*(x>2700?bourg(x,z):0),Math.abs(r.y-h)*2.3+2.4)),t=Math.max(0,Math.min(1,(r.sd-t0)/B)),k=t*t*(3-2*t);return ty*(1-k)+h*k};
  const pv=(x,z)=>{const m=lm.get(Math.floor((z+H/2)/HS)*HN+Math.floor((x+W/2)/HS));return!!m&&m.some(i=>lots[i].pv&&lsd(lots[i],x,z)<3)};
  const near=(x,z)=>{const k=Math.floor((z+H/2)/HS)*HN+Math.floor((x+W/2)/HS);return map.has(k)||lm.has(k)};
  return{q,pv,grade,CH,map,lots,inP,near}}

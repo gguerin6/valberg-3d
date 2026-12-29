@@ -105,6 +105,12 @@ def replat_S(X,Z,G):# place San-Bastia : terrasse tenue par un mur (laser), marc
     m=(u>.2)&(u<6.2)&(k>-.75)&(k<1.7);G=np.where(m,np.minimum(G,I(u,[0,2,4,5,6.2],[1442.02,1442.18,1442.55,1442.85,1443.2])),G)
     m=(u>.2)&(u<6.2)&(k<=-.75)&(k>-3);G=np.where(m,I(u,[3.3,6],[1444.2,1443.25]),G)
     return G
+def replat_V(X,Z,G):# Soleïaire : dessous de la terrasse de galets du 805 et des marches (repère repris dans b2_e.js, ze_pignon)
+    import numpy as np
+    x=X-3174.4;z=Z+1327.0;u=x*.9513+z*.3083;y=x*.3083-z*.9513
+    m=(u>-.15)&(u<8.3)&(y>-.15)&(y<4.62-.148*u);G=np.where(m,np.minimum(G,1439.04+.02*u-.16),G)
+    m=(u>-2.3)&(u<1.0)&(y>-.3)&(y<4.7);G=np.where(m,np.minimum(G,1438.5-1.6*np.clip((4.6-y)/4.6,0,1)-.25),G)
+    return G
 def replat(G):
     for l,y in(([(3214,-1361.5),(3222.5,-1361.8),(3225.9,-1362),(3233.7,-1356.3),(3233.4,-1349.5),(3228,-1350.5),(3222,-1352),(3214,-1356.5)],1456.32),([(3222.6,-1363),(3224.6,-1367.6),(3229,-1364.6),(3226.4,-1361.9)],1457.0)):
         m=dans(l);G=np.where(m,np.minimum(G,y),G)
@@ -116,6 +122,7 @@ def replat(G):
     i=np.clip(np.round((qx-x0)/dx).astype(int),0,G.shape[1]-1);j=np.clip(np.round((qz-z0)/dz).astype(int),0,G.shape[0]-1);G=np.where(m,np.minimum(G,G[j,i]+.02),G)
     # le long de l'escalier : le sol suit les marches jusque sous le mur des W.C.
     u=(.8504,.5261);t=(X-3225)*u[0]+(Z+1363.1)*u[1];e=(X-3225)*u[1]-(Z+1363.1)*u[0];m=(t>-3.8)&(t<11)&(e>-.9)&(e<2.7);G=np.where(m,np.minimum(G,1456.98+np.clip(t,0,11.4)*.262),G)
+    m=dans([(3220.3,-1363),(3221.4,-1367.6),(3224.4,-1367.9),(3226.1,-1366.6),(3228.9,-1364.7),(3227.3,-1362.7),(3224.5,-1362.3)]);G=np.where(m,np.minimum(G,1456.85),G)
     # boulevard : les boutiques sous la terrasse de 2320 sont de plain-pied avec la rue
     a,d,o=(3122.94,-1433.52),(.9386,.3451),(-.3451,.9386);u=(X-a[0])*d[0]+(Z-a[1])*d[1];k=(X-a[0])*o[0]+(Z-a[1])*o[1]
     m=(u>-5.5)&(u<18.6)&(k>1.4)&(k<6.2);G=np.where(m,np.minimum(G,1454.58+.04*np.clip(u-6,0,12)),G)
@@ -136,7 +143,7 @@ def replat(G):
         L_=math.hypot(bx-ax,bz-az);u=((bx-ax)/L_,(bz-az)/L_);t=(X-ax)*u[0]+(Z-az)*u[1];e=-(X-ax)*u[1]+(Z-az)*u[0]
         for m,f,g in(((t>-.5)&(t<L_+.5)&(e>.05)&(e<3.2),3.4,np.minimum),((t>-.5)&(t<L_+.5)&(e<=.05)&(e>-1.6),-1.8,np.maximum)):
             i=np.clip(np.round((X-u[1]*(f-e)-x0)/dx).astype(int),0,G.shape[1]-1);j=np.clip(np.round((Z+u[0]*(f-e)-z0)/dz).astype(int),0,G.shape[0]-1);G=np.where(m,g(G,G[j,i]),G)
-    return replat_S(X,Z,replat_P(X,Z,replat_E(X,Z,replat_I(X,Z,replat_C(X,Z,G)))))
+    return replat_V(X,Z,replat_S(X,Z,replat_P(X,Z,replat_E(X,Z,replat_I(X,Z,replat_C(X,Z,G))))))
 G=replat(G)
 def ecrit(G,n,u):
     q=np.round(G*u).astype(np.int64);d=np.zeros_like(q);k=np.pad(q,((1,0),(1,0)));d=q-k[1:,:-1]-k[:-1,1:]+k[:-1,:-1]
@@ -221,6 +228,10 @@ for y,x in zip(*np.nonzero(libre&~S&(DA<9))):
     if len(l)*P*P<14:
         for q in l:S[q]=1
 print('pavé :',round(S.sum()*P*P),'m²')
+# vus a pied : Soleïaire pavé de mur à mur, ruelle du 2338 pavée jusqu'à la palissade, jardin en herbe derrière
+zone=lambda *p:red(poly(list(p),255))>127
+S|=libre&(zone((3172.3,-1336.3),(3182.2,-1331.0),(3183.4,-1329.6),(3183.0,-1327.8),(3181.8,-1324.5),(3174.3,-1326.9),(3172.4,-1327.5),(3173.8,-1332.0))|zone((3227.7,-1313.4),(3227.3,-1312.2),(3229.4,-1309.4),(3231.5,-1306.9),(3233.0,-1305.4),(3234.4,-1305.6),(3233.5,-1307.5),(3234.2,-1309.7),(3229.3,-1313.0)))
+S&=~zone((3227.2,-1312.0),(3229.3,-1309.25),(3231.4,-1306.75),(3232.9,-1305.2),(3232.6,-1303),(3224,-1303.6))
 # prolongé de 40 cm sous les murs pour ne laisser aucun liseré
 S2=S|PA_|(B&(dist(S)<.5))
 # sol lissé sous le pavage : le laser garde des bosses que de vraies places n'ont pas
@@ -284,6 +295,7 @@ v=np.zeros((mh,mw,3),np.uint8)+90;v[S2]=(225,205,170);v[B]=(60,60,75);v[(DA<.2)]
 # garde-corps : bord de ruelle sans maison où le sol tombe de plus de 90 cm à 1,4 m
 gz=lambda x,z:lis(R,np.float64(x),np.float64(z))
 gy,gx=np.gradient(flou(S.astype(float),6));c=S&~(np.roll(S,1,0)&np.roll(S,-1,0)&np.roll(S,1,1)&np.roll(S,-1,1))&(dB>.7)
+c&=~(zone((3171.5,-1333.5),(3176.5,-1333),(3185,-1328),(3182.5,-1323),(3171,-1326))|zone((3226,-1313.5),(3229,-1312),(3234,-1306.5),(3233.5,-1303.5),(3225,-1306)))
 pts=[]
 for j,i in zip(*np.nonzero(c)):
     n=math.hypot(gx[j,i],gy[j,i])
