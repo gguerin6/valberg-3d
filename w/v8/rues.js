@@ -1,6 +1,6 @@
 // Trottoirs des bourgs : là où les photos de rue en montrent (bords_data.js), sur le vrai bord de chaussée (contour IGN) ; enrobé ou pavé rouge, abaissés aux passages piétons
 import{PAS}from'./placebeuil.js';
-import*as T from'three';import{ETE,MOU,NEV,LUN,NEI,sun}from'./gfx.js';import{UNSOL,VIL}from'./sols.js';import{inQ}from'./zoneq.js';import{MOB}from'./mobilier.js';import{ESC,PAN}from'./rues_data.js';import{P as GPS}from'./data.js';import{bord,TROT}from'./bords.js';import{PANN}from'./panneaux_data.js';
+import*as T from'three';import{ETE,MOU,NEV,LUN,NEI,sun}from'./gfx.js';import{UNSOL,VIL}from'./sols.js';import{inQ}from'./zoneq.js';import{MOB}from'./mobilier.js';import{ESC,PAN}from'./rues_data.js';import{P as GPS}from'./data.js';import{bord,TROT}from'./bords.js';import{enRuelle}from'./ruelles.js';import{PANN}from'./panneaux_data.js';
 const B=[[-1470,-1480,470],[3135,-1390,235],[-3261,-3938,90]],cl=(v,a,b)=>v<a?a:v>b?b:v;
 // 1 dans un bourg à trottoirs, 0 dehors
 export const bourg=(x,z)=>{let m=0;for(const b of B)m=Math.max(m,cl((b[2]-Math.hypot(x-b[0],z-b[1]))/25,0,1));return m};
@@ -61,18 +61,35 @@ export function rues({q,O,hAt,bd,inP,shade,litAt,tx,LYR,W,H,mobile,NB,NZ,head,me
 #include <opaque_fragment>`)};
   for(const t of TU.values())if(t.idx.length)mesh(t,M);O.rue=rue;O.rueKm=+km.toFixed(2);return km};
  return{chaine,rue,fini}}
+// tracé adouci des escaliers relevés, un point tous les 25 cm
+let TE_=null;const trEsc=()=>TE_??=ESC.map(([,g])=>{let l=g.map(c=>GPS(...c));for(let k=0;k<2;k++){const o=[l[0]];for(let i=1;i<l.length;i++){const a=l[i-1],b=l[i],f=Math.min(.25,.8/(Math.hypot(b[0]-a[0],b[1]-a[1])||1)),p=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];if(i>1)o.push(p(f));if(i<l.length-1)o.push(p(1-f))}o.push(l.at(-1));l=o}
+ const R=[];let r=0;for(let i=1;i<l.length;i++){const a=l[i-1],b=l[i],D=Math.hypot(b[0]-a[0],b[1]-a[1]);let s=r;for(;s<D;s+=.25)R.push([a[0]+(b[0]-a[0])*s/D,a[1]+(b[1]-a[1])*s/D]);r=s-D}return R});
+export const presEscalier=(x,z,m)=>trEsc().some(l=>{const a=l[0],b=l.at(-1);if(!a||Math.min(a[0],b[0])-60>x||Math.max(a[0],b[0])+60<x||Math.min(a[1],b[1])-60>z||Math.max(a[1],b[1])+60<z)return false;return l.some(p=>Math.abs(p[0]-x)<m&&Math.abs(p[1]-z)<m&&Math.hypot(p[0]-x,p[1]-z)<m)});
 // escaliers relevés : marches posées sur le terrain, garde-corps ; panneaux stop et cédez-le-passage relevés
 export function rampes({O,surf,hAt,q,dedans,paintG,merge,G,GH,mC,mobile}){
  const A=[],N=[],MA=[],bx=(w,h,d,x,y,z,a,c)=>paintG(new T.BoxGeometry(w,h,d).rotateY(a).translate(x,y,z),c),h1=v=>{const f=Math.sin(v*91.7)*4375.5;return f-Math.floor(f)};let nb=0;
- ESC.forEach(([metal,g],e)=>{const l=g.map(c=>GPS(...c)),L=[0];for(let i=1;i<l.length;i++)L.push(L[i-1]+Math.hypot(l[i][0]-l[i-1][0],l[i][1]-l[i-1][1]));const len=L.at(-1),at=s=>{s=cl(s,0,len);let i=1;while(i<L.length-1&&L[i]<s)i++;const t=(s-L[i-1])/(L[i]-L[i-1]||1),a=l[i-1],b=l[i],D=L[i]-L[i-1]||1;return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,(b[0]-a[0])/D,(b[1]-a[1])/D]};
-  let s=0,pr=null;while(s<len-.15){const h0=at(s-.9),h2=at(s+1.1),pe=(hAt(h2[0],h2[1])-hAt(h0[0],h0[1]))/2,tr=cl(.165/Math.max(.02,Math.abs(pe)),.30,1.15),[x,z,dx,dz]=at(s+tr/2);s+=tr;const r=q(x,z);if(r.sd<.35||O.rue(x,z,.2)!=null||dedans(x,z)){pr=null;continue}
-   let w=.95;for(const k of[1.7,1.3])if([-1,1].every(f=>!dedans(x-dz*f*(k/2+.08),z+dx*f*(k/2+.08)))){w=k;break}
-   let y=Math.max(hAt(x,z),hAt(x-dz*w*.4,z+dx*w*.4),hAt(x+dz*w*.4,z-dx*w*.4))+.045;if(pr){const m=y-pr.y;if(Math.abs(m)>.24)y=pr.y+Math.sign(m)*.24;y=Math.max(y,hAt(x,z)+.02)}
-   const a=Math.atan2(dx,dz),t=.86+.22*h1(nb+e*7),c=new T.Color(metal?'#7b8286':'#a29b8d').multiplyScalar(t),c2=new T.Color(metal?'#5a6064':'#7d776b').multiplyScalar(t);
-   const vi=!metal&&location.hash!=='#s10'&&x>2900&&x<3520&&z>-1600&&z<-1050;if(vi){(O.BE??={r:[],q:[],m:[],p:[]}).m.push({m:new T.Matrix4().makeRotationY(a+(h1(nb+3)<.5?Math.PI:0)).scale(new T.Vector3(w/1.2,1,(tr+.03)/.4)).setPosition(x,y-.16,z)});A.push(bx(w-.05,.75,tr,x,y-.53,z,a,c2))}else A.push(bx(w,.07,tr+.03,x,y-.035,z,a,c),bx(w-.05,.75,tr,x,y-.44,z,a,c2));N.push(bx(w-.30,.035,tr*.8,x-dx*.02+dz*.10,y+.012,z-dz*.02-dx*.10,a,'#e9eef5'));MA.push({x,z,dx,dz,y,l:tr/2+.02,w:w/2+.02});
-   // main courante d'un côté
-   const X=x-dz*(w/2-.07),Z=z+dx*(w/2-.07),po={x:X,z:Z,y,k:nb};if(pr){const p=pr.po,d=Math.hypot(X-p.x,Z-p.z),L2=Math.hypot(d,y-p.y);if(d<2){const m=new T.CylinderGeometry(.021,.021,L2+.03,6).rotateX(Math.PI/2);m.applyMatrix4(new T.Matrix4().lookAt(new T.Vector3(X,y,Z),new T.Vector3(p.x,p.y,p.z),new T.Vector3(0,1,0)));A.push(paintG(m.translate((X+p.x)/2,(y+p.y)/2+.92,(Z+p.z)/2),'#33373a'))}}
-   if(!pr||(pr.d+=tr)>1.6){A.push(paintG(new T.CylinderGeometry(.018,.018,1,6).translate(X,y+.42,Z),'#33373a'));pr={d:0,y,po}}else pr={d:pr.d,y,po};nb++}});
+ // tracé adouci, recentré entre les murs ; des marches seulement là où le sol monte vraiment, toutes de la même hauteur
+ const hx=(x,z)=>hAt(x,z);
+ ESC.forEach(([metal],e)=>{const l=trEsc()[e],n=l.length;if(n<6)return;
+  const T_=l.map((c,i)=>{const a=l[Math.max(0,i-2)],b=l[Math.min(n-1,i+2)],D=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[(b[0]-a[0])/D,(b[1]-a[1])/D]}),K=l.map(([x,z],i)=>{const[dx,dz]=T_[i],lib=f=>{let k=0;while(k<2.2&&!dedans(x-dz*f*k,z+dx*f*k))k+=.1;return k};let a=lib(1),b=lib(-1);
+   if(a===0){// le tracé du plan mord dans une maison : on cherche la sortie la plus proche
+    for(let k=.1;k<1.4;k+=.1)for(const f of[1,-1]){const X=x-dz*f*k,Z=z+dx*f*k;if(!dedans(X,Z)){let m=0;while(m<2.2&&!dedans(X-dz*f*m,Z+dx*f*m))m+=.1;return m<.8?{no:1,s:0,w:1.3}:{s:f*(k+Math.min(m,1.6)/2),w:Math.min(m,1.6)-.06}}}return{no:1,s:0,w:1.3}}
+   if(a+b<2.6)return a+b<.8?{no:1,s:0,w:1}:{s:(a-b)/2,w:a+b-.06};if(a<.85)return{s:a-.8,w:1.54};if(b<.85)return{s:.8-b,w:1.54};return{s:0,w:1.6}});
+  const C=l.map(([x,z],i)=>{let s=0,w=9,k=0;for(let j=Math.max(0,i-3);j<=Math.min(n-1,i+3);j++){s+=K[j].s;w=Math.min(w,K[j].w);k++}s/=k;const[dx,dz]=T_[i];return{x:x-dz*s,z:z+dx*s,w,no:K[i].no}});
+  C.forEach((c,i)=>{const[dx,dz]=T_[i],r=q(c.x,c.z);c.h=[-.42,0,.42].map(f=>hx(c.x-dz*f*c.w,c.z+dx*f*c.w));c.g=Math.max(...c.h);c.no=c.no||r.sd<.35||O.rue(c.x,c.z,.2)!=null||dedans(c.x,c.z)||PAS.some(p=>Math.hypot(p.x-c.x,p.z-c.z)<1&&Math.abs(p.y-c.g)<1.5)});
+  const Gm=C.map((c,i)=>{let s=0,k=0;for(let j=Math.max(0,i-2);j<=Math.min(n-1,i+2);j++){s+=C[j].g;k++}return s/k}),R=C.map((c,i)=>{const a=Math.max(0,i-3),b=Math.min(n-1,i+3);return c.no?0:Math.abs(Gm[b]-Gm[a])/((b-a)*.25)>.19?Math.sign(Gm[b]-Gm[a]):0});
+  for(let i=1;i<n-1;i++)if(!R[i]&&!C[i].no&&R[i-1]){let j=i;while(j<n&&!R[j]&&!C[j].no)j++;if(j<n&&j-i<=14&&R[j]===R[i-1])for(let k=i;k<j;k++)R[k]=R[i-1]}
+  for(let i=0;i<n;){if(!R[i]){i++;continue}let j=i;while(j<n&&R[j]===R[i])j++;const m=j-i;if(m>=5&&Math.abs(Gm[j-1]-Gm[i])>.42){let S=C.slice(i,j).map((c,k)=>({...c,y:Gm[i+k],s:k*.25}));if(R[i]<0){S.reverse();S.forEach((c,k)=>c.s=k*.25)}volee(S,metal,e)}i=j}});
+ function volee(S,metal,e){
+  // quelques marches au milieu d'une place pavée en pente : le sol pavé suffit
+  if(S.at(-1).y-S[0].y<1.5){const i=S.length>>1,a=S[i],b=S[i-1],D=Math.hypot(a.x-b.x,a.z-b.z)||1,g=f=>{const k=f*(a.w/2+.8),x=a.x-(a.z-b.z)/D*k,z=a.z+(a.x-b.x)/D*k;return!dedans(x,z)&&enRuelle(x,z,0)};if(g(1)&&g(-1))return}
+let mx=-1e9;for(const c of S)c.y=mx=Math.max(mx,c.y);const y0=S[0].y,H=S.at(-1).y-y0,L=S.at(-1).s,ns=Math.max(2,Math.min(Math.round(H/.165),Math.floor(L/.22))),r=H/ns,at=s=>{s=cl(s,0,L);const i=Math.min(S.length-2,Math.floor(s/.25)),t=s/.25-i,a=S[i],b=S[i+1],D=Math.hypot(b.x-a.x,b.z-a.z)||1;return{x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t,dx:(b.x-a.x)/D,dz:(b.z-a.z)/D,w:Math.min(a.w,b.w),b:Math.min(...a.h,...b.h)}},B=[0];
+  for(let k=1,i=1;k<ns;k++){const v=y0+k*r;while(i<S.length-1&&S[i].y<v)i++;const a=S[i-1],b=S[i];B.push(Math.min(L-(ns-k)*.2,Math.max(B[k-1]+.2,a.s+.25*cl((v-a.y)/(b.y-a.y||1),0,1))))}B.push(L);
+  let pp=null,dp=9;for(let k=0;k<ns;k++){const y=y0+(k+1)*r+.03,s0=B[k],s1=B[k+1],np=Math.max(1,Math.ceil((s1-s0)/.55));for(let j=0;j<np;j++){const tr=(s1-s0)/np,c=at(s0+tr*(j+.5)),{x,z,dx,dz,w}=c,u=at(s0+tr*(j+1)),tu=Math.abs(dx*u.dz-dz*u.dx),l=tr+.03+Math.min(.2,tu*w),a=Math.atan2(dx,dz),t=.86+.22*h1(nb+e*7),c1=new T.Color(metal?'#7b8286':'#a29b8d').multiplyScalar(t),c2=new T.Color(metal?'#5a6064':'#7d776b').multiplyScalar(t),ba=Math.max(.3,y-.16-c.b+.3),vi=!metal&&location.hash!=='#s10'&&x>2900&&x<3520&&z>-1600&&z<-1050;
+    if(vi){const np2=w>1.75?2:1;for(let f=0;f<np2;f++){const o=np2>1?(f?.25:-.25)*w:0;(O.BE??={r:[],q:[],m:[],p:[]}).m.push({m:new T.Matrix4().makeRotationY(a+(h1(nb+3+f)<.5?Math.PI:0)).scale(new T.Vector3(w/np2/1.2,1,l/.4)).setPosition(x-dz*o,y-.16,z+dx*o)})}A.push(bx(w-.05,ba,l-.03,x,y-.155-ba/2,z,a,c2))}else A.push(bx(w,.07,l,x,y-.035,z,a,c1),bx(w-.05,ba,l-.03,x,y-.065-ba/2,z,a,c2));
+    N.push(bx(w-.30,.035,l*.8,x-dx*.02+dz*.10,y+.012,z-dz*.02-dx*.10,a,'#e9eef5'));MA.push({x,z,dx,dz,y,l:l/2+.01,w:w/2+.02});nb++;
+    // main courante d'un côté
+    if(ns<5)continue;dp+=tr;const fin=k===ns-1&&j===np-1;if(dp<1.5&&!fin)continue;dp=0;const X=x-dz*(w/2-.06),Z=z+dx*(w/2-.06);A.push(paintG(new T.CylinderGeometry(.018,.018,1,6).translate(X,y+.42,Z),'#33373a'));if(pp){const d=Math.hypot(X-pp[0],y-pp[1],Z-pp[2]),m=new T.CylinderGeometry(.021,.021,d+.03,6).rotateX(Math.PI/2);m.applyMatrix4(new T.Matrix4().lookAt(new T.Vector3(X,y,Z),new T.Vector3(...pp),new T.Vector3(0,1,0)));A.push(paintG(m.translate((X+pp[0])/2,(y+pp[1])/2+.92,(Z+pp[2])/2),'#33373a'))}pp=[X,y,Z]}}}
  const cv=document.createElement('canvas');cv.width=512;cv.height=256;const g=cv.getContext('2d'),poly=(n,x,y,r,a,c)=>{g.beginPath();for(let i=0;i<n;i++)g.lineTo(x+Math.cos(a+i*2*Math.PI/n)*r,y+Math.sin(a+i*2*Math.PI/n)*r);g.closePath();g.fillStyle=c;g.fill()};
  poly(8,128,128,126,Math.PI/8,'#f1f1ee');poly(8,128,128,114,Math.PI/8,'#b3161c');g.fillStyle='#f4f4f0';g.font='bold 82px Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('STOP',128,134);poly(3,384,98,148,Math.PI/2,'#b3161c');poly(3,384,98,94,Math.PI/2,'#f1f1ee');
  const tx=new T.CanvasTexture(cv);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=8;const mp=new T.MeshLambertMaterial({map:tx,alphaTest:.5}),F=[],ps=[];

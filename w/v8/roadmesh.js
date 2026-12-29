@@ -43,6 +43,7 @@ export function roadMats(tx,LYR){
   // parkings : anciennes traces de roues, courbes comme les manœuvres
   if((W<.9||lot>.9)&&dd<140.){float f0=textureLod(no,vP.xz/47.,3.).g;vec2 gr=vec2(textureLod(no,(vP.xz+vec2(1.,0.))/47.,3.).g,textureLod(no,(vP.xz+vec2(0.,1.))/47.,3.).g)-f0;float gl=max(length(gr),.004),q=1e3;for(int i=0;i<4;i++)q=min(q,abs(abs(f0-.34-.10*float(i))/gl-.74));float t=1.-smoothstep(.09,.13,q);gCav*=1.-.16*t;gO*=1.-.5*t;gO+=gr/gl*smoothstep(.06,.11,q)*(1.-smoothstep(.12,.19,q))*.5;}
   diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*gCav,gSnow);gSnow*=1.-smoothstep(.55,.9,uT.w>0.?textureLod(tr,vP.xz*uT.x,1.).b*gWt*(1.-smoothstep(.55,.85,cov)):0.)*.5;}
+ {float ra=abs(normalize(vNw).y);if(ra<.93+(n2.r-.5)*.03+(n3.g-.5)*.03)discard;}
  ${bord?'float dh=-vR.x;diffuseColor.a=(1.-smoothstep(.25,1.25,dh+(n2.r-.5)*1.1+(n3.g-.5)*.6))*smoothstep(0.,.02,dh+.02);if(diffuseColor.a<.01)discard;':''}`)
   .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
  {vec2 a=gG*.75*(1.-smoothstep(12.,70.,dd))-gO*.9*gSnow;vec3 N=vNw.y<0.?-vNw:vNw;gW=normalize(N+vec3(-a.x,0.,-a.y));normal=normalize(normalMatrix*gW);}`)

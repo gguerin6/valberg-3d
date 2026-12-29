@@ -1,7 +1,7 @@
 // Ruelles du vieux Beuil : ce qui dépasse des façades ou les relie, d'après les vues à pied de 2015 (regard seulement) et le laser.
 // Rue des Plattes et la Placette : passage couvert, terrasse et sa porte, mur de soutien, pièce vitrée en avancée ; rue du Verger : galerie de bois.
 // Places à 1 m près, hauteurs à 30 cm près. Repères : u depuis la gauche vu du dehors, k vers le dehors, y altitude.
-import{outil,branche}from'./immeuble.js';const{outils,peau,roche,Q,lin,sc,CREPI,CIMENT,BOIS,METAL,PIERRE,graine,rn}=outil;
+import{outil,branche}from'./immeuble.js';const{outils,peau,roche,Q,lin,sc,CREPI,CIMENT,BOIS,METAL,PIERRE,graine,rn,PAS_}=outil;
 export const R={vpla:[0,0,250,92],vver:[260,0,250,92],vcha:[520,0,250,92],vsan:[780,0,240,92],vtho:[0,96,420,70],vrei:[430,96,420,70]};
 export const H=170;
 export const dessine=(g,Y)=>{const F='"Arial Narrow",Arial,sans-serif',pl=(x,w,a,b,n)=>{g.fillStyle='#efe9df';g.fillRect(x,Y,w,92);g.fillStyle='#6e2a24';g.fillRect(x+5,Y+5,w-10,82);g.fillStyle='#efe9df';g.beginPath();g.moveTo(x+15,Y+14);g.lineTo(x+43,Y+14);g.lineTo(x+43,Y+34);g.lineTo(x+29,Y+44);g.lineTo(x+15,Y+34);g.fill();g.textAlign='center';if(a){g.font='700 27px '+F;g.fillText(a,x+w/2+12,Y+38)}g.font='700 '+n+'px '+F;g.fillText(b,x+w/2,Y+(a?74:66),w-24)};
@@ -66,13 +66,49 @@ export const vieux=(K,X)=>{const{tube,fin,ensV,lanterne}=X;if(!K.K0)K=branche(K)
  {const P=rep([3255.95,-1318.9],[.326,-.945]);
   const T=rep([3260.68,-1327.16],[-.326,.945]);ens(T,8.05,.6,1453.42,1453.64,.05,['vpla']);
   const C=rep([3277.67,-1315.17],[.231,.973]);ens(C,1.2,.62,1450.6,1450.83,.05,['vcha']);
-  const B=rep([3148.85,-1356.19],[.239,-.971]);ens(B,.35,.6,1444,1444.23,.05,['vsan'])}
+  const B=rep([3149.2,-1357.75],[.961,.276]);ens(B,.28,.6,1443.95,1444.18,.06,['vsan'])}
  for(const[x,z,ux,uz,y,n]of[[3258.1,-1318.22,.945,.326,1453.75,'vtho'],[3196.3,-1326.02,.908,.42,1443.05,'vrei']]){const v=[-uz,ux],w=.55,p=(s,h,k)=>[x+v[0]*s+ux*k,h,z+v[1]*s+uz*k];for(const s of[-1,1]){const A=p(-w*s,y,.012*s),D=p(w*s,y,.012*s);ensV(A,D,[D[0],y+.19,D[2]],[A[0],y+.19,A[2]],[n])}for(const s of[-.4,.4])tube([p(s,y+.19,0),p(s,y+.42,0)],.006,'#2a2623',0,4)}
+ PAS_.v=.45;
+ // --- place San-Bastia : mur, terrasse et marches, terrasse haute au garde-corps violet, perron du 302, banc de rondins ---
+ {const M=rep([3149.2,-1357.75],[.961,.276]),{b}=outils(K,M),top=u=>u<3.3?1444.32:1444.32-(u-3.3)*.36,PI_=lin('#9d9482'),RO='#6b4a3a';
+  for(const[u,e]of[[0,3.41],[3.4,4.26],[4.25,5.11],[5.1,6]]){const t=u<3.2?top(0):top((u+e)/2);roche(K,M,u?u-.15:0,e,-.34,.01,1441.3,t,CIMENT,PI_,.03,.03,PI_);roche(K,M,u-.01,e+.01,-.38,.05,t,t+.07,CIMENT,sc(lin('#a59c8b'),.9+.2*rn()),.02,.012)}
+  // marches de la terrasse vers la rue du Four
+  for(let i=0;i<6;i++){const y=1444.2-.16*(i+1),u=3.3+i*.44;roche(K,M,u,u+.47,-1.65,-.36,1442.6,y+.08,CIMENT,sc(lin('#a39c90'),.92+.16*rn()),.02,.01)}
+  fin(()=>{const g=(u0,u1,k)=>{const h=u=>top(u)+.07;tube([M.V(u0,h(u0)+.92,k),M.V(u1,h(u1)+.92,k)],.02,RO,0,6);tube([M.V(u0,h(u0)+.1,k),M.V(u1,h(u1)+.1,k)],.012,RO,0,4);const n=Math.round((u1-u0)/.13);for(let i=0;i<=n;i++){const u=u0+(u1-u0)*i/n;tube([M.V(u,h(u),k),M.V(u,h(u)+.92,k)],i%8?.008:.018,RO,0,4)}};g(.1,3.25,-.17);g(3.25,5.85,-.17);
+   tube([M.V(3.6,1443.35,.09),M.V(5.9,1443.0,.09)],.022,'#6a5144',0,6);tube([M.V(5.95,1442.9,.02),M.V(5.95,1444.05,.02)],.03,'#2f2b29',0,6);
+   // panneau du sentier
+   b(1.72,.46,.0,.05,1443.02,1443.85,METAL,'#c9bda4');b(1.74,.16,.05,.056,1443.06,1443.5,METAL,'#7a2420')});
+  // bordure des dalles
+  for(let k=.1;k<2.7;k+=.65){const p=M.at(5.95,k+.33),y=K.hAt(...p);roche(K,M,5.82,6.02,k,k+.66,y-.3,y+.1,CIMENT,sc(lin('#a9a294'),.92+.14*rn()),.03,.012)}
+  // banc de rondins à dossier, contre le mur
+  {const g=K.hAt(...M.at(1.6,.75)),C='#8d7440',L=(u0,u1,k,y,r)=>tube([M.V(u0,y,k),M.V(u1,y,k)],r,C,1,9);for(const k of[.6,.74,.88])L(.75,2.65,k,g+.44,.075);for(const h of[.72,.86])L(.75,2.65,.36,g+h,.065);for(const u of[1.05,2.35]){tube([M.V(u,g+.1,.2),M.V(u,g+.1,1.15)],.085,C,1,8);tube([M.V(u,g+.08,.62),M.V(u,g+.4,.62)],.08,C,1,8);tube([M.V(u,g+.3,.5),M.V(u,g+.95,.3)],.05,C,1,7)}}
+  X.choc(M,[[0,-.15],[5.95,-.15]],1441.5,1445.3)}
+ {const M=rep([3152.5,-1357.95],[.986,.165]),{b}=outils(K,M),P_=lin('#948a78'),VI='#8a4f82',T=1446.32;
+  roche(K,M,0,3.2,-.4,.015,1442.9,T,CIMENT,P_,.04,.035,P_);for(const[u0,u1]of[[0,.4],[2.8,3.2]])roche(K,M,u0,u1,-2.56,-.2,1442.9,T,CIMENT,P_,.04,.035,P_);
+  b(0,3.2,-2.56,.0,T,T+.08,CIMENT,'#a39b8d');
+  fin(()=>{const g=(a,q)=>{const n=Math.round(Math.hypot(q[0]-a[0],q[1]-a[1])/.12),p=(f,y)=>M.V(a[0]+(q[0]-a[0])*f,T+.08+y,a[1]+(q[1]-a[1])*f);tube([p(0,.95),p(1,.95)],.022,VI,0,6);tube([p(0,.12),p(1,.12)],.012,VI,0,4);for(let i=0;i<=n;i++)tube([p(i/n,0),p(i/n,.95)],i%9?.009:.02,VI,0,4)};g([.08,-.08],[3.12,-.08]);g([.08,-.08],[.08,-2.4]);g([3.12,-.08],[3.12,-2.4])});
+  X.pots(M,.5,.9,-.3,T+.1,[.35,.3,[1.5,.4,.55]]);X.choc(M,[[0,-2.5],[0,0],[3.2,0],[3.2,-2.5]],1442.5,1447.3)}
+ {const M=rep([3157.76,-1353.39],[-.388,.922]),{b}=outils(K,M),c=lin('#a79f90'),T=1443.2;roche(K,M,.7,3,0,1.15,1441.6,T,CIMENT,lin('#988f7e'),.04,.03,lin('#988f7e'));roche(K,M,.68,3.02,0,1.18,T-.08,T+.01,CIMENT,c,.02,.01);
+  // deux marches côté rue du Four
+  for(let i=0;i<2;i++)roche(K,M,.7-.36*(i+1),.72-.36*i,0,1.15,1442,T-.15*(i+1),CIMENT,c,.02,.012);
+  fin(()=>{const g=(a,q)=>{const n=Math.round(Math.hypot(q[0]-a[0],q[1]-a[1])/.12),p=(f,y)=>M.V(a[0]+(q[0]-a[0])*f,T+y,a[1]+(q[1]-a[1])*f);for(let i=0;i<=n;i++)tube([p(i/n,0),p(i/n,.85)],i%7?.009:.018,'#8a6a3c',0,4);tube([p(0,.85),p(1,.85)],.02,'#8a6a3c',0,5)};g([1.9,1.08],[2.94,1.08]);g([2.94,1.08],[2.94,.05]);b(1.85,1.14,.86,1.16,T+.85,T+.93,BOIS,va('#9a6a3e'))});
+  for(const u of[2.75,3.75]){const p=M.at(u+.45,1.75),g=K.hAt(...p);for(let j=0;j<3;j++)b(u,.9,1.5,2,g+.03+j*.14,g+.16+j*.14,BOIS,va('#7d5a42'));X.pots(M,u+.05,.8,1.75,g+.42,[.42,.24,[.6,.85,.42]])}
+  X.choc(M,[[.7,1.15],[3,1.15],[3,0]],1441.5,1444.1);X.choc(M,[[2.75,2],[4.65,2]],1441.5,1442.8)}
+ // --- 283 : perron de six marches et son portillon ---
+ {const M=rep([3241.57,-1302.47],[.906,.423]),{b}=outils(K,M),c=lin('#9c958a'),T=1442.8;for(let i=0;i<6;i++)roche(K,M,.5,1.92,.02+i*.27,.31+i*.27,1440.6,T-.17*i,CIMENT,sc(c,.9+.18*rn()),.025,.015);
+  fin(()=>{tube([M.V(1.9,T+.9,.05),M.V(1.9,T-.85+.85,1.6)],.018,'#6b6660',0,5);for(let i=0;i<7;i++){const k=.1+i*.25;tube([M.V(1.9,T-k*.6,k),M.V(1.9,T+.88-k*.56,k)],.01,'#6b6660',0,4)}for(let i=0;i<6;i++)b(.55+i*.21,.13,.12,.15,T+.02,T+.98,BOIS,va('#8a6440'));b(.55,1.2,.09,.12,T+.25,T+.34,BOIS,va('#7a5636'));b(.55,1.2,.09,.12,T+.7,T+.79,BOIS,va('#7a5636'))})}
+ PAS_.v=.09;
+ // --- 281 : avancée de planches sur la ruelle, portée par des jambes de force ---
+ {const M=rep([3249,-1298.86],[.928,.372]),{b,ais}=outils(K,M),L=2.62,P=1.28,Y=1444.62,S='#4c3527';
+  for(let i=0;i<11;i++)b(i*L/11,L/11-.006,.02,P,Y,Y+.05,BOIS,va('#b98350'));for(const u of[.04,1.24,L-.16])b(u,.12,.0,P+.06,Y-.13,Y,BOIS,va(S));b(0,L,P-.1,P,Y-.1,Y,BOIS,va(S));
+  ais(0,L,Y-.05,1.2,P+.03,'#8d4f35',.13);for(const s of[0,L-.03])for(let i=0;i<8;i++)b(s,.03,.02+i*.157,.17+i*.157,Y-.05,Y+1.15,BOIS,va('#8d4f35'));b(-.03,L+.06,P-.03,P+.07,Y+1.15,Y+1.21,BOIS,va('#6d3f2b'));
+  for(const u of[.0,L-.1])b(u,.1,P-.1,P,Y+1.2,Y+2.25,BOIS,va(S));b(-.1,L+.2,P-.1,P+.02,Y+2.25,Y+2.37,BOIS,va(S));
+  const N=20;for(let i=0;i<N;i++){const a=-.2+(L+.4)*i/N,e=-.2+(L+.4)*(i+1)/N,h=j=>j%2?.03:0;Q(M.V(a,Y+2.38+h(i),P+.3),M.V(e,Y+2.38+h(i+1),P+.3),M.V(e,Y+2.75+h(i+1),0),M.V(a,Y+2.75+h(i),0),METAL,lin('#8d857c'));Q(M.V(e,Y+2.36+h(i+1),P+.3),M.V(a,Y+2.36+h(i),P+.3),M.V(a,Y+2.73+h(i),0),M.V(e,Y+2.73+h(i+1),0),METAL,lin('#6d655c'))}}
  // --- câbles torsadés posés sur les façades, jardinières, bancs ---
  const F=(x,z,a,b)=>rep([x,z],[a,b]),lon=(M,u0,u1,h)=>{const n=Math.max(2,Math.round((u1-u0)/.8)),y=K.hAt(...M.at((u0+u1)/2,.6))+h;tube([...Array(n*2+1)].map((_,i)=>{const t=i/n/2;return M.V(u0+(u1-u0)*t,y-(i%2?.05:0),.035)}),.012,'#1f1e1c',0,4)};
  for(const[M,a,b,h]of[[F(3256.88,-1316.24,.961,.276),.2,8,4.2],[F(3246.09,-1313.82,.908,.419),.2,8.8,4],[F(3273.94,-1294.47,.994,.109),.3,9.4,3.6],[F(3274.83,-1302.5,-.109,.994),.3,7.8,4],[F(3277.67,-1315.17,.231,.973),.4,11,4.4],[F(3249,-1298.86,.928,.372),.1,2.5,3.9],[F(3182.95,-1327.84,-.334,.943),.3,8.8,4.6]])lon(M,a,b,h);
  X.pots(F(3245.51,-1301.78,.893,.449),.35,.9,.12,K.hAt(3246,-1301)+3.1,[.3,.35,[.34,.52,.2]]);X.pots(F(3249,-1298.86,.928,.372),.5,1.3,.12,1444.75,[.3,.35,[.34,.52,.2]]);
- for(const[x,z,a,b]of[[3296.4,-1319.9,.99,.05],[3148.6,-1351.6,.97,.24]]){const g=K.hAt(x,z);tube([[x-a*.95,g+.42,z-b*.95],[x+a*.95,g+.42,z+b*.95]],.17,'#7d6146',1,10);for(const s of[-.6,.6])tube([[x+a*s,g-.1,z+b*s],[x+a*s,g+.3,z+b*s]],.13,'#6a5039',0,8)}
+ for(const[x,z,a,b]of[[3296.4,-1319.9,.99,.05]]){const g=K.hAt(x,z);tube([[x-a*.95,g+.42,z-b*.95],[x+a*.95,g+.42,z+b*.95]],.17,'#7d6146',1,10);for(const s of[-.6,.6])tube([[x+a*s,g-.1,z+b*s],[x+a*s,g+.3,z+b*s]],.13,'#6a5039',0,8)}
  // --- lanternes à leur vraie place, câbles ---
  for(const[x,z,ux,uz,h]of LAN){const o=[-uz,ux],px=x+ux*.12,pz=z+uz*.12;lanterne?.(px,K.hAt(x+o[0]*.8,z+o[1]*.8)+h,pz,[-ux,-uz])}
  for(const[a,q,f]of CAB)tube([...Array(9)].map((_,i)=>{const t=i/8;return[a[0]+(q[0]-a[0])*t,a[1]+(q[1]-a[1])*t-4*f*t*(1-t),a[2]+(q[2]-a[2])*t]}),.014,'#1c1b1a',0,4);

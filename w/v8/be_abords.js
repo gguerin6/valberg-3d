@@ -1,6 +1,7 @@
 // Beuil, abords des rues : poteaux, lampes et câbles de l'avenue du Comté et de la route de Nice, garde-corps de l'avenue côté vallée.
 // Places calées sur les photos de rue (IGN 2026 ; regard seulement) et le laser. Avenue : à 1 m près ; route de Nice : à 2 m près ; hauteurs à 50 cm près.
 // Suite du poteau (3047.5,-1450.9) de bd_murs.js, qui n'est pas redessiné ici.
+import{presEscalier}from'./rues.js';
 const HP=2,ME=4,CI=9;
 // têtes des lampes [x,y,z], pour la lumière de nuit (rempli à la construction)
 export const LAMPES=[];
@@ -16,7 +17,7 @@ const GC=[[2898.4,-1526.6],[2906.4,-1513.1],[2912.4,-1502.6],[2919.9,-1489.1],[2
 // poteaux dessinés par be_bas.js : attaches des câbles
 const DEJA={P4:[2983.1,1456.4,-1457.2],P5b:[3007.95,1456.9,-1455.95],P6:[3032.25,1457.8,-1452.8]};
 export const abords=(K,X,m)=>{const{tube,fin}=X,h=(x,z)=>K.hAt(x,z),A={X:[3047.55,1458.35,-1450.9],...DEJA};LAMPES.length=0;
- for(const[n,[x,z,H,L,k]]of Object.entries(PO)){if(DEJA[n])continue;const y=h(x,z),t=y+H,e=.02+.05*Math.abs(Math.sin(x*7.3)),g=k==='g';
+ for(let[n,[x,z,H,L,k]]of Object.entries(PO)){if(DEJA[n])continue;if(presEscalier(x,z,1.1))for(let i=0;i<30;i++){const X=x+Math.cos(i*2.399)*(.3+i*.05),Z=z+Math.sin(i*2.399)*(.3+i*.05);if(!presEscalier(X,Z,1.15)){x=X;z=Z;break}}const y=h(x,z),t=y+H,e=.02+.05*Math.abs(Math.sin(x*7.3)),g=k==='g';
   tube([[x,y-.5,z],[x+e*.5,y+H/2,z],[x+e,t,z]],g?.075:.12,g?'#7f8486':'#6d5c4b',0,8);if(!g)tube([[x+e,t,z],[x+e,t+.05,z]],.13,'#4d5052',0,8);A[n]=[x+e,t-.25,z];
   for(const[i,[a,b]]of L.entries()){const w=t-(i?2.1:1.1),q=[x+a*1.25,w+.42,z+b*1.25],r=[q[0]+a*.6,q[1]+.03,q[2]+b*.6];tube([[x,w,z],[x+a*.35,w+.3,z+b*.35],q],.026,'#a4a7a8',0,6);tube([q,r],.075,'#c3c5c4',1,8);LAMPES.push([(q[0]+r[0])/2,q[1]-.04,(q[2]+r[2])/2])}}
  for(const[a,b,f]of CA){if((DEJA[a]||a==='X')&&(DEJA[b]||b==='X'))continue;const p=A[a],q=A[b];tube([...Array(17)].map((_,i)=>{const t=i/16;return[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t-4*f*t*(1-t),p[2]+(q[2]-p[2])*t]}),.011,'#1d1c1b',0,4)}

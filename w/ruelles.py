@@ -99,6 +99,12 @@ def replat_P(X,Z,G):# vieux village : rue des Plattes, terrasse et rampe tenues 
     qx=X+(R-k)*-.444;qz=Z+(R-k)*.896;i=np.clip(np.round((qx-x0)/dx).astype(int),0,G.shape[1]-1);j=np.clip(np.round((qz-z0)/dz).astype(int),0,G.shape[0]-1);G=np.where(q,np.minimum(G,G[j,i]+.05*(R-k)),G)
     G=np.where(m&(e>-.95)&(e<1.7),np.minimum(G,b),G);G=np.where(m&(e<=-.95)&(e>-2.6),np.minimum(np.maximum(G,h),h+.05),G)
     return G
+def replat_S(X,Z,G):# place San-Bastia : terrasse tenue par un mur (laser), marches le long, devant de la maison 302 (repères repris dans be_ruelles.js)
+    import numpy as np
+    I=np.interp;u=(X-3149.2)*.961+(Z+1357.75)*.276;k=(X-3149.2)*-.276+(Z+1357.75)*.961
+    m=(u>.2)&(u<6.2)&(k>-.75)&(k<1.7);G=np.where(m,np.minimum(G,I(u,[0,2,4,5,6.2],[1442.02,1442.18,1442.55,1442.85,1443.2])),G)
+    m=(u>.2)&(u<6.2)&(k<=-.75)&(k>-3);G=np.where(m,I(u,[3.3,6],[1444.2,1443.25]),G)
+    return G
 def replat(G):
     for l,y in(([(3214,-1361.5),(3222.5,-1361.8),(3225.9,-1362),(3233.7,-1356.3),(3233.4,-1349.5),(3228,-1350.5),(3222,-1352),(3214,-1356.5)],1456.32),([(3222.6,-1363),(3224.6,-1367.6),(3229,-1364.6),(3226.4,-1361.9)],1457.0)):
         m=dans(l);G=np.where(m,np.minimum(G,y),G)
@@ -130,7 +136,7 @@ def replat(G):
         L_=math.hypot(bx-ax,bz-az);u=((bx-ax)/L_,(bz-az)/L_);t=(X-ax)*u[0]+(Z-az)*u[1];e=-(X-ax)*u[1]+(Z-az)*u[0]
         for m,f,g in(((t>-.5)&(t<L_+.5)&(e>.05)&(e<3.2),3.4,np.minimum),((t>-.5)&(t<L_+.5)&(e<=.05)&(e>-1.6),-1.8,np.maximum)):
             i=np.clip(np.round((X-u[1]*(f-e)-x0)/dx).astype(int),0,G.shape[1]-1);j=np.clip(np.round((Z+u[0]*(f-e)-z0)/dz).astype(int),0,G.shape[0]-1);G=np.where(m,g(G,G[j,i]),G)
-    return replat_P(X,Z,replat_E(X,Z,replat_I(X,Z,replat_C(X,Z,G))))
+    return replat_S(X,Z,replat_P(X,Z,replat_E(X,Z,replat_I(X,Z,replat_C(X,Z,G)))))
 G=replat(G)
 def ecrit(G,n,u):
     q=np.round(G*u).astype(np.int64);d=np.zeros_like(q);k=np.pad(q,((1,0),(1,0)));d=q-k[1:,:-1]-k[:-1,1:]+k[:-1,:-1]
@@ -159,14 +165,12 @@ for k_,c in L.items():
     if x0-30<r[0][0]<x0+w*dx+30 and z0-30<r[0][1]<z0+h*dz+30:poly(r,255,im)
 B=red(im)>127
 def dist(M):# distance (m) au plus proche point vrai, exacte par balayage
-    F=np.where(M,0.,1e9)
+    F=np.where(M,0.,1e9).astype(np.float32)
     for ax in(1,0):
         F=np.moveaxis(F,ax,-1);n=F.shape[-1];O=np.full_like(F,1e9);m=60
         for k in range(-m,m+1):
-            S=np.full_like(F,1e9)
-            if k>=0:S[...,k:]=F[...,:n-k]
-            else:S[...,:k]=F[...,-k:]
-            O=np.minimum(O,S+k*k)
+            if k>=0:np.minimum(O[...,k:],F[...,:n-k]+k*k,out=O[...,k:])
+            else:np.minimum(O[...,:k],F[...,-k:]+k*k,out=O[...,:k])
         F=np.moveaxis(O,-1,ax)
     return np.sqrt(np.minimum(F,3600))*P
 im=Image.new('L',(mw*K,mh*K));d=ImageDraw.Draw(im);pl=Image.new('L',(mw*K,mh*K));AN=np.zeros((mh,mw));DA=np.full((mh,mw),1e9);XX,ZZ=np.meshgrid(x0+(np.arange(mw)+.5)*P,z0+(np.arange(mh)+.5)*P)
@@ -177,6 +181,7 @@ for t,n,l in E:
         q=math.hypot(bx-ax,bz-az)
         if q<.05:continue
         ux,uz=(bx-ax)/q,(bz-az)/q;s=np.clip((XX-ax)*ux+(ZZ-az)*uz,0,q);D=np.hypot(XX-ax-s*ux,ZZ-az-s*uz);g=D<DA;DA[g]=D[g];AN[g]=math.atan2(uz,ux)%math.pi
+poly([(3141.5,-1357.6),(3149.4,-1358),(3155.4,-1356.4),(3159.6,-1358.9),(3160,-1355.2),(3142.5,-1355.2)],255,pl) # place San-Bastia : jusqu'au mur de la terrasse et rue du Four
 PL=red(pl)>127;pa=Image.new('L',(mw*K,mh*K));dp=ImageDraw.Draw(pa)
 for ax,az,bx,bz,w_,_ in json.load(open('releve/passages_beuil.json')).values():
     q=math.hypot(bx-ax,bz-az);ux,uz=(bx-ax)/q,(bz-az)/q;e=.8
@@ -204,6 +209,17 @@ for y,x in zip(*np.nonzero(g0&S)):
 S=vu.astype(bool)
 S|=libre&(dist(S)<1.3)&(dB<1.5)&(DA<6) # jusqu'au pied des murs
 F=dist(S)<.9;S|=libre&(dist(~F)>.9) # petits trous bouchés
+# recoins fermés de moins de 14 m² entre murs et pavés : pavés aussi, au lieu d'un carré d'herbe
+vu=np.zeros_like(S)
+for y,x in zip(*np.nonzero(libre&~S&(DA<9))):
+    if vu[y,x]:continue
+    Q=deque([(y,x)]);vu[y,x]=1;l=[]
+    while Q:
+        a_,b_=Q.popleft();l.append((a_,b_))
+        for c,e in((a_+1,b_),(a_-1,b_),(a_,b_+1),(a_,b_-1)):
+            if 0<=c<mh and 0<=e<mw and libre[c,e] and not S[c,e] and not vu[c,e]:vu[c,e]=1;Q.append((c,e))
+    if len(l)*P*P<14:
+        for q in l:S[q]=1
 print('pavé :',round(S.sum()*P*P),'m²')
 # prolongé de 40 cm sous les murs pour ne laisser aucun liseré
 S2=S|PA_|(B&(dist(S)<.5))
@@ -216,11 +232,46 @@ g1=liss(G,sg,4);g2=liss(G,pg,60)
 a1=flou(sg,1)*(sg>0);G=G*(1-a1)+g1*a1;a2=flou(pg,3)*(pg>0);G=G*(1-a2)+g2*a2
 # pied des murs : le laser y garde des bosses (balcons, avancées, bacs) ; le sol y prolonge celui du milieu de la ruelle
 bg=grille(np.minimum(dB,9));wm=np.clip(bg-.35,0,1.2)*(sg>0);dw=flou(wm,2);g3=flou(G*wm,2)/(dw+1e-6);t=np.clip((1.5-bg)/.8,0,1)*(sg>0)*np.clip(dw/.12,0,1);G=G*(1-t)+g3*t
+# seconde passe, plus large : seul le milieu de la ruelle (plus de 70 cm d'un mur) compte, le bas des murs le prolonge
+wm=np.clip(bg-.7,0,1.3)**2*(sg>0);dw=flou(wm,5);g3=flou(G*wm,5)/(dw+1e-6);t=np.clip((2-bg)/.9,0,1)*(sg>0)*np.clip(dw/.10,0,1);G0=G;G=G*(1-t)+g3*t;print('pieds de murs : corrigés de plus de 15 cm',int((abs(G-G0)>.15).sum()),'cases, au plus',round(float(abs(G-G0).max()),2),'m',file=sys.stderr)
+# bosses étroites (moins de 3 m) entre deux murs proches : rabotées, la pente générale reste
+def fen(A,f,n):
+    for ax in(0,1):A=f.reduce([np.roll(A,k,ax) for k in range(-n,n+1)])
+    return A
+m_=sg>0;b_=liss(G,sg,40);r_=G-b_;e_=fen(np.where(m_,r_,9),np.minimum,2);o_=fen(np.where(m_,e_,-9),np.maximum,2);x_=np.where(m_,np.clip(r_-o_-.05,0,None),0);x_=np.minimum(flou(x_,1)*1.15,x_+.04)*m_
+print('bosses rabotées de plus de 15 cm',int((x_>.15).sum()),'cases, au plus',round(float(x_.max()),2),'m',file=sys.stderr);G=G-x_
+# sous les maisons : le relief ne remonte plus contre le mur (dents de scie au pied des façades), il prolonge le sol du dehors
+ib=grille(B)>0;we=(~ib).astype(float);dw=flou(we,3);g4=flou(G*we,3)/(dw+1e-6);t=ib*np.clip(dw/.12,0,1);G=np.where(t>0,np.minimum(G,G*(1-t)+g4*t),G)
 # sous les passages voûtés : sol à plat en travers, pente régulière d'un bout à l'autre
 for ax,az,bx,bz,w_,_ in json.load(open('releve/passages_beuil.json')).values():
     L=math.hypot(bx-ax,bz-az);u,v=(bx-ax)/L,(bz-az)/L;t=(X-ax)*u+(Z-az)*v;o=np.abs(-(X-ax)*v+(Z-az)*u);h=[]
     for e in(-1.2,L+1.2):m=(np.hypot(X-ax-u*e,Z-az-v*e)<.9);h.append(float(G[m].mean()))
     k=np.clip((w_/2+1.7-o)/.9,0,1)*np.clip((np.minimum(t,L-t)+2.4)/1.4,0,1);G=G*(1-k)+(h[0]+(h[1]-h[0])*np.clip((t+1.2)/(L+2.4),0,1))*k
+# devant chaque porte posée de travers dans la pente (plus de 22 cm d'un bord à l'autre) : petit palier plat de 1,3 m
+def seuils(G):
+    n=0
+    for k_,c in json.load(open('v8/site/d/launes.json')).items():
+        if k_[0]=='_' or c.get('mb') or c.get('te') or not c.get('w'):continue
+        r=c['r'];r=[(r[i],r[i+1]) for i in range(0,len(r),2)]
+        if not all(X[0,12]<x<X[0,-12] and Z[12,0]<z<Z[-12,0] for x,z in r):continue
+        for i,w_ in enumerate(c['w']):
+            (ax,az),(bx,bz)=r[i],r[(i+1)%len(r)];q=math.hypot(bx-ax,bz-az)
+            if q<.8:continue
+            u=((bx-ax)/q,(bz-az)/q);o=(u[1],-u[0])
+            for e in w_ or []:
+                if e[0] not in 'dg':continue
+                m=e[1]+e[3]/2;h=lambda a,k:float(lis2(G,ax+u[0]*a+o[0]*k,az+u[1]*a+o[1]*k))
+                g=[h(m-e[3]/2,.4),h(m,.4),h(m+e[3]/2,.4),h(m,1.3)]
+                if max(g)-min(g)<.22 or abs(e[2]-g[1])>1.7:continue
+                i0=max(0,int((ax+u[0]*m-x0)/dx)-8);j0=max(0,int((az+u[1]*m-z0)/dz)-8);s_=np.s_[j0:j0+17,i0:i0+17]
+                x_=X[s_]-(ax+u[0]*m);z_=Z[s_]-(az+u[1]*m);U_=np.abs(x_*u[0]+z_*u[1]);K_=x_*o[0]+z_*o[1]
+                y=g[1]*.5+g[3]*.5;t=np.clip((e[3]/2+1.5-U_)/.9,0,1)*np.clip((2.4-K_)/.9,0,1)*np.clip((K_+1.6)/.6,0,1)
+                G[s_]=G[s_]*(1-t)+y*t;n+=1
+    print('seuils aplanis',n,file=sys.stderr);return G
+def lis2(G,x,z):
+    u=(x-x0)/dx;v=(z-z0)/dz;i=int(u);j=int(v);s,t=u-i,v-j
+    return(G[j,i]*(1-s)+G[j,i+1]*s)*(1-t)+(G[j+1,i]*(1-s)+G[j+1,i+1]*s)*t
+G=seuils(G)
 G=replat(G)
 ecrit(G-1300,'v8/site/d/village4.png',100) # mètres au-dessus de 1300, au centimètre
 sd=np.where(S2,dist(~S2),-dist(S2))
