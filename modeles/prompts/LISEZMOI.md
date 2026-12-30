@@ -17,6 +17,8 @@ Ouvre Codex **dans le dossier `modeles`** : il lit les fiches lui-même, il n'y 
 | 10 bis | `10b_retouches.md` | Lot 10 : cinq retouches |
 | 11 | `11_vehicules_terrasses.md` | Véhicules de la station (compacte, navette, tracteur, chasse-neige, dameuse) et terrasses |
 | 12 | `12_facades_mobilier_valberg.md` | Devantures, pièces de façade et mobilier de Valberg |
+| 13 | `13_teleskis_rues.md` | Téléskis, lampadaires, glissières et clôtures en bois, murs de Valberg |
+| 14 | `14_feuillages.md` | Feuillages, haies et fleurs : deux planches d'images |
 
 Commande pour l'ouvrir au bon endroit (choisis ensuite Astra avec `/model`) :
 ```powershell

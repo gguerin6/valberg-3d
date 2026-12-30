@@ -16,7 +16,7 @@ const CA=[['P00','P0',.6],['P0','P1',.7],['P1','P2',.8],['P2','P3',.6],['P3','P4
 const GC=[[2898.4,-1526.6],[2906.4,-1513.1],[2912.4,-1502.6],[2919.9,-1489.1],[2926.4,-1477.6],[2930.4,-1470.6],[2933.9,-1465]];
 // poteaux dessinés par be_bas.js : attaches des câbles
 const DEJA={P4:[2983.1,1456.4,-1457.2],P5b:[3007.95,1456.9,-1455.95],P6:[3032.25,1457.8,-1452.8]};
-export const abords=(K,X,m)=>{const{tube,fin}=X,h=(x,z)=>K.hAt(x,z),A={X:[3047.55,1458.35,-1450.9],...DEJA};LAMPES.length=0;
+export const abords=(K,X,m)=>{const{tube,fin}=X,h=(x,z)=>K.hAt(x,z),A={X:[3047.55,1458.35,-1450.9],...DEJA};for(let i=LAMPES.length;i--;)if(!LAMPES[i].fixe)LAMPES.splice(i,1);
  for(let[n,[x,z,H,L,k]]of Object.entries(PO)){if(DEJA[n])continue;if(presEscalier(x,z,1.1))for(let i=0;i<30;i++){const X=x+Math.cos(i*2.399)*(.3+i*.05),Z=z+Math.sin(i*2.399)*(.3+i*.05);if(!presEscalier(X,Z,1.15)){x=X;z=Z;break}}const y=h(x,z),t=y+H,e=.02+.05*Math.abs(Math.sin(x*7.3)),g=k==='g';
   tube([[x,y-.5,z],[x+e*.5,y+H/2,z],[x+e,t,z]],g?.075:.12,g?'#7f8486':'#6d5c4b',0,8);if(!g)tube([[x+e,t,z],[x+e,t+.05,z]],.13,'#4d5052',0,8);A[n]=[x+e,t-.25,z];
   for(const[i,[a,b]]of L.entries()){const w=t-(i?2.1:1.1),q=[x+a*1.25,w+.42,z+b*1.25],r=[q[0]+a*.6,q[1]+.03,q[2]+b*.6];tube([[x,w,z],[x+a*.35,w+.3,z+b*.35],q],.026,'#a4a7a8',0,6);tube([q,r],.075,'#c3c5c4',1,8);LAMPES.push([(q[0]+r[0])/2,q[1]-.04,(q[2]+r[2])/2])}}

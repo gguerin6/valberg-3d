@@ -54,21 +54,21 @@ export const maisons=(K,X,m)=>{const{neige,pas,fin,tube}=X,H=K.hex,quad=K.quad;c
  const DB='#6b3f2a';
  // îlot planté devant la chapelle : muret de pierre, pelouse, allée rouge, massif, rocher et mât au drapeau (photo aérienne et photos e6117494, 782c670d)
  const ilot=()=>{const p=[[-1477.2,-1456.4],[-1481.2,-1457],[-1487.6,-1459],[-1494.8,-1461],[-1500.4,-1461.4],[-1503.6,-1460.6],[-1506,-1458.6],[-1506.4,-1455.8],[-1504.4,-1453.4],[-1498,-1448.6],[-1490.4,-1441.8]],
-   entre=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),M=repere(a,[(b[0]-a[0])/l,(b[1]-a[1])/l]);M.L=l;return M},C='#9a9386';
-  const muret=(p,h,e,c)=>{for(let i=1;i<p.length;i++){const M=entre(p[i-1],p[i]),n=Math.max(1,Math.round(M.L/1.6)),t=u=>Math.max(sol(M,u,-.8),sol(M,u,.1)+.1)+h;for(let j=0;j<n;j++){const a=M.L*j/n,w=M.L/n,y0=Math.min(sol(M,a,.3),sol(M,a+w,.3),sol(M,a,-.3),sol(M,a+w,-.3))-.3,T=(t(a)+t(a+w))/2;M.b(a-.02,w+.04,-e/2,e/2,y0,T,PIERRE,c);M.b(a-.02,w+.04,-e/2-.03,e/2+.03,T,T+.05,PIERRE,'#aaa396');neige(M,a,w,-e/2,e/2,T+.05,.12)}
-    X.choc(M,[[0,0],[M.L,0]],sol(M,M.L/2,0)-.6,t(M.L/2))}};
-  muret(p,.22,.42,C);muret([[-1478,-1451.2],[-1485.2,-1452.2],[-1490.2,-1453],[-1491.9,-1451.9],[-1491.3,-1449.9],[-1487.6,-1449.2]],.3,.35,C);
+   entre=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),M=repere(a,[(b[0]-a[0])/l,(b[1]-a[1])/l]);M.L=l;return M};
+  // murets, rocher, stèle et panneaux : va_sc.js (sc_ilot)
   // pelouse et allée, posées sur le terrain
-  const nap=(P,e,l,f)=>{for(const q of P)K.quad(...q.map(([x,z])=>[x,K.hAt(x,z)+e,z]),l,f(q))};
+  const nap=(P,e,l,f)=>{for(const q of P)K.quad(...q.map(([x,z])=>[x,K.hAt(x,z)+(e.call?e(x,z):e),z]),l,f(q))},ecart=(L,x,z)=>{let d=99;for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i],u=b[0]-a[0],v=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*u+(z-a[1])*v)/(u*u+v*v)));d=Math.min(d,Math.hypot(x-a[0]-u*t,z-a[1]-v*t))}return d};
   const zo=[...p,[-1487.5,-1447.5],[-1480.5,-1449.5],[-1477.2,-1451.5]],Z=[];for(let z=-1462;z<-1441;z+=.7){const xs=[];for(let i=0,j=zo.length-1;i<zo.length;j=i++){const a=zo[i],b=zo[j],c=z+.35;if(a[1]>c!==b[1]>c)xs.push(a[0]+(b[0]-a[0])*(c-a[1])/(b[1]-a[1]))}xs.sort((a,b)=>a-b);for(let i=0;i+1<xs.length;i+=2){const n=Math.max(1,Math.round((xs[i+1]-xs[i])/.9));for(let j=0;j<n;j++){const a=xs[i]+(xs[i+1]-xs[i])*j/n,b=xs[i]+(xs[i+1]-xs[i])*(j+1)/n;Z.push([[a,z+.7],[b,z+.7],[b,z],[a,z]])}}}
-  nap(Z,.17,11,()=>H('#465f2b').map(v=>v*(.92+.16*rn())));
-  const c=[[-1477.6,-1454.4],[-1481.5,-1454.7],[-1485.2,-1455],[-1488.4,-1455.2],[-1490.8,-1454.8],[-1492.8,-1453.7],[-1493.9,-1452.2],[-1494,-1450.4],[-1493.2,-1448.7],[-1491.6,-1446.6],[-1489.4,-1443.9]],B=(e,i)=>{const a=c[Math.max(0,i-1)],b=c[Math.min(c.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return[c[i][0]-(b[1]-a[1])/l*e,c[i][1]+(b[0]-a[0])/l*e]};
+  
+  const c=[[-1477.6,-1454.6],[-1481.5,-1455],[-1485.2,-1455.4],[-1488.6,-1455.7],[-1491.4,-1455.2],[-1493.4,-1454],[-1494.6,-1452.3],[-1494.7,-1450.3],[-1493.8,-1448.3],[-1492.1,-1446.2],[-1489.9,-1443.5]],bo=p.slice(4),k01=v=>Math.max(0,Math.min(1,v));
+  nap(Z,(x,z)=>.17+.34*k01(1.25-ecart(bo,x,z)/2.6)*k01((ecart(c,x,z)-2.1)/.8),11,()=>H('#465f2b').map(v=>v*(.92+.16*rn())));
+  const B=(e,i)=>{const a=c[Math.max(0,i-1)],b=c[Math.min(c.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return[c[i][0]-(b[1]-a[1])/l*e,c[i][1]+(b[0]-a[0])/l*e]};
   const bande=(e0,e1,h,l,k)=>{for(let i=1;i<c.length;i++){const q=[B(e1,i-1),B(e1,i),B(e0,i),B(e0,i-1)].map(([x,z])=>[x,K.hAt(x,z)+h,z]);const s=(q[1][2]-q[0][2])*(q[3][0]-q[0][0])-(q[1][0]-q[0][0])*(q[3][2]-q[0][2]);if(s<0)q.reverse();K.quad(...q,l,H(k))}};
-  for(const[a,b]of[[-1.3,-.45],[-.45,.45],[.45,1.3]])bande(a,b,.23,11,'#6f6058');bande(-1.48,-1.3,.27,11,'#b9b3a6');bande(1.3,1.48,.27,11,'#b9b3a6');
+  for(const[a,b]of[[-1.42,-.5],[-.5,.5],[.5,1.42]])bande(a,b,.23,9,'#7d6460');bande(-1.56,-1.42,.27,9,'#a8a294');bande(1.42,1.56,.27,9,'#a8a294');
   // massif : terre, touffes et fleurs blanches ; rocher ; mât blanc et drapeau
   const b=[-1500,-1456],dome=(x,z,r,h,k)=>{const g=K.hAt(x,z)+.04,n=7,P=(i,R,v)=>[x+R*Math.cos(i*6.2832/n)*r,g+v*h,z+R*Math.sin(i*6.2832/n)*r];for(let i=0;i<n;i++){Q(P(i+1,1,0),P(i,1,0),P(i,.78,.65),P(i+1,.78,.65),PIERRE,sc(lin(k),.8+.2*rn()));Q(P(i+1,.78,.65),P(i,.78,.65),P(0,0,1),P(0,0,1),PIERRE,sc(lin(k),1+.2*rn()))}};
   dome(b[0],b[1],2.5,.22,'#6b5a45');for(let i=0;i<34;i++){const a=rn()*6.283,r=2.2*Math.sqrt(rn()),x=b[0]+r*Math.cos(a),z=b[1]+r*Math.sin(a),w=.2+.16*rn();dome(x,z,w,.25+w*.9,['#4c6a30','#5a7a38','#46602c'][i%3]);}
-  dome(-1496.3,-1454.3,.75,1.05,'#a39c90');
+  
   {const x=-1497.5,z=-1456.2,g=K.hAt(x,z);tube([[x,g-.2,z],[x,g+5,z],[x,g+10,z]],.055,'#e2e2de',0,8);const M=repere([x+.06,z],[.94,.34]);['#26386f','#e8e6e0','#a5242c'].forEach((k,i)=>{const u=i*.42,T=(a,b)=>[M.V(u,g+a-.1*i,.06*Math.sin(i*2)),M.V(u+.42,g+a-.1*(i+1),.06*Math.sin(i*2+2)),M.V(u+.42,g+b-.1*(i+1),.06*Math.sin(i*2+2)),M.V(u,g+b-.1*i,.06*Math.sin(i*2))];const q=T(8.6,9.8);Q(...q,CIMENT,lin(k));Q(q[1],q[0],q[3],q[2],CIMENT,lin(k))});X.choc(M,[[-.15,0],[.1,0]],g-.3,g+9)}};
 return{
  // ------------------------------------------------ 1662 : long chalet de pierre, u depuis l'angle du plan, k 0 = mur du corps central
@@ -99,9 +99,9 @@ return{
  // ------------------------------------------------ 728 : poteaux bruns, poutres sous les dalles, claires-voies
  vs_poteaux(){graine(728);const BR='#7a4630',GC='#7d8b90',CR='#e6dccb',D=1.62,N1=[1679.4,1682.1,1684.8],N2=[1679.4,1682.1,1684.8,1687.55,1690.25];
   const corps=(i,ys,pas_,joints,brise)=>{const M=m(i),O=outils(K,M),L=M.L,a=joints[0],b=L-joints[1],n=Math.round((b-a)/pas_);
-   for(const y of ys){O.b(a,b-a,0,D,y-.2,y,CIMENT,CR);pas(M,a,b-a,0,D,y);neige(M,a+.05,b-a-.1,.1,D-.05,y,.05);const v=ys.indexOf(y)===0?1:0;barres(M,O,a,b-a,D-.05,y,1,GC,.13,.3,METAL);if(v&&i===4)O.b(7,12,D-.09,D-.07,y+.12,y+.93,BOIS,'#3f8f74')}
-   for(let j=0;j<=n;j++){const u=a+.08+(b-a-.16)*j/n,t=toitY(M,Math.min(L-.1,Math.max(.1,u)),D-.1)-.2;O.b(u-.1,.2,D,D+.18,ys[0]-.75,t,BOIS,O.va('#683a2b',.16));
-    for(const y of[...ys])bras(M,u,y-.44,.02,y-.44,D,'#683a2b',.085,.23);if(j<n)for(let e=0;e<ys.length;e++)if((j+e*0)%2===1&&j%4===3)O.b(u-.04,.08,.05,1.1,ys[e],ys[e]+1.9,CIMENT,'#d6cdbd')}
+   for(const y of ys){O.b(a,b-a,0,D,y-.2,y,CIMENT,CR);pas(M,a,b-a,0,D,y);neige(M,a+.05,b-a-.1,.1,D-.05,y,.05);const v=ys.indexOf(y)===0?1:0;barres(M,O,a,b-a,D-.05,y,1,GC,.13,.3,METAL);O.b(a,b-a,D-.1,D-.01,y+1,y+1.06,BOIS,'#8a5a40');if(v&&i===4)O.b(7,12,D-.09,D-.07,y+.12,y+.93,BOIS,'#3f8f74')}
+   for(let j=0;j<=n;j++){const u=a+.08+(b-a-.16)*j/n,t=toitY(M,Math.min(L-.1,Math.max(.1,u)),D-.1)-.2;O.b(u-.065,.13,D+.02,D+.15,ys[0]-.75,t,BOIS,O.va('#8f5738',.16));
+    for(const y of[...ys])bras(M,u,y-.42,.02,y-.42,D,'#7a4a32',.07,.19);if(j<n)for(let e=0;e<ys.length;e++)if((j+e*0)%2===1&&j%4===3)O.b(u-.04,.08,.05,1.1,ys[e],ys[e]+1.9,CIMENT,'#d6cdbd')}
    for(const u0 of brise)for(let j=0;j<8;j++){const u=u0+j*.36;O.b(u,.09,D+.14,D+.22,ys[0]-.75,toitY(M,Math.min(L-.1,u),D)-.75,BOIS,O.va('#9a5636',.2))}
    const w=9;for(let j=0;j<w;j++){const p=L*j/w+.05,q=L*(j+1)/w,y=toitY(M,(p+q)/2,.5)-.18;Q(M.V(p,y,.02),M.V(q-.05,y,.02),M.V(q-.05,y,D),M.V(p,y,D),BOIS,sc(lin('#6e4a38'),.94+.12*rn()))}return[M,O]};
   const[B,P]=corps(4,N1,2,[.95,1.7],[6.8,17]),[A,O]=corps(6,N2,2.1,[0,1.6],[]);corps(7,N2,1.75,[0,0],[]);
@@ -111,7 +111,7 @@ return{
   // rez-de-chaussée du bas corps : murs de pierre, boutique, véranda noire de la brasserie, terrasses
   const y=1676.3;face(B,.95,28,1674.9,1679.2,.03,0,'#6d6357');for(const u of[1.1,5.1,9.6,14,18.5,23,27.6])P.b(u,.55,.03,.35,1675,1679.2,PIERRE,'#8f877a');
   baie(P,1.7,3.2,y,2.35,'#b9b4aa',{k:.06,n:3,sd:.03});P.b(.75,3.4,D+.1,D+.2,1678.55,1679.2,METAL,'#e9e8e6');ens(B,.75,3.4,1678.55,1679.2,D+.22,'vs_atchoum');for(let i=0;i<4;i++){P.b(1.6,1.7,.6+i*.35,3.2,1675,y-i*.2,BOIS,'#7a5a48');pas(B,1.6,1.7,.6+i*.35,3.2-0,y-i*.2)}
-  for(const u of[-.1,3.45])P.b(u,1.5,2.6,3.3,1675.2,1676.75,BOIS,'#35502f');
+  for(const u of[-.1,3.45]){P.b(u,1.5,2.6,3.3,1675.2,1675.72,BOIS,'#35502f');for(const k of[2.8,3.1])X.pots(B,u+.08,1.34,k,1675.74,[1.05,.36,[.055,.085,.03]])}
   const v=(u0,u1,n)=>{const k=2.65;P.b(u0,u1-u0,.05,k,1675,y,CIMENT,'#d8cdb2');pas(B,u0,u1-u0,.05,k,y);barres(B,P,u0,u1-u0,k,y,.95,'#a8703c',.3,.72);P.b(u0-.1,u1-u0+.2,k-.2,k+.05,1678.15,1678.72,METAL,'#1f2122');P.b(u0-.1,u1-u0+.2,.05,k-.2,1678.6,1678.72,METAL,'#3a3432');neige(B,u0,u1-u0,1.7,k,1678.72,.08);const c=Math.round((u1-u0)/1.9);for(let i=0;i<=c;i++)P.b(u0+(u1-u0-.08)*i/c,.08,k-.16,k-.08,y+.9,1678.15,METAL,'#b9b9a8');for(let i=0;i<c;i++)P.vitre(u0+(u1-u0)*i/c+.1,(u1-u0)/c-.12,y+.95,1.2,k-.12,.04);X.choc(B,[[u0,.1],[u0,k],[u1,k],[u1,.1]],1675,y+.95)};
   v(4.2,9.7);v(11.4,16.1);ens(B,4.95,4.6,1678.2,1678.66,2.72,'vs_ours');ens(B,3.95,1.05,1677.9,1678.95,2.75,'vs_bear');ens(B,12.6,2.1,1678.2,1678.66,2.72,'vs_burger');baie(P,9.85,1.4,1675.7,2.4,'#2a2c2c',{k:.4,n:2,sd:.3});
   store(B,16.6,5.6,D,1.5,1678.95,.45,.3,'#7a2430');store(B,22.6,6,D,1.3,1678.95,.45,.36,'#7a1524');P.b(23.2,1.5,D+1.28,D+1.31,1678.12,1678.6,METAL,'#7a1524');ens(B,23.2,1.5,1678.12,1678.6,D+1.34,'vs_proxi');baie(P,17.1,4.9,1675.7,2.5,'#6b4a36',{k:.06,n:4,sd:.03});baie(P,23.4,4,1675.7,2.6,'#7d2434',{k:.06,n:3,sd:.03});
@@ -137,9 +137,7 @@ return{
   A.forEach(([u,w,q,f],i)=>baie(O,u-.05,w+.1,y,q+f-y,'#4a3a30',{k:k0+.08,n:2,sd:i===7?.4:.03}));
   store(G,8.8,8.5,kf,2.6,1679.3,.95,.25,'#2f9a68');store(G,17.7,6.7,kf,1.9,1679.3,.55,.32,'#77736c','vs_auth');O.b(25.9,2.2,kf,kf+.08,1679,1679.45,BOIS,'#7a5a42');ens(G,25.9,2.2,1679,1679.45,kf+.1,'vs_resto');
   // face est : enseigne ronde
-  {const E=m(3);const P=outils(K,E);for(let e=0;e<3;e++)barres(E,P,8.85,2.5,.08,1680.5+e*2.75,.95,BR,.22,.72)}
-  // garage bas au nord : dalle, mur courbe et porte à lames, vus de la route
-  {const E=repere([-1520.2,-1553.2],[-.0373,-.9993]),P=outils(K,E);P.b(-.1,5.4,-6,.25,1679.2,1679.62,CIMENT,'#cfcabd');P.b(2.3,2.7,.0,.05,1676.7,1679.15,METAL,'#8b8d8c');for(let i=1;i<8;i++)P.b(2.3,2.7,.05,.06,1676.7+i*.3,1676.72+i*.3,METAL,'#5d605f')}},
+  {const E=m(3);const P=outils(K,E);for(let e=0;e<3;e++)barres(E,P,8.85,2.5,.08,1680.5+e*2.75,.95,BR,.22,.72)}},
  // ------------------------------------------------ 689 : porche de pierre, mur peint, clocher
  vs_chapelle(){graine(688);ilot();graine(689);// porche, parvis, escalier et mur du fond : va_xa.js (xa_chapelle)
   // clocher : fût de pierre qui s'amincit, quatre baies superposées qui le traversent du nord au sud, croix de métal

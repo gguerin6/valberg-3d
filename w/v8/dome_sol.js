@@ -6,6 +6,8 @@ export const CX=-1679.85,CZ=-1635.15,plan=(x,z)=>1679.4-.066*(x-CX)-.066*(z-CZ);
 const RUE=[[-1656,1678.46],[-1646.3,1677.94],[-1638.9,1677.54],[-1631.5,1677.13],[-1624.2,1676.72],[-1615.8,1676.3],[-1611.8,1676.14],[-1604.7,1675.87],[-1596.9,1675.61],[-1588.9,1675.36],[-1581,1675.15],[-1573.7,1674.96]];
 export const rue=z=>li(RUE,z); // chaussée de la voie 28
 export const xE=z=>li([[-1645.5,-1667.4],[-1640,-1666.8],[-1627.5,-1666.9],[-1616,-1667.4],[-1607,-1669],[-1597,-1670],[-1587,-1671.2],[-1577,-1673.4]],z); // limite dalles / trottoir rouge
+// trottoir rouge devant la place : largeur du bord de chaussée (x, z) aux dalles, dans le sens (gx, gz) ; 0 ailleurs. rues.js le dessine d'une seule pièce
+export const large=(x,z,gx,gz)=>{if(x>-1658||x<-1672||z>-1577.6||z<-1646.2||gx>-.6)return 0;let W=3;for(let i=0;i<4;i++)W=(xE(z+gz*W)-x)/gx;return W>1.2&&W<7?W:0};
 // pied de la façade de l'aile, du sud au nord ; k > 0 vers la place
 export const AILE=[[-1684,-1586.5],[-1686.2,-1590.5],[-1688,-1594.7],[-1689.8,-1600],[-1690.9,-1605],[-1691.6,-1610.9],[-1692.9,-1616],[-1693.4,-1621],[-1692.9,-1626.5],[-1691.4,-1631.5],[-1689.6,-1635.5]];
 export const S_=[0];for(let i=1;i<AILE.length;i++)S_.push(S_[i-1]+Math.hypot(AILE[i][0]-AILE[i-1][0],AILE[i][1]-AILE[i-1][1]));

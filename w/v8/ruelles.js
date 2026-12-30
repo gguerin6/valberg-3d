@@ -8,9 +8,11 @@ export const bordRuelle=(x,z)=>{if(!D)return-9;const u=(x-RU.x)/RU.p-.5,v=(z-RU.
 export const enRuelle=(x,z,m=0)=>{const d=bordRuelle(x,z);return d>-Math.min(m,1.4)&&d>-9};
 // place Joseph Garnier : pavée d'un mur à l'autre, la chaussée du plan n'y existe pas en vrai
 const PLJ=[[3207,-1375.6],[3203.3,-1369.6],[3205.2,-1367.6],[3201,-1359.2],[3212.77,-1355.36],[3212.03,-1353.12],[3218.13,-1351.08],[3220.17,-1351.42],[3232.27,-1341.45],[3233.1,-1349.9],[3233.2,-1355.8],[3226.6,-1361],[3226.6,-1363.2],[3224.6,-1364.4],[3222.8,-1361.9],[3210.4,-1372.3],[3208.6,-1376.2]];
-// place San-Bastia : pavée elle aussi (vues à pied de 2015), limite ouest supposée
-const PSB=[[3139.5,-1358],[3150,-1358],[3158,-1357.5],[3157,-1347],[3150,-1345],[3139.5,-1349.5]];
+// place San-Bastia et rue Napoléon III : pavées d'un mur à l'autre (vues à pied de 2015), jusqu'aux granges de l'ouest
+const PSB=[[3094.3,-1367.2],[3096.9,-1371.2],[3098.3,-1369.6],[3102.2,-1366.6],[3103.6,-1366.2],[3107.2,-1364.6],[3118.1,-1361.1],[3118.6,-1360.4],[3128.5,-1360.6],[3133.4,-1360.4],[3139.3,-1359.2],[3142,-1358.4],[3150,-1358],[3158,-1357.5],[3157,-1347],[3150,-1345],[3137,-1348.8],[3136.6,-1355],[3129.4,-1356.1],[3118.6,-1356.6],[3111.5,-1357.4],[3106,-1358.8],[3106.8,-1360.6],[3101.2,-1362.7]];
 const dansP=(P,x,z)=>{let c=0;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>z)!==(P[j][1]>z)&&x<(P[j][0]-P[i][0])*(z-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c^=1;return c};
+// là, le terrain n'est pas creusé sous la chaussée du plan (patch73.py) : il porte les pavés
+export const pave=(x,z)=>x>3092&&x<3160&&z<-1343&&z>-1373&&!!dansP(PSB,x,z);
 const COURS=[[[-1514.1,-1795.1],[-1506.6,-1794.5],[-1505.2,-1793.2],[-1507.5,-1791.6],[-1515.5,-1792.6]],[[-1438.9,-1759.7],[-1426.2,-1755.0],[-1426.0,-1746.6],[-1428.4,-1745.0],[-1434.5,-1750.2],[-1440,-1754.9],[-1443.5,-1758]],[[-1424.2,-1746.9],[-1419.4,-1748.3],[-1416.6,-1750.8],[-1409.3,-1746.3],[-1411.8,-1740.3],[-1413.9,-1737.4],[-1414.5,-1734.2],[-1417.3,-1735],[-1422.3,-1739.2],[-1426.5,-1743.2]]];// devant les garages du 673 et cours des deux maisons neuves de la voie 27 : ni bas-côté, ni voiture garée, ni lampadaire
 export const surPlace=(x,z)=>x<-1400&&z<-1730&&COURS.some(p=>dansP(p,x,z))||dansP(PLJ,x,z)||dansP(PSB,x,z)||surRampe(x,z)||surDome(x,z);
 // hauteur des pavés : au-dessus de la chaussée là où le plan en met une, fondu d'un mètre autour

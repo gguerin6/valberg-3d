@@ -167,16 +167,15 @@ return{
    {const M=entre([-1101.6,-1536.9],[-1103,-1531.4]),y=sol2(M,M.L/2)+.12;for(const u of[0,M.L])tube([M.V(u,y-.3),M.V(u,y+1.65)],.05,V2,0,6);for(const h of[.05,1.5])tube([M.V(0,y+h),M.V(M.L,y+h)],.03,V2,0,5);fin(()=>{for(let u=.12;u<M.L;u+=.13)tube([M.V(u,y+.05),M.V(u,y+1.5)],.012,V2,0,4)});X.choc(M,[[0,0],[M.L,0]],y-.3,y+1.6)}}
  },
  // ------------------------------------------------ 2639 : local de moellons, bandeau de béton, vitrage à cadres de métal
- vq_eau(){graine(2639);const M=m(0),O=outils(K,M),L=M.L,g=1702.18,F='#9aa3a8',ST=['#7b746a','#6d665d','#8a8378','#645e57','#91897c'];
-  const top=toitA(M,-.06,.12)(L/2),W=WM(M),yb=u=>Math.min(sol(M,u,.3),sol(M,u,.05))-.2;
-  moellons(W,0,3.35,yb,ligne(top-.72),.4,ST,{e:.06});moellons(W,6.2,L,yb,ligne(top-.72),.4,ST,{e:.06});
-  O.b(0,L,0,.14,top-.72,top,CIMENT,'#8f8a81');O.b(3.3,2.95,0,.07,g+2.85,g+3.4,CIMENT,'#857f76');O.b(3.36,2.84,0,.03,g+3.4,top-.72,CREPI,'#3a4148');
-  for(const[u,w,y,h]of[[3.42,.5,3.45,1.6],[3.98,1.6,3.45,.72],[3.98,1.6,4.22,.8,1],[3.98,1.6,5.08,.82],[5.64,.5,3.45,1.6],[3.42,.5,5.12,1.55],[5.64,.5,5.12,1.55],[3.98,1.6,5.95,.72]]){const T=g+y+h<top-.75?h:top-.76-g-y;if(T<.1)continue;if(y===4.22)O.b(u,w,.03,.05,g+y,g+y+T,METAL,'#9d9a80');else verre(M,u,w,g+y,T,.045,.4)}
-  fin(()=>{for(const u of[3.36,3.92,5.58,6.14])O.b(u,.06,.03,.09,g+3.4,top-.72,METAL,F);for(const y of[3.4,4.17,5.05,5.9])O.b(3.36,2.84,.03,.08,g+y,g+y+.05,METAL,F)});
-  O.b(3.36,2.84,0,.03,g-.1,g+2.85,CREPI,'#3a4148');for(const u of[3.42,5.72])verre(M,u,.48,g+.9,1.85,.045,.4);verre(M,3.98,1.66,g+2.15,.62,.045,.4);
-  for(const u of[3.98,4.82])O.b(u,.82,.03,.08,g-.02,g+2.05,METAL,'#8f999f');for(const u of[3.36,3.92,5.64,6.14])O.b(u,.06,.03,.1,g-.1,g+2.85,METAL,F);O.b(3.36,2.84,.03,.1,g+2.05,g+2.13,METAL,F);fin(()=>O.b(4.9,.12,.08,.13,g+1.0,g+1.04,METAL,'#4a4d50'));
-  O.b(8.3,1,.09,.13,g+3.0,g+4.55,METAL,'#a89a93');M.ens(8.32,.96,g+3.02,g+4.53,.136,['vq_eau']);
-  tube([M.V(.18,g+.2,.13),M.V(.18,g+6.3,.13),M.V(-.2,g+7.0,.1)],.022,'#1e1e20',0,5);O.b(.06,.26,.08,.2,g-.1,g+1.8,METAL,'#b9bcbc')},
+ // façade de moellons et murs de soutènement : sg_eau (va_sg.js), qui perce la baie dans la pierre
+ vq_eau(){graine(2639);const M=m(0),O=outils(K,M),L=M.L,g=1702.18,F='#9aa3a8',N='#343a40',C='#67717e',top=toitA(M,-.06,.12)(L/2),a=4.63,b=7.15,hi=1705.4,hl=1706,ht=top-.72,H=ht-hl;
+  O.b(0,L,0,.14,ht,top,CIMENT,'#8f8a81');O.b(a-.1,b-a+.2,-.16,.045,hi,hl,CIMENT,'#7d776f');O.b(a,b-a,-.17,-.14,hl,ht,CREPI,N);
+  for(const[u,w,y,h,p]of[[a+.05,.4,.02,.46],[a+.05,.4,.5,.48],[b-.45,.4,.02,.46],[b-.45,.4,.5,.48],[a+.5,1.52,.02,.22],[a+.5,1.52,.26,.24,1],[a+.5,1.52,.52,.22],[a+.5,1.52,.76,.22]])p?O.b(u,w,-.14,-.115,hl+y*H,hl+(y+h)*H,METAL,'#8d8a70'):verre(M,u,w,hl+y*H,h*H,-.115,.4);
+  fin(()=>{for(const u of[a,a+.45,b-.51,b-.06])O.b(u,.06,-.14,-.07,hl,ht,METAL,F);for(const y of[0,.24,.5,.74,.97])O.b(a,b-a,-.14,-.075,hl+y*H,hl+y*H+.05,METAL,F)});
+  O.b(a,b-a,-.17,-.14,g-.15,hi,CREPI,N);verre(M,5.27,1.44,1704.86,.5,-.115,.4);verre(M,a+.06,.52,g+.1,3.05,-.115,.4);verre(M,b-.38,.32,g+.1,3.05,-.115,.4);
+  for(const[u,w]of[[5.27,.49],[5.775,.93]])O.b(u,w,-.14,-.075,g-.02,1704.8,METAL,C);for(const u of[a,5.21,6.71,b-.06])O.b(u,.06,-.14,-.05,g-.1,hi,METAL,F);O.b(a,b-a,-.14,-.05,1704.8,1704.86,METAL,F);
+  fin(()=>{O.b(6.77,.32,-.12,-.06,g+1.35,g+1.41,METAL,F);O.b(5.82,.12,-.075,-.03,g+1.06,g+1.1,METAL,'#3f4245');O.b(5.35,.32,-.075,-.066,g+1.48,g+1.9,METAL,'#d3d6d4')});
+  O.b(8.94,.81,0,.04,1705.5,1706.85,METAL,'#8a8486');M.ens(8.96,.77,1705.52,1706.83,.047,['vq_eau'])},
  // ------------------------------------------------ 2171 : immeuble blanc, balcons à dalle blanche et verre
  vq_blanc2(){graine(2171);const M=m(4),O=outils(K,M),g=1686.07,W='#edece8',N='#4b4f54';
   for(const[u,w,y,k]of[[7.6,3.1,11.2,1.25],[7.8,2.9,8.6,1.05],[15,3.3,8.35,1.25],[15.1,3.1,5.5,1.05]]){dalle(M,u,w,k,g+y,.42,W);barres(M,[[u+.06,.05],[u+.06,k-.06],[u+w-.06,k-.06],[u+w-.06,.05]],g+y,1,N,{pas:.15});}

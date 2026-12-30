@@ -164,8 +164,26 @@ return{
   const u0=mm(L-.2,7.45),u1=3.1,n=15,y0=mm(sol(M,u0,.5),sol(M,u0,1.1)),h=(1653.5-y0)/n,p=(u0-u1)/n;for(let i=0;i<n;i++){const u=u0-p*(i+1),y=y0+h*(i+1);M.b(u,p+.01,.01,1.05,y0-.3,y,CIMENT,va('#97928a',.1));pas(M,u,p,0,1.05,y);neige(M,u,p,.02,1.0,y,.05)}
   const Y=u=>y0+h+(u0-u)/p*h;for(const u of[u0-.1,5.9,4.5,u1+.12])M.b(u-.05,.1,.92,1.02,Y(u)-.25,Y(u)+.86,BOIS,va(b,.15));for(const q of[.8,.42])poutre(M.V(u0,Y(u0)+q,.97),M.V(u1,Y(u1)+q,.97),.06,q>.6?.11:.08,b);X.choc(M,[[u0,1],[u1,1]],y0-.2,1654.3);M.b(L-.1,.16,.02,.18,sol(M,L-.1,.1)-.2,toitY(M,L-.1,.1)-.3,BOIS,b)},
  // 1313 : loges à lattes de bois, sur le petit toit bas
- uf_1313(){graine(1313);const M=m(5),L=M.L;for(const y of[1686.9,1691]){balB(M,.05,L-.1,1.85,y,'#8a6748',{p:.13,r:.7,pot:1.6,des:0});M.b(0,L,0,1.9,y-.3,y-.01,CREPI,'#e6ddcb');M.b(0,.16,.02,1.88,y,y+2.3,CREPI,'#e6ddcb')}},
+ uf_1313(){graine(1313);const P='#ece5d6',V='#9a6d3f',V2='#7b5d43',A='#8c8f90';
+  // loggias tournées vers la route (photo 971bc4) : balcons au premier et au dernier étage, dalle de toit, joue à droite, porche d'entrée
+  {const M=m(4),L=M.L,{b}=outils(K,M),k=2.4,g=sol(M,3,3);for(const y of[1686,1691.3]){balB(M,.5,L-.7,k,y,'#8a6748',{p:.13,r:.7,pot:1.6,des:0});b(0,L,0,k+.04,y-.3,y-.01,CIMENT,P)}
+   b(-.02,L+.04,0,k+.12,1693.5,1693.8,CIMENT,P);b(L-.2,.2,.02,k,1685.7,1693.5,CIMENT,P);for(const u of[2.9,4.5])b(u,.28,k-.28,k,g-.3,1685.7,CIMENT,P);b(2.9,1.88,k-.26,k-.02,1685.25,1685.7,CIMENT,P)}
+  // aile de bois : boîte en surplomb au dernier étage, volets à lames sous leur rail, garde-corps d'acier autour de la terrasse
+  {const M=m(6),L=M.L,O=outils(K,M),{b}=O,y0=1690.6,y1=1694.3,D=1.2;b(-.02,L+.04,0,D,y0,y1,BOIS,V);
+   fin(()=>{const n=Math.round(L/.15);for(let i=0;i<n;i++)b(L*i/n+.006,L/n-.012,D,D+.012,y0,y1,BOIS,va(V,.28));for(let i=0;i<8;i++)b(L+.02,.012,D*i/8+.006,D/8-.012+D*i/8+.006,y0,y1,BOIS,va(V2,.25))});
+   for(const[y,k]of[[1686,.01],[1688.65,.01],[1691.35,D+.012]]){O.lames(.2,.95,y+.05,2,k,'#80603e');b(.1,2.1,k,k+.06,y+2.1,y+2.2,METAL,A)}
+   // pied de l'aile : muret de gravillons, passage couvert sombre au-dessus
+   {const g=sol(M,L/2,.6)-.4;b(-.05,L+.05,0,.02,g,1684.95,CIMENT,'#3b3834');b(-.05,L+.05,.02,.26,g,1683.9,CIMENT,'#aaa396');b(L*.45,.2,.02,.2,1683.9,1684.95,BOIS,V2)}
+   const Z=m(5);{const{b}=outils(K,Z);b(0,2.53,0,.03,1684.95,y1,BOIS,V2);fin(()=>{for(let i=0;i<17;i++)b(2.53*i/17+.006,.137,.03,.042,1684.97,y1,BOIS,va(V2,.28))})}
+   const F=fil([M.at(0,D-.06),M.at(L-.04,D-.06),Z.at(Z.L-.1,-.06)]);garde(F,0,F.L,y1,{h:.95,c:A,l:METAL,li:[[.9,.05],[.66,.05],[.42,.05],[.18,.05]],pot:1.4,des:0})}
+  // local technique bas à toit plat : béton à gravillons strié, portes et grilles gris bleu
+  {const a=[-1312.92,-1376.65],q=[-1310.85,-1375.25],c=[-1308.02,-1379.44],S='#aaa396',Y=1685,F=repere(a,q),G=repere(q,c),f=outils(K,F),h=outils(K,G),g=Math.min(sol(F,1,.6),sol(G,2,.6))-.4;
+   f.b(0,F.L,-5,0,g,Y,CIMENT,S);f.b(-.03,F.L+.06,-5.03,.03,Y,Y+.07,CIMENT,'#a19b8f');neige(F,.1,F.L-.2,-4.9,-.1,Y+.07,.14);
+   fin(()=>{for(const[W,O]of[[F,f],[G,h]])for(let u=.05;u<W.L-.06;u+=.13)O.b(u,.045,0,.018,g+.3,Y-.02,CIMENT,va(S,.22))});
+   const y=1682.1;for(const u of[.3,1.32])f.b(u,1,0,.045,y,1684.2,METAL,'#3f4653');f.b(.62,1.25,0,.03,1684.28,1684.8,METAL,'#7d8080');f.lames(.66,1.17,1684.3,.48,.03,'#85898a');f.b(.72,.2,.045,.05,1683.3,1683.58,METAL,'#dcdcd6');
+   for(const[u,w,y0]of[[.39,1.28,1683.45],[3.88,.87,1683.6]]){h.b(u,w,0,.03,y0,1684.2,METAL,'#5f6566');h.lames(u+.04,w-.08,y0+.03,1684.14-y0,.03,'#6f7576')}
+   h.b(2.56,1.04,0,.045,y,1684.2,METAL,'#5d646b');h.b(2.95,.26,.045,.05,1683.15,1683.42,METAL,'#dcdcd6');X.choc(W0,[a,q,c],1681.5,Y)}},
  // 2660 : garde-corps à trois lisses de la terrasse du 1318 ; éperon rocheux au bord de la route
  uf_2660(){graine(2660);const p=[[-1199.3,-1378.6],[-1202.35,-1374.93],[-1196.93,-1370.48],[-1193.95,-1374.1]],F=fil(p),y=1707.9;garde(F,0,F.L,y,{h:.95,c:'#4b4d50',l:METAL,li:[[.9,.05],[.6,.035],[.3,.035]],pot:1.5,des:0});planche(F,0,F.L,y-.22,y+.03,-.16,.1,CIMENT,'#c9c5bc');for(let i=1;i<4;i++)X.choc(W0,[p[i-1],p[i]],y-.2,y+.95);
-  const N=repere([-1194.2,-1371.3],[-1182.5,-1366]);for(const[s,k,a,b]of[[1.3,-.2,.8,.7],[2.9,.2,.65,.5],[4.3,-.3,.9,.75],[6,0,.7,.55],[7.6,-.4,.95,.8],[9.3,-.1,.7,.5],[10.9,-.5,.85,.65],[2.1,-2,.95,.9],[4.1,-2.4,1.05,1],[6.2,-2.2,.8,.7],[8,-2.7,1.1,1.05],[10.2,-2.5,.85,.75],[3.2,-4.4,1,.95],[5.4,-4.8,.85,.8],[7.4,-5,1.1,1],[9.6,-4.7,.8,.7]])rocher(N,s,sol(N,s,k)+b*.25,k,a,b,a*.8,sc(lin(['#8d7f6c','#9a8b76','#7d7162','#a3968a'][rn()*4|0]),.85+.3*rn()))}
+  /* éperon rocheux : sf_roche, dans va_sf.js */}
 }};

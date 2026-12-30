@@ -1,7 +1,7 @@
 // Valberg, place Charles Ginésy, secteur H : 1051 (volets verts), « Cœur de station » et supermarché, immeuble brun, Le Sapet et sa terrasse, 688, Chalet Suisse, mobilier de la place.
 // D'après les photos de rue de 2026 (2021 pour le 1051), regard seulement ; places et altitudes au laser, sauf « Cœur de station », bâti après le laser et mesuré sur trois photos.
 // Repères : u depuis la gauche vu du dehors, k vers le dehors (0 = mur), y altitude.
-import{outil}from'./immeuble.js';const{outils,Q,lin,sc,CIMENT,BOIS,METAL,PIERRE,graine,rn}=outil;
+import{outil}from'./immeuble.js';import{BACS}from'./feuillus.js';const{outils,Q,lin,sc,CIMENT,BOIS,METAL,PIERRE,graine,rn}=outil;
 const ST=1,HP=2,ME=4,SN=5,GL=8,PT=9;
 export const R={vh_utile:[0,0,300,110],vh_u:[302,0,110,110],vh_coeur:[414,0,200,110],vh_sapet:[616,0,250,110],vh_ecu:[868,0,90,110],vh_val:[0,112,130,44],vh_suisse:[134,112,300,48],vh_sport:[438,112,230,44],vh_ruche:[672,112,200,48]};
 export const H=160;
@@ -53,23 +53,21 @@ export const maisons=(K,X,m)=>{const{neige,pas,fin,tube}=X,H=K.hex,quad=K.quad;
   const barriere=(x,z,x2,z2)=>{const l=Math.hypot(x2-x,z2-z),B=repere([x,z],[(x2-x)/l,(z2-z)/l]),O=outils(K,B),y=Math.min(h(x,z),h(x2,z2)),C='#a2663c';for(const k of[-.17,.17])O.b(-.1,l+.2,k-.07,k+.07,y-.05,y+.12,BOIS,va('#7d6550'));for(const u of[0,l/2-.05,l-.1])O.b(u,.1,-.05,.05,y+.08,y+1.02,BOIS,va(C));O.b(-.04,l+.08,-.06,.06,y+1,y+1.07,BOIS,va(C));O.b(0,l,-.03,.03,y+.25,y+.32,BOIS,va(C));O.b(0,l,-.03,.03,y+.84,y+.9,BOIS,va(C));
    fin(()=>{const n=Math.round(l/.17);for(let i=0;i<n;i++)O.b(l*(i+.5)/n-.03,.06,-.015,.015,y+.3,y+.86,BOIS,va(i%3?C:'#8d8072'))});X.choc(B,[[0,0],[l,0]],y-.2,y+1.05)};
   for(const q of[[-1674.1,-1479.5,-1675.7,-1477],[-1668.3,-1486.7,-1666.6,-1484.5],[-1670.2,-1474,-1671.9,-1472]])barriere(...q);
-  // bacs d'acier rouillé : conifère ou fleurs
+  // bacs d'acier rouillé : 1 et 2 arbuste léger (photo dc59959d), 0 plante basse vert jaune (photo be53efda)
   const bac=(x,z,c,s=.55)=>{const y=h(x,z),t=y+.62,A='#6b4532';for(let i=0;i<4;i++){const p=[[-s,s],[s,s],[s,-s],[-s,-s]],a=p[i],b=p[(i+1)%4];quad(V(x+a[0],y-.15,z+a[1]),V(x+b[0],y-.15,z+b[1]),V(x+b[0],t,z+b[1]),V(x+a[0],t,z+a[1]),ME,va(A,.12))}Q(V(x-s,t-.05,z+s),V(x+s,t-.05,z+s),V(x+s,t-.05,z-s),V(x-s,t-.05,z-s),CIMENT,lin('#4a3a2c'));
    X.choc(MO,[[x-s,-z-s],[x+s,-z-s],[x+s,-z+s],[x-s,-z+s],[x-s,-z-s]].map(([a,b])=>[a,-b]),y-.2,t);
-   if(c)for(let e=0;e<4;e++){const n=9,b=t+.05+e*.4,r=.62-.13*e,g=lin(['#2c4231','#33503a','#2a3f30','#3a5640'][e]);for(let i=0;i<n;i++){const a=(i+rn()*.4)*2*Math.PI/n,d=2*Math.PI/n*.98,R_=r*(.8+.35*rn()),w=x+(rn()-.5)*.04;Q(V(x+Math.cos(a)*R_,b-.1*rn(),z-Math.sin(a)*R_),V(x+Math.cos(a+d)*R_,b-.1*rn(),z-Math.sin(a+d)*R_),V(w,b+.72,z),V(w,b+.72,z),BOIS,sc(g,.7+.6*rn()))}}
-   else X.pots(MO,x-.4,.8,z,t-.05,[.4,.32,[1.5,1.1,.5]])};
-  for(const q of[[-1642.4,-1533.2],[-1636.1,-1534.2],[-1625.7,-1533.1],[-1622.8,-1531],[-1635.2,-1527.8],[-1628.8,-1528.9],[-1604.4,-1528.1],[-1662.6,-1472.1],[-1657.2,-1479.9],[-1646.7,-1478.5],[-1636.2,-1477.2],[-1626,-1476.2],[-1611,-1474.4],[-1646.7,-1470.7],[-1636.6,-1469.9],[-1606.3,-1464.3],[-1594.9,-1472.7],[-1589.9,-1471.8],[-1586.7,-1487.8],[-1599.4,-1508.8]])bac(...q,1);
-  for(const q of[[-1601.5,-1506.2],[-1612.6,-1491.5],[-1594.1,-1496.2],[-1588.1,-1524.9],[-1569.9,-1529.4],[-1576.2,-1538.3]])bac(...q,0,.7);
-  // grand bac carré au bord de la place, devant le passage piéton
-  bac(-1534.5,-1466.5,0,.85)};
+   if(c)BACS.push([x,z,t-.05,c>1?1.95:1.5+.45*rn(),c>1?.62:.48+.12*rn(),1]);
+   else X.pots(MO,x-.4,.8,z,t-.05,[.4,.32,[.95,1.1,.4]])};
+  for(const q of[[-1642.4,-1533.2],[-1636.1,-1534.2],[-1625.7,-1533.1],[-1622.8,-1531],[-1635.2,-1527.8],[-1628.8,-1528.9],[-1604.4,-1528.1],[-1662.6,-1472.1],[-1657.2,-1479.9],[-1646.7,-1478.5],[-1636.2,-1477.2,2],[-1626,-1476.2],[-1611,-1474.4],[-1646.7,-1470.7],[-1636.6,-1469.9],[-1606.3,-1464.3],[-1594.9,-1472.7],[-1589.9,-1471.8],[-1586.7,-1487.8],[-1599.4,-1508.8]])bac(q[0],q[1],q[2]||1);
+  for(const q of[[-1601.5,-1506.2],[-1612.6,-1491.5],[-1594.1,-1496.2],[-1588.1,-1524.9],[-1569.9,-1529.4],[-1576.2,-1538.3]])bac(...q,0,.7);};
 return{
  // ------------------------------------------------ bloc bas de bois, accueil « Cœur de station »
  vh_station(){graine(7101);const O=outils(K,G),y=1676.85,E=repere(G.at(0,-12),[.689,-.725]),P=outils(K,E);
   // façade sur la route : planches verticales, vitrages étroits, claire-voie
-  const h=u=>toitY(G,u,.3)-.2;vert(G,O,0,9.4,y+.35,h,.035);face(G,0,9.4,y-.6,y+.35,.03,ST,'#a39a8a');
+  const h=u=>toitY(G,u,.3)-.2;vert(G,O,0,9.4,y+.35,h,.035);face(G,0,9.4,y-.6,y+.35,.03,ST,'#8f8278');
   for(const u of[.6,2.05])baie(O,u,.55,y+.4,2.5,'#4d4a45',{k:.05,sd:.35});for(let i=0;i<8;i++)O.b(4.75+i*.24,.1,.036,.044,y+1.2,y+2.75,METAL,'#17191a');porte(O,3.75,.75,y+.15,1.95,'#6a5a4c');desc(G,3.4,y,h(3.4));desc(G,9.2,y+1.2,h(9.2));
   // face sud-est : porte vitrée, vitrages étroits, poteau blanc, auvent
-  const e=u=>toitY(E,u,.3)-.2,ye=u=>Math.min(y,sol(E,u,.6));vert(E,P,0,12,y+.3,u=>Math.min(e(u),y+3.45),.035);face(E,0,12,y-1.2,y+.3,.03,ST,'#a39a8a');
+  const e=u=>toitY(E,u,.3)-.2,ye=u=>Math.min(y,sol(E,u,.6));vert(E,P,0,12,y+.3,u=>Math.min(e(u),y+3.45),.035);face(E,0,12,y-1.2,y+.3,.03,ST,'#8f8278');
   for(const u of[.45,.9,1.25])P.b(u,.2,.036,.045,y+.35,y+3,METAL,'#1b1d1e');for(const u of[2.2,2.95,3.7])baie(P,u,.5,y+.35,2.65,'#4d4a45',{k:.05,sd:.35});
   baie(P,6.3,2.5,y+.05,3.05,'#3b4244',{k:.05,n:1,sd:.25});P.b(6.36,2.38,.075,.09,y+2.05,y+2.12,METAL,'#3b4244');P.b(7.52,.06,.075,.1,y+.1,y+2.05,METAL,'#3b4244');ens(E,6.45,2.2,y+2.13,y+2.93,.1,'vh_coeur');
   P.b(-.5,13.2,.02,1.45,y+3.42,y+3.68,METAL,GR);sous(E,-.5,13.2,.02,1.45,y+3.41,'#c9c6bf');neige(E,-.4,13,.1,1.35,y+3.68,.12);P.b(9.25,.3,.95,1.25,y-.3,y+3.42,CIMENT,'#e2e0da');desc(E,5.4,y,y+3.4);desc(E,11.3,y,y+3.4);
@@ -102,11 +100,11 @@ return{
   // fenêtres carrées des deux étages, bande d'ombre entre les étages
   for(const v of[T+.85,T+3.35])for(const u of[74.1,76.5]){O.b(u-.1,1.15,0,.09,v-.1,v+1.2,BOIS,O.va(PB,.1));baie(O,u,.95,v,1.1,'#3f4443',{k:.1,sd:.3})}O.b(72.6,7.9,.0,.05,T+2.45,T+2.53,BOIS,O.va('#4c4037',.1));
   // terrasse sur l'avancée, balcon haut d'angle et poteaux du grand toit, vus du nord-ouest
-  const W=repere(G.at(80.4,0),[-.689,.725]),B=outils(K,W),S=1681.5;P.b(-.1,14,-.42,.06,S-.02,S+.42,PIERRE,'#a39a8a');neige(E,0,13.8,-.36,0,S+.42,.06);const yb=S+2.45;dalle(W,B,-1.3,14.6,0,2.2,yb,.22,BL);lisses(B,-1.3,14.6,2.18,yb,PB,4);lisJ(W,B,-1.28,.05,2.15,yb,PB);
-  for(let i=0;i<7;i++){const u=.2+i*2.2,t=toitY(W,u,2.05)-.15;for(const e of[-.13,.05])B.b(u+e,.08,1.95,2.25,yb-.3,t,BOIS,B.va(PB,.14));if(i<6){baie(B,u+.25,1.6,S+.08,2.05,'#4a4f50',{n:2,sd:.4});baie(B,u+.25,1.6,yb+.05,2,'#4a4f50',{n:2,sd:.5})}}
-  // face nord-ouest du rez-de-chaussée : bandeau de bois à l'enseigne, dalle, panneaux de bois et vitrages
-  vert(E,P,.4,9.6,y+3.15,S+.05,.12);P.b(.0,10.4,.0,1.35,y+2.9,y+3.12,CIMENT,'#cbc8c0');neige(E,.1,10.2,.15,1.25,y+3.12,.1);ens(E,.8,2.9,y+2.95,y+4.02,.3,'vh_utile');ens(E,3.8,1.05,y+3.02,y+3.37,.26,'vh_val');
-  face(E,2.2,7.8,y-1.4,y+2.9,.03,PT,'#2e2a27');for(let i=0;i<4;i++){vert(E,P,2.3+i*2,1.15,y+.2,y+2.88,.1);baie(P,3.5+i*2,.75,y+.2,2.6,'#3f4443',{k:.06,sd:.3})}P.b(2.2,7.8,.02,.16,y-1.2,y+.2,CIMENT,'#aaa69d')},
+  const W=repere(G.at(80.4,0),[-.689,.725]),B=outils(K,W),S=1681.5;P.b(-.1,14,-.42,.06,S-.02,S+.42,PIERRE,'#8f8278');neige(E,0,13.8,-.36,0,S+.42,.06);const yb=S+2.45;dalle(W,B,-1.3,14.6,0,2.2,yb,.22,BL);lisses(B,-1.3,14.6,2.18,yb,PB,4);lisJ(W,B,-1.28,.05,2.15,yb,PB);
+  for(let i=0;i<7;i++){const u=.2+i*2.2,t=toitY(W,u,2.05)-.15;for(const e of[-.13,.05])B.b(u+e,.08,1.95,2.25,yb-.3,t,BOIS,B.va(PB,.14));if(i<6){baie(B,u+.25,1.6,S+.08,2.05,'#4a4f50',{n:2,sd:.1});baie(B,u+.25,1.6,yb+.05,2,'#4a4f50',{n:2,sd:.12})}}
+  // face nord-ouest : planches verticales du sol à la terrasse, enseigne, dalle au-dessus de trois vitrages sombres, entrée basse au fond (photos 5dd85488 et d7ffe66d)
+  vert(E,P,.03,14,y-1.6,S+.05,.1);P.b(-.02,5.6,.0,1.35,y+2.9,y+3.12,CIMENT,'#cbc8c0');neige(E,.1,5.4,.15,1.25,y+3.12,.1);ens(E,.95,2.75,y+3.12,y+4.12,.3,'vh_utile');ens(E,3.95,1.05,y+3.3,y+3.65,.16,'vh_val');
+  for(const u of[1.65,2.85,4.05]){baie(P,u,.62,y+.1,2.72,'#2e3131',{k:.13,sd:.02});P.b(u+.06,.5,.13,.155,y+.16,y+2.76,METAL,'#23292d');P.b(u-.3,.24,.1,.19,y-1,y+2.9,BOIS,P.va(PB,.16));P.b(u-.02,.66,.1,.24,y-1.2,y+.1,CIMENT,'#9d998f')}P.b(4.77,.24,.1,.19,y-1,y+2.9,BOIS,P.va(PB,.16));P.b(12,1.55,.1,.115,y-1.5,y+1.95,METAL,'#131516')},
  // ------------------------------------------------ 1051 : arcades de pierre, volets verts, voiles blancs, dernier étage en balcon
  vh_verts(){graine(1051);const M=m(9),O=outils(K,M),A=1674.62,F=1.8,g=2.37,U=i=>.2+i*g,n=23,VE='#2a9c5a',VI='#5fb99a',BL='#ece7db',BR='#8d7c6b',PI=['#b7ad9b','#a99f8e','#c0b7a6','#9f9686'],V=M.V;
   const T='LsppLggggLppLggggLppLgg',NI=[4.95,7.3,9.85];
@@ -146,16 +144,16 @@ return{
   // enseigne lue sur la maison crème voisine (731), façade nord
   const S=repere([-1521.8,-1513.78],[-.9976,-.0694]);},
  // ------------------------------------------------ 1650 Le Sapet : pignon de bardage, terrasse sur mur de pierre
- vh_sapet(){graine(1650);const M=m(1),O=outils(K,M),S=m(2),P=outils(K,S),V=M.V,C='#6a5546',T=1675.15;
+ vh_sapet(){graine(1650);const M=m(1),O=outils(K,M),S=m(2),P=outils(K,S),V=M.V,C='#78412d',T=1675.15;
   const fe=(O,u,w,y,h)=>{O.b(u-.12,w+.24,0,.12,y-.12,y,CIMENT,'#d9d3c6');O.b(u-.03,w+.06,0,.03,y,y+h+.03,BOIS,'#3a2a20');O.fen(u,w,y,h,.09,'#4a3226',{v:w>.8?2:1})};
   fe(O,3.1,1,1679.15,1);fe(O,5.4,.6,1679.3,.75);fe(O,7.2,.9,1679.15,1);fe(O,5.2,.55,1681.35,.45);ens(M,2.75,1.15,1681.2,1682.6,.08,'vh_ecu');fin(()=>O.b(2.72,1.2,.02,.06,1682.55,1682.64,BOIS,C));
   porte(O,4.4,1,T+.02,2.05,'#4a2c1e');fe(O,6.6,1.1,T+.9,1.1);fe(O,1.6,1,T+.9,1.1);
   // face sud : deux rangs de fenêtres, balcon de bois
   for(const u of[1.5,4.6,7.6,10.4])fe(P,u,.75,1681,.95);for(const u of[1.4,4.5,7.5,10.3])P.fen(u,1,1678.25,2,.08,'#4a3226',{});dalle(S,P,.6,11.6,0,1.05,1678.2,.16,'#6b4630');planches(P,.6,11.6,1.03,1678.2,1,'#5f3a28',.17,.8);for(const u of[2.6,6.2,9.8]){baie(P,u-.7,1.9,S.V(0,0)[1]+sol(S,u,.4)+.3,2.1,'#4a3226',{n:2,sd:.04})}
   // terrasse : dalle, mur de pierre, marches au sud, garde-corps à balustres, panneaux
-  const k1=10.6,u0=.2,u1=9.2,PI=['#8f8c85','#7f7c76','#9c9890','#8a857b'];quad(V(u0,T,k1),V(u1,T,k1),V(u1,T,.05),V(u0,T,.05),PT,H('#b3ada2'));pas(M,u0,u1-u0,.05,k1,T);neige(M,u0+.1,u1-u0-.2,.3,k1-.3,T,.07);
+  const k1=10.6,u0=.2,u1=9.2,PI=['#57534b','#4b4841','#625d53','#514c44'];quad(V(u0,T,k1),V(u1,T,k1),V(u1,T,.05),V(u0,T,.05),PT,H('#b3ada2'));pas(M,u0,u1-u0,.05,k1,T);neige(M,u0+.1,u1-u0-.2,.3,k1-.3,T,.07);
   // moellons du mur : gauche et droite vus du dehors
-  const mur=(W,L,yh)=>{const bas=u=>Math.min(yh-.3,K.hAt(...W.at(u,.3))-.15);face(W,0,L,Math.min(bas(0),bas(L)),yh,0,PT,'#a9a49a');W.b(-.02,L+.04,-.34,.05,yh-.02,yh+.07,9,'#a39e94');
+  const mur=(W,L,yh)=>{const bas=u=>Math.min(yh-.3,K.hAt(...W.at(u,.3))-.15);face(W,0,L,Math.min(bas(0),bas(L)),yh,0,PT,'#6d685e');W.b(-.02,L+.04,-.34,.05,yh-.02,yh+.07,9,'#8d877b');
    for(let y=Math.min(bas(0),bas(L)),j=0;y<yh-.08;y+=.27,j++)for(let u=(j%2)*-.2;u<L-.05;){const w=.28+.4*rn(),a=Math.max(.02,u),b=Math.min(L-.02,u+w-.03),h=Math.min(yh-.02,y+.25);if(b-a>.12){const e=()=>.05+.04*rn(),d=()=>(rn()-.5)*.05,c=sc(lin(PI[rn()*4|0]),.8+.45*rn()),x=(a+b)/2,p=[[a+.02,y+.02+Math.abs(d())],[x+d(),y+.005],[b-.02,y+.02+Math.abs(d())],[b-.005,(y+h)/2],[b-.03,h-.02],[x+d(),h],[a+.03,h-.03],[a+.005,(y+h)/2]].map(q=>W.V(q[0],Math.min(q[1],yh-.02),.012)),z=W.V(x,(y+h)/2,.05+.035*rn());for(let i=0;i<8;i+=2)Q(z,p[i],p[(i+1)%8],p[(i+2)%8],PIERRE,sc(c,.94+.12*rn()))}u+=w}};
   const E=repere(M.at(u0,k1),M.D),F=repere(M.at(u0,0),M.o),FO=outils(K,F),EO=outils(K,E),D2=repere(M.at(u1,k1),[-M.o[0],-M.o[1]]);mur(E,u1-u0,T);mur(D2,k1-.1,T);
   const Fr=repere(M.at(u0,7.4),M.o),Fl=repere(M.at(u0,1.2),M.o);mur(Fr,k1-7.4,T);mur(Fl,3.4,T);

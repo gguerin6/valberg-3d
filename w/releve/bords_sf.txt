@@ -1,0 +1,5 @@
+# Valberg, secteur F : bords de route
+= 27 1 14-29 d   # F0 : trottoir étroit au pied du mur du 1220
+= 27 -1 331-354 .   # F5, F6 : mur d'enduit rugueux, dessiné dans va_sf.js
+= 27 -1 354-386 .
+= 27 -1 427-456 .   # F7 : glissière dessinée dans va_sf.js (elle était coupée en face de la voie 32)

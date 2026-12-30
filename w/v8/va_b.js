@@ -87,11 +87,7 @@ export const maisons=(K,X,m)=>{const{neige,fin,tube,choc}=X,HX=K.hex,quad=K.quad
  // --- 1653 : abouts de poutres, rive, pilier de pierre, lisse du trottoir au-dessus de la cour basse ---
  vb_1653(){graine(1653);{const M=m(0),O=outils(K,M),L=M.L,T=haut(M,.05);for(let u=1.2;u<L-.6;u+=2.8)O.b(u,.2,0,.55,T(u)-.42,T(u)-.16,BOIS,O.va('#8c867c',.15));O.b(0,L,0,.06,T(L/2)-.5,T(L/2)-.42,BOIS,'#5b2a20');
    // pilier qui dépasse du toit
-   const a=L-.55,t=T(L-.3)+.55;O.b(a,.5,-.1,.6,1676.0,t,CIMENT,'#8b867c');fin(()=>{for(let y=1676.4;y<t-.05;y+=.24)for(let j=0;j<2;j++)O.b(a-.02+j*.27,.25,.55,.63+.03*rn(),y,y+.215,PIERRE,O.va(GRISP[rn()*6|0],.25));for(let y=1676.4;y<t-.05;y+=.24)for(let j=0;j<2;j++)O.b(a-.05,.06,-.05+j*.33,.25+j*.33,y,y+.215,PIERRE,O.va(GRISP[rn()*6|0],.25))});neige(M,a,.5,-.1,.6,t,.08);
-   // garde-corps à lames du trottoir, sur bordure de pierre
-   const A=[.3,4.0],B=[L-.6,2.1],l=Math.hypot(B[0]-A[0],B[1]-A[1]),n=Math.round(l/2),p=f=>M.at(A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f),e=p(1),s=p(0),d=[(e[0]-s[0])/l,(e[1]-s[1])/l],o=[d[1],-d[0]],G=q=>K.hAt(q[0]+(M.o[0])*.7,q[1]+(M.o[1])*.7);let gm=1e9;
-   for(let i=0;i<n;i++){const q=p(i/n),g=G(p((i+.5)/n)),w=l/n;gm=Math.min(gm,g);boite([q[0]-o[0]*.12,q[1]-o[1]*.12],d,o,w+.01,.24,g-.35,g+.1,CIMENT,lin('#969187'));boite([q[0]-o[0]*.05,q[1]-o[1]*.05],d,o,.1,.1,g+.05,g+1.1,BOIS,O.va('#5a3626'));for(const v of[.24,.52,.8,1.0])boite([q[0]-o[0]*.015,q[1]-o[1]*.015],d,o,w,.03,g+v,g+v+.14,BOIS,O.va('#6b4230',.25))}
-   choc(M,[A,B],gm-3,gm+1.1)}
+   const a=L-.55,t=T(L-.3)+.55;O.b(a,.5,-.1,.6,1676.0,t,CIMENT,'#8b867c');fin(()=>{for(let y=1676.4;y<t-.05;y+=.24)for(let j=0;j<2;j++)O.b(a-.02+j*.27,.25,.55,.63+.03*rn(),y,y+.215,PIERRE,O.va(GRISP[rn()*6|0],.25));for(let y=1676.4;y<t-.05;y+=.24)for(let j=0;j<2;j++)O.b(a-.05,.06,-.05+j*.33,.25+j*.33,y,y+.215,PIERRE,O.va(GRISP[rn()*6|0],.25))});neige(M,a,.5,-.1,.6,t,.08);}
   {const M=m(6),O=outils(K,M),T=haut(M,.05);for(const u of[.25,.7])tube([M.V(u,1680.9,.05),M.V(u,Math.min(1682.2,T(u)-.2),.55)],.06,'#3a2a24',0,6)}
  },
  // --- 698 : garage à toit plat, fenêtres d'acier, quatre vantaux ---

@@ -1,7 +1,7 @@
 // Vieux village de Beuil, ouest et centre : la Placette (2334, 2337), rue Napoléon III (2338, 2339, 283, 802, 298, 1382, 2370, 2371, 2368, 299)
 // et haut de l'escalier du Soleïaire (805). D'après les vues à pied de juillet 2015 (regard seulement) pour l'aspect ; murs, sols et toits du laser.
 // Places à 30 cm près environ. Repères : u depuis la gauche vu du dehors, k vers le dehors (0 = mur), y altitude ; pied des portes pris sur le sol du jeu.
-import{outil}from'./immeuble.js';const{outils,peau,roche,Q,lin,sc,CREPI,CIMENT,BOIS,METAL,PIERRE,graine,rn}=outil;
+import{outil}from'./immeuble.js';import{napoleon}from'./b2_k.js';import{sanBastia}from'./b2_j.js';const{outils,peau,roche,Q,lin,sc,CREPI,CIMENT,BOIS,METAL,PIERRE,graine,rn}=outil;
 const ME=4,PT=9,ZINC='#858a8c',NOIR='#24221f',CAB='#1f1e1c';
 export const R={};
 export const H=0;
@@ -48,7 +48,7 @@ export const maisons=(K,X,m)=>{const{neige,pas,fin,tube}=X,H=K.hex,quad=K.quad;
  // rambarde du Soleïaire : lisse de bois sur barreaux de fer, points [x,y,z]
  const rambarde=(p,h=.95,F='#6d5646',B='#6f4d38')=>{for(let i=1;i<p.length;i++){const a=p[i-1],e=p[i],M=rep([a[0],a[2]],[e[0]-a[0],e[2]-a[2]]),L=M.L,O=outils(K,M),y=u=>a[1]+(e[1]-a[1])*u/L,n=Math.max(1,Math.round(L/1.5)),t=v=>tube([M.V(0,y(0)+v),M.V(L,y(L)+v)],.012,F,0,5);t(.12);t(h-.14);O.b(-.05,L+.1,-.05,.05,y(0)+h-.1,y(0)+h+.02,BOIS,O.va(B),y(L)+h-.1,y(L)+h+.02);for(let j=0;j<=n;j++){const u=L*j/n;tube([M.V(u,y(u)-.12),M.V(u,y(u)+h-.08)],.018,F,0,6)}
   fin(()=>{for(let u=.13;u<L-.06;u+=.13)tube([M.V(u,y(u)+.12),M.V(u,y(u)+h-.14)],.007,F,0,4)})}};
-return{
+return{...sanBastia(K,X,m,{haut,sol,bas,moel,angle,enduit,cadre,cable,descente,ouvre,ferme,fen,porte,fleurs,boite,chevrons,rep}),...napoleon(K,X,m,{haut,sol,bas,moel,angle,enduit,cadre,cable,descente,linteau,ouvre,ferme,fen,seuil,balcon,boite,chevrons,rep}),
  // ------------------------------------------------ 2334 : pignon crème sur la Placette, rez gris, grosse poutre, planches de pin en haut
  ze_placette(){graine(2334);const M=m(0),O=outils(K,M),{b}=O,L=M.L,g=sol(M),top=haut(M,.22),E='#cdbf9c',PIN='#a5723f',VO='#a06c3b',PO='#4d3022',YP=1452.95,YL=1457.82;
   const y=u=>g(u)+.05,p1={u:.4,w:.78,h:0,d:.16,fond:'#1c1411'},p2={u:1.68,w:.78,h:0,d:.16,fond:'#1c1411'},p3={u:3.5,w:.76,h:0,d:.12,fond:'#1c1411'};for(const p of[p1,p2,p3]){p.y=y(p.u+p.w/2);p.h=Math.min(1.95,1452.84-p.y)}

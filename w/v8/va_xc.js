@@ -28,9 +28,9 @@ export const maisons=(K,X,m)=>{const{fin,tube}=X,W0={at:(x,z)=>[x,z]},sol=(x,z)=
   // ombrage doux : normales moyennées aux sommets, un reste de facette
   const cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],un=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)},di=(a,b)=>a.map((x,k)=>x-b[k]),I=U.length-1,
    NO=G.map((l,i)=>l.map((_,j)=>{const n=un(cr(di(G[Math.min(I,i+1)][j].p,G[Math.max(0,i-1)][j].p),di(G[i][Math.min(N,j+1)].p,G[i][Math.max(0,j-1)].p)));return n[1]<0?n.map(x=>-x):n})),
-   CO=G.map((l,i)=>l.map((v,j)=>{const c=o.f(U[i])[0],A=lin(c[0]),B=lin(c[(v.lt%c.length+c.length)%c.length]);return sc(A.map((x,k)=>x*.65+B[k]*.35),.6+.3*br(U[i]/3.5,j*.9)+.08*br(3,j*2.3))}));
+   CO=G.map((l,i)=>l.map((v,j)=>{const c=o.f(U[i])[0],A=lin(c[0]),B=lin(c[(v.lt%c.length+c.length)%c.length]);return sc(A.map((x,k)=>(x*.65+B[k]*.35)*[.98,1.13,1.22][k]),.6+.3*br(U[i]/3.5,j*.9)+.08*br(3,j*2.3))}));
   for(let i=1;i<=I;i++)for(let j=0;j<N;j++){const q=[G[i-1][j],G[i][j],G[i][j+1],G[i-1][j+1]];if(Math.max(...q.map(v=>v.e))<.03||!LI[i]||!LI[i-1])continue;const n=[NO[i-1][j],NO[i][j],NO[i][j+1],NO[i-1][j+1]],P=q.map(v=>v.p),f=un(cr(di(P[2],P[0]),di(P[3],P[1]))),g=f[1]<0?f.map(x=>-x):f;
-   Q(...P,PIERRE,CO[i][j],P.map((v,k)=>[U[i-(k%3?0:1)],(v[1]+v[0]*.3)]),[[9,0],[9,0],[9,0],[9,0]],CO[i][j+1],n.map(v=>un(v.map((x,k)=>x*.62+g[k]*.38))))}};
+   Q(...P,PIERRE,CO[i][j],P.map((v,k)=>[U[i-(k%3?0:1)],(v[1]+v[0]*.3)]),[[12,0],[12,0],[12,0],[12,0]],CO[i][j+1],n.map(v=>un(v.map((x,k)=>x*.62+g[k]*.38))))}};
  const BRUN=['#82786a','#948a79','#8b7a63','#746b5e','#a09683'],GRIS_=['#827f78','#94908a','#716e67','#9f9b92','#857c6e'];
  return{
  // talus nus au bord de la rue : fer à cheval autour du pré (calcaire gris et raide à l'ouest, roche litée brune à l'est) et haut du talus de la voie 32

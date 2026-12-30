@@ -97,7 +97,11 @@ export const maisons=(K,X,m)=>{const{fin,tube}=X,W0={at:(x,z)=>[x,z]};
    for(let i=0;i<7;i++)O.b(.05+i*(L-.18)/6,.07,D-.05,D+.02,T,T+1,BOIS,'#4a2f2a');O.b(0,L,D-.06,D+.03,T+.96,T+1.04,BOIS,'#4a2f2a');O.b(.1,L-.2,D-.03,D,T+.12,T+.86,METAL,'#4d3b45');X.choc(M,[[0,.1],[0,D],[L,D],[L,.1]],g-.4,T+1)}
  },
  // ---------------------------------------- 1256 : linteaux et appuis blancs du pignon, gaine blanche au coin
- xd_schiste(){graine(12562);const M=m(1),O=outils(K,M),W='#e4e1d8',A=1600;fin(()=>{for(const[u,y,w,h]of[[10.6,92,1.2,1.7],[14,92.3,.8,1.2],[10.5,95.4,2.2,1.9]]){O.b(u-.18,w+.36,0,.05,A+y+h+.02,A+y+h+.24,CREPI,W);O.b(u-.18,w+.36,0,.12,A+y-.16,A+y-.02,CREPI,W)}});O.b(2.2,.75,0,.16,A+88.2,A+91.1,CREPI,W);O.b(2.12,.91,0,.22,A+91.1,A+91.22,CIMENT,'#b9b4a8')},
+ xd_schiste(){graine(12562);const M=m(1),O=outils(K,M),W='#e4e1d8',A=1600,h=u=>K.yR(...M.at(u,-.2))-.14,yb=K.hAt(...M.at(-1.2,.3))-.5;
+  // le pignon de pierre avance jusqu'au nu des balcons ; linteaux blancs ; gaine blanche étroite au bord et son câble (photos cb6e16, cf2f7a, 0a69f7)
+  M.b(-1.47,1.5,-.36,0,yb,h(-1.45),1,'#6b655d',yb,h(-.02));
+  for(const[u,y,w]of[[7,98.37,.9],[8.35,97.02,.95],[10.7,96.97,1],[5.25,95.74,1.7],[5.15,93.05,.95],[8.3,92.95,.85]])O.b(u-.05,w+.1,0,.05,A+y,A+y+.28,CREPI,W);
+  O.b(-.36,.09,0,.06,A+87.4,A+91.3,METAL,'#b2b3b0');fin(()=>O.b(-.32,.025,0,.03,A+91.5,A+99,METAL,'#35332f'))},
  // ---------------------------------------- 59 : garage sous la terrasse, murets et clôture de piquets, talus d'herbe, escalier à droite
  xd_loges(){graine(5901);const A=1600,M=rep([-1174.8,-1152],[.2149,.9766]),O=outils(K,M),g=A+54.2;
   // porte pliante claire, passage vitré sombre, panneau blanc
@@ -123,20 +127,20 @@ export const maisons=(K,X,m)=>{const{fin,tube}=X,W0={at:(x,z)=>[x,z]};
    const vo=(a,b)=>{const u=a*.86*R*.92/.92,k=b*.86*R,q=Math.max(Math.abs(a),Math.abs(b)),e=Math.abs(a*b),in_=1-.22*(1-e)*q*q;return G.V(u*in_*1.05,g+7.75-(1-e)*.35*q-.98*Math.pow(q,.8)*(1-.12*e),k*in_*1.05)},co=lin('#7a5c42');for(let i=0;i<S;i++)for(let j=0;j<S;j++){const a=-1+2*i/S,b=-1+2*j/S,d=2/S,p=[vo(a,b+d),vo(a+d,b+d),vo(a+d,b),vo(a,b)];Q(p[3],p[2],p[1],p[0],METAL,co);Q(p[0],p[1],p[2],p[3],METAL,sc(co,1.25))}
    const cl=(a,b)=>{const p=[G.at(...a),G.at(...b)],W=chemin(p),y=s=>sol(...W.at(s)),B='#6b3f2e';lisses(W,0,W.L,y,{hs:[.2,.88],c:B,po:.98,p:2.1,r:.045});fin(()=>{const k=lin('#75462f');for(let s=.12;s<W.L-.1;s+=.17){const q=[W.V(s,y(s)+.2,.06),W.V(s+.09,y(s)+.2,.06),W.V(s+.09,y(s)+.88,.06),W.V(s,y(s)+.88,.06)];Q(...q,BOIS,k);Q(q[1],q[0],q[3],q[2],BOIS,k)}});X.choc(W0,p,y(0)-.2,y(0)+1)};cl([-4.2,-4],[4.2,-4]);cl([4.2,-4],[4.2,4]);cl([4.2,4],[-4.2,4]);cl([-4.2,4],[-4.2,.6]);X.choc(G,[[-.3,-.3],[.3,.3]],g,ht)});
   // cabane de bois à deux pans, bâche verte et panneau, estrade, rondins, bac
-  {const n=[.67,-.742],d=[n[1],-n[0]],G=rep([-1061.2-d[0]*1.95,-976.7-d[1]*1.95],d),O=outils(K,G),w=3.9,P=3.5,g=sol(-1061.2,-976.7),B='#a57a50',F=g+3.75,E_=g+2.72,s=-.95,pi=(F-E_)/(w/2+.85),yt=u=>F-Math.abs(u-w/2)*pi;
+  {const n=[.67,-.742],d=[n[1],-n[0]],G=rep([-1061.2-d[0]*1.95,-976.7-d[1]*1.95],d),O=outils(K,G),w=3.9,P=3.5,g=sol(-1061.2,-976.7),B='#8a7864',F=g+3.75,E_=g+2.72,s=-.95,pi=(F-E_)/(w/2+.85),yt=u=>F-Math.abs(u-w/2)*pi;
    for(const u of[0,w-.16])for(const k of[-.16,-P])O.b(u,.16,k,k+.16,Math.min(g,sol(...G.at(u,k)))-.4,yt(u+.08)-.05,BOIS,O.va(B,.08));
    const pl=(u,W_,k0,k1)=>{for(let j=0;j<11;j++)O.b(u,W_,k0,k1,g+.1+j*.22,g+.31+j*.22,BOIS,O.va(B,.14))};pl(.02,.05,-P,-.1);pl(w-.07,.05,-P,-.1);pl(0,w,-P,-P+.05);O.b(0,w,-P,-.02,g-.5,g+.14,BOIS,'#7a5d42');
    // bâche sur la face ouverte, pignon en planches
-   X.ensV(G.V(.35,g+.3,-.03),G.V(w-.35,g+.3,-.03),G.V(w-.35,g+2.45,-.03),G.V(.35,g+2.45,-.03),['xd_quad']);O.b(.3,w-.6,-.09,-.045,g+.25,g+2.5,METAL,'#355840');O.b(0,w,-.16,0,g+2.5,g+2.68,BOIS,'#8f683f');
-   for(const k of[-.02,-P])for(let i=0;i<13;i++){const u=.02+i*.297,t=yt(u+.15)-.1;if(t>g+2.7)O.b(u,.285,k-.03,k,g+2.68,t,BOIS,O.va('#9c6f45',.15))}
-   const T_=(a,b,k0,k1,o,l,c)=>Q(...[[a,k1],[b,k1],[b,k0],[a,k0]].map(([u,k])=>G.V(u,yt(u)+o,k)),l,c),gr=lin('#77797a');for(const[a,b]of[[s+.1,w/2],[w/2,w-s-.1]]){T_(a,b,-P-.55,.95,.1,METAL,gr);const q=[[a,.95],[b,.95],[b,-P-.55],[a,-P-.55]].map(([u,k])=>G.V(u,yt(u)+.02,k));Q(q[3],q[2],q[1],q[0],BOIS,lin('#8a6340'));for(const k of[.95,-P-.55]){const e=[[a,.0],[b,.0],[b,.16],[a,.16]].map(([u,y])=>G.V(u,yt(u)-.04+y,k));k>0?Q(...e,BOIS,lin('#7d5b3c')):Q(e[1],e[0],e[3],e[2],BOIS,lin('#7d5b3c'))}}
-   for(const u of[s+.1,w-s-.1]){const e=[G.V(u,yt(u)-.04,-P-.55),G.V(u,yt(u)-.04,.95),G.V(u,yt(u)+.12,.95),G.V(u,yt(u)+.12,-P-.55)];u>0?Q(e[1],e[0],e[3],e[2],BOIS,lin('#7d5b3c')):Q(...e,BOIS,lin('#7d5b3c'))}
+   X.ensV(G.V(.35,g+.3,-.03),G.V(w-.35,g+.3,-.03),G.V(w-.35,g+2.45,-.03),G.V(.35,g+2.45,-.03),['xd_quad']);O.b(.3,w-.6,-.09,-.045,g+.25,g+2.5,METAL,'#355840');O.b(0,w,-.16,0,g+2.5,g+2.68,BOIS,'#7b6954');
+   for(const k of[-.02,-P])for(let i=0;i<13;i++){const u=.02+i*.297,t=yt(u+.15)-.1;if(t>g+2.7)O.b(u,.285,k-.03,k,g+2.68,t,BOIS,O.va('#85725d',.15))}
+   const T_=(a,b,k0,k1,o,l,c)=>Q(...[[a,k1],[b,k1],[b,k0],[a,k0]].map(([u,k])=>G.V(u,yt(u)+o,k)),l,c),gr=lin('#a8aaa9');for(const[a,b]of[[s+.1,w/2],[w/2,w-s-.1]]){T_(a,b,-P-.55,.95,.1,METAL,gr);const q=[[a,.95],[b,.95],[b,-P-.55],[a,-P-.55]].map(([u,k])=>G.V(u,yt(u)+.02,k));Q(q[3],q[2],q[1],q[0],BOIS,lin('#73614e'));for(const k of[.95,-P-.55]){const e=[[a,.0],[b,.0],[b,.16],[a,.16]].map(([u,y])=>G.V(u,yt(u)-.04+y,k));k>0?Q(...e,BOIS,lin('#6a5947')):Q(e[1],e[0],e[3],e[2],BOIS,lin('#6a5947'))}}
+   for(const u of[s+.1,w-s-.1]){const e=[G.V(u,yt(u)-.04,-P-.55),G.V(u,yt(u)-.04,.95),G.V(u,yt(u)+.12,.95),G.V(u,yt(u)+.12,-P-.55)];u>0?Q(e[1],e[0],e[3],e[2],BOIS,lin('#6a5947')):Q(...e,BOIS,lin('#6a5947'))}
    for(const a of[-1,1])for(let j=0;j<4;j++)K.quad(...[[w/2+a*(w/2+.85)*j/4,.95],[w/2+a*(w/2+.85)*(j+1)/4,.95],[w/2+a*(w/2+.85)*(j+1)/4,-P-.55],[w/2+a*(w/2+.85)*j/4,-P-.55]].sort((p,q)=>0)[a>0?'slice':'reverse']().map(([u,k])=>G.V(u,yt(u)+.17,k)),5,[.13,.125,.12]);
-   for(const u of[.02,w-.18])tube([G.V(u+.08,E_-.75,.02),G.V(u+.08,yt(u)-.02,.85)],.05,'#8f683f',0,5);
+   for(const u of[.02,w-.18])tube([G.V(u+.08,E_-.75,.02),G.V(u+.08,yt(u)-.02,.85)],.05,'#7b6954',0,5);
    O.b(-.1,w+.2,.02,1.15,g-.3,g+.13,BOIS,'#8d7b64');for(const u of[-.25,.15,w-.35,w+.05,w+.4])tube([G.V(u,g-.3,1.35),G.V(u,g+.85+.12*rn(),1.35)],.13,'#8a7862',0,9);
    // panneau blanc du côté droit, bac de bois et borne à gauche
    X.ensV(G.V(w+.03,g+1.2,-.7),G.V(w+.03,g+1.2,-2.5),G.V(w+.03,g+1.72,-2.5),G.V(w+.03,g+1.72,-.7),['xd_neige']);
-   {const u=-3.4,h=sol(...G.at(u+.9,.6));O.b(u,1.9,.2,1.1,h-.3,h+.75,BOIS,'#96775a');for(let j=1;j<4;j++)O.b(u-.01,1.92,.19,1.115,h+j*.19,h+j*.19+.015,BOIS,'#5f4a37');X.pots(G,u+.2,1.5,.65,h+.74,[.28,.22,[.7,1,.5]]);X.choc(G,[[u,1.1],[u+1.9,1.1],[u+1.9,.2],[u,.2],[u,1.1]],h-.3,h+.8);const H_=sol(...G.at(-1,.7));tube([G.V(-1,H_-.2,.7),G.V(-1.03,H_+1.25,.7)],.17,'#9a9484',0,7)}
+   {const u=-3.4,h=sol(...G.at(u+.9,.6));O.b(u,1.9,.2,1.1,h-.3,h+.75,BOIS,'#85735f');for(let j=1;j<4;j++)O.b(u-.01,1.92,.19,1.115,h+j*.19,h+j*.19+.015,BOIS,'#5f4a37');X.pots(G,u+.2,1.5,.65,h+.74,[.28,.22,[.7,1,.5]]);X.choc(G,[[u,1.1],[u+1.9,1.1],[u+1.9,.2],[u,.2],[u,1.1]],h-.3,h+.8);const H_=sol(...G.at(-1,.7));tube([G.V(-1,H_-.2,.7),G.V(-1.03,H_+1.25,.7)],.17,'#9a9484',0,7)}
    X.choc(G,[[0,0],[w,0],[w,-P],[0,-P],[0,0]],g-.5,g+2.6)}
   // mur de pierre grise au pied du talus, à droite du 982
   {const p=[[-1042,-990.5],[-1037,-986],[-1036.3,-984],[-1038.5,-978.5]];mur(p,[[0,1.4],[10,1.25],[14.5,.8]],{jo:'#6b675e',cs:PS,ta:[.42,.24]})}

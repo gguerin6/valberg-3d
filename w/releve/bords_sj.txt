@@ -1,0 +1,15 @@
+# Valberg, secteur J : bords de route (syntaxe de bords.txt)
+# voie 24 : bordure et bande d'enrobé au pied des talus rocheux, glissière seulement côté vide (photos de juillet 2026)
+= 24 1 212-322 t
+= 24 -1 326-541 t
+= 24 -1 541-568 d
+= 24 1 340-385 m
+= 24 1 541-552 .
+= 24 1 552-898 t
+# aire goudronnée de la voie 24 : sa glissière extérieure est dessinée par va_sj.js
+= 24 -1 684-716 .
+# voie 26 : la glissière s'arrête après le carrefour ; barrière de rondins côté montagne au seul belvédère
+= 26 -1 30-47 .
+= 26 -1 147-194 .
+= 26 -1 166-171 b
+= 24 -1 737-750 .

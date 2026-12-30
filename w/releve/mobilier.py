@@ -18,7 +18,8 @@ def lire():
 def vues():
     # -> {photo: types remplacés}, [(photo,type,[x,z,...],c)]
     R={};L=[]
-    for l in open(H+'/mobilier_vues.txt',encoding='utf8'):
+    import glob
+    for l in [l for f in [H+'/mobilier_vues.txt',*sorted(glob.glob(H+'/mobilier_vues_s?.txt'))] for l in open(f,encoding='utf8')]:
         if l[0]=='#' or not l.strip():continue
         p=l.split()
         if p[0]=='vue':n=int(p[1]);X,Z=float(p[2]),float(p[3]);R[n]=set(p[5].split(',')) if len(p)>5 else set();continue
@@ -69,7 +70,7 @@ def objets():
     return F
 if __name__=='__main__':
     # faux relevés de Beuil, contredits par les photos : totem devant le Mercantour, tronc devant Le Restaurant
-    F=[f for f in objets() if (f[0],f[1],f[2]) not in(('tot',2903.9,-1569.6),('tron',3012.4,-1454.7),('bar',-1712.0,-1466.5),('bar',-1722.3,-1465.0),('bar',-1732.0,-1463.3),('bar',-1742.5,-1461.3),('bar',-1748.2,-1460.9),('tri',-1896.7,-1324.2))]   # et, à Valberg, barrières et tri posés du mauvais côté de l'avenue ouest
+    F=[f for f in objets() if (f[0],f[1],f[2]) not in(('tot',2903.9,-1569.6),('tron',3012.4,-1454.7),('bar',-1712.0,-1466.5),('bar',-1722.3,-1465.0),('bar',-1732.0,-1463.3),('bar',-1742.5,-1461.3),('bar',-1748.2,-1460.9),('bar',-1524.0,-1477.8),('bar',-1523.9,-1475.4),('bar',-1523.8,-1472.9),('tri',-1896.7,-1324.2))]   # et, à Valberg, barrières et tri posés du mauvais côté de l'avenue ouest, barrières devant la terrasse du Sapet (absentes de la photo 2dc63903)
     for f in F:
         if f[0]=='dir' and math.hypot(f[1]+1481,f[2]+1436.7)<1:f[1:4]=[-1482.3,-1435.7,.35]
     s='// fabriqué par w/releve/mobilier.py : type, x, z, orientation, variante, longueur, photo (relevé sur Panoramax 2026 et BD ORTHO, IGN)\nexport const MOBI='+json.dumps(F,separators=(',',':'))+';\n'

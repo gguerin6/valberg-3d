@@ -7,7 +7,8 @@ N=Net(H+'/reseau.json');PH=collections.defaultdict(list)
 RC=json.load(open(H+'/recalage.json'))
 for c,s,g,i in json.load(open(H+'/photos.json')):PH[c].append([s,g,'..',i])
 L=[];FX=[]
-for l in open(H+'/bords.txt',encoding='utf8'):
+import glob
+for l in [l for f in [H+'/bords.txt',*sorted(glob.glob(H+'/bords_s?.txt'))] for l in open(f,encoding='utf8')]:
     l=l.split('#')[0].strip()
     if not l:continue
     if l[0]=='L':

@@ -1,0 +1,6 @@
+# Valberg, secteur G : bords de route (syntaxe de bords.txt)
+= 40 1 572-603 d
+= 8 -1 2254-2330 .
+= 40 -1 126-150 m
+= 40 1 606-612 .
+= 40 1 612-636 w

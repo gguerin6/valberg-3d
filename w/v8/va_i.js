@@ -57,7 +57,7 @@ export const maisons=(K,X,m)=>{const{neige,pas,fin,tube}=X,H=K.hex,quad=K.quad;
  const bardage=(M,O,u0,u1,y0,t,c,o={})=>{const p=o.p??.16,k=o.k??.03;for(let u=u0;u<u1-.02;u+=p){const w=Math.min(p-.004,u1-u),a=t(u),b=t(u+w),l=typeof y0==='function'?y0(u+w/2):y0,q=O.va(c,.22);if(Math.min(a,b)<l+.02)continue;Q(M.V(u,l,k),M.V(u+w,l,k),M.V(u+w,b,k),M.V(u,a,k),BOIS,q);fin(()=>{Q(M.V(u,l,0),M.V(u+w,l,0),M.V(u+w,l,k),M.V(u,l,k),BOIS,sc(q,.6))})}};
  // clins horizontaux entre u0 et u1, de y0 au toit, coupés autour des baies (o.ho) ; o.lim(y) : bords gauche et droit à la hauteur y
  const clins=(M,O,u0,u1,y0,top,k,c,o={})=>{const p=o.p??.17,y1=o.y1??1e9;let yM=-1e9;for(let u=u0;u<=u1+.001;u+=(u1-u0)/40)yM=Math.max(yM,top(u));
-  for(let y=y0;y<Math.min(yM,y1)-.03;y+=p){const e=Math.min(p-.006,y1-y),ym=y+e*.6;let[a,b]=o.lim?o.lim(ym):[u0,u1];while(a<b&&top(a)<ym)a+=.04;while(b>a&&top(b)<ym)b-=.04;if(b-a<.06)continue;
+  for(let y=y0;y<Math.min(yM,y1)-.03;y+=p){const e=Math.min(p+.004,y1-y),ym=y+e*.6;let[a,b]=o.lim?o.lim(ym):[u0,u1];while(a<b&&top(a)<ym)a+=.04;while(b>a&&top(b)<ym)b-=.04;if(b-a<.06)continue;
    let S=[[a,b]];for(const h of o.ho??[])if(y+e>h.y+.02&&y<h.y+h.h-.02)S=S.flatMap(([s,t])=>[[s,Math.min(t,h.u)],[Math.max(s,h.u+h.w),t]]).filter(([s,t])=>t-s>.03);
    for(const[s,t]of S){const n=Math.max(1,Math.round((t-s)/3.4));for(let i=0;i<n;i++){const f=s+(t-s)*i/n,g=s+(t-s)*(i+1)/n,q=O.va(c,.22);Q(M.V(f,y,k+.02),M.V(g,y,k+.02),M.V(g,y+e,k+.006),M.V(f,y+e,k+.006),BOIS,q);fin(()=>Q(M.V(f,y,k-.01),M.V(g,y,k-.01),M.V(g,y,k+.02),M.V(f,y,k+.02),BOIS,sc(q,.45)))}}}};
  // panneau plein en avant du mur, percé de baies rectangulaires, avec leurs tableaux de k0 à k
@@ -148,7 +148,8 @@ return{
  vi_rampe(){graine(1068);const M=m(0),O=outils(K,M),{b}=O,BL='#dedbd3',BE='#cdcac1',GB='#8c6d4e',Y=1688.3;
   // clins des deux teintes : rouge brun, pignon gris brun
   const D=[[3.75,0,.85,2.05],[5.85,.95,1.05,1.15],[9.6,.95,1.05,1.15],[13.1,0,.85,2.05],[16.3,.95,1.1,1.15],[22.5,0,1.1,2.1],[23.95,0,1.35,2.15],[26.75,.95,1.05,1.15],[29.9,.95,1.1,1.15],[32.95,.95,1.1,1.15],[35.5,0,.9,2.05],[39.3,.95,1.2,1.15]].map(([u,y,w,h])=>({u:u-.05,w:w+.1,y:Y+y-.05,h:h+.1})),t=haut(M,.06);
-  clins(M,O,.02,18.0,Y-.1,t,.01,'#7c4428',{ho:D,p:.21});clins(M,O,18.0,25.9,Y-.1,t,.02,'#6f5545',{ho:D,p:.21});clins(M,O,25.9,M.L-.02,Y-.1,t,.01,'#7c4428',{ho:D,p:.21});b(.02,M.L-.04,.0,.05,1687.4,Y-.1,CREPI,'#d6d0c4');
+  for(const h of D)if(h.h<1.3){b(h.u+.05,h.w-.1,.0,.035,h.y+.05,h.y+h.h-.05,METAL,O.va('#cbc4b5',.06));b(h.u+.02,h.w-.04,.0,.02,h.y+.02,h.y+h.h-.02,BOIS,'#54402f')}
+  b(.02,M.L-.04,.0,.05,1687.4,Y-.1,CREPI,'#d6d0c4');
   for(const u of[17.9,25.8])descente(M,u,Y-.1,1691.1,'#6b5a4c');for(const h of D)if(h.h<1.3)b(h.u,h.w,.02,.09,h.y-.05,h.y,METAL,'#b9b4a8');
   // auvent de tôle sur l'entrée
   {const a=22.0,z=25.75,k=1.15,c=lin('#a5a097');pan(M.V(a,1690.72,k),M.V(z,1690.72,k),M.V(z,1691.12,.03),M.V(a,1691.12,.03),.07,METAL,c,lin('#5f4a3b'));neige(M,a+.05,z-a-.1,.15,k-.1,1690.95,.06);for(const u of[a+.15,z-.15])mince([M.V(u,1689.95,.05),M.V(u,1690.66,k-.15)],.05,'#5f4a3b',4)}
@@ -166,7 +167,7 @@ return{
   bois([[-1165.5,-1312.7],[-1168.1,-1309.7],[-1167.2,-1308.1],[-1165.6,-1308.3]],s=>Math.max(1688.0,1689.0-s*.12));
   X.choc(MO,[[-1165.5,-1312.7],[-1168.1,-1309.7],[-1167.2,-1308.1]],1686.5,1689.9)},
  // ------------------------------------------------ 2062 : terrasse de planches au-dessus de la rue, enrochement, entrée du garage
- vi_residence(){graine(2062);const M=m(6),O=outils(K,M),{b}=O,L=M.L,C='#7a3f29',G='#8a5038',k=2.3,Y=1682.62,s=(u,k)=>K.hAt(...M.at(u,k)),PA={u:.45,w:2.7,y:1676.75,h:2.2};
+ vi_residence(){graine(2062);const M=m(6),O=outils(K,M),{b}=O,L=M.L,C='#80502f',G='#8a5038',k=2.3,Y=1682.62,s=(u,k)=>K.hAt(...M.at(u,k)),PA={u:.45,w:2.7,y:1676.75,h:2.2};
   // corps de la terrasse et platelage
   b(-1,24.6,.0,k-.06,1676.2,Y-.05,CIMENT,'#6f665c');b(-1,24.6,.0,k+.06,Y-.05,Y,BOIS,'#8d7a66');pas(M,-1,24.6,0,k,Y);neige(M,-.95,24.5,.1,k-.1,Y,.06);
   // planches verticales, couvre-joints, porte de garage claire
@@ -180,7 +181,7 @@ return{
   X.choc(M,[[-1,.1],[-1,k],[23.6,k]],1676,Y+1.05);
   // enrochement : gros blocs gris en arc, terre et herbes dessus
   const p=[[8.6,2.75],[10.2,3.35],[13,3.7],[17,4.0],[22,4.35],[27,4.3],[31.5,3.9],[34,3.3]],h=t=>li([[0,1678.1],[1.6,1678.9],[4.5,1679.9],[8.5,1680.6],[13.5,1680.95],[18.5,1680.7],[23,1680.2],[25.8,1679.5]],t);
-  murL(M,p,h,.82,['#8f8f8c','#a3a19a','#7d7f80','#b0a894','#6f7376','#989286'],{e:.3,g:.07,j:'#4f4a42',ep:.5});
+  murL(M,p,h,.82,['#8a8375','#978f7f','#787164','#a1957f','#6b655a','#918876'],{e:.3,g:.07,j:'#40392f',ep:.5});
   const W=chemin(M,p),n=26;for(let i=0;i<n;i++){const v=(t,e)=>{const s0=W.L*t/n,a=W.V(s0,0,-.3),u=p[0][0]+(p[7][0]-p[0][0])*t/n,B=M.V(u,0,u<23.6?k-.02:li([[23.6,2.2],[28,1.6],[32.2,.95],[34,.7]],u)+.1),q=e?B:a;return[q[0],h(s0)+(e?.45:.02),q[2]]};quad(v(i,0),v(i+1,0),v(i+1,1),v(i,1),11,sc(H(i%3?'#75735a':'#7f8558'),.9+.2*rn()))}},
  // ------------------------------------------------ garage crépi devant le 1022, son escalier et le long mur de pierre couvert de lierre
  vi_mur(){graine(1022);const M=m(2),O=outils(K,M),{b}=O,L=M.L,E='#c4ae8c',S=['#8a857c','#757168','#9a9488','#6a665e','#a39a8a'],G={u:2.35,w:2.05,y:1683.2,h:2.25};
@@ -191,7 +192,7 @@ return{
   // marches claires à gauche
   volK(M,O,-1.75,1.4,.6,1683.35,13,-1,.33,.172,'#cfccc3',1682.6);mince([M.V(-1.85,1684.1,.6),M.V(-1.85,1686.3,-3.6)],.022,'#6d6a64');for(const i of[0,1,2,3])mince([M.V(-1.85,1683.3+i*.7,.5-i*1.33),M.V(-1.85,1684.15+i*.7,.5-i*1.33)],.02,'#6d6a64');
   // mur de soutènement de pierre jusqu'au petit chalet
-  const p=[[L-.05,.55],[8.7,1.7],[11.3,2.55],[14.4,3.2],[18.25,3.9]],h=t=>li([[0,1686.2],[2.6,1685.75],[6,1685.35],[12.4,1685.25]],t),W=murL(M,p,h,.44,S,{e:.08,g:.035,j:'#5d5850',ep:.5});
+  const p=[[L-.05,.55],[8.7,1.7],[11.3,2.55],[14.4,3.2],[18.25,3.9]],h=t=>li([[0,1686.2],[2.6,1685.85],[6,1685.6],[12.4,1685.55]],t),W=murL(M,p,h,.44,S,{e:.08,g:.035,j:'#5d5850',ep:.5});
   // tiges de lierre qui pendent
   fin(()=>{for(let i=0;i<46;i++){const s=1.2+rn()*(W.L-2.4),y=h(s)+.05,l=.5+rn()*1.3;mince([W.V(s,y,.02),W.V(s+(rn()-.5)*.3,y-l*.5,.12),W.V(s+(rn()-.5)*.5,y-l,.1)],.012,O.va('#5a4a3c',.3),3)}})},
  // ------------------------------------------------ immeuble neuf à droite de la chapelle : fermes de bois sous les deux pignons

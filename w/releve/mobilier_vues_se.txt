@@ -1,0 +1,3 @@
+# Valberg, secteur E : mobilier posé en mètres (syntaxe de mobilier_vues.txt)
+# pied du talus, face à l'îlot (photos e7a6de, cb6e16, cf2f7a)
+pose lpd -1134.3 -1334.1

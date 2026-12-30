@@ -112,7 +112,7 @@ export const maisons=(K,X,m)=>{const W0={at:(x,z)=>[x,z]};
  const terrasse=()=>{for(let i=0;i<4;i++){const M=m(i);if(!(M.L>2.4))continue;const W=chemin([M.at(0,0),M.at(M.L,0)]),t=toitY(M,M.L/2,-.5),y=s=>K.hAt(...M.at(s,.3));let h=0;for(let s=.2;s<M.L;s+=1)h=Math.max(h,t-y(s));if(h<.6)continue;fin(()=>appareil(W,{b:s=>Math.min(t-.3,y(s)-.1),t:s=>t+.05+.04*Math.sin(s*1.7+i)},M.L>15?.74:.62,M.L>15?.46:.38,.07,['#827c71','#938c7e','#6f6b62','#8b8376','#7a7468'],1))}};
 return{
  // 2068 : trois tours de balcons sur poteaux de bois sous des avancées de toit, volets roulants, terrasse à garde-corps de bois sur mur crème, enrochement du parking
- ue_2068(){const C=repere([-1370.66,-1418.31],[-1346.2,-1403.83]),M=m(8),O=outils(K,M),W=fil([C.at(0,0),C.at(28.4,0)]),w0=-.65,BR='#87634a',PO='#80573e',N=[1682.75,1685.4,1688.2,1691],lv=[[.97,.07],[.1,.07]],lh=[[.96,.07],[.7,.14],[.42,.14],[.14,.14]];
+ ue_2068(){const C=repere([-1370.66,-1418.31],[-1346.2,-1403.83]),M=m(8),O=outils(K,M),W=fil([C.at(0,0),C.at(28.4,0)]),w0=-.65,BR='#9a6a4b',PO='#80573e',N=[1682.75,1685.4,1688.2,1691],lv=[[.97,.07],[.1,.07]],lh=[[.96,.07],[.7,.14],[.42,.14],[.14,.14]];
   const balc=(a,b,k,y,t)=>{dalleF(W,a,b,y-.2,y,w0+.01,k,'#c3c5c2','#d2d1cb');const F=fil([C.at(a+.05,w0+.02),C.at(a+.05,k-.06),C.at(b-.05,k-.06),C.at(b-.05,w0+.02)]),d=k-.08-w0,L=F.L,g={c:BR,pot:1.95,des:.16,li:lv};
    if(t)garde(F,0,L,y,{...g,p:.2,r:t});else{garde(F,0,d,y,{...g,p:.2,r:.88});garde(F,d,L-d,y,{...g,li:lh,pot:1.35});garde(F,L-d,L,y,{...g,p:.34,r:.62})}neige(C,a+.12,b-a-.24,w0+.1,k-.14,y)};
   // toits avancés, à la suite des pans du relevé laser

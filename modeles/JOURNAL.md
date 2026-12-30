@@ -341,3 +341,184 @@ Mesures locales sur le LOD0, en mètres, avant conversion glTF. X vers l’avant
 - [Mesures avant et après](rendus/cout12b.txt). Pour un exemplaire de chaque pièce, 25 312 → 25 096 triangles au LOD0, 3 876 au LOD1 et 606 au LOD2 inchangés. Sommets exportés au LOD0 de 46 368 à 47 336 en raison des ruptures de normales et d’UV. Un matériau par objet, six images PBR distinctes de 2048 × 2048 pour tout le lot, toujours embarquées dans chaque GLB concerné. Taille cumulée des GLB de 412,7 à 418,4 Mo. Les FPS dans le navigateur restent à mesurer.
 - [Contrôle](rendus/controle12.txt) 30 sur 30 acceptés. Limites visibles en gros plan, couronnement encore rectiligne, certains motifs de fibres répétés et aspect de l’inox tributaire des reflets de la scène. Les notes et mesures de la première livraison sont conservées ci-dessus comme historique.
 
+
+## Parc automobile complémentaire — trois créations originales
+
+[Planche des véhicules](rendus/parc_vehicules.png). Carrosseries neutres sans marques, matériel PBR service du lot 11, masque textures/service_masque.png. Les deux matériaux sont service et vitres. Quatre roues, blocs optiques et clignotants séparés pour animation par le jeu. Pas de cockpit ni animation intégrée. Largeurs avec rétroviseurs. Notes sur cinq dans l’ordre proportions, matières, silhouette, ressemblance à la catégorie.
+
+| Modèle | État | Dimensions m | Empattement m | Triangles LOD0 / 1 / 2 | Notes | Limites |
+|---|---|---|---|---|---|---|
+| tout_terrain | fini | 3,84 × 1,95 × 1,765 | 2,35 | 7724 / 1356 / 202 | 4 / 4 / 4 / 4 | Pare-chocs anguleux, roue de secours fixe. |
+| pickup_double | fini | 5,32 × 2,15 × 1,845 | 3,11 | 7842 / 1382 / 214 | 4 / 4 / 4 / 4 | Benne nervurée avec arceau au niveau proche, hayon fixe. |
+| coupe_sport | fini | 4,24 × 2,04 × 1,29 | 2,461 | 7856 / 1284 / 194 | 4 / 4 / 4 / 4 | Optiques et grilles encore simplifiées de près. |
+
+Les trois noms sont hors catalogue. scripts/parc_verif.py déclare les dimensions en mémoire et appelle les contrôles du lot 3 sans modifier prompts/controle.py. Vérifications des dix pièces aux trois niveaux, des axes, des appuis, des budgets stricts et des textures embarquées dans [le rapport](rendus/parc_verif.txt). GLB réimportés et rendus. Les modèles ne sont pas encore référencés dans le jeu. Performances en circulation non mesurées.
+
+## Parc complémentaire — reprise sur photos
+
+Les GLB et Blend conservent leurs noms. Les versions antérieures et les scripts correspondants sont dans rendus/parc_avant/. Références extérieures consultées sous plusieurs angles, sans extraction de texture. Versions sans logos ni lettrage. Les couleurs de démonstration sont appliquées avec service_masque.png dans les scènes comparatives. Les GLB gardent la peinture neutre, les vitres opaques et les dix pièces séparées. Aucun habitacle ni animation intégrée. Les gabarits et l’emplacement des roues ont changé, donc relire les pivots et ajuster les collisions lors de l’intégration.
+
+| Fichier | Référence photo | Longueur × largeur avec rétros × hauteur (m) | Empattement (m) | Triangles LOD0 / 1 / 2 | Limite restante |
+|---|---|---|---|---|---|
+| tout_terrain | [Jimny 2019](https://www.netcarshow.com/suzuki/2019-jimny/) | 3,645 × 1,880 × 1,720 | 2,250 | 7940 / 1268 / 184 | Élargisseurs encore anguleux et cache de roue simplifié. |
+| pickup_double | [Ranger Wildtrak X](https://www.netcarshow.com/ford/2023-ranger_wildtrak_x/) | 5,370 × 2,208 × 1,884 | 3,270 | 7852 / 1410 / 196 | Cotes du Wildtrak, face inspirée du X, arceau tubulaire conservé, benne fixe. |
+| coupe_sport | [A110 2018](https://www.netcarshow.com/alpine/2018-a110/) | 4,181 × 1,980 × 1,252 | 2,420 | 7838 / 1338 / 172 | Galbe arrière, optiques et diffuseur simplifiés. |
+
+Dimensions générales d’après les brochures [Suzuki](https://media.adtorqueedge.com/new-cars/suzuki-nz-new/jimny-3-door/brochure.pdf), [Ford](https://qvmotors.com/wp-content/uploads/2023/09/abc-ford-ranger-wildtrack-2023.pdf) et [Alpine](https://cdn.group.renault.com/alp/uk/pdf/brochures/GB_BrochureAlpineA110-12.22.pdf.asset.pdf/018831b411.pdf). Largeurs hors tout du Jimny et du Ranger estimées avec rétroviseurs. Les longueurs, hauteurs et empattements sont les cibles de modélisation. Les silhouettes restent des interprétations de jeu.
+
+[Avant et après](rendus/parc_comparatif.png) et comparatifs face oblique, arrière, profil et détail [Jimny](rendus/tout_terrain_comparatif.png), [Ranger](rendus/pickup_double_comparatif.png), [A110](rendus/coupe_sport_comparatif.png). [Contrôles](rendus/parc_verif.txt) via scripts/parc_verif.py avec déclaration en mémoire des trois références hors catalogue, sans changer prompts/controle.py. [Coût](rendus/parc_cout.txt) pour un exemplaire de chaque véhicule. Les triangles passent de 23 422 à 23 630 de près, 4 022 à 4 016 à mi-distance et 610 à 552 au loin. Sommets proches de 39 453 à 41 625. Toujours deux matériaux et dix primitives par niveau par véhicule. Pas de mesure des FPS en jeu.
+
+
+## Flotte complémentaire — trois voitures hors catalogue
+
+GLB et BLEND livrés, GLB réimportés dans Blender. [Planche teintée](rendus/flotte_vehicules.png) et [maillages](rendus/flotte_controle.png). Les teintes sont des exemples appliqués avec le masque service. Les véhicules sont neutres dans les fichiers.
+
+| Modèle et photos | L × l rétros inclus × H (m) | Empattement (m) | Triangles près / moyen / loin | Limites |
+|---|---|---|---|---|
+| [r5_electrique](https://www.netcarshow.com/renault/2025-5_e-tech/) | 3,922 × 2,020 × 1,498 | 2,540 | 7668 / 1228 / 168 | Feux verticaux saillants et jantes simplifiées. |
+| [duster_iii](https://www.netcarshow.com/dacia/2024-duster/) | 4,343 × 2,069 × 1,659 | 2,657 | 7470 / 1162 / 168 | Custode pleine et feux arrière trop saillants. |
+| [model_3](https://www.netcarshow.com/tesla/2024-model_3/) | 4,720 × 2,089 × 1,440 | 2,875 | 7338 / 1228 / 184 | Phares et transitions de la malle encore anguleux. |
+
+Cotes de référence [Renault](https://www.renault.fr/faq-vehicules/r5-e-tech-electrique/dimensions-poids-habitabilite.html), [manuel R5](https://www.user-manual.renault.com/fr/content/renault-5-e-tech-electric-0/technical-specifications-0/information-about-vehicle/dimensions), [Dacia](https://e-brochure.dacia.fr/duster/mobile/m_nouveau_duster_fr_juin_2024.pdf#page=23) et [Tesla](https://service.tesla.com/docs/Public/OwnersManual/model3/en_us/GUID-56562137-FC31-4110-A13C-9A9FC6657BF0.html). Décalage des essieux R5 corrigé à partir des porte-à-faux du manuel.
+
+[Contrôles](rendus/flotte_verif.txt) via scripts/flotte_verif.py et les règles voitures du projet avec inscription en mémoire. Trois acceptations. Deux matériaux, dix primitives par niveau, roues et feux séparés. Habitacles omis et vitres opaques. Environ 11,7 Mo par GLB dont les textures service communes. Mutualiser ces textures et activer un seul niveau à la fois dans le jeu. Aucun test FPS en jeu.
+
+## Vélos complémentaires hors catalogue
+
+[Planche](rendus/cycles_planche.png) · [Détails et maillages](rendus/cycles_controle.png) · [Contrôles](rendus/cycles_verif.txt). Notes sur 5 dans l’ordre proportions, matières, silhouette et ressemblance.
+
+| Vélo | État | Triangles LOD0 / LOD1 | Notes | Limites |
+|---|---|---|---|---|
+| velo_route | fini | 13 624 / 2 710 | 4 / 4 / 4 / 4 | Empattement 0,996 m. Leviers et dérailleur simplifiés. |
+| velo_gravel | fini | 15 140 / 2 770 | 4 / 4 / 4 / 4 | Empattement 1,060 m. Sacoche rigide, crampons peu profonds. |
+| velo_ville | fini | 14 936 / 3 666 | 4 / 4 / 4 / 4 | Empattement 1,110 m. Panier ajouré, fixations simplifiées. |
+
+Dessins originaux, atlas PBR du lot 4 réutilisé. Après réimportation des GLB, contrôle des pivots, de la hiérarchie et des pneus au sol. Contrôleur du projet appelé par scripts/cycles_verif.py avec les trois noms déclarés en mémoire. Lot 4 inchangé, 5 sur 5 acceptés. Chaînes fixes sans maillons individuels. Animation à gérer par le jeu, sans mesure de FPS. Axe de direction local dans Blender de H vers J dans scripts/cycles_geo.py.
+
+## Quad utilitaire hors catalogue
+
+quad — fini, GLB et BLEND. [Vues après réimportation](rendus/quad_planche.png). 15 644 / 1 644 / 600 triangles, un matériau PBR du lot 4. Notes sur 5 en proportions, matières, silhouette et ressemblance : 4 / 4 / 4 / 4. Ailes anguleuses en gros plan, compteur simplifié, suspensions fixes. Pas de test FPS en jeu.
+
+[Contrôle](rendus/quad_verif.txt). La règle automobile de controle.py exige plus de 1,50 m d’empattement et 1 m de voie, d’où son erreur de placement. scripts/quad_verif.py vérifie séparément les quatre pivots des trois niveaux à X ±0,66 m, Y ±0,465 m, Z 0,33 m dans Blender, les pneus au sol et les budgets. Contrôles spécifiques réussis. Roues, guidon (handlebar) et groupes de feux indépendants. Animation à gérer par le jeu.
+
+## Véhicules de montagne supplémentaires
+
+[Planche des GLB réimportés](rendus/massif_vehicules.png) · [Détails et maillages](rendus/massif_controle.png) · [Contrôles](rendus/massif_verif.txt). Notes sur 5 en proportions, matières, silhouette et ressemblance.
+
+| Véhicule | État | Triangles près / moyen / loin | Notes | Limites |
+|---|---|---|---|---|
+| motoneige | fini | 14 906 / 2 202 / 582 | 4 / 4 / 4 / 4 | Pare-brise sombre opaque, suspensions et galets fixes. Skis, guidon et chenille indépendants. Défilement de texture selon U à gérer en jeu. |
+| tracteur_chargeur | fini | 11 512 / 1 886 / 466 | 4 / 4 / 4 / 4 | Cabine opaque. Godet bucket enfant de loader_arm. Vérins simplifiés sans simulation hydraulique. Origine entre les essieux. |
+| tracteur_alpin | fini | 10 726 / 1 906 / 504 | 4 / 4 / 4 / 4 | Poste ouvert, commandes et attelage simplifiés. |
+
+Trois dessins originaux. GLB et BLEND livrés, axes contrôlés. Scripts massif_geo, massif_build, massif_verif et massif_planche. Références supplémentaires déclarées en mémoire dans le contrôleur, sans modification de prompts. Lot 11 d’origine inchangé, 8 sur 8 acceptés. Les trois GLB embarquent les mêmes textures service, à mutualiser au chargement. Aucune animation intégrée, aucun test de FPS en jeu.
+
+## Attelages supplémentaires
+
+[Seuls et en situation](rendus/attelage_vehicules.png) · [Liaisons et maillages](rendus/attelage_controle.png) · [Rapport](rendus/attelage_verif.txt). GLB réimportés dans Blender. Modèles hors catalogue déclarés en mémoire par scripts/attelage_verif.py, contrôleur inchangé. Notes sur 5 en proportions, matériaux, silhouette et ressemblance.
+
+| Fichier | État | Triangles LOD0 / LOD1 / LOD2 | Notes | Limites |
+|---|---|---|---|---|
+| traineau_secours | fini | 3400 / 1376 / 328 | 4 / 4 / 4 / 4 | Housse rigide et sangles fixes, fixation visuelle sur la barre arrière. |
+| remorque_quad | fini | 7058 / 1606 / 428 | 4 / 4 / 4 / 4 | Grillage simplifié à mi-distance puis omis au loin. |
+| benne_agricole | fini | 11916 / 1886 / 484 | 4 / 4 / 4 / 4 | Béquille rentrée fixe, vérin de levage non modélisé. |
+
+Origine de chaque accessoire au sol sous la liaison. Montage en ligne droite sur sol plat en mètres dans le repère du véhicule. Garder la même orientation et appliquer la translation suivante au GLB de l’accessoire.
+
+| Véhicule | Accessoire | X | Y | Z | Hauteur de liaison |
+|---|---|---:|---:|---:|---:|
+| motoneige | traineau_secours | -1.606 | 0 | 0 | 0.580 |
+| quad | remorque_quad | -1.012 | 0 | 0 | 0.408 |
+| tracteur_alpin | benne_agricole | -1.681 | 0 | 0 | 0.257 |
+
+Le groupe cover porte la housse et les sangles. Sur les remorques, tailgate désigne le hayon. Sur la benne, tailgate est enfant de bed. Roues de la remorque du quad nommées wheel_L et wheel_R. Sur la benne, wheel_axle1_L et wheel_axle1_R côté timon, wheel_axle2_L et wheel_axle2_R à l’arrière. Rotation des roues et hayons selon Y Blender, soit -Z glTF. Un seul LOD actif à la fois, textures service à mutualiser. Assemblages statiques contrôlés, aucune animation ni simulation de virages, pas de test FPS.
+
+## Front de neige et Stade KL
+Sept modèles finis dans livraison/ (.blend et .glb). Contrôle complémentaire scripts/front_verif.py avec les fonctions de controle.py et des dimensions définies pour cette série. 7/7 acceptés, 42 vues des réimports dans rendus/front_controle.png et deux mises en situation dans rendus/front_planche.png.
+Triangles LOD0 / LOD1 / LOD2 et repères Blender en mètres
+- portillon_forfait — fini, 1640 / 612 / 204. Passage vers +X, pivots arm_L et arm_R en (0.135, ±0.393, 0.785), ouverture autour de Z (+1.48 et -1.48 rad), axe Y en glTF.
+- barriere_file — fini, 984 / 464 / 112. Répéter tous les 2 m sur X.
+- ratelier_ski — fini, 2792 / 816 / 192. Livré vide, skis.glb uniquement dans la présentation. Crochets simplifiés de loin.
+- borne_forfait — fini, 1158 / 200 / 86. Écran vierge vers -X, centre (-0.298, 0, 1.49), taille 0.491 × 0.414.
+- piquet_slalom — fini, 480 / 148 / 52. Pivot au sol. Teinter par instance en rouge ou bleu dans glisse.js, écart de 4.8 m entre piquets, parcours raccourci pour la planche.
+- depart_chrono — fini, 1136 / 460 / 116. Pivot wand (0, 0.665, 0.84) autour de Z.
+- arche_arrivee — fini, 2444 / 564 / 324. Traversée suivant Y, passage libre environ 5.54 × 3.46 m. Pieds simplifiés sans haubans.
+
+Autoévaluation sur 5 pour la série — proportions 4, matières 4, silhouette 4, ressemblance typologique 4. Équipements génériques adaptés au jeu, fidélité aux installations locales non vérifiée. Un matériau par modèle, mêmes cartes 512 px embarquées dans chaque GLB. Mutualiser les textures au chargement, sélectionner un seul LOD à la fois. Occlusion uniforme. Animations, interface et collisions à gérer dans le jeu. FPS non mesurés.
+
+## Halte vélo et belvédère
+Fini — triangles du proche au lointain
+- arceau_velo 732 / 336 / 160
+- pompe_velo 1300 / 702 / 232
+- atelier_velo 1436 / 828 / 124
+- fontaine_gourde 1100 / 580 / 298
+- bain_soleil 1736 / 732 / 420
+- jumelles_panorama 2048 / 1112 / 416
+
+Six réimports inspectés, planches halte_planche et halte_controle dans rendus/. Six contrôles réussis avec scripts/halte_verif.py et budgets propres à la série. Sélectionner un seul LOD par pièce, mutualiser les textures front_neige. En glTF, piston en translation Y, azimut autour de Y et optique autour de X. Interactions et collisions à programmer. Les outils disparaissent au dernier LOD. Matériaux peu patinés, modèles génériques, pas de relevé sur place ni de mesure des FPS.
+
+## Lot 13 — Téléskis et rues
+22 GLB et 22 sources Blender, 22 acceptés par prompts/controle.py --lot 13 avec le Python de Blender. Les seuls avis concernent la marge de triangles sur les lisses et le grillage. J’ai conservé cette marge. Dossier valides vide, repère de finition pris dans les rendus du lot 12. Photos locales consultées sans prélèvement de texture. Notes sur 5 dans l’ordre proportions, matières, silhouette, ressemblance. Triangles dans l’ordre LOD0 / 1 / 2.
+
+- teleski_pylone — fini — 1604/316/68 — 5/4/4/4 — Galets jumelés fusionnés à distance. Pied de -0,30 à 0,40 m, module à 0,40, head à 2,10 pour un module. Ajouter 1 m par tronçon supplémentaire.
+- teleski_motrice — fini — 4700/1168/188 — 5/4/4/4 — Pince et rail simplifiés, capot extrapolé des vues éloignées. Dix tubes au repos au-dessus du passage. Roue à 4,60 m.
+- teleski_retour — fini — 1960/692/88 — 5/4/4/4 — Note de ressemblance à la famille mécanique uniquement, pas de vue du retour.
+- teleski_perche — fini — 572/106/24 — 5/4/4/4 — Pince simplifiée. Déplacer tige de -1,80 m sur Y glTF. Recouvrement résiduel de 0,139 m. Axe de rondelle à -2,70 m au repos.
+- lampadaire_crosse — fini — 1200/284/46 — 5/4/4/4 — Vasque (2.15, 0, 7.95). Dupliquer crosse autour de Z pour le double. Verre simulé.
+- lampadaire_droit — fini — 998/164/38 — 5/4/4/4 — Vasque (0.66, 0, 8.10). Ampoule suggérée par la variation de couleur, non visible en transparence.
+- lampadaire_plat — fini — 608/78/18 — 5/4/4/4 — Vasque (0.74, 0, 8.088). Dessous peu visible sur la photo.
+- lampadaire_ancien — fini — 716/172/20 — 5/4/4/4 — Vasque (1.72, 0, 8.14). Courbe très simplifiée au loin.
+- lampadaire_bras — fini — 340/114/10 — 4/4/4/4 — Vasque (1.20, 0, 0.70). Avancée mesurée au centre optique. Collier limité à la face du support.
+- lampadaire_lyre — fini — 1696/424/56 — 5/4/4/4 — Vasques (0.538, 0, 4.69), (-0.269, 0.466, 4.69), (-0.269, -0.466, 4.69). Stries simulées dans la matière.
+- glissiere_rondins — fini — 612/62/24 — 4/4/4/4 — Les bords de poteaux commencent à 0 et 2 m, axes décalés de 108 mm pour ne pas sortir des 4 m. Fentes moins marquées que sur la photo.
+- cloture_lisses — fini — 132/34/6 — 5/4/4/4 — Deux traverses en plans doubles faces à grande distance.
+- cloture_rondins — fini — 326/43/10 — 5/4/4/4 — Courbure légère seulement de près.
+- cloture_barreaux — fini — 470/115/20 — 5/4/4/4 — Neuf barreaux, cinq de loin.
+- cloture_palines — fini — 652/154/20 — 5/4/4/4 — Contour rond simplifié à distance.
+- palissade_planches — fini — 616/140/8 — 5/4/4/4 — Variation de hauteur répétée tous les deux mètres.
+- grillage_vert — fini — 104/62/10 — 5/4/4/4 — Découpe double face, risque de moiré à distance. Dernière travée de 2 m dans le rendu uniquement.
+- mur_alveoles — fini — 1144/216/40 — 4/4/4/4 — Décalages 0/25/12,5 cm pour répéter un nombre impair de rangs sans rangs identiques adjacents. Mousse limitée à la texture.
+- bloc_1 — fini — 436/116/20 — 5/4/4/4 — Arêtes un peu régulières.
+- bloc_2 — fini — 436/116/20 — 5/4/4/4 — Patine sombre commune au béton.
+- bloc_3 — fini — 436/116/20 — 5/4/4/4 — Cassures claires, veinage étiré sur certaines arêtes.
+- bloc_4 — fini — 436/116/20 — 5/4/4/4 — Coin très marqué, ajuster la pose des voisins.
+
+Repères des vasques en mètres Blender (X,Y,Z), équivalent glTF (X,Z,-Y). Aucune lampe ni animation embarquée. Verre opaque avec reflets. Les textures procédurales sont calculées par script dans Blender, occlusion locale estimée sur le relief, sans cuisson des ombres de contact entre pièces. Certains assemblages se recouvrent aux jonctions. Trois atlas PNG vérifiés à l’octet près, 66,01 Mo pour les 22 GLB autonomes avec répétition des images. Mutualiser les atlas au chargement. Aucune mesure de FPS en jeu.
+
+Rendus dans rendus/lot13_planche.png, lot13_comparatif_0, _4, _10, _17, lot13_teleski, lot13_depart, lot13_clotures et lot13_murs. Contrôle dans rendus/controle13.txt.
+
+## Lot 14 — Feuillages, haies et fleurs
+Deux atlas acceptés par prompts/controle.py --feuillages via le Python de Blender. 32 scènes sources dans livraison/feuillages. Feuilles et ramifications en géométrie, déclinées par script. Projection orthographique calculée dans Blender par un tampon de profondeur commun aux trois passes sans éclairage. Couleur prolongée sous les pixels transparents. Les photos ont servi aux comparaisons uniquement. Contrôles de marge, pied, présence et couverture dans rendus/lot14_controle.txt. Vérification des sept fleurs neutres par composantes connexes. Comparatifs lot14_comparatif_1 à 4, boules Cycles de 60 cartes avec soleil et appoint simulant la transmission. Miniatures vérifiées à 256 px. Aucune intégration ni mesure de performances en jeu.
+Notes de ressemblance sur cinq. Sans photo dédiée, estimation sur la silhouette botanique. La sphère accentue les plans des graminées et laisse des vides sur les branches hivernales. Reflets argentés du saule et transmission approximatifs. Les nervures secondaires sont stylisées.
+- feuillage14 01 47.73 % — Alisier — fini — 4/5
+- feuillage14 02 47.86 % — Alisier — fini — 4/5
+- feuillage14 03 45.61 % — Cytise — fini — 4/5
+- feuillage14 04 45.94 % — Cytise — fini — 4/5
+- feuillage14 05 49.44 % — Bouleau / tremble — fini — 4/5
+- feuillage14 06 47.35 % — Bouleau / tremble — fini — 4/5
+- feuillage14 07 47.36 % — Saule — fini — 4/5
+- feuillage14 08 45.67 % — Saule — fini — 4/5
+- feuillage14 09 50.52 % — Buisson — fini — 4/5
+- feuillage14 10 51.88 % — Buisson — fini — 4/5
+- feuillage14 11 46.71 % — Épilobes — fini — 4/5
+- feuillage14 12 50.16 % — Thuya — fini — 4/5
+- feuillage14 13 13.30 % — Rameau nu — fini — 4/5
+- feuillage14 14 13.95 % — Rameau nu — fini — 4/5
+- feuillage14 15 46.14 % — Graminées — fini — 4/5
+- feuillage14 16 48.33 % — Fleurs à teinter — fini — 5/5
+- fleurs14 01 48.00 % — Érable — fini — 4/5
+- fleurs14 02 45.83 % — Érable — fini — 4/5
+- fleurs14 03 49.63 % — Feuillage pourpre — fini — 4/5
+- fleurs14 04 50.05 % — Feuillage pourpre — fini — 4/5
+- fleurs14 05 51.22 % — Haie feuillue — fini — 4/5
+- fleurs14 06 46.33 % — Haie feuillue — fini — 4/5
+- fleurs14 07 52.71 % — Géranium • feuilles — fini — 4/5
+- fleurs14 08 50.58 % — Géranium • feuilles — fini — 4/5
+- fleurs14 09 50.24 % — Géranium • fleurs — fini — 4/5
+- fleurs14 10 50.87 % — Géranium • fleurs — fini — 4/5
+- fleurs14 11 48.18 % — Marguerites — fini — 5/5
+- fleurs14 12 46.24 % — Ombelles — fini — 4/5
+- fleurs14 13 50.58 % — Fleurs jaunes — fini — 4/5
+- fleurs14 14 47.96 % — Lavande — fini — 4/5
+- fleurs14 15 48.88 % — Graminées sèches — fini — 4/5
+- fleurs14 16 47.50 % — Graminées sèches — fini — 4/5

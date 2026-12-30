@@ -55,13 +55,13 @@ return{
   {const u=56.2,p=(k,y,e)=>M.V(u+e,y,k);b(u-.05,.1,2.42,4.3,1672,1673.15,METAL,'#d9d9d5');X.ensV(p(4.3,1672,.06),p(2.42,1672,.06),p(2.42,1673.15,.06),p(4.3,1673.15,.06),['vt_lav']);X.ensV(p(2.42,1672,-.06),p(4.3,1672,-.06),p(4.3,1673.15,-.06),p(2.42,1673.15,-.06),['vt_lav'])}
   X.choc(M,[[.3,0],[.3,2.2],[73.25,2.2],[73.25,0]],1663,1670)},
  // ------------------------------------------------ immeuble aux galeries de bois gris sur soubassement de gravier lavé
- vt_galeries(){graine(1067);const M=repere([-1341.4+.561*2.4,-1396-.828*2.4],[.828,.561]),O=outils(K,M),{b}=O,G='#8a8478',B='#80705f',S='#97927f',bas=u=>K.hAt(...M.at(u,2.8))-.5,D=2.6;
+ vt_galeries(){graine(1067);const M=repere([-1341.4+.561*2.4,-1396-.828*2.4],[.828,.561]),O=outils(K,M),{b}=O,G='#86694b',B='#80705f',S='#8c8474',bas=u=>K.hAt(...M.at(u,2.8))-.5,D=2.6;
   const g=[{u:.3,w:3.8,y:1681.6,h:2.6,p:'#e6e5e0',g:.42},{u:5.2,w:4,y:1681.25,h:2.35,p:'#e6e5e0',g:.42}].map(q=>({...q,y:Math.max(q.y,K.hAt(...M.at(q.u+2,3)))}));g.forEach(q=>q.h=Math.max(2,q.h));
   troue(M,-.3,10.5,bas,1685.76,D,g,PIERRE,S);g.forEach(q=>baie(M,O,q,D));for(const u of[-.3,10.3])b(u,.2,0,D-.01,bas(u),1685.76,PIERRE,S);
   troue(M,10.5,31.4,bas,1684.4,D-.1,[],PIERRE,S);b(31.2,.2,0,D-.1,bas(31),1684.4,PIERRE,S);
   // tour de bois à gauche, trois fenêtres à persiennes
   b(-.3,2.7,0,D+.1,1685.76,Math.min(1695.2,toitY(M,.3,.5)-.2),BOIS,G);planches(M,O,-.3,2.7,D+.14,1685.8,Math.min(1695.1,toitY(M,.3,.5)-.25),G,.2);
-  for(const y of[1686.9,1689.9,1692.9]){O.fen(.75,1.05,y,1.35,D+.26,'#6a5a48',{v:2,sd:.3});b(.68,1.19,D+.12,D+.17,y-.07,y+1.42,BOIS,'#6a5a48');for(const u of[.13,1.86])fin(()=>O.lames(u,.5,y,1.35,D+.2,'#7a6a56'))}
+  for(const y of[1686.9,1689.9,1692.9]){O.fen(.75,1.05,y,1.35,D+.26,'#6a5a48',{v:2,sd:.3});b(.68,1.19,D+.12,D+.17,y-.07,y+1.42,BOIS,'#6a5a48');for(const u of[.13,1.86])fin(()=>O.lames(u,.5,y,1.35,D+.2,'#5f4a39'))}
   const gal=(a,z,F,po)=>{for(const y of F){b(a,z-a,0,D,y-.2,y,BOIS,B);lisses(M,O,a,z-a,D,y,B,{n:4,e:.09,mc:'#55534e'})}for(const u of po)b(u-.09,.18,D-.24,D-.06,1684.4,F[F.length-1]+2.6,BOIS,'#6c5d4d')};
   gal(2.4,18.8,[1686,1689,1692],[6.4,10.5,14.6,18.7]);gal(29,31.9,[1686,1689,1692],[31.7]);
   // treille en biais au-dessus du dernier balcon
@@ -77,13 +77,20 @@ return{
   {const M=m(6),O=outils(K,M);for(const y of[1701.8,1704.55,1707.3])bal(M,O,2,6.8,y,1.35);bal(M,O,.05,M.L-.1,1710,1.35);for(const u of[.05,M.L-.3])O.b(u,.25,0,1.3,1710,toitY(M,u+.1,.6)-.2,CREPI,W);lambris(M,O,.05,M.L-.05,1712.9,1.15,L);}
   {const M=m(4),O=outils(K,M);for(const y of[1701.8,1704.55,1707.3,1710.05])bal(M,O,1.7,6.5,y,1.35);for(const y of[1701.9,1704.6])bal(M,O,13.7,9.6,y,1.35);bal(M,O,12.2,M.L-12.3,1707.35,1.35);O.b(12.1,.2,0,1.35,1707.35,toitY(M,12.3,.6)-.2,CREPI,W);O.b(M.L-.25,.2,0,1.35,1707.35,toitY(M,M.L-.3,.6)-.2,CREPI,W);lambris(M,O,12.2,M.L-.05,1710.1,1.15,L)}},
  // ------------------------------------------------ immeuble de pierre grise : galeries entre refends, bandeau blanc, étage de lambris sous le débord
- vt_schiste(){graine(1256);const M=m(2),O=outils(K,M),{b}=O,L=M.L,W='#e8e5dd',B='#5a372c',D=1.45,bas=u=>K.hAt(...M.at(u,1.5))-.4,F=[1688.05,1690.85,1693.65],U=[.1,...[...Array(7)].map((_,i)=>3.7+3.4*i),L-.12];
-  for(const u of U){b(u-.08,.16,D-.2,D-.04,bas(u),1690.63,BOIS,'#3f444b');b(u-.1,.2,0,D-.04,1690.63,1696.4,CREPI,W)}
-  for(const y of F){b(0,L,0,D,y-.22,y,CREPI,W);if(y!==1690.85)for(let i=1;i<U.length;i++)if(!(i===6&&y===1688.05))planches(M,O,U[i-1]+.1,U[i]-U[i-1]-.2,D-.05,y+.12,y+1,B,.22)}
-  // bandeau blanc du troisième niveau, percé
-  {const h=U.slice(1).map((z,i)=>({u:(z+U[i])/2-1.1,w:2.2,y:1691.85,h:1.35}));troue(M,0,L,()=>1690.85,1693.45,D+.02,h,CREPI,W);h.forEach(q=>baie(M,O,q,D+.02,'#4a3a32'))}
+ vt_schiste(){graine(1256);const M=m(2),O=outils(K,M),{b}=O,L=M.L,W='#e8e5dd',B='#5a372c',P='#3f474f',D=1.45,bas=u=>K.hAt(...M.at(u,1.5))-.4,F=[1688.55,1691.4,1694.3],Z=1697.1,U=[.1,...[...Array(7)].map((_,i)=>3.7+3.4*i),L-.12];
+  // poteaux d'acier gris bleu ; dalles sombres aux deux premiers étages, blanche au troisième
+  for(const u of U)b(u-.08,.16,D-.2,D-.04,bas(u),F[2]-.2,METAL,P);
+  F.forEach((y,i)=>b(0,L,0,i>1?D:D-.06,y-.22,y,CREPI,i>1?W:'#857a70'));
+  // garde-corps : planches couchées au premier, barreaux de bois au deuxième
+  for(let i=1;i<U.length;i++){const a=U[i-1]+.1,w=U[i]-U[i-1]-.2;for(let j=0;j<5;j++)b(a,w,D-.06,D-.02,F[0]+.08+j*.19,F[0]+.25+j*.19,BOIS,O.va(B,.18));for(const y of F.slice(0,2))b(a-.02,w+.04,D-.1,D+.02,y+1.03,y+1.1,BOIS,B);b(a,w,D-.07,D-.02,F[1]+.1,F[1]+.18,BOIS,B);fin(()=>{const n=Math.round(w/.24);for(let j=0;j<n;j++){const u=a+w*(j+.5)/n-.05;T2(M.V(u,F[1]+.18,D-.04),M.V(u+.1,F[1]+.18,D-.04),M.V(u+.1,F[1]+1.03,D-.04),M.V(u,F[1]+1.03,D-.04),BOIS,O.va(B,.22))}})}
+  // claustra de lames devant la septième travée, garde-corps bas de la terrasse
+  for(let j=0;j<20;j++)b(22.8,1.2,D-.03,D+.01,F[0]+.06+j*.19,F[0]+.18+j*.19,BOIS,O.va('#6b4133',.16));
+  {const g=K.hAt(...M.at(26.5,1.4));lisses(M,O,24.2,L-24.35,D-.02,g,'#6b3b2d',{n:4,h:1,e:.06,mc:P,p:4.6})}
+  // bandeau blanc du troisième étage : loggias à garde-corps et fenêtres
+  {const h=U.slice(1).map((z,i)=>{const c=(z+U[i])/2;return[0,3,5,7].includes(i)?{u:c-1.15,w:2.3,y:F[2]+.02,h:2.2,lo:1}:{u:c-.68,w:1.36,y:F[2]+.95,h:1.2}});troue(M,0,L,()=>F[2],Z-.25,D+.02,h,CREPI,W);
+   for(const q of h)if(q.lo){b(q.u,q.w,D-.12,D-.02,q.y+.93,q.y+1,BOIS,B);b(q.u,q.w,D-.09,D-.04,q.y+.06,q.y+.14,BOIS,B);fin(()=>{for(let j=0;j<10;j++){const u=q.u+q.w*(j+.5)/10-.05;T2(M.V(u,q.y+.14,D-.06),M.V(u+.1,q.y+.14,D-.06),M.V(u+.1,q.y+.93,D-.06),M.V(u,q.y+.93,D-.06),BOIS,O.va(B,.22))}})}else{baie(M,O,q,D+.02,'#4a3a32');b(q.u-.12,q.w+.24,D+.02,D+.12,q.y-.09,q.y,CREPI,W)}}
   // dernier niveau en retrait : terrasse, garde-corps, poteaux de métal bleu-gris portant le débord
-  b(0,L,0,D+.05,1696.2,1696.45,CREPI,W);lisses(M,O,0,L,D,1696.45,B,{n:4,e:.07,mc:'#5d6b75',p:3.6});for(const u of U)b(Math.max(.03,Math.min(L-.1,u))-.03,.09,D-.1,D-.01,1696.45,toitY(M,Math.max(.1,Math.min(L-.1,u)),.9)-.25,METAL,'#5d6b75');
+  b(0,L,0,D+.05,Z-.25,Z,CREPI,W);lisses(M,O,0,L,D,Z,B,{n:4,e:.07,mc:'#5d6b75',p:3.6});for(const u of U)b(Math.max(.03,Math.min(L-.1,u))-.03,.09,D-.1,D-.01,Z,toitY(M,Math.max(.1,Math.min(L-.1,u)),.9)-.25,METAL,'#5d6b75');
   fin(()=>{for(let u=.3;u<L;u+=1.13)b(u,.12,0,D,toitY(M,u,.7)-.42,toitY(M,u,.7)-.22,BOIS,'#7e3a2a')})},
  // ------------------------------------------------ entrée haute du 1154 : passerelle rouge, porche de pierre, volume blanc aux trois hublots
  vt_passerelle(){graine(1154);const p=de([-1106.4,-1298.1],[.7105,.7037]),M=repere(p(15.3,.62),[-.7105,-.7037]),O=outils(K,M),{b}=O,S='#857d6f',W='#dedbd4',R_='#7d2a2e',y=1691.95,bas=u=>K.hAt(...M.at(u,2.5))-.6;

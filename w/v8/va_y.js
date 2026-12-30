@@ -48,8 +48,7 @@ export const maisons=(K,X,m)=>{const{neige,pas,fin,tube}=X,H=K.hex,quad=K.quad;c
  // enseigne debout à deux poteaux
  const T2=(a,b,c,d,l,k)=>{Q(a,b,c,d,l,k);Q(b,a,d,c,l,k)};
  // ---- pièces hors des maisons
- // totem de VAL' FIT, sur l'herbe près de l'entrée du 2167 (photo bae6e)
- const totem=()=>{const M=repere([-1187.01,-1177.22],[-1186.89,-1176.70]),y0=K.hAt(-1186.95,-1176.96),y1=1659.85;M.b(0,.54,-.05,.05,y0-.3,y1,METAL,'#4a2f29');M.ens(.01,.52,y1-1.35,y1-.02,.056,[['vy_fit']]);X.choc(M,[[0,0],[.54,0]],y0-.3,y1)};
+ // totem de VAL' FIT : va_sc.js
  // L'Italiano : panneau sur deux poteaux blancs, deux porte-menus sous auvent de bardeaux (photo 0787f)
  const italiano=()=>{const M=repere([-1391.73,-1375.53],[-1391.34,-1374.01]),y1=1672.62,g=K.hAt(-1391.5,-1374.8);for(const u of[-.04,M.L-.04])M.b(u,.08,-.04,.04,g-.3,y1+.04,METAL,'#e4e3de');M.b(0,M.L,-.02,.045,y1-.64,y1,METAL,'#1d2422');M.ens(.02,M.L-.04,y1-.62,y1-.02,.052,[['vy_ital']]);
   for(const[a,b]of[[[-1387.6,-1374.2],[-1387.3,-1372.7]],[[-1386.6,-1372.3],[-1386.4,-1370.8]]]){const N=repere(a,b),h=K.hAt(...N.at(.75,0));for(const u of[.08,1.34])N.b(u,.1,-.05,.05,h-.3,h+1.9,BOIS,va('#a5652f',.1));N.b(.18,1.16,-.03,.03,h+.85,h+1.6,BOIS,'#8a4a2a');
@@ -76,8 +75,7 @@ return{
    const h=Math.max(1724.2,sol(M,2,2.6)-.05);M.b(-.4,4.8,2.41,2.43,h,1726.95,CIMENT,'#2f2a27')}
   // murs obliques des deux entrées
   mur(M,[5.6,2.4],[5.6,5],.24,yG,1725.3,1723.4,1723.6,CREPI,W);mur(M,[25.4,2.4],[26.1,5.2],.24,yD-.05,1724.2,1722.6,1722.6,CREPI,W);
-  // enrochement du talus
-  {const p=outil.PAS_,v=p?.v;if(p)p.v=.42;for(let i=0;i<22;i++){const u=6.2+i*.86+rn()*.15,w=.75+.25*rn(),k=4+.25*rn(),y=sol(M,u+w/2,k+.4);if(u>25)break;roche(K,M,u,u+w,k,k+.75,y-.35,y+.4+.2*rn(),PIERRE,sc(lin('#8d877c'),.85+.3*rn()),.34,.12)}if(p)p.v=v}
+  // enrochement du talus : sf_long, dans va_sf.js
   X.choc(M,[[-.6,0],[-.6,2.4],[us,2.4],[L+.5,2.4],[L+.5,0]],1722.5,yD+.9)},
  // 1266 : chalet brun, abouts de pannes clairs, tour de pierre à fente vitrée
  vy_chalet(){graine(1266);const S=m(6),E=m(5),B='#4d342b',C='#b9b5aa';
@@ -109,7 +107,7 @@ return{
   for(const u of[.6,3.6,6.4,9.2,11.9]){const h=k=>toitY(M,u,k)-.22;poutre(M.V(u,h(0),.02),M.V(u,h(.5),.6),.14,.2,B)}
   // porche nord : piles claires et marche
   for(const u of[2.15,6.15,8.2,11.1])N.b(u,.42,.02,.2,sol(N,u,.3)-.3,1670.05,CREPI,'#dcd6ca');N.b(2.3,9.2,.02,.9,1667.4,1668.12,CIMENT,'#a7a298');pas(N,2.3,9.2,0,.9,1668.12);
-  totem();italiano()},
+  italiano()},
  // 2242 : trame de trois travées de loges blanches
  vy_loges(){graine(2242);const M=m(5),L=M.L,W='#dedcd4',k=1.4,g=mm(sol(M,1,1.5),sol(M,L-1,1.5))-.4;
   for(const[u,w]of[[0,.2],[3.72,.2],[7.6,.2],[L-.2,.2]])voile(M,u,w,.02,k,g,CREPI,lin(W));
@@ -130,6 +128,6 @@ return{
   for(const y of[1716.05,1718.92]){M.b(-.6,L+1,.02,1.3,y-.2,y,CIMENT,C);const Z=fil([M.at(-.55,.05),M.at(-.55,1.25),M.at(L+.35,1.25),M.at(L+.35,.05)]);garde(Z,0,Z.L,y,{c:B,h:1.12,p:.2,r:.6,pot:2.4});neige(M,-.4,L+.6,.1,1.1,y);
    for(const u of[4.7,9.6,14.6,19.2,23.8])M.b(u,.06,.02,1.2,y,y+2.1,BOIS,'#3a2824')}
   for(const u of[2,10.8,19.4])balcon(M,u,5.4,.5,1721.2,.14,C,{c:B,h:1,p:.16,r:.4,pot:2.7});
-  // entrée : piles de pierre sous le premier balcon
-  for(const[u,w]of[[-.55,.75],[8.1,1.2]])M.b(u,w,.02,1.2,sol(M,Math.max(0,u),1)-.4,1715.85,PIERRE,'#a69c88')},
+  // piles et entrée : sf_brun, dans va_sf.js
+  },
 }};

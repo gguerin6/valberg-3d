@@ -1,0 +1,12 @@
+# secteur H (nord-ouest de Valberg), photos de rue 2026
+= 27 -1 499-531 m
+# grand mur de pierre : dessiné par va_sh.js derrière son trottoir d'enrobé
+= 27 -1 1475-1610 .
+= 27 1 1387-1396 p
+# belvédère : balustrade de bois (va_sh.js) à la place de la glissière
+= 27 1 1283-1291 .
+# bordure de béton au pied des pelouses du carrefour
+= 27 -1 1592-1625 d
+= 33 1 4-60 d
+# voie 36 : pelouse à plat, pas de glissière
+= 36 -1 0-58 .

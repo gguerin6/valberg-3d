@@ -77,7 +77,7 @@ export const maisons=(K,X,m)=>{const{neige,pas,fin,tube}=X,H=K.hex,quad=K.quad;c
   {const O=outils(K,N);ens(N,4.3,2.75,1678.44,1679.18,.06,'wc_ruche');O.b(12.05,5.5,0,.07,1678.36,1679.16,BOIS,'#a58f68');ens(N,12.05,5.5,1678.36,1679.16,.078,'ua_panneau')}
   {const O=outils(K,E),a=repere(E.at(17.66,.12),E.at(17.66,1.12)),b=repere(E.at(17.6,1.12),E.at(17.6,.12)),y=1678.25;O.b(17.6,.06,0,1.2,y+.9,y+.96,METAL,'#26211f');ens(a,0,1,y,y+.87,0,'wc_rond');ens(b,0,1,y,y+.87,0,'wc_rond')}
   // marches de terre cuite devant les deux vitrines du nord-est
-  {const O=outils(K,E),y=1675.38;for(const[u,w]of[[11.35,2.55],[14.9,2.5]]){const g=sol(E,u+w/2,.8),n=Math.max(1,Math.round((y-g)/.22));for(let i=0;i<n;i++){const k=.1+.38*(i+1),t=y-(y-g)/n*i;O.b(u-.2,w+.4,0,k,g-.4,t,CIMENT,O.va('#a56a45',.12));pas(E,u-.2,w+.4,0,k,t);neige(E,u-.15,w+.3,Math.max(.02,k-.36),k-.03,t,.03)}}}},
+  {const O=outils(K,E),y=1675.38;for(const[u,w]of[[11.35,2.55],[14.9,2.5]]){const g=sol(E,u+w/2,.8),n=Math.max(1,Math.round((y-g)/.22));for(let i=0;i<n;i++){const k=.1+.38*(i+1),t=y-(y-g)/n*i;O.b(u-.2,w+.4,0,k,g-.4,t,BOIS,O.va('#a98558',.16));pas(E,u-.2,w+.4,0,k,t);neige(E,u-.15,w+.3,Math.max(.02,k-.36),k-.03,t,.03)}}}},
  // ------------------------------------------------ 730, façade nord : cage d'escalier surélevée, avant-toit, conduits d'inox, grilles, auvent, soubassement (après vs_authentique)
  ua_730(){graine(73002);const M=m(2),O=outils(K,M),V=M.V,L=M.L,N=m(1),P=outils(K,N),IN='#aeb3b4',MU='#ddd5c6',t=u=>toitY(M,Math.min(L-.1,u),-.1),g=1674.4,h=1690.2,a=21.1;
   // cage d'escalier : 90 cm plus haute que le toit (laser), fenêtre à mi-étage

@@ -1,0 +1,6 @@
+# Valberg, secteur J : mobilier posé en mètres (syntaxe de mobilier_vues.txt)
+# belvédère de la voie 26 : le banc est à droite du cadre, au bout du plancher (photo 3efac412 et photo aérienne)
+vue 117 -924.4 -1181.3 | ban
+ban 250 250
+# entrée de la voie 103 : pas de mât directionnel ; le piquet de piste rayé de la photo 89ef54a4 n'est pas posé, il tomberait sur la chaussée du jeu
+vue 119 -887.5 -1074.6 | mat

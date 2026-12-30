@@ -22,5 +22,10 @@ for c,l in B.items():
         if len(R)<3:continue
         v=[r[1] for r in R];m=[float(np.median(v[max(0,i-2):i+3])) for i in range(len(v))];m=[sum(m[max(0,i-1):i+2])/len(m[max(0,i-1):i+2]) for i in range(len(m))]
         O.setdefault(f'{c}:{sd}',[]).extend([r[0],round(q,2)] for r,q in zip(R,m))
+# un talus raide derrière le mur compte dans la mesure au laser : hauteurs lues sur les photos (7995e5ee, b056fe92, f9a30880, b3962d95, c32d7390)
+PHOTO={'70:1':[(1050,1092,[[1055,3.3],[1063,3.3],[1079,3.2],[1088,2.6]]),(1430,1512,[[1436,1.7],[1448,2.1],[1468,2.15],[1500,2.05],[1508,1.7]]),(1526,1625,[[1531,1.7],[1545,1.85],[1590,2.05],[1604,2.0],[1616,1.36]])],'92:1':[(2550,2600,[[2553,1.7],[2577,1.8],[2597,1.6]])]}
+for k,l in PHOTO.items():
+    if k in O:
+        for a,b,v in l:O[k]=sorted([r for r in O[k] if not a<=r[0]<=b]+v)
 open('v8/murs_h.js','w',encoding='utf8').write('// hauteur des murs de soutènement de Valberg au laser ; fabriqué par w/releve/murs_h.py : voie:côté -> [abscisse, hauteur]\nexport const MURH='+json.dumps(O,separators=(',',':'))+';\n')
 print({k:(len(v),max(q[1] for q in v)) for k,v in O.items()})

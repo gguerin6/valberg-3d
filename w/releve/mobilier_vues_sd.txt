@@ -1,0 +1,4 @@
+# Valberg, secteur D : mobilier posé en mètres (syntaxe de mobilier_vues.txt)
+pose bar -940.0 -861.6 -937.2 -860.0
+pose bar -934.0 -857.7 -931.1 -857.8
+pose hyd -921.5 -870.9

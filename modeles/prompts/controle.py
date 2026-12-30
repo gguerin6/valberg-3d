@@ -2,6 +2,7 @@
   python modeles/prompts/controle.py banc            un modèle
   python modeles/prompts/controle.py --lot 1         un lot
   python modeles/prompts/controle.py --surfaces      les images répétables du lot 10
+  python modeles/prompts/controle.py --feuillages    les planches de feuillage du lot 14
   python modeles/prompts/controle.py --tout          tout ce qui est attendu
 Code de sortie 0 si tout passe, 1 sinon. Les fichiers sont lus dans modeles/livraison/."""
 import json,math,os,re,struct,sys
@@ -54,7 +55,32 @@ for n,w,h,t,o in(('devanture_alu',2.4,2.4,(800,200,24),{}),('devanture_bois',2.4
 for n,l,w,h,t in(('panneau_rando',None,2.2,2.2,(1200,280,30)),('panneau_toit',None,2.4,2.8,(1200,280,30)),('panneau_poteau',None,.95,1.55,(500,120,16)),('panneau_directions',None,1.55,2.75,(1200,280,30)),('panneau_cadre',None,3.4,3,(800,200,24)),('borne_toit',None,.95,2.1,(1000,240,30)),
   ('totem_bois',None,1.6,3.1,(900,220,24)),('totem_brun',None,1.1,3.35,(900,220,24)),('bac_pierre',1.05,1.85,.75,(1800,420,40)),('fontaine_auge',None,4.2,1.6,(2500,600,60)),('table_planches',1.9,1.8,.77,(1000,240,30)),('banc_rondins',None,1.8,.45,(700,170,20)),('banc_rustique',None,1.8,.85,(900,220,24)),
   ('corbeille_verte',None,.45,1.1,(900,220,30)),('conteneur_textile',None,1.12,2.05,(1200,280,30)),('abri_tri',1.25,1.95,1.8,(1500,350,40)),('sanitaires',3.7,6.7,3.4,(4000,900,100)),('cadre_photo',None,2.9,3.55,(1000,240,30)),('ecran_acier',None,1.3,1.9,(500,120,16))):f(12,n,[n],t,(l,w,h),tol=.01 if n=='ecran_acier'else .06)
+# lot 13 : téléskis, éclairage, clôtures et murs de Valberg (mod : longueur exacte d'un module bout à bout, [X, Y, Z])
+f(13,'teleski_pylone',['pied','module','head'],(2500,600,80),bas=(-.35,0));f(13,'teleski_motrice',['station','bullwheel','poulie','perches'],(6000,1500,200),(None,None,7.5),tol=.08)
+f(13,'teleski_retour',['station','bullwheel'],(3000,700,100));f(13,'teleski_perche',['pince','tube','tige'],(700,160,24),bas=(-2.9,-2.6))
+f(13,'lampadaire_crosse',['mat','crosse'],(1400,350,50),(None,None,8.5));f(13,'lampadaire_droit',['lampadaire_droit'],(1000,250,40),(None,None,8.35));f(13,'lampadaire_plat',['lampadaire_plat'],(700,180,30),(None,None,8.25))
+f(13,'lampadaire_ancien',['lampadaire_ancien'],(800,200,30),(None,None,8.35));f(13,'lampadaire_bras',['lampadaire_bras'],(500,120,20),bas=None,x0=0);f(13,'lampadaire_lyre',['lampadaire_lyre'],(2000,450,60),(None,None,4.95))
+for n,l,h,t in(('glissiere_rondins',4,.8,(900,200,24)),('cloture_lisses',2,1.1,(400,100,16)),('cloture_rondins',2,1,(500,120,16)),('cloture_barreaux',2,1.2,(900,200,24)),('cloture_palines',2,.95,(800,180,20)),('palissade_planches',2,1.8,(700,160,16)),('grillage_vert',2.5,1.5,(300,80,12))):f(13,n,[n],t,(None,None,h),mod=(l,None,None),x0=0,bas=(-.4,.02),tol=.1,**({'alpha':1}if n=='grillage_vert'else{}))
+f(13,'mur_alveoles',['mur_alveoles'],(1500,350,40),mod=(None,2,1),x0=0)
+for i,(l,w,h) in enumerate(((.8,1,.7),(.8,1.3,.8),(.9,1.6,.9),(.9,1.8,1)),1):f(13,f'bloc_{i}',[f'bloc_{i}'],(500,120,24),(l,w,h),tol=.1)
 SURF=['pave_beuil','pierre_beuil','bardeaux_beuil','tole_rouillee']
+FEUI=['feuillage14','fleurs14']
+def feuillages():
+    ko=0
+    for n in FEUI:
+        E=[]
+        for k in('couleur','normales','relief'):
+            p=os.path.join(LIV,'feuillages',f'{n}_{k}.png')
+            if not os.path.exists(p):E.append('fichier absent : '+os.path.basename(p));continue
+            b=open(p,'rb').read(64);t=taille_image(b)
+            if t!=(2048,2048):E.append(f'{n}_{k} : {t}, attendu 2048 x 2048 en PNG');continue
+            if b[24]!=8:E.append(f'{n}_{k} : {b[24]} bits par canal, attendu 8')
+            if k=='couleur'and b[25]!=6:E.append(f'{n}_{k} : pas de transparence, attendu RVB + alpha')
+            if k!='couleur'and b[25]not in(2,6):E.append(f'{n}_{k} : attendu une image en couleurs')
+            if os.path.getsize(p)<300000:E.append(f'{n}_{k} : fichier très léger, image probablement vide')
+        ko+=bool(E);print('REFUSÉ' if E else 'ACCEPTÉ',n)
+        for e in E:print('   erreur :',e)
+    return ko
 def surfaces():
     ko=0
     for n in SURF:
@@ -150,6 +176,8 @@ def controle(nom):
         if'taille'in s and not 1.74<l['hi'][1]-l['lo'][1]<2.0:E.append(f"LOD{k} : hauteur {D[2]:.2f} m, attendu 1,78 (1,74 à 2,0 avec casque et semelles)")
         bas=s.get('bas',(-.02,.02))
         if bas and not bas[0]-.001<=l['lo'][1]<=bas[1]+.001:E.append(f"LOD{k} : point bas à {l['lo'][1]:.3f} m, attendu entre {bas[0]} et {bas[1]}")
+        for c_,d_ in enumerate(s.get('mod',())):
+            if d_ and abs(D[c_]-d_)>.005:E.append(f"LOD{k} : module de {D[c_]:.3f} m en {'XYZ'[c_]}, attendu exactement {d_}")
         if'x0'in s and abs(l['lo'][0]-s['x0'])>.01:E.append(f"LOD{k} : l'origine doit être à l'extrémité (X minimum {l['lo'][0]:.3f})")
         if k and k<3 and L[0]['t']:
             for c in range(3):
@@ -199,6 +227,7 @@ if __name__=='__main__':
     sys.stdout.reconfigure(encoding='utf-8');a=sys.argv[1:]
     if not a:sys.exit(__doc__)
     if a[0]=='--surfaces':sys.exit(surfaces()>0)
+    if a[0]=='--feuillages':sys.exit(feuillages()>0)
     if a[0]=='--tout':l=list(F)
     elif a[0]=='--lot':l=[k for k in F if F[k]['lot']==int(a[1])]
     else:l=[os.path.basename(x).removesuffix('.glb')for x in a]

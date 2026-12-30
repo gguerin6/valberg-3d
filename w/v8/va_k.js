@@ -58,7 +58,7 @@ export const maisons=(K,X,m)=>{const{neige,pas,fin,tube}=X,H=K.hex,quad=K.quad;c
   for(const q of no.filter(q=>q.ja))fin(()=>{const A=W.V(q.s-.24,q.y,.0),B=W.V(q.s+.24,q.y,0),C=W.V(q.s+.24,q.y,.16),E=W.V(q.s-.24,q.y,.16),u=v=>[v[0],v[1]+.17,v[2]],k=lin('#b0583a');T2(E,C,u(C),u(E),CIMENT,k);T2(A,E,u(E),u(A),CIMENT,sc(k,.8));T2(C,B,u(B),u(C),CIMENT,sc(k,.8));T2(u(E),u(C),u(B),u(A),CIMENT,lin('#4a3a2c'))});X.choc(MO,p,yb-.3,Math.max(yt(0),yt(L)))};
  // clins horizontaux entre u0 et u1, de y0 au toit, coupés autour des baies (o.ho) ; o.lim(y) : bords gauche et droit à la hauteur y
  const clins=(M,O,u0,u1,y0,top,k,c,o={})=>{const p=o.p??.17,y1=o.y1??1e9;let yM=-1e9;for(let u=u0;u<=u1+.001;u+=(u1-u0)/40)yM=Math.max(yM,top(u));
-  for(let y=y0;y<Math.min(yM,y1)-.03;y+=p){const e=Math.min(p-.006,y1-y),ym=y+e*.6;let[a,b]=o.lim?o.lim(ym):[u0,u1];while(a<b&&top(a)<ym)a+=.04;while(b>a&&top(b)<ym)b-=.04;if(b-a<.06)continue;
+  for(let y=y0;y<Math.min(yM,y1)-.03;y+=p){const e=Math.min(p+.004,y1-y),ym=y+e*.6;let[a,b]=o.lim?o.lim(ym):[u0,u1];while(a<b&&top(a)<ym)a+=.04;while(b>a&&top(b)<ym)b-=.04;if(b-a<.06)continue;
    let S=[[a,b]];for(const h of o.ho??[])if(y+e>h.y+.02&&y<h.y+h.h-.02)S=S.flatMap(([s,t])=>[[s,Math.min(t,h.u)],[Math.max(s,h.u+h.w),t]]).filter(([s,t])=>t-s>.03);
    for(const[s,t]of S){const n=Math.max(1,Math.round((t-s)/3.4));for(let i=0;i<n;i++){const f=s+(t-s)*i/n,g=s+(t-s)*(i+1)/n,q=O.va(c,.22);Q(M.V(f,y,k+.02),M.V(g,y,k+.02),M.V(g,y+e,k+.006),M.V(f,y+e,k+.006),BOIS,q);fin(()=>Q(M.V(f,y,k-.01),M.V(g,y,k-.01),M.V(g,y,k+.02),M.V(f,y,k+.02),BOIS,sc(q,.45)))}}}};
  // panneau plein en avant du mur, percé de baies rectangulaires, avec leurs tableaux de k0 à k

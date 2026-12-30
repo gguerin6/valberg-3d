@@ -142,7 +142,7 @@ return{
  wb_garage(){graine(2735);const[p,M]=face0(-1721.2,-1956.4,.923,.385),O=outils(K,M),R_='#cdb9a6',y0=1716.0,yt=1719.2;
   // encadrement saillant et rideau à lames
   M.b(-3.72,.52,-.12,.05,y0,yt-.06,CREPI,R_);M.b(-.45,.45,-.12,.05,y0,yt-.06,CREPI,R_);M.b(-3.2,2.75,-.12,.05,1718.3,yt-.06,CREPI,R_);
-  fin(()=>{for(let y=1716.38;y<1718.3;y+=.096){const c=va('#8b958e',.08);Q(M.V(-3.2,y,-.1),M.V(-.45,y,-.1),M.V(-.45,y+.05,-.065),M.V(-3.2,y+.05,-.065),METAL,c);Q(M.V(-3.2,y+.05,-.065),M.V(-.45,y+.05,-.065),M.V(-.45,y+.096,-.1),M.V(-3.2,y+.096,-.1),METAL,sc(c,.8))}});
+  fin(()=>{for(let y=1716.38;y<1718.3;y+=.096){const c=va('#a3a39c',.08);Q(M.V(-3.2,y,-.1),M.V(-.45,y,-.1),M.V(-.45,y+.05,-.065),M.V(-3.2,y+.05,-.065),METAL,c);Q(M.V(-3.2,y+.05,-.065),M.V(-.45,y+.05,-.065),M.V(-.45,y+.096,-.1),M.V(-3.2,y+.096,-.1),METAL,sc(c,.8))}});
   M.b(-3.8,3.86,-4.95,.1,yt-.06,yt,9,'#8e8c86');neige(M,-3.7,3.7,-4.8,0,yt);
   // mur crépi en biais : face, dos, dessus ; liste [s ou recul, altitude]
   const pan=(V,L,yb,e,c)=>{for(let i=1;i<L.length;i++){const[a,h]=L[i-1],[b,t]=L[i],q=lin(c);if(b-a<.02)continue;Q(V(a,yb(a),e),V(b,yb(b),e),V(b,t,e),V(a,h,e),CREPI,q);Q(V(b,yb(b),0),V(a,yb(a),0),V(a,h,0),V(b,t,0),CREPI,q);Q(V(a,h,e),V(b,t,e),V(b,t,0),V(a,h,0),CIMENT,lin('#beb0a2'))}

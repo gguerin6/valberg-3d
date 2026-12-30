@@ -34,7 +34,7 @@ Om=texture2D(om,vMapUv).rgb;`).replace('#include <color_fragment>',`${V?`#ifdef 
 if(vP>6.5)diffuseColor.rgb=vColor.rgb*(.35+.75*dot(diffuseColor.rgb,vec3(.333)));
 #endif`:F==='g'?`{float x_=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b));if(diffuseColor.b<x_*.72&&diffuseColor.g>x_*.52)diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3333))),diffuseColor.rgb,.34)*vec3(.80,.77,.74);} // rondins grisés par le temps
 `:F==='h'?`#ifdef USE_COLOR
-if(vMapUv.x<.752&&vColor.r<.995)diffuseColor.rgb=vColor.rgb*dot(diffuseColor.rgb,vec3(.3333))*2.2;
+if(vMapUv.x<.752&&vColor.r<.995){float l_=dot(diffuseColor.rgb,vec3(.3333)),m_=dot(textureLod(map,vMapUv,6.).rgb,vec3(.3333));diffuseColor.rgb=vColor.rgb*mix(l_*2.2,min(2.2,l_/max(m_,.03)),vW.x<0.?.8:.3);}
 else if(vMapUv.x>.752&&vMapUv.x<.873&&vMapUv.y>.745)diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3333))),diffuseColor.rgb,.55)*1.1; // bouts de bûches moins orange
 #endif`:F==='k'?`#ifdef USE_COLOR
 if(vColor.r<.995)diffuseColor.rgb=vColor.rgb*dot(diffuseColor.rgb,vec3(.3333))*2.2;
@@ -45,7 +45,7 @@ if(vColor.r<.995)diffuseColor.rgb=vColor.rgb*dot(diffuseColor.rgb,vec3(.3333))*2
 #endif`:F==='f'?`#ifdef USE_COLOR
 if((vMapUv.x<.752?vMapUv.y>.623:vMapUv.y>.875||vMapUv.y>.498&&vMapUv.y<.624)&&vColor.r<.995)diffuseColor.rgb=vColor.rgb*dot(diffuseColor.rgb,vec3(.3333))*1.95; // zones blanches de facade12_masque.png
 #endif`:F==='u'?`#ifdef USE_COLOR
-diffuseColor.rgb*=vColor.rgb;
+diffuseColor.rgb*=mix(vColor.rgb,vec3(.42),smoothstep(.16,.42,Om.b)*step(1.2,vColor.r)); // la teinte corrige le bois ; portes d'inox brossé des sanitaires : sombres, elles ne font que refléter
 #endif`:''}
 if(ete<.5){float bo=sin(vL.x*9.+vW.x*.7)*.5+sin(vL.z*7.+vL.x*5.+vW.z*.9)*.5;Ne=smoothstep(.10,.34,vU*(1.+bo*.25)-(1.-vG)*(.72+bo*.35)*(1.+mou))*step(.01,vG)*(1.-.45*mou);
 ${V?'float sa=smoothstep(.95,.15,vL.y+bo*.10)*(1.-Ne);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.29,.275),sa*.42);Om.g=mix(Om.g,.85,sa*.7);':''}
@@ -56,9 +56,11 @@ ${V?`if(vP>.5&&vP<4.5){vec3 t=diffuseColor.rgb;if(vP<1.5)totalEmissiveRadiance+=
 if(vColor.b<.6&&vColor.r>.995)totalEmissiveRadiance+=vec3(1.,.66,.30)*smoothstep(.32,.6,dot(diffuseColor.rgb,vec3(.333)))*nuF(sunD)*1.6; // verre de lanterne
 #endif`:''}`).replace('#include <opaque_fragment>',`{float ro=clamp(Om.g,0.,1.),me=${V?'smoothstep(.35,.8,Om.r)':'smoothstep(.16,.42,Om.b)'},li=pow(1.-ro,1.6)*(1.-Ne);${V?'':'outgoingLight*=mix(1.,Om.r,.65);'}
 vec3 V=normalize(cameraPosition-vW),n=inverseTransformDirection(normal,viewMatrix),R=reflect(-V,n);float vi=step(4.5,vP)*step(vP,5.5),F=(mix(.045,.11,vi)+.72*pow(1.-max(dot(V,n),0.),4.5))*li;
-vec3 ci=R.y>0.?skyCol(R,sunD):vec3(.5,.54,.6)*(1.+R.y*.6)*jrF(sunD);${F==='k'?'ci=mix(vec3(dot(ci,vec3(.30,.59,.11))),ci,.25);':''}${F==='w'?'if(vi>.5){ci*=mix(.42,1.,smoothstep(-.02,.30,R.y));F*=.75;}':''}outgoingLight=mix(outgoingLight,ci,F);outgoingLight+=ci*diffuseColor.rgb*me*(1.-Ne)*.55;outgoingLight+=vec3(1.,.95,.85)*soC(sunD)*pow(max(dot(R,sunD),0.),mix(260.,14.,ro))*mix(2.5,.06,sqrt(ro))*(1.-Ne);}
+vec3 ci=R.y>0.?skyCol(R,sunD):vec3(.5,.54,.6)*(1.+R.y*.6)*jrF(sunD);${F==='k'?'ci=mix(vec3(dot(ci,vec3(.30,.59,.11))),ci,.25);':F==='u'?'ci=mix(vec3(.26,.28,.27)*jrF(sunD),skyCol(normalize(vec3(R.x,max(R.y,.03),R.z)),sunD),smoothstep(-.06-.6*ro,.06+.6*ro,R.y));':''}${F==='w'?'if(vi>.5){ci*=mix(.42,1.,smoothstep(-.02,.30,R.y));F*=.75;}':''}outgoingLight=mix(outgoingLight,ci,F);outgoingLight+=ci*diffuseColor.rgb*me*(1.-Ne)*.55;outgoingLight+=vec3(1.,.95,.85)*soC(sunD)*pow(max(dot(R,sunD),0.),mix(260.,14.,ro))*mix(2.5,.06,sqrt(ro))*(1.-Ne);}
 #include <opaque_fragment>`)};return a};
- const M={v:mat(I.vc,I.vn,I.vm,1),m:mat(I.mc,I.mn,I.mm,0),...Object.fromEntries(['s','r','g','a','b','e','h','k','l','f','u','t','c'].map(f=>[f,mat(I.as[f+'c'],I.as[f+'n'],I.as[f+'m'],0,f==='b'||f==='e'?'s':f,{s:.42,a:.36}[f]||0)])),w:mat(I.as.wc,I.as.wn,I.as.wm,1,'w')},FA=[,,'s','r','g','a','b','e','h','k','l','f','u','t','w','c'],mt=(k,V)=>V?(J[k.replace(/(_[crq])?\d$/,'')]?.s||J[k]?.[3]===14?M.w:M.v):M[FA[(J[k]||J[k.slice(0,-1)]||J.glissiere0)[3]]]||M.m;
+ // matière dérivée d'une famille : mêmes images, retouche de couleur avant la neige (glissières mates et grises, claveaux)
+ const der=(a,nom,code)=>{const b=new T.MeshLambertMaterial({map:a.map,normalMap:a.normalMap,side:a.side,alphaTest:a.alphaTest});b.userData.om=a.userData.om;b.customProgramCacheKey=()=>'astra0'+nom;b.onBeforeCompile=s=>{a.onBeforeCompile(s);s.fragmentShader=s.fragmentShader.replace('if(ete<.5){float bo=sin(vL.x',code+'\nif(ete<.5){float bo=sin(vL.x')};return b};
+ const M={v:mat(I.vc,I.vn,I.vm,1),m:mat(I.mc,I.mn,I.mm,0),...Object.fromEntries(['s','r','g','a','b','e','h','k','l','f','u','t','c'].map(f=>[f,mat(I.as[f+'c'],I.as[f+'n'],I.as[f+'m'],0,f==='b'||f==='e'?'s':f,{s:.42,a:.36}[f]||0)])),w:mat(I.as.wc,I.as.wn,I.as.wm,1,'w')},FA=[,,'s','r','g','a','b','e','h','k','l','f','u','t','w','c'],mt=(k,V)=>/^(glissiere|embout_m)/.test(k)?M.gl??=der(M.s,'gl','{float l_=dot(diffuseColor.rgb,vec3(.3333));diffuseColor.rgb=l_*vec3(.780,.742,.690);Om.g=max(Om.g,.84);Om.b*=.2;}'):/^arcade_pierre/.test(k)?M.ar??=der(M.f,'ar','{float l_=dot(diffuseColor.rgb,vec3(.3333));diffuseColor.rgb=mix(vec3(l_),diffuseColor.rgb,.45)*vec3(.84,.79,.73);}'):V?(J[k.replace(/(_[crq])?\d$/,'')]?.s||J[k]?.[3]===14?M.w:M.v):M[FA[(J[k]||J[k.slice(0,-1)]||J.glissiere0)[3]]]||M.m;
  // copie légère : mêmes sommets, attributs propres à l'objet instancié
  const jeu=(g,n,V)=>{const h=new T.BufferGeometry();for(const k in g.attributes)h.setAttribute(k,g.attributes[k]);h.setIndex(g.index);h.boundingSphere=g.boundingSphere;if(V){const a=new T.InstancedBufferAttribute(new Float32Array(n*4),4);a.setUsage(T.DynamicDrawUsage);h.setAttribute('et',a)}return h};
  const inst=(k,n,V=1,om=true,co=V)=>{const m=new T.InstancedMesh(jeu(GE[k],n,V),mt(k,V),n);m.instanceMatrix.setUsage(T.DynamicDrawUsage);if(co){m.setColorAt(0,new T.Color('#fff'));m.instanceColor.setUsage(T.DynamicDrawUsage)}m.count=0;m.frustumCulled=false;m.castShadow=om;m.receiveShadow=true;m.userData.vif=1;return m};

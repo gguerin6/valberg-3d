@@ -1,0 +1,3 @@
+# Valberg, secteur D : bords de route (syntaxe de bords.txt)
+
+= 27 1 3224-3240 e  # D11 : goudron à plat du caniveau au pied du mur, jusqu au virage

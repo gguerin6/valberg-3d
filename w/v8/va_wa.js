@@ -52,10 +52,10 @@ export const maisons=(K,X,m)=>{const{neige,pas,fin,tube}=X,H=K.hex,quad=K.quad,G
  // clôture de planches neuves : trois lisses larges entre poteaux
  const cloture=(P,o={})=>{const c=o.c??'#c48f4d',q=P.map(([x,z,y])=>[x,y??K.hAt(x,z),z]);q.forEach(([x,y,z])=>{const M=repere([x-.06,z],[x+.06,z]);M.b(0,.12,-.06,.06,y-.4,y+1.02,2,va(c,.15))});for(let i=1;i<q.length;i++){const a=q[i-1],b=q[i];for(const h of[.28,.56,.84]){const d=[b[0]-a[0],b[2]-a[2]],l=Math.hypot(...d),e=[d[1]/l*-.075,d[0]/l*.075];poutre([a[0]+e[0],a[1]+h,a[2]+e[1]],[b[0]+e[0],b[1]+h,b[2]+e[1]],.03,.16,va(c,.2))}X.choc(W0,[[a[0],a[2]],[b[0],b[2]]],mm(a[1],b[1])-.3,MM(a[1],b[1])+1)}};
  const rondin=(a,b,r,c,n=8)=>tube([a,b],r,c,0,n);
- const BLANC=['#d3cec2','#c2bdb2','#b4b0a7','#dcd5c5','#c9bea8','#a9a7a2','#cfcabf'],ARD=['#6f6d69','#5d5d5c','#7f7a72','#877b6b','#505356','#75736e','#8d8577'],CADRE='#59656c',NUIT='#33434c';
+ const GRISB=['#aeaaa0','#9c988f','#8f8c85','#b2ac9f','#a2998a','#878581','#a5a29b'],BLANC=['#d3cec2','#c2bdb2','#b4b0a7','#dcd5c5','#c9bea8','#a9a7a2','#cfcabf'],ARD=['#6f6d69','#5d5d5c','#7f7a72','#877b6b','#505356','#75736e','#8d8577'],CADRE='#59656c',NUIT='#33434c';
  // ---- terrasse de la maison de bois : mur de pierre claire, garage et porte noirs, mur en pente, escalier
  const terrasse=()=>{const W=repere([-1441.79,-1760.95],[-1425.92,-1755.04]),T=1725.95,J='#8f897d',GA=[7.85,4.83,1722.93,2.17],PO=[13.81,1.7,1722.96,2.07],no=[GA,PO],yb=u=>mm(sol(W,u,.5)-.45,1722.6),yt=()=>T;
-  fond(W,0,W.L,yb,yt,CIMENT,lin(J),.0,no);opus(W,0,W.L,yb,yt,.42,BLANC,{no,e:.055});W.b(0,W.L,-.3,.05,T-.02,T+.045,9,'#4a4c4c');
+  fond(W,0,W.L,yb,yt,CIMENT,lin(J),.0,no);opus(W,0,W.L,yb,yt,.32,GRISB,{no,e:.05});W.b(0,W.L,-.3,.05,T-.02,T+.045,9,'#4a4c4c');
   for(const n of no)W.b(n[0],n[1],-.32,-.005,n[2]+n[3],T-.02,9,J);
   // garage : tableaux, porte à panneaux ; entrée en retrait : porte noire à filets clairs, côté vitré, joue blanche
   for(const[u,s]of[[GA[0],1],[GA[0]+GA[1],-1]]){const p=[W.V(u,GA[2]-.3,-.3),W.V(u,GA[2]-.3,0),W.V(u,GA[2]+GA[3],0),W.V(u,GA[2]+GA[3],-.3)];if(s<0)p.reverse();Q(...p.reverse(),CIMENT,lin('#3a3d3f'))}garage(W,GA[0],GA[1],GA[2],GA[3],-.16,'#2f3337',4);
@@ -66,7 +66,7 @@ export const maisons=(K,X,m)=>{const{neige,pas,fin,tube}=X,H=K.hex,quad=K.quad,G
   X.choc(W,[[0,0],[W.L,0]],1722,T+1);
   // mur en pente vers la rue, enduit côté escalier
   const D=repere([-1425.92,-1755.04],[-1425.84,-1746.45]),t=s=>li([[0,1725.95],[3.4,1725.05],[5.7,1724.55],[8.59,1723.97]],s),b=s=>mm(sol(D,s,.5)-.45,1722.4),ep=.3;
-  fond(D,0,D.L,b,t,CIMENT,lin(J));opus(D,0,D.L,b,t,.42,BLANC,{e:.055});for(let i=0;i<7;i++){const a=D.L*i/7,z=D.L*(i+1)/7;Q(D.V(z,1722,-ep),D.V(a,1722,-ep),D.V(a,t(a),-ep),D.V(z,t(z),-ep),CREPI,lin('#cfc6b6'))}{const Z=repere(D.at(D.L,0),D.at(D.L,-ep));fond(Z,0,ep,()=>1722.0,()=>t(D.L),CIMENT,lin(J));opus(Z,0,ep,()=>1722.0,()=>t(D.L),.3,BLANC,{e:.04})}
+  fond(D,0,D.L,b,t,CIMENT,lin(J));opus(D,0,D.L,b,t,.32,GRISB,{e:.05});for(let i=0;i<7;i++){const a=D.L*i/7,z=D.L*(i+1)/7;Q(D.V(z,1722,-ep),D.V(a,1722,-ep),D.V(a,t(a),-ep),D.V(z,t(z),-ep),CREPI,lin('#cfc6b6'))}{const Z=repere(D.at(D.L,0),D.at(D.L,-ep));fond(Z,0,ep,()=>1722.0,()=>t(D.L),CIMENT,lin(J));opus(Z,0,ep,()=>1722.0,()=>t(D.L),.3,BLANC,{e:.04})}
   for(const[a,z]of[[-.1,3.4],[3.4,5.7],[5.7,8.68]])poutre(D.V(a,t(a)+.03,-ep/2),D.V(z,t(z)+.03,-ep/2),ep+.14,.07,'#34373a',CIMENT);garde(D,[.06,1.55,3.05,4.55,6.05,7.55],t,-.1);X.choc(D,[[0,-.15],[D.L,-.15]],1722,1725);
   // escalier de béton clair entre ce mur et la clôture
   {const s0=7.62,n=20,h=(T-1722.35)/n,f=.32,k0=-1.62;for(let i=0;i<n;i++){const y=1722.35+h*(i+1),s=s0-f*(i+1);D.b(s,f+.02,k0,-ep,y-.4,y,9,va('#c0b196',.07));pas(D,s,f,k0,-ep,y);if(i%2)neige(D,s,f,k0,-ep,y)}const z=s0-f*n;D.b(-.6,z+.6,k0,-ep,T-.4,T,9,'#b8ab93');pas(D,-.6,z+.6,k0,-ep,T);
@@ -105,7 +105,7 @@ export const maisons=(K,X,m)=>{const{neige,pas,fin,tube}=X,H=K.hex,quad=K.quad,G
    q.forEach(([x,g,z],j)=>{const i=MM(1,j),d=[q[i][0]-q[i-1][0],q[i][2]-q[i-1][2]],l=Math.hypot(...d),e=[d[1]/l*-.13,d[0]/l*.13];rondin([x+e[0],g-.35,z+e[1]],[x+e[0],g+h+.1,z+e[1]],.1,va('#94826c',.18));const M=repere([x+e[0]-.07,z+e[1]],[x+e[0]+.07,z+e[1]]);M.b(0,.14,-.07,.07,g+h+.08,g+h+.115,2,'#8a7862');if(j){const p=q[j-1];rondin([p[0],p[1]+h-.06,p[2]],[x,g+h-.06,z],.095,va('#a8957d',.12))}});for(let i=1;i<P.length;i++){const a=K.hAt(...P[i-1]),b=K.hAt(...P[i]);X.choc(W0,[P[i-1],P[i]],mm(a,b)-.3,MM(a,b)+h+.1)}};
   lisse([[-1423.3,-1732.2],[-1421.2,-1730.4]],.55);
   lisse([[-1425.95,-1734.35],[-1430.6,-1738.35],[-1436.3,-1743.3],[-1440.9,-1747.15],[-1446.4,-1751.85],[-1451,-1755.55],[-1455.7,-1759],[-1462.3,-1763.4],[-1468.4,-1767]])};
- const BEIGE=['#a39886','#b1a692','#958b7b','#bcb19d','#8b8376','#a89a84'],GRISP=['#8b877e','#9a968c','#77746d','#a49f93','#6e6b65','#8f887b'],VB='#6b635a',CI_='#8c8a83';
+ const BEIGE=['#a39886','#b1a692','#958b7b','#bcb19d','#8b8376','#a89a84'],BRUNG=['#6a6255','#756b5b','#5f584d','#7e7362','#5a544b','#6f6658'],GRISP=['#8b877e','#9a968c','#77746d','#a49f93','#6e6b65','#8f887b'],VB='#6b635a',CI_='#8c8a83';
  // moellons en lits irréguliers, joints clairs : e saillie, h hauteur moyenne d'un lit
  const lits=(W,s0,s1,yb,yt,cols,o={})=>{const h0=o.h??.24;let y0=1e9,y1=-1e9;for(let s=s0;s<=s1+.01;s+=.25){y0=mm(y0,yb(s));y1=MM(y1,yt(s))}
   for(let y=y0;y<y1;){const h=h0*(.72+.56*rn());let s=s0-.4*rn();while(s<s1-.02){const l=h0*(1.1+1.7*rn()),a=MM(s0,s),b=mm(s1,s+l);s+=l;const c=(a+b)/2;if(b-a<.06||yb(c)>y+h*.8||yt(c)<y+.05)continue;const j=.012,q=()=>(rn()-.5)*.1,A=mm(y+h-j+q(),yt(a)-.01),B=mm(y+h-j+q(),yt(b)-.01),r=.25+.5*rn(),bas=y+j,p=[[a+j+.05*rn(),MM(bas,bas+q())],[a+(b-a)*r,bas-.02*rn()],[b-j-.06*rn(),MM(bas,bas+q())],[b-j-.02*rn(),MM(B-.03*rn(),y+.05)],[a+(b-a)*(1-r),mm((A+B)/2+.03,yt(c)-.01)],[a+j+.03*rn(),MM(A-.04*rn(),y+.05)]];pierre(W,p,(o.e??.05)*(.5+.7*rn()),va(cols[rn()*cols.length|0],.24),2)}y+=h}};
@@ -189,7 +189,7 @@ return{
   // béton usé : piles, linteau, dalle
   for(const[u,w]of[[0,.93],[3.15,.55],[5.96,1.26]]){M.b(u,w,-.25,.03,g-.5,yH,9,va(CI_,.06));fin(()=>{for(let i=0;i<5;i++){const a=u+.03+(w-.3)*rn(),b=yH-1.5*rn()-.25,x=.12+.16*rn(),y=.1+.14*rn();Q(M.V(a,b-y,.034),M.V(a+x,b-y*.8,.034),M.V(a+x*.9,b,.034),M.V(a+.03,b+.02,.034),CREPI,va(rn()<.5?'#a39c8c':'#7b7b77',.12))}})}
   M.b(0,7.22,-.25,.035,yH,T-.2,9,'#83827c');M.b(-.12,7.45,-.3,.26,T-.2,T,9,'#a19c92');neige(M,-.05,7.3,-.25,.2,T,.05);pas(M,-.12,7.45,-.3,.25,T);
-  fin(()=>{for(const[u,w,h]of[[3.17,.5,.75],[5.98,1.2,.85]])lits({V:(q,v,e=0)=>M.V(q,v,.03+e)},u,u+w,()=>g-.25,s=>g+h+.1*Math.sin(s*5),BEIGE,{h:.2,e:.035})});
+  fin(()=>{for(const[u,w,h]of[[3.17,.5,.75],[5.98,1.2,.85]])lits({V:(q,v,e=0)=>M.V(q,v,.03+e)},u,u+w,()=>g-.25,s=>g+h+.1*Math.sin(s*5),BRUNG,{h:.2,e:.035})});
   M.b(.9,5.1,-.2,.02,g-.5,g+.012,9,'#8d897f');
   // portes : quatre vantaux de planches couchées, brun rouge en haut, noircies puis grises en bas
   for(const[u,w]of[[.95,2.18],[3.72,2.22]]){M.b(u-.03,w+.06,-.16,-.1,g-.3,yH,2,'#1b1412');const n=11,h=yH-.03-g,tein=t=>t>.62?'#5b2e1f':t>.42?'#47271d':t>.26?'#2b2321':'#5a5751';for(let i=0;i<4;i++){const a=u+w*i/4+.012,l=w/4-.024;for(let j=0;j<n;j++)M.b(a+.06,l-.12,-.1,-.075,g+h*j/n+.005,g+h*(j+1)/n-.004,2,va(tein((j+.5+(rn()-.5)*1.4)/n),.32));for(const x of[a,a+l-.07])for(let j=0;j<3;j++)M.b(x,.07,-.1,-.055,g+h*j/3,g+h*(j+1)/3,2,va(['#4a4643','#38241d','#54291c'][j],.2));M.b(a,l,-.1,-.05,yH-.15,yH-.03,2,va('#54291c',.2))}}
@@ -204,20 +204,20 @@ return{
    for(let i=0;i<4;i++)M.b(-1.42,.36,-.7-.95*(i+1),-.7-.95*i,g-.4,1728.8+.18*i,9,va('#9c9280',.08));X.choc(M,[[-1.24,-.7],[-1.24,-4.5]],g,1729.2);
    tube([M.V(-1.0,g+.05,.62),M.V(-1.0,g+.75,.5),M.V(-1.0,T+.85,-3.2)],.022,'#8b8880',0,6);M.b(.2,.24,.12,.34,g-.2,g+.52,9,'#c6c1b4')}
   // mur de pierre à droite et bout de barrière qui monte
-  murM([M.at(7.22,.02),M.at(9.0,.1)],s=>1728.85+.22*s,BEIGE,{h:.26,b:()=>g-.35});barriere(M,[7.25,8.65],u=>li([[7.25,T],[8.65,1729.2]],u),-.1,1.02,[.25,.6,.95],'#857c70');
+  murM([M.at(7.22,.02),M.at(9.0,.1)],s=>1728.85+.22*s,BRUNG,{j:'#625a4d',d:'#7d7568',h:.26,b:()=>g-.35});barriere(M,[7.25,8.65],u=>li([[7.25,T],[8.65,1729.2]],u),-.1,1.02,[.25,.6,.95],'#857c70');
   // fond de la terrasse : mur de moellons, contrefort en biais, mur de l'escalier
-  murM([[-1512.9,-1802.6],[-1506.2,-1802.3]],s=>1733.3+.045*s,BEIGE,{b:()=>1728.1});murM([[-1514.7,-1802.68],[-1513.45,-1802.62]],s=>1732.2+.3*s,BEIGE,{b:()=>1728.1});
-  {const N=repere([-1512.9,-1802.6],[-1506.2,-1802.3]),d=1.35,h0=1733.35,h1=1732.0,b=1728.2,c=lin('#a19682'),V=N.V,a=-.58,z=0;Q(V(a,b,d),V(z,b,d),V(z,h1,d),V(a,h1,d),CREPI,c);Q(V(z,b,d),V(z,b,0),V(z,h0,0),V(z,h1,d),CREPI,sc(c,.95));Q(V(a,b,0),V(a,b,d),V(a,h1,d),V(a,h0,0),CREPI,sc(c,.95));Q(V(a,h1,d),V(z,h1,d),V(z,h0,0),V(a,h0,0),CREPI,sc(c,1.08));X.choc(N,[[a,0],[a,d],[z,d],[z,0]],b,h1)}
+  murM([[-1512.9,-1802.6],[-1506.2,-1802.3]],s=>1733.3+.045*s,BRUNG,{j:'#625a4d',d:'#7d7568',b:()=>1728.1});murM([[-1514.7,-1802.68],[-1513.45,-1802.62]],s=>1732.2+.3*s,BRUNG,{j:'#625a4d',d:'#7d7568',b:()=>1728.1});
+  {const N=repere([-1512.9,-1802.6],[-1506.2,-1802.3]),d=1.35,h0=1733.35,h1=1732.0,b=1728.2,c=lin('#7d7465'),V=N.V,a=-.58,z=0;Q(V(a,b,d),V(z,b,d),V(z,h1,d),V(a,h1,d),CREPI,c);Q(V(z,b,d),V(z,b,0),V(z,h0,0),V(z,h1,d),CREPI,sc(c,.95));Q(V(a,b,0),V(a,b,d),V(a,h1,d),V(a,h0,0),CREPI,sc(c,.95));Q(V(a,h1,d),V(z,h1,d),V(z,h0,0),V(a,h0,0),CREPI,sc(c,1.08));X.choc(N,[[a,0],[a,d],[z,d],[z,0]],b,h1)}
   const R=repere([-1505.2,-1807.2],[-1506.2,-1796]),L=R.L,ys=[[-.3,1728.45],[.6,1729.25],[4,1731.95],[8.3,1734.7],[11.25,1737.3]],y=s=>li(ys,s),tp=s=>li([[.6,1730.3],[4,1732.55],[8.3,1735.0],[11.25,1737.75]],s);
   // R : u de la maison vers la rue, face tournée vers la terrasse (ouest) ; s = distance depuis la rue
-  {const u=s=>L-s,tf=v=>tp(L-v),wl=L-.6,bo=()=>1728.1;fond(R,0,wl,bo,tf,CIMENT,lin('#978d7c'));fin(()=>lits(R,0,wl,s=>MM(1728.1,sol(R,s,.5)-.4),tf,BEIGE,{h:.31}));corps(R,0,wl,bo,tf,.32,CIMENT,'#a59b8b','#b0a797');
-   const n=50,S0=-.3,S1=11.25,w=(S1-S0)/n;for(let i=0;i<n;i++){const s=S0+w*i,h=y(s+w*.6);R.b(u(s+w),w+.01,-1.35,-.32,h-.45,h,1,va('#968c7c',.18));pas(R,u(s+w),w,-1.35,-.32,h);if(i%2)neige(R,u(s+w),w,-1.3,-.37,h,.04)}
+  {const u=s=>L-s,tf=v=>tp(L-v),wl=L-.6,bo=()=>1728.1;fond(R,0,wl,bo,tf,CIMENT,lin('#625a4d'));fin(()=>lits(R,0,wl,s=>MM(1728.1,sol(R,s,.5)-.4),tf,BRUNG,{h:.31}));corps(R,0,wl,bo,tf,.32,CIMENT,'#7d7568','#8a8274');
+   const n=50,S0=-.3,S1=11.25,w=(S1-S0)/n;for(let i=0;i<n;i++){const s=S0+w*i,h=y(s+w*.6);R.b(u(s+w),w+.01,-1.35,-.32,h-.45,h,1,va('#7f7668',.18));pas(R,u(s+w),w,-1.35,-.32,h);if(i%2)neige(R,u(s+w),w,-1.3,-.37,h,.04)}
    // rampe de bois clair sur le mur, tube recourbé en bas
    barriere(R,[.75,2.1,3.45,4.8,6.15,7.5,8.85,10.2,11.15].map(u).reverse(),tf,-.16,.8,[.22,.7],'#b3a796',{d:.05,e:.11});tube([R.V(u(.3),1729.6,-.4),R.V(u(.35),1730.9,-.4),R.V(u(.7),1731.2,-.4),R.V(u(4),1733.4,-.4)],.022,'#8a867e',0,6);X.choc(R,[[u(11.2),-.16],[u(.6),-.16]],1728,1738)}
   // grand mur du haut, arrondi à gauche ; passage de l'escalier, puis pan de droite
-  const H=1740.3;murM([[-1514.9,-1811.2],[-1514.5,-1809.2],[-1513.6,-1807.9],[-1512.3,-1807.4],[-1505.45,-1807.35]],()=>H,BEIGE,{h:.35,ep:.5});
-  murM([[-1504.3,-1807.3],[-1498.2,-1807.3],[-1496.2,-1807.9],[-1494.8,-1809.3],[-1494,-1812]],s=>li([[0,1738.5],[3,1740.2]],s),BEIGE,{h:.35,ep:.4});
-  murM([[-1505.45,-1809.1],[-1500.4,-1809.1]],()=>H,BEIGE,{h:.35,ep:.3,b:s=>1737+.55*s});murM([[-1505.45,-1807.35],[-1505.45,-1809.1]].reverse(),()=>H,BEIGE,{h:.35,ep:.3,b:()=>1736.9});
+  const H=1740.3;murM([[-1514.9,-1811.2],[-1514.5,-1809.2],[-1513.6,-1807.9],[-1512.3,-1807.4],[-1505.45,-1807.35]],()=>H,BRUNG,{h:.35,ep:.5});
+  murM([[-1504.3,-1807.3],[-1498.2,-1807.3],[-1496.2,-1807.9],[-1494.8,-1809.3],[-1494,-1812]],s=>li([[0,1738.5],[3,1740.2]],s),BRUNG,{h:.35,ep:.4});
+  murM([[-1505.45,-1809.1],[-1500.4,-1809.1]],()=>H,BRUNG,{h:.35,ep:.3,b:s=>1737+.55*s});murM([[-1505.45,-1807.35],[-1505.45,-1809.1]].reverse(),()=>H,BRUNG,{h:.35,ep:.3,b:()=>1736.9});
   {const Z=repere([-1505.5,-1807.9],[-1500.4,-1807.9]);Z.b(0,1.25,-1.2,.65,1736.8,1737.4,1,'#968c7c');pas(Z,0,1.25,-1.2,.65,1737.4);const n=16;for(let i=0;i<n;i++){const h=1737.4+2.85*(i+1)/n;Z.b(1.25+i*.24,.25,-1.2,-.0,h-.5,h,1,va('#968c7c',.16));pas(Z,1.25+i*.24,.25,-1.2,0,h)}}
   const D='#4a3a2e',bar=(P,t,sg=.25)=>{for(let i=1;i<P.length;i++){const M=repere(P[i-1],P[i]),n=MM(1,Math.round(M.L/1.9)),us=[];for(let j=0;j<=n;j++)us.push(M.L*j/n);barriere(M,us,t(i,M),-sg,.95,[.3,.6,.88],D);X.choc(M,[[0,-sg],[M.L,-sg]],H-1,H+1)}};
   bar([[-1514.9,-1811.2],[-1514.5,-1809.2],[-1513.6,-1807.9],[-1512.3,-1807.4],[-1505.45,-1807.35]],()=>()=>H);bar([[-1504.3,-1807.3],[-1501.3,-1807.3],[-1498.2,-1807.3],[-1496.2,-1807.9],[-1494.8,-1809.3],[-1494,-1812]],(i,M)=>i===1?u=>1738.5+1.7*u/M.L:()=>1740.2);

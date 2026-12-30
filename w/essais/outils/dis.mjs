@@ -1,0 +1,8 @@
+// envoie un essai au navigateur resté ouvert : dis.mjs fichier.js | -u adresse
+import fs from'node:fs';const a=process.argv.slice(2),w=ms=>new Promise(r=>setTimeout(r,ms));const t=(await(await fetch('http://127.0.0.1:9333/json')).json()).find(x=>x.type==='page'&&/localhost|127\.0|about:blank/.test(x.url));const s=new WebSocket(t.webSocketDebuggerUrl);await new Promise(r=>s.onopen=r);let id=0;const P=new Map();s.onmessage=m=>{const d=JSON.parse(m.data);P.get(d.id)?.(d)};const c=(method,params={})=>new Promise(r=>{P.set(++id,r);s.send(JSON.stringify({id,method,params}))});
+const ev=async e=>{const r=await c('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true});return r.result?.exceptionDetails?'ERREUR '+JSON.stringify(r.result.exceptionDetails.exception?.description||r.result.exceptionDetails).slice(0,600):r.result?.result?.value};
+if(a[0]==='-u'){await c('Network.clearBrowserCache',{});await c('Page.navigate',{url:a[1]});const T=Date.now();await w(800);while(Date.now()-T<100000){await w(300);if(await ev("!!(document.getElementById('load')?.hidden&&window.__v&&__v.ren.info.render.frame>2)")===true)break}console.log('ouvert en',((Date.now()-T)/1000).toFixed(1))}
+else if(a[0]==='-r'){await c('Emulation.setCPUThrottlingRate',{rate:+a[1]});console.log('ralenti',a[1]);if(a[2])console.log(await ev(fs.readFileSync(a[2],'utf8')))}
+else if(a[0]==='-i'){const r=await c('Page.captureScreenshot',{format:'jpeg',quality:85});fs.writeFileSync(a[1],Buffer.from(r.result.data,'base64'));console.log('image')}
+else{const r=await ev(fs.readFileSync(a[0],'utf8'));console.log(typeof r==='string'?r:JSON.stringify(r))}
+s.close();await w(60);process.exitCode=0

@@ -1,0 +1,2 @@
+# Valberg, secteur G : mobilier posé en mètres (syntaxe de mobilier_vues.txt)
+pose lpd -1094.35 -1507.2 c=y

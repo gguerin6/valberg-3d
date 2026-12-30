@@ -87,7 +87,7 @@ return{
   // balustrade à balustres tournés au bord gauche de l'avant-cour
   {const k=2.35,p=[[.35,k-1.6],[.35,k],[2.3,k]],W=chemin(M,p),f=s=>{const q=W.V(s,0);return Math.max(A+22.7,K.hAt(q[0],q[2]))};rampe(M,p,f,1.0,'#4a3226',tourne,{p:.2,cl:'#a79f92'});X.choc(M,p,A+22.3,A+24)}},
  // ------------------------------------------------ 2136 : grand chalet à deux galeries sur sa plate-forme de gros blocs
- ve_galeries(){graine(2136);const W='#7d5233',P='#5f3d28',G='#6a4028';
+ ve_galeries(){graine(2136);const W='#5d402d',P='#473023',G='#4f3224';
   {const M=dec(m(3),.9),O=outils(K,M),L=M.L;montants(M,O,[6.0,8.4,11.0,13.7,16.5],A+28.5,P);O.b(6.0,L-5.2,0,.06,A+32.0,A+32.16,BOIS,P);O.b(6.0,L-5.2,0,.06,A+28.5,A+28.68,BOIS,P);auvents(O,[1.4,4.5,8,11.5,15],u=>K.yR(...M.at(u,.3)),P,.6)}
   // pignon aval : deux galeries, poteaux jusqu'au toit, pannes et chevrons apparents
   {const M=dec(m(2),.7),O=outils(K,M),{b}=O,D=1.75,u0=.3,w=11.8,y=u=>K.yR(...M.at(u,1.2));
@@ -109,7 +109,7 @@ return{
    // escalier ouvert de bois et métal le long du garage, vers le mur crème
    {const E=repere(M.at(z+.08,1.15),[-M.o[0],-M.o[1]]),y0=K.hAt(...E.at(0,.5)),n=Math.max(4,Math.round((A+26.05-y0)/.18)),l=3.3/n,h=(A+26.05-y0)/n,N=outils(K,E);for(let i=0;i<n;i++){N.b(i*l,l+.04,.05,1.0,y0+h*(i+1)-.05,y0+h*(i+1),BOIS,N.va('#7a4a36',.12));pas(E,i*l,l,0,1.05,y0+h*(i+1));neige(E,i*l+.02,l-.05,.1,.95,y0+h*(i+1),.03)}for(const k of[.03,1.03]){poutre(E,[[0,y0+.05],[3.3,A+25.95]],.2,k-.03,k+.03,R_);rampe(E,[[0,k],[3.3,k]],q=>y0+(A+26.05-y0)*q/3.3,.95,R_,null,{pot:1.1,li:[[.88,.06,.03],[.45,.05,.02]]})}}}},
  // ------------------------------------------------ garage blanc sous la pelouse du 1959
- ve_blanc(){graine(65);const M=entre([-1684.5,-1838.5],[-1671,-1829]),O=outils(K,M),{b}=O,E='#dedcd4',L=16.4,u0=-.4,g=u=>A+li([[0,21.45],[4,21.7],[11,21.95],[16,22.3]],u),a=3.8,z=11,yt=A+25.8,yl=A+24.3,k0=-.12;
+ ve_blanc(){graine(65);const M=entre([-1684.5,-1838.5],[-1671,-1829]),O=outils(K,M),{b}=O,E='#efede6',L=16.4,u0=-.4,g=u=>A+li([[0,21.45],[4,21.7],[11,21.95],[16,22.3]],u),a=3.8,z=11,yt=A+25.8,yl=A+24.3,k0=-.12;
   const bas=A+21.0,f=(u,w,y0,y1)=>b(u,w,k0,.06,y0,y1,CREPI,E);f(u0,a-u0,bas,yt);f(z,L-z,bas,yt);f(a,z-a,yl,yt);b(u0-.05,L-u0+.1,k0-.1,.13,yt-.02,yt+.1,CIMENT,'#c5c2b8');b(u0,L-u0,.05,.085,A+25.05,A+25.12,CIMENT,'#bdbab0');neige(M,u0,L-u0,k0-.05,.1,yt+.1,.06);X.choc(M,[[u0,.06],[L,.06]],bas,yt);
   // baie : fond sombre, linteau de métal, poteaux, vantail galvanisé à gauche
   const s=g(7.5);b(a,z-a,k0-.02,k0,s-.2,yl,CIMENT,'#15120f');b(a-.1,z-a+.2,.04,.1,yl,yl+.22,METAL,'#8b8d8c');for(const u of[7.3,9.2])b(u,.2,-.1,.02,s-.2,yl,CIMENT,'#8d8a83');b(a,2.0,-.08,.0,s,yl,METAL,'#8f9697');fin(()=>{for(let u=a+.1;u<a+1.95;u+=.18)b(u,.06,0,.014,s+.04,yl-.03,METAL,'#a4aaab')});
@@ -120,7 +120,7 @@ return{
  ve_balcons(){graine(1959);const M=dec(m(4),.62),O=outils(K,M),B='#4a2f22',D=1.2;for(const f of[34.0,37.0])for(const[u,w]of[[.75,2.75],[3.75,3.15],[7.15,3.35]]){dalle(M,u,w,D,A+f,.5,'#d9d6cd');rampe(M,[[u+.06,.04],[u+.06,D-.07],[u+w-.06,D-.07],[u+w-.06,.04]],()=>A+f,1.02,B,tourne,{p:.19,pot:3})}
   for(const u of[3.62,7.02])O.b(u-.07,.14,0,D-.1,A+33.5,A+38.2,CREPI,'#dfdcd3');const y=u=>K.yR(...M.at(u,.4));auvents(O,[.4,3.2,6,8.9,11],y,'#5a3a28',.6);for(const u of[.5,10.5])poutre({...M,V:(k,v,e)=>M.V(u+e,v,k)},[[.05,y(u)-1.0],[.6,y(u)-.35]],.13,-.06,.06,'#5a3a28')},
  // ------------------------------------------------ 677 : chalet de bois clair, piliers de pierre grise, grande ferme courbe
- ve_piliers(){graine(677);const W='#b08c62',C='#c0a077',O_='#a9582a',PG=['#84868a','#96989a','#707376','#a3a4a4'],E='#ddd6c8';
+ ve_piliers(){graine(677);const W='#7d5639',C='#8a6445',O_='#a9582a',PG=['#84868a','#96989a','#707376','#a3a4a4'],E='#ddd6c8';
   {const M=dec(m(2),.9),O=outils(K,M),{b}=O,y=u=>K.yR(...M.at(u,1.1)),kp=1.05,kb=1.28,f=31.4;
    // angle sous la galerie : deux piliers, volet roulant, retour côté ouest
    const pil=(u,w,k0,k1,y0,y1)=>{b(u,w,k0,k1,y0,y1,CIMENT,'#83878a');fin(()=>{const W1={V:(s,v,e=0)=>M.V(u+s,v,k1+e)};moellons(W1,0,w,()=>y0,()=>y1,.24,PG,{e:.035,g:.02})})};
@@ -170,13 +170,13 @@ return{
    ferme(O,{u:6.65,w:1.4,y:A+36.35,h:1.25},'#6f6355',{k:.12,p:.14});b(6.55,1.6,0,.09,A+36.25,A+37.68,BOIS,'#5f5548');
    {const y0=sol(M,1,.5)-.2;roche(K,M,.65,1.35,.02,.5,y0,f-.42,PIERRE,lin('#8f887a'),.05,.03)}auvents(O,[.5,4,8.6],q=>K.yR(...M.at(q,.3)),'#6a4634',.7)}
   {const M=entre([-1590.5,-1795.3],[-1570.5,-1792.6]),O=outils(K,M),{b}=O,L=M.L,yt=s=>A+li([[0,26.0],[.42,26.03],[3.7,27.9],[L-1.5,28.15]],s);
-   murL(M,[[.42,0],[L,0]],s=>yt(s+.42),.44,OCRE,{e:.06,g:.035,j:'#a69f90',plus:1});murL(M,[[7,-1.6],[16.5,-1.6]],()=>A+30.3,.55,OCRE,{e:.06,g:.035});
+   murL(M,[[.42,0],[L,0]],s=>yt(s+.42),.34,['#746c61','#82796c','#655f56','#8b8274','#5c564e'],{e:.05,g:.025,j:'#7d766a',plus:1});murL(M,[[7,-1.6],[16.5,-1.6]],()=>A+30.3,.55,OCRE,{e:.06,g:.035});
    // escalier derrière le mur, garde-corps à sapins jusqu'au bout
    volee(M,O,.65,3.9,A+25.62,A+28.1,-1.5,-.45,'#a39b8d');b(3.9,L-4,-1.6,-.4,A+27.6,A+28.1,CIMENT,'#8f897c');pas(M,3.9,L-4,-1.6,-.4,A+28.1);
    rampe(M,[[.5,-.25],[3.75,-.25]],s=>A+26.12+1.98*s/3.25,1.0,G,sapin,{p:.18,pot:1.7});rampe(M,[[3.75,-.25],[L-.1,-.25]],()=>A+28.15,1.0,G,sapin,{p:.18,pot:1.9});
    for(const u of[7.7,12.2,17.0])disque(M,u,A+26.95,.1);b(13.15,.4,.02,.1,A+26.1,A+27.05,METAL,'#e2e0d8');b(14.05,.6,.03,.075,A+26.4,A+27.15,CIMENT,'#1d1a17');b(13.98,.74,.02,.12,A+26.3,A+26.4,CIMENT,'#b0a898');b(13.98,.74,.02,.11,A+27.15,A+27.24,CIMENT,'#b0a898')}},
  // ------------------------------------------------ 682 : chalet de planches brun miel au bord de son esplanade
- ve_rustique(){graine(682);const W='#94602f',P='#6e4326';
+ ve_rustique(){graine(682);const W='#77502f',P='#553722';
   {const M=dec(m(2),.62),O=outils(K,M),{b}=O,y=u=>K.yR(...M.at(u,.4));montants(M,O,[.9,2.4,3.9,5.35],A+27.1,P,.17);planche(O,{u:5.5,w:.95,y:A+26.6,h:2.2},'#a8823f',{k:.06,p:.14});b(5.4,.1,0,.07,A+26.55,A+28.85,BOIS,P);b(6.45,.1,0,.07,A+26.55,A+28.85,BOIS,P);b(5.4,1.15,0,.08,A+28.8,A+28.93,BOIS,P);lanterne(M,5.0,A+29.55,.2);auvents(O,[.9,3.4,6.2],y,P,.65)}
   {const M=dec(m(0),-.62),O=outils(K,M),{b}=O,y=u=>K.yR(...M.at(u,.4)),F={u:.9,w:.85,y:A+27.75,h:1.3};montants(M,O,[.35,2.12,3.7],A+27.1,P,.17);b(.82,1.01,0,.03,F.y-.08,F.y+F.h+.08,BOIS,P);ferme(O,F,'#7d4c26',{k:.07,p:.14});planche(O,{u:2.35,w:.85,y:A+26.6,h:2.05},'#a8823f',{k:.06,p:.14});lanterne(M,2.25,A+29.4,.2);auvents(O,[1.6,4.3],y,P,.65);
    // coin abrité à droite : poteau et lien sous l'avant-toit

@@ -72,7 +72,7 @@ export const maisons=(K,X,m)=>{const{fin,tube}=X,W0={at:(x,z)=>[x,z]};
  return{
  // ---------------------------------------- voie 27, du 728 jusqu'au carrefour de la rue Saint-Jean : mur de pierre sombre et clôture brune
  wc_talus(){graine(3601);const p=[[-1509.7,-1511],[-1507.4,-1524],[-1506.5,-1533],[-1506.3,-1542],[-1506.8,-1551],[-1508.6,-1562],[-1510.4,-1569.5],[-1513.7,-1577.9],[-1517.9,-1584.6],[-1524.8,-1592.8],[-1533.3,-1601.1],[-1544.2,-1611.1],[-1554.4,-1621.2],[-1566.4,-1633],[-1575.5,-1641.3],[-1584.6,-1646.6]].reverse();
-  const[W,f]=mur(p,[[0,.4],[25,.5],[55,1.15],[85,1.4],[110,1.6],[122,1.75],[160,1.75],[172,1.3]],{ta:[.9,.52],cs:PIED,co:'#a5a198',jo:'#4b4843',bar:1});grille(W,.15,W.L-.15,s=>f.t(s)+.06,{e:-.2});
+  const[W,f]=mur(p,[[0,.4],[25,.5],[55,1.15],[85,1.4],[110,1.6],[122,1.75],[160,1.75],[172,1.3]],{ta:[.9,.52],cs:PIED,co:'#7f7a70',jo:'#4b4843',bar:1});grille(W,.15,31.3,s=>f.t(s)+.06,{e:-.2});grille(W,54.2,W.L-.15,s=>f.t(s)+.06,{e:-.2}); // entre les deux : le bloc de sb_route
   // herbe du pré, ramenée au ras du couronnement
   const E=[-.3,-1.6,-3.2,-5.4],n=Math.round((W.L-60)/2.4),Y=(s,j)=>{const q=W.V(s,0,E[j]),h=K.hAt(q[0],q[2])+.03,t=f.t(s)-.03;return[q[0],j===3?h:j?Math.max(h,t+(h-t)*[0,.12,.5][j]):t,q[2]]};
   for(let i=0;i<n;i++)for(let j=0;j<3;j++){const a=60+(W.L-60)*i/n,b=60+(W.L-60)*(i+1)/n;quad(Y(a,j),Y(b,j),Y(b,j+1),Y(a,j+1),11,sc(lin('#6b7a3e'),.92+.16*rn()))}},

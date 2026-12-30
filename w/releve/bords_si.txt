@@ -1,0 +1,6 @@
+# Valberg, secteur I : bords de route (syntaxe de bords.txt)
+# giratoire : la jardinière de pierre borde la bande rouge (photo e79b7b95), pas de lisse devant
+= 104 1 170-184 q
+L 127 0-28 0 0t
+# I15 : talus rocheux avant le mur
+= 104 -1 622-638 .

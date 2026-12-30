@@ -1,0 +1,5 @@
+# Valberg, secteur B : codes de bord de chaussée (l'emportent sur bords.txt)
+= 27 1 1919-1944 .  # dc286ce3 629a0f13 : garde-corps sur bordure de pierres, caniveau et bande d'enrobé rouge à plat
+= 34 -1 40-56 r  # d7ffe66d : trottoir d'enrobé rouge, bacs fleuris
+= 34 1 42-57 r  # 5dd85488 : trottoir d'enrobé rouge devant Utile
+= 27 1 2083-2106 .  # da688ea2 : entrée du parking et du garage, sans trottoir

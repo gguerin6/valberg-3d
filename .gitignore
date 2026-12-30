@@ -13,3 +13,6 @@ w/animaux/cuisson/
 modeles/animaux/*.blend
 
 modeles/references/
+modeles/*.zip
+*.blend1
+modeles/livraison/**/*.blend

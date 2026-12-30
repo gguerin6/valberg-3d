@@ -1,6 +1,11 @@
 // Réseau routier : champ de distance commun à toutes les voies, terrain terrassé, surface d'un seul tenant
-import{W,H,RD,RN,IMG}from'./data.js';import{bourg}from'./rues.js';import{devant}from'./devant.js';import{solDome}from'./dome_sol.js';import{zone,ignore,sol as solRampe}from'./rampe.js';import{PARVIS}from'./parvis.js';import{degage,DEG}from'./degage.js';export{DEG};
+import{W,H,RD,RN,IMG}from'./data.js';import{bourg}from'./rues.js';import{pave}from'./ruelles.js';import{devant}from'./devant.js';import{solDome}from'./dome_sol.js';import{zone,ignore,sol as solRampe}from'./rampe.js';import{PARVIS}from'./parvis.js';import{degage,DEG}from'./degage.js';export{DEG};
+import{bord}from'./bords.js';
 const HS=24,HN=512;
+// côté d'un mur relevé (et la coupure de 20 m entre les deux murs de la route de l'ouest)
+// [voie, côté, début, fin, recul du mur] ; poids 0 à 1, adouci sur 3 m aux deux bouts
+const plate=r=>r.ch===27&&r.c<0&&r.sd>0&&r.sd<14&&r.s>1698&&r.s<1721?Math.min(1,(r.s-1698)/3,(1721-r.s)/3):0;
+const derriereMur=r=>(r.ch===70||r.ch===92)&&r.sd>0&&r.sd<14&&(r.ch===70&&r.c>0&&r.s>1507&&r.s<1531?2:bord(r.ch,r.s,r.c>0?1:-1)==='w'?1:0);
 export function field({PARK,PLACE,hRaw}){
  const CH=RD.map((a,k)=>{const p=[];for(let i=2;i<a.length;i+=4)p.push([a[i]/10,a[i+1]/10,a[i+2]/100,a[i+3]/100]);{const n=p.length,q=IMG.pi.h[k];let s=0;p.forEach((c,i)=>{if(i)s+=Math.hypot(c[0]-p[i-1][0],c[1]-p[i-1][1]);c[4]=s;c[5]=q?Math.min(c[3],q[i]/100):c[3]});
   // sinuosité lissée : 1 dans les virages où la ligne d'axe devient continue
@@ -38,7 +43,7 @@ export function field({PARK,PLACE,hRaw}){
  const avenue=(x,z)=>{let b=1e9,y=0;for(const p of CH[17].p){const d=(p[0]-x)**2+(p[1]-z)**2;if(d<b){b=d;y=p[2]}}{let d1=1e9;const p=CH[17].p;for(let i=1;i<p.length;i++){const a=p[i-1],c=p[i],ex=c[0]-a[0],ez=c[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*ex+(z-a[1])*ez)/(ex*ex+ez*ez||1))),d=Math.hypot(x-a[0]-ex*t,z-a[1]-ez*t);if(d<d1){d1=d;y=a[2]+(c[2]-a[2])*t}}}return y-.12};
  // terrassement : plat sous la route et ses accotements, talus au-delà
  const grade=(x,z,h,fin)=>{const DO=solDome(x,z,h);if(DO!==null)return DO;const ZR=zone(x,z);if(ZR){const c=ZR.c,d=ZR.k;if(c>1||d<.9){const u=c===1||d>-.85?avenue(x,z):0;return solRampe(x,z,h,u)}}return grade0(x,z,h,fin)};
- const grade0=(x,z,h,fin)=>{h=devant(x,z,h);const r=q(x,z);if(r.sd>14)return h;const bg=bourg(x,z)*Math.max(0,Math.min(1,(r.w-2.2)/.5)),t0=(fin?.7:2.9)+(fin?1.6:0)*bg,ty=r.y-.24+.30*bg*(fin?Math.max(0,Math.min(1,(r.sd-.75)/.9)):0),B=fin?Math.max(1,Math.min(3,Math.abs(r.y-h)*.7+.8)):Math.max(3,Math.min(10.4-6.4*(x>2700?bourg(x,z):0),Math.abs(r.y-h)*2.3+2.4)),t=Math.max(0,Math.min(1,(r.sd-t0)/B)),k=t*t*(3-2*t);return ty*(1-k)+h*k};
+ const grade0=(x,z,h,fin)=>{h=devant(x,z,h);const r=q(x,z);if(r.sd>14)return h;const pa_=fin&&r.ch===119&&pave(x,z),bg=bourg(x,z)*Math.max(0,Math.min(1,(r.w-2.2)/.5)),mu=!fin&&derriereMur(r),pl=fin?0:plate(r),t0=mu?mu>1?1.6:3.6:(fin?.7:2.9)+(fin?1.6:0)*bg,ty=pa_?r.y+.02:r.y-.24+(pl?pl*Math.min(1,r.sd/2.2)*Math.min(Math.max(0,h-r.y+.24),.6+.7*Math.max(0,Math.min(1,(1709-r.s)/8))):0)+.30*bg*(fin?Math.max(0,Math.min(1,(r.sd-.75)/.9)):0),B=mu?mu>1?1.5:2.2:fin?Math.max(1,Math.min(3,Math.abs(r.y-h)*.7+.8)):Math.max(3,Math.min(10.4-6.4*(x>2700?bourg(x,z):0),Math.abs(r.y-h)*2.3+2.4)),t=Math.max(0,Math.min(1,(r.sd-t0-(3.2-t0)*pl)/(B+(1.1-B)*pl))),k=t*t*(3-2*t);return ty*(1-k)+h*k};
  const pv=(x,z)=>{const m=lm.get(Math.floor((z+H/2)/HS)*HN+Math.floor((x+W/2)/HS));return!!m&&m.some(i=>lots[i].pv&&lsd(lots[i],x,z)<3)};
  const near=(x,z)=>{const k=Math.floor((z+H/2)/HS)*HN+Math.floor((x+W/2)/HS);return map.has(k)||lm.has(k)};
  return{q,pv,grade,CH,map,lots,inP,near}}

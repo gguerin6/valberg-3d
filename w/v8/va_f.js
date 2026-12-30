@@ -53,7 +53,7 @@ export const maisons=(K,X,m)=>{const{neige,pas,fin,tube}=X,H=K.hex,quad=K.quad;
  // ------- aides propres à ce fichier
  // clins horizontaux entre u0 et u1, de y0 au toit, coupés autour des baies (o.ho) ; o.lim(y) : bords gauche et droit à la hauteur y
  const clins=(M,O,u0,u1,y0,top,k,c,o={})=>{const p=o.p??.17,y1=o.y1??1e9;let yM=-1e9;for(let u=u0;u<=u1+.001;u+=(u1-u0)/40)yM=Math.max(yM,top(u));
-  for(let y=y0;y<Math.min(yM,y1)-.03;y+=p){const e=Math.min(p-.006,y1-y),ym=y+e*.6;let[a,b]=o.lim?o.lim(ym):[u0,u1];while(a<b&&top(a)<ym)a+=.04;while(b>a&&top(b)<ym)b-=.04;if(b-a<.06)continue;
+  for(let y=y0;y<Math.min(yM,y1)-.03;y+=p){const e=Math.min(p+.004,y1-y),ym=y+e*.6;let[a,b]=o.lim?o.lim(ym):[u0,u1];while(a<b&&top(a)<ym)a+=.04;while(b>a&&top(b)<ym)b-=.04;if(b-a<.06)continue;
    let S=[[a,b]];for(const h of o.ho??[])if(y+e>h.y+.02&&y<h.y+h.h-.02)S=S.flatMap(([s,t])=>[[s,Math.min(t,h.u)],[Math.max(s,h.u+h.w),t]]).filter(([s,t])=>t-s>.03);
    for(const[s,t]of S){const n=Math.max(1,Math.round((t-s)/3.4));for(let i=0;i<n;i++){const f=s+(t-s)*i/n,g=s+(t-s)*(i+1)/n,q=O.va(c,.22);Q(M.V(f,y,k+.02),M.V(g,y,k+.02),M.V(g,y+e,k+.006),M.V(f,y+e,k+.006),BOIS,q);fin(()=>Q(M.V(f,y,k-.01),M.V(g,y,k-.01),M.V(g,y,k+.02),M.V(f,y,k+.02),BOIS,sc(q,.45)))}}}};
  // panneau plein en avant du mur, percé de baies rectangulaires, avec leurs tableaux de k0 à k
@@ -83,7 +83,7 @@ export const maisons=(K,X,m)=>{const{neige,pas,fin,tube}=X,H=K.hex,quad=K.quad;
  const loggia=(M,O,u,w,y,c,o={})=>{const k=o.k??.4;O.b(u-.12,w+.3,0,k+.06,y-.17,y,CIMENT,'#ddd6ca');pas(M,u-.1,w+.25,0,k,y);neige(M,u-.05,w+.16,.04,k,y,.05);garde(M,O,u-.08,w+.22,k,y,1.02,c,{p:.19,l:.055,ret:1,k0:.0,po:[u-.03,u+w*.5,u+w+.1]});if(o.ref!=null){O.b(o.ref,.07,-1.1,.02,y,y+(o.hr??2.05),BOIS,O.va(c,.1))}if(o.pou)O.b(u,w,-.16,-.02,y+o.pou,y+o.pou+.3,BOIS,O.va(c,.1));if(o.st)for(const[a,l]of o.st)for(let v=y+.02;v<y+2.0;v+=.09)O.b(a,l,-1.13,-1.11,v,v+.082,BOIS,O.va('#7a4a2c',.12))};
 return{
  // ------------------------------------------------ 718 : gîte à deux loggias, pignon de clins rouge-brun en saillie
- vf_gite(){graine(718);const B='#6e3f30',E='#e0d6c8',G='#7c3a22',M=m(2),O=outils(K,M),{b}=O,L=M.L;
+ vf_gite(){graine(718);const B='#6e3f30',E='#e8dccb',G='#a4623a',M=m(2),O=outils(K,M),{b}=O,L=M.L;
   caisson(M,O,-.12,L+.1,1711.55,.38,B,{e:E,ho:[{u:3.6,w:1.25,y:1713.05,h:1.4},{u:5.38,w:1.25,y:1713.0,h:1.4}],co:[.15,2.68,7.45,L-.15]});
   loggia(M,O,2.8,4.4,1706.0,G,{ref:4.62,st:[[2.95,1.6],[4.85,1.6]]});loggia(M,O,2.8,4.25,1708.95,G,{ref:4.95,hr:1.95});
   // soupirail à lames, emplacement du panneau blanc laissé nu, porche cintré : seuil et marches qui descendent vers la route
@@ -95,7 +95,7 @@ return{
   for(const[a,z]of[[[-.3,1.5],[1.1,2.5]],[[1.3,2.0],[5.4,3.2]],[[5.4,3.1],[7.2,3.3]],[[7.3,3.1],[8.5,3.4]]]){const y=p=>K.hAt(...M.at(...p))+.07;tube([M.V(a[0],y(a),a[1]),M.V(z[0],y(z),z[1])],.075,'#a08a68',0,6)}
   for(const i of[0,3]){const N=m(i),P=outils(K,N);auvents(P,[.2,N.L/2,N.L-.2],u=>K.yR(...N.at(u,.3)),B,.5)}},
  // ------------------------------------------------ 1640 : même gîte, trois pignons décalés
- vf_gites3(){graine(1640);const B='#5f3a2a',E='#e2dccf',G='#6c3524',b1=m(1),b9=m(9);
+ vf_gites3(){graine(1640);const B='#5f3a2a',E='#e8dccb',G='#a4623a',b1=m(1),b9=m(9);
   {const M=b1,O=outils(K,M);
    caisson(M,O,-.1,9.0,1711.3,.38,B,{e:E,ho:[{u:3.3,w:.8,y:1712.45,h:.95,v:1}],co:[.1,1.35,5.9,8.6]});
    loggia(M,O,1.2,4.3,1706.2,G,{ref:3.35,pou:1.95});loggia(M,O,1.2,4.3,1708.85,G,{ref:3.35,hr:1.95});

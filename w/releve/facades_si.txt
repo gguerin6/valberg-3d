@@ -1,0 +1,3 @@
+# Valberg, secteur I : relevé des façades (syntaxe en tête de w/batiments.py) ; N1, N2… : bâtiments neufs de ajouts_si.py
+# chalet rouge face au 1942 (photo 14d1f226) : débord ouest 1,5 m, rez-de-chaussée, fenêtres du pignon remontées
+~1941 v=#93542f b=#8a4a28 mb=vj_miel tc=#b9b6ab r=0:.9,1:1.6,2:1.9,3:1.5 alt=1669.6|S#a59c8a H#8f5230@3|2: MP#d8d3c6,H#8f5230@3.1 zS0,-1,1.25,3.4#a59c8a zS6.55,-1,2.7,3.4#8d7c6a d2.6,.2,.75,2#a85a2c g4.2,.1,2.3,2.2#d8d3c6 g9.3,.1,2.3,2.2#b5a693 d11.85,.2,.8,2.05#b4512d c2.1,3.35,1.4,1.8 c5.45,3.35,1.45,1.8 c8.6,3.35,1.4,1.8 f11.5,3.35,1.2,1.85 w6.45,6.6,.9,.85#6a3a24 w8.15,6.6,1,.9#6a3a24

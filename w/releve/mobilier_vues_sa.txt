@@ -1,0 +1,7 @@
+# secteur A
+vue 60 -1666.5 -1585.9 | jap,hyd
+pose hyd -1657.6 -1589.6
+pose hyd -1690 -1484.2
+pose wc -1758.5 -1452.8
+pose tab -1709.6 -1476.4
+pose bar -1717 -1475.3 -1719.5 -1475

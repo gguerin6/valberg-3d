@@ -12,6 +12,18 @@ export const maisons=(K,X,m)=>{const{neige,pas,fin,tube}=X,H=K.hex,quad=K.quad;
   q.forEach((_,i)=>{const a=q[Math.max(0,i-1)],b=q[Math.min(q.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]);N.push([-(b[1]-a[1])/l,(b[0]-a[0])/l])});
   return{L,V:(s,y,e=0)=>{let i=1;while(i<S.length-1&&s>S[i])i++;const t=(s-S[i-1])/(S[i]-S[i-1]),f=j=>q[i-1][j]+(q[i][j]-q[i-1][j])*t,g=j=>N[i-1][j]+(N[i][j]-N[i-1][j])*t;return[f(0)+g(0)*e,y,f(1)+g(1)*e]}}};
  const haut=(M,e=.16)=>u=>K.yR(...M.at(u,-.06))-e;
+ // repère libre : a point de départ (à gauche vu du dehors), d direction
+ const repere=(a,d)=>{const o=[-d[1],d[0]],at=(u,k=0)=>[a[0]+d[0]*u+o[0]*k,a[1]+d[1]*u+o[1]*k];return{L:0,o,D:d,at,V:(u,y,k=0)=>{const c=at(u,k);return[c[0],y,c[1]]}}};
+ // gros blocs bruts pris dans un ciment de même teinte : une seule surface bosselée, maille de 12 cm ; yt dessus, yb pied (altitudes)
+ const murBlocs=(W,yt,yb)=>{const fr=v=>v-Math.floor(v),h2=(i,j)=>fr(Math.sin(i*127.1+j*311.7+17.3)*43758.5453),nb=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j,s=a*a*(3-2*a),t=b*b*(3-2*b);return(h2(i,j)*(1-s)+h2(i+1,j)*s)*(1-t)+(h2(i,j+1)*(1-s)+h2(i+1,j+1)*s)*t},L=W.L,nu=Math.round(L/.12),FA=.46,
+   TP=['#9a907e','#8d8474','#a89c86','#7d766b','#94866f','#86807a','#a08c78'].map(lin),CI=lin('#8c8475');
+  // relief brut ; blocs, joints et grain viennent de l'appareil 0 agrandi (matieres.js), la teinte change par grandes taches
+  const ES=2.5,KP=[10],pt=(u,y)=>{const g=nb(u*.9,y*1.3),g2=nb(u*2.7+3,y*2.7),g3=nb(u*6.3+7,y*6.3),e=.13*(g-.4)+.09*(g2-.5)+.035*(g3-.5),t=nb(u*.8+21,y*1.1+5),r=nb(u*1.3+40,y*1.6),l=FA*(.80+.40*g2),k=t<.42?TP[3]:t<.60?TP[0]:r>.62?TP[6]:TP[2];return[e,[0,1,2].map(i=>l*(k[i]*.75+CI[i]*.25))]};
+  const nv=16,G=[],hy=[];for(let i=0;i<=nu;i++){const u=L*i/nu,a=yb(u),b=yt(u)+.10*(nb(u*2.3,3)-.5);G.push([]);hy.push([a,b]);for(let j=0;j<=nv;j++)G[i].push(pt(u,a+(b-a)*j/nv))}
+  const Y=(i,j)=>hy[i][0]+(hy[i][1]-hy[i][0])*j/nv,v=(i,j)=>W.V(L*i/nu,Y(i,j),G[i][j][0]),n=(i,j)=>{const a=Math.max(0,i-1),b=Math.min(nu,i+1),c=Math.max(0,j-1),d=Math.min(nv,j+1),p=1.5*(G[b][j][0]-G[a][j][0])/((b-a)*L/nu),q=1.5*(G[i][d][0]-G[i][c][0])/Math.max(.05,Y(i,d)-Y(i,c)),x=W.o[0]-p*W.D[0],z=W.o[1]-p*W.D[1],l=Math.hypot(x,q,z);return[x/l,-q/l,z/l]},RO=[[9,0],[9,0],[9,0],[9,0]],uv=(i,j)=>[L*i/nu/ES,Y(i,j)/ES];
+  for(let i=0;i<nu;i++){for(let j=0;j<nv;j++){const q=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]];Q(...q.map(p=>v(...p)),KP[Math.floor(i/nu*KP.length)],G[i][j][1],q.map(p=>uv(...p)),RO,q.map(([a,b])=>G[a][b][1]),q.map(p=>n(...p)))}
+   const a=L*i/nu,b=L*(i+1)/nu,k=sc(CI,FA*(.8+.3*rn()));Q(v(i,nv),v(i+1,nv),W.V(b,hy[i+1][1]+.02,-.45),W.V(a,hy[i][1]+.02,-.45),CIMENT,k)}
+  for(const[u,s,i]of[[0,1,0],[L,0,nu]]){const a=W.V(u,hy[i][0],0),b=W.V(u,hy[i][0],-.45),c=W.V(u,hy[i][1],-.45),d=W.V(u,hy[i][1],0),k=sc(CI,FA*.9),uv=[[0,0],[.45,0],[.45,2],[0,2]];s?Q(b,a,d,c,PIERRE,k,uv,RO):Q(a,b,c,d,PIERRE,k,uv,RO)}};
  const T2=(a,b,c,d,l,k)=>{quad(a,b,c,d,l,k);quad(b,a,d,c,l,k)};
  const ferme=(O,h,c,o={})=>{const w=h.w/2;for(const s of[0,1])O.volet(h.u+.01+s*w,w-.015,h.y+.01,h.h-.02,o.k??-.05,c,{p:o.p??.12,pent:s?-1:1,bar:o.bar})};
  const ouvre=(O,h,l,c,o={})=>{const y=h.y-.02,H=h.h+.04;if(o.g!==0)O.volet(h.u-l-.02,l,y,H,.045,c,{p:.13,pent:1});if(o.d!==0)O.volet(h.u+h.w+.02,l,y,H,.045,c,{p:.13,pent:-1})};
@@ -39,8 +51,8 @@ export const maisons=(K,X,m)=>{const{neige,pas,fin,tube}=X,H=K.hex,quad=K.quad;
  // contrefort incliné perpendiculaire au mur : profondeur db en bas, dh en haut
  const contrefort=(M,u,w,y0,y1,db,dh,l,c)=>{const k=typeof c==='string'?lin(c):c;for(const x of[u,u+w])T2(M.V(x,y0,-.05),M.V(x,y0,db),M.V(x,y1,dh),M.V(x,y1,-.05),l,sc(k,.94));Q(M.V(u,y0,db),M.V(u+w,y0,db),M.V(u+w,y1,dh),M.V(u,y1,dh),l,k);T2(M.V(u,y1,-.05),M.V(u+w,y1,-.05),M.V(u+w,y1,dh),M.V(u,y1,dh),l,k)};
  // clôture de rondins : lisse haute et basse, montants
- const rondins=(M,p,y,h,c,o={})=>{const W=chemin(M,p),n=Math.round(W.L/(o.p??.3)),m=Math.max(1,Math.round(W.L/(o.po??3.3)));for(let j=0;j<=m;j++){const s=W.L*j/m;tube([W.V(s,y(s)-.3),W.V(s,y(s)+h+.22)],.11,c,0,7)}for(const v of[.12,h])for(let j=0;j<m;j++){const a=W.L*j/m,b=W.L*(j+1)/m;tube([W.V(a,y(a)+v),W.V(b,y(b)+v)],.06,c,0,6)}
-  fin(()=>{if(o.mo!==0)for(let j=1;j<n;j++){const s=W.L*j/n;tube([W.V(s,y(s)+.12),W.V(s,y(s)+h)],.045,c,0,5)}});return W};
+ const rondins=(M,p,y,h,c,o={})=>{const W=chemin(M,p),n=Math.round(W.L/(o.p??.3)),m=Math.max(1,Math.round(W.L/(o.po??3.3)));for(let j=0;j<=m;j++){const s=W.L*j/m;tube([W.V(s,y(s)-.3),W.V(s,y(s)+h+.22)],.11*(o.e??1),c,0,7)}for(const v of[.12,h])for(let j=0;j<m;j++){const a=W.L*j/m,b=W.L*(j+1)/m;tube([W.V(a,y(a)+v),W.V(b,y(b)+v)],.06*(o.e??1),c,0,6)}
+  fin(()=>{if(o.mo!==0)for(let j=1;j<n;j++){const s=W.L*j/n;tube([W.V(s,y(s)+.12),W.V(s,y(s)+h)],.045*(o.e??1),c,0,5)}});return W};
  const soupir=(M,u,y,k=0)=>{tube([M.V(u,y+.12,k),M.V(u,y+.16,k+.16),M.V(u,y+.08,k+.22)],.018,'#d8d6cf',0,5);fin(()=>roche(K,M,u-.17,u+.17,k+.1,k+.36,y-.02,y+.07,METAL,lin('#d5d3cb'),.05,0))};
  const baie=(O,h,c,cv,l,o={})=>{fenetre(O,h,c,o);if(cv)ouvre(O,h,l,cv,o)};
 return{
@@ -64,7 +76,7 @@ return{
  vc_bois(){graine(577);const B='#745646',V='#785742',F='#7c4636';
   const mur=(i,ho,y0)=>{const M=m(i),O=outils(K,M),t=haut(M,.1);for(const h of ho)h.d=.11;clins(M,O,0,M.L,y0,t,B,ho);for(const h of ho){fenetre(O,h,F,{sd:.35});ouvre(O,h,h.v??.52,V);O.b(h.u-.05,h.w+.1,-.02,.05,h.y-.06,h.y,BOIS,F);fin(()=>{for(const u of[h.u-.04,h.u+h.w-.03])O.b(u,.07,-.01,.035,y0,h.y-.06,BOIS,sc(lin(B),.8))})}for(const u of[0,M.L-.09])O.b(u,.09,-.02,.04,y0,t(u+.05)-.02,BOIS,sc(lin(B),.85));return[M,O,t]};
   {const[M,O]=mur(2,[1.4,4.4,7.4,10].map(c=>({u:c-.5,w:1,y:1688.75,h:1.2})),1687.0);for(const u of[2.9,5.9,8.75])soupir(M,u,1689.85);gout(M,-.5,M.L+.5,K.yR(...M.at(3,.55))-.1,.66,'#4d4743');descente(M,M.L-.1,1687.2,1690,'#4d4743');
-   for(let u=-.2,j=0;u<M.L;u+=2.2,j++)O.b(u,2.18,.02,.95,1687.2,1687.38,BOIS,O.va('#8d8880',.12));for(let a=-.4;a<M.L+.2;a+=M.L/3+.21)for(let j=0;j<5;j+=5){const y=(u,j)=>{const k=.8+j*.62,g=K.hAt(...M.at(u,k)),e=K.hAt(...M.at(u,3.95));return j>4?e-.04:Math.max(g+.03,1687.14+(e-1687.14)*Math.pow(j/5,1.15)+.02*Math.sin(u*1.3+j))},P=(u,j)=>M.V(u,y(u,j),.8+j*.62);K.quad(P(a,j),P(a+M.L/3+.21,j),P(a+M.L/3+.21,j+5),P(a,j+5),11,lin('#5d5a45'))}neige(M,0,M.L-.2,.06,.9,1687.38,.07)}
+   for(let u=-.2,j=0;u<M.L;u+=2.2,j++)O.b(u,2.18,.02,.95,1687.2,1687.38,BOIS,O.va('#8d8880',.12));{const n=Math.ceil((M.L+.8)/.7),A=i=>-.4+(M.L+.8)*i/n,li=k=>1687.12-.62*(k-.7),E=[];for(let i=0;i<=n;i++){let k=.7;while(k<4.4&&K.hAt(...M.at(A(i),k))<li(k))k+=.1;E.push(k)}const F=E.map((e,i)=>Math.max(e,((E[i-1]??e)+e+(E[i+1]??e))/3)),P=(i,j)=>{const k=.7+(F[i]-.7)*j/3,u=A(i),t=K.hAt(...M.at(u,k));return M.V(u,j===3?t-.05:Math.max(t+.02,li(k)+(j?.03*Math.sin(u*1.3+j*2):0)),k)};for(let i=0;i<n;i++)if(F[i]>.95||F[i+1]>.95)for(let j=0;j<3;j++)K.quad(P(i,j),P(i+1,j),P(i+1,j+1),P(i,j+1),11,sc(lin('#5b5d38'),.9+.16*rn()))}neige(M,0,M.L-.2,.06,.9,1687.38,.07)}
   {const[M,O]=mur(4,[{u:2.45,w:.85,y:1688.4,h:.9,v:.45}],1687.0);soupir(M,4.35,1689.35);O.b(.2,.55,.02,.2,1688.2,1688.5,METAL,'#d9d7d0');gout(M,-.5,M.L-.4,K.yR(...M.at(2,.55))-.1,.66,'#4d4743');descente(M,.08,1687.2,1689.2,'#4d4743');for(let u=-.6;u<M.L-.2;u+=2)O.b(u,1.98,.02,.95,1687.2,1687.38,BOIS,O.va('#8d8880',.12));neige(M,-.5,M.L,.06,.9,1687.38,.07)}
   {const[M]=mur(5,[{u:1.4,w:.8,y:1688.5,h:.95,v:.42}],1687.0);soupir(M,.4,1689.45);soupir(M,2.95,1689.45)}
   mur(1,[],1687.0);mur(3,[],1687.0)},
@@ -132,7 +144,7 @@ return{
   // muret de pierre de l'allée, garde-corps de bois au bout
   {const M=m(0),O=outils(K,M),p=[[1.9,.7],[3.1,2.2],[4.3,3.7]];for(let i=1;i<3;i++){const[a,ka]=p[i-1],[b,kb]=p[i],y=u=>1683.95-(u-1.9)*.23;const d=.3;for(const s of[0,d])T2(M.V(a,1680.4,ka+s),M.V(b,1680.4,kb+s),M.V(b,y(b),kb+s),M.V(a,y(a),ka+s),ST,lin(S));T2(M.V(a,y(a),ka),M.V(b,y(b),kb),M.V(b,y(b),kb+d),M.V(a,y(a),ka+d),CIMENT,lin('#9b958a'));if(i===2)T2(M.V(b,1680.4,kb),M.V(b,1680.4,kb+d),M.V(b,y(b),kb+d),M.V(b,y(b),kb),ST,lin(S))}X.choc(M,p,1680.4,1683.7)}},
  // ------------------------------------------------ 580 : chalet rouge sombre, trois niveaux de balcons sous un grand pignon
- vc_balcons(){graine(580);const B='#7a2f20',C='#8c3a24',CL='#b9602c',P_='#6f2a1e',Z='#8f8a80',V='#702c1e';
+ vc_balcons(){graine(580);const B='#4b1a13',C='#5b2417',CL='#8a451f',P_='#46190f',Z='#8f8a80',V='#451a11';
   {const M=m(4),O=outils(K,M),L=M.L,D=1.9,y1=1686.35,y2=1689.2,y3=1692.05,g1=3.35,g2=L-3.6,t=haut(M,.1),
     bas=[[1.7,1.3],[4.6,1.3],[9.7,1.3],[12.2,1.3]].flatMap(([u,w])=>[y1,y2].map(y=>({u,w,y:y+.04,h:2.0,d:.1}))),pt={u:7.0,w:1.35,y:y1+.04,h:2.1,d:.1},pm={u:7.0,w:1.35,y:y2+.04,h:2.0,d:.1},ha=[{u:4.7,w:1.3,y:y3+.04,h:1.95,d:.1},{u:8.6,w:1.3,y:y3+.04,h:1.95,d:.1}];
    clins(M,O,0,L,1684.6,t,B,[...bas,pt,pm,...ha],{p:.19});for(const h of[...bas,pm])for(const s of[0,1])O.ais(h.u+.01+s*h.w/2,h.w/2-.02,h.y+.01,h.h-.02,-.04,V,.16,.03);for(const h of[pt,...ha])fenetre(O,h,'#5a3022',{v:2,sd:.3});
@@ -146,9 +158,10 @@ return{
    for(const u of[.05,3.2,6.4,11.65,L-.18])O.b(u,.13,D-.14,D-.01,y1-1.2,u>3.5&&u<11?y3-.24:yw-.1,BOIS,P_);O.b(7.6,.1,D-.13,D-.03,y2,y3-.24,BOIS,P_);tube([M.V(8.75,y1-.8,D+.06),M.V(8.75,y3-.1,D+.06)],.045,'#4a4a4c',0,7);O.b(8.75,.13,D-.13,D,y3,tf(8.8)-.05,BOIS,'#80553c');
    garde(M,O,0,L,D,y1+.02,.95,C,{p:.2,l:.1,po:[1.6,4.8,10.3,13.4],ret:1});garde(M,O,0,L,D,y2+.02,1.0,C,{p:.2,l:.1,po:[1.6,4.8,10.3,13.4],ret:1});garde(M,O,g1,g2-g1,D,y3+.02,.95,CL,{p:.2,l:.1,po:[g1+1.35,g1+2.8,g1+4.1,g1+6.8]});X.choc(M,[[0,D],[L,D]],y1-.5,y1+.95);
    fin(()=>{for(const[u,y]of[[3.9,y1+1.6],[11.2,y1+1.6],[3.9,y2+1.35],[11.2,y2+1.35],[6.3,y3+1.2],[9.1,y3+1.2]])roche(K,M,u,u+.14,0,.1,y,y+.2,METAL,lin('#cfcdc4'),.05,0)});
-   // mur de gros blocs au bord de la rue et clôture de rondins
-   const v0=PAS_.v;PAS_.v=.3;const kw=7.9,sol=u=>K.hAt(...M.at(u,kw+.5)),yh=1686.0,a=-4.5,b=19.5;for(let u=a,i=0;u<b-.1;i++){const w=Math.min(b-u,1.1+rn()*1.2),g=Math.min(sol(u),sol(u+w))-.3;if(g<yh-.3){const n=Math.max(1,Math.round((yh-.12-g)/.75));for(let j=0;j<n;j++){const q0=g+(yh-.12-g)*j/n,q1=g+(yh-.12-g)*(j+1)/n;roche(K,M,u+.02,u+w-.02,kw-.5,kw+.02+rn()*.08,q0+.02,q1-.02,PIERRE,lin(['#9a8f7e','#a89a84','#8a857b','#b3a285','#7f7a70'][rn()*5|0]),.09,.05)}}u+=w}
-   O.b(a,b-a,kw-.45,kw-.04,1684.2,yh-.1,CIMENT,'#8d887e');O.b(a,b-a,kw-.5,kw+.05,yh-.14,yh,CIMENT,'#a09a8e');rondins(M,[[a+.1,kw-.2],[b-.1,kw-.2]],()=>yh,1.35,'#8f8578',{p:.3,po:3.4});neige(M,a,b-a,kw-.45,kw,yh,.05);X.choc(M,[[a,kw-.2],[b,kw-.2]],1684.2,yh+1.4);PAS_.v=v0}
+   // mur de gros blocs au bord de la rue (place et hauteurs au laser, photo H22.1), terre-plein derrière, clôture de rondins
+   {const W=repere([-1814.95,-1785.55],[.6112,.7915]);W.L=19.35;const L=W.L,yt=u=>u<9?1685.55-.02*u:u<16?1685.37-.03*(u-9):1685.16-.05*(u-16),yb=u=>K.hAt(...W.at(u,.35))-.25;murBlocs(W,yt,yb);
+    const yq=(u,k)=>Math.max(yt(u)-.05,K.hAt(...W.at(u,k))+.04);for(let i=0;i<10;i++){const a=L*i/10,b=L*(i+1)/10;for(const[k,l]of[[-.42,-1.5],[-1.5,-2.7]])K.quad(W.V(a,yq(a,k),k),W.V(b,yq(b,k),k),W.V(b,yq(b,l),l),W.V(a,yq(a,l),l),11,[.165,.158,.145]);pas(W,a,b-a,-2.6,-.1,yt((a+b)/2)-.05);K.quad(W.V(a,yt(a)+.05,.06),W.V(b,yt(b)+.05,.06),W.V(b,yt(b)+.05,-.42),W.V(a,yt(a)+.05,-.42),5,[.13,.125,.12])}
+    rondins(W,[[.5,-.2],[L-.75,-.2]],u=>yt(u+.5)-.03,.84,'#6f6052',{p:.165,po:1.85,e:.62});X.choc(W,[[0,-.15],[L,-.15]],1682.6,1686.5)}}
   for(const[i,ho]of[[5,[{u:3.2,w:1.1,y:1687.6,h:1.05},{u:7,w:1.0,y:1687.6,h:1.05},{u:4.4,w:1.0,y:1690.2,h:1.0}]],[3,[]]]){const M=m(i),O=outils(K,M),t=haut(M,.1);clins(M,O,0,M.L,1684.4,t,B,[],{p:.19});for(const h of ho){for(const s of[0,1])O.volet(h.u+s*h.w/2,h.w/2-.01,h.y,h.h,.045,C,{p:.12});cadreb(O,h,P_,.07)}for(const u of[0,M.L-.12])O.b(u,.12,-.02,.05,1684.4,t(1)-.05,BOIS,P_);gout(M,-.5,M.L+2.6,K.yR(...M.at(3,.55))-.1,.68,'#77716a')}},
  // ------------------------------------------------ 564 : résidence, contreforts blancs, poteaux de bois torsadés, perron de pierre
  vc_gentianes(){graine(564);const M=m(0),O=outils(K,M),L=M.L,t=haut(M,.1),E='#ddd6c6',B='#6d533c',P_='#4d3226',S='#77756f',D={u:4.3,w:1.95,y:1720.42,h:2.3,d:.165,c:'#6d2a1e',fond:'#1c1210'},yb=1722.62,yt=Math.min(...[1,3,9,10.5].map(t))-.02;

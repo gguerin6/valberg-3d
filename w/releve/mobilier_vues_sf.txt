@@ -1,0 +1,4 @@
+# Valberg, secteur F : mobilier relevé sur photo
+vue 13 -1086.7 -1335.8 | kio
+# F1 : mât au bord de la chaussée, à gauche des garages (une seule photo : distance d’après son épaisseur)
+pose lpd -1127.9 -1349.9

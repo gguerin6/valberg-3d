@@ -1,0 +1,6 @@
+# secteur H : le poteau directionnel de la photo 76 était au milieu de la voie 29
+vue 76 -1397 -1742 | dir
+pose dir -1389.9 -1738.8
+# poteaux électriques de bois
+pose pel -1471.2 -1779.2 c=b
+pose pel -1664 -1834.6 c=b

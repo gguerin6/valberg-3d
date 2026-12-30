@@ -105,6 +105,32 @@ def replat_S(X,Z,G):# place San-Bastia : terrasse tenue par un mur (laser), marc
     m=(u>.2)&(u<6.2)&(k>-.75)&(k<1.7);G=np.where(m,np.minimum(G,I(u,[0,2,4,5,6.2],[1442.02,1442.18,1442.55,1442.85,1443.2])),G)
     m=(u>.2)&(u<6.2)&(k<=-.75)&(k>-3);G=np.where(m,I(u,[3.3,6],[1444.2,1443.25]),G)
     return G
+def replat_B(X,Z,G):# San-Bastia, angle sud-ouest (repères repris dans b2_j.js) : pente pavée, passage de béton, ruelle vers l'ouest et le long du pignon de la 808. Sol du laser, que l'abaissement sous les maisons avait creusé de plus d'un mètre
+    import numpy as np
+    I=np.interp;Y=lis(R,X,Z);c=lambda *p:dans(list(p))
+    m=c((3129.0,-1350.8),(3136.2,-1350.9),(3139.9,-1352.9),(3141.2,-1353.6),(3143.9,-1352.4),(3144.4,-1350.3),(3141.0,-1341.2),(3139.0,-1344.4),(3132.5,-1347.3),(3129.0,-1344.6));G=np.where(m,Y,G)
+    y=I(X,[3136.3,3137.2,3138.4,3139.5,3140.6],[1440.55,1440.7,1440.78,1441.15,1441.45]);m=c((3140.6,-1354.1),(3141.2,-1353.5),(3139.9,-1352.86),(3136.2,-1350.7),(3136.5,-1354.6));G=np.where(m,y-.08,G)
+    m=c((3136.9,-1348.3),(3140.5,-1348.3),(3140.9,-1343.4),(3136.9,-1343.4));G=np.where(m,np.minimum(G,I(Z,[-1348.3,-1347,-1346,-1345,-1344],[39.35,38.95,38.45,38.05,37.8])+1400),G) # sous la terrasse
+    m=c((3140.3,-1349.3),(3143.9,-1349.7),(3143.4,-1347.9),(3140.3,-1347.9));G=np.where(m,np.minimum(Y,1440.3-.47*np.maximum(0,X-3141.4)),G) # sous le palier et les marches
+    m=c((3142.1,-1352.08),(3141.25,-1353.5),(3139.9,-1352.86),(3140.75,-1351.44));G=np.where(m,np.minimum(Y,1441.3),G)
+    m=c((3129.2,-1349.3),(3137.3,-1348.6),(3137.3,-1344.9),(3132.5,-1346.9),(3129.0,-1345.6));G=np.where(m,np.minimum(G,1437.2+.1*np.clip(X-3132.5,-3,5)),G) # recoin entre l'aile 2743 et la 2313
+    U=(X-3143.6)*.9398+(Z+1349.6)*.3417;K=(X-3143.6)*.3417-(Z+1349.6)*.9398 # pied de la 808 : de plain-pied avec la chaussée, plus haute que le laser d'une vingtaine de cm
+    G=np.where((U>np.where(K<0,.9,.4))&(U<11.3)&(K>-1.3)&(K<1.6),I(U,[0,.95,1.9,2.85,3.8,4.75,5.7,6.65,7.6,8.55,9.5,10.45],[1441.42,1441.52,1441.62,1441.71,1441.78,1441.83,1441.88,1441.91,1441.94,1441.94,1441.93,1441.88])+.04*K,G)
+    return G
+def replat_K(X,Z,G):# rue Napoléon III (repères repris dans b2_k.js) : sous les marches du passage 2402/2401, pied du mur du jardin à l'ouest du 2400 et terre derrière, sous les marches du pignon
+    import numpy as np
+    I=np.interp;c=lambda *p:dans(list(p));Y=lis(R,X,Z)
+    x=X-3139.12;z=Z+1358.88;d=x*.176-z*.984;k=x*.984+z*.176 # d : avancée dans le passage, k : depuis le mur du 2402
+    m=(d>-.1)&(d<8.2)&(k>-.6)&(k<3.6);G=np.where(m,np.minimum(Y,I(d,[0,.98,1.9,2.9,3.9,4.9,5.9,6.9,7.9],[1441.7,1442.1,1442.52,1442.95,1443.36,1443.68,1444.0,1444.36,1444.75])-.14),G)
+    m=(d<=-.1)&(d>-1.4)&(k>-.6)&(k<3.6);G=np.where(m,np.minimum(G,1441.68),G)
+    S=[(3096.6,-1370.95),(3098.2,-1369.75),(3102.2,-1366.75),(3103.6,-1366.32),(3106.18,-1365.22)];e=np.full(X.shape,99.);r=np.full(X.shape,0.)
+    for a,b in zip(S,S[1:]):# e : distance au mur, r : du côté du jardin
+        L=math.hypot(b[0]-a[0],b[1]-a[1]);u=((b[0]-a[0])/L,(b[1]-a[1])/L);t=np.clip((X-a[0])*u[0]+(Z-a[1])*u[1],0,L);q=np.hypot(X-a[0]-t*u[0],Z-a[1]-t*u[1]);s_=(X-a[0])*u[1]-(Z-a[1])*u[0];r=np.where(q<e,s_,r);e=np.minimum(e,q)
+    w=c((3097.4,-1371.5),(3098.2,-1366),(3103,-1363.4),(3106.4,-1364.2),(3106.18,-1365.22),(3105.6,-1369.4),(3103,-1371));f=(e<1.5)&(r<.95)&w
+    G=np.where(f,np.minimum(G,I(X,[3096,3102,3107],[1440.96,1441.02,1441.07])),G);G=np.where((r>=.95)&(e<4.5)&w,np.maximum(np.minimum(Y,1443.3),1443.02),G)
+    t=(X-3106.98)*.1914-(Z+1364.0)*.9815;q=-(X-3106.98)*.9815-(Z+1364.0)*.1914 # t : le long du pignon ouest du 2400, q : depuis ce mur
+    m=(t>-.2)&(t<5.2)&(q>-.7)&(q<1.35);G=np.where(m,np.minimum(G,1441.12+.56*np.maximum(0,t-1.25)),G)
+    return G
 def replat_V(X,Z,G):# Soleïaire : dessous de la terrasse de galets du 805 et des marches (repère repris dans b2_e.js, ze_pignon)
     import numpy as np
     x=X-3174.4;z=Z+1327.0;u=x*.9513+z*.3083;y=x*.3083-z*.9513
@@ -143,6 +169,7 @@ def replat(G):
         L_=math.hypot(bx-ax,bz-az);u=((bx-ax)/L_,(bz-az)/L_);t=(X-ax)*u[0]+(Z-az)*u[1];e=-(X-ax)*u[1]+(Z-az)*u[0]
         for m,f,g in(((t>-.5)&(t<L_+.5)&(e>.05)&(e<3.2),3.4,np.minimum),((t>-.5)&(t<L_+.5)&(e<=.05)&(e>-1.6),-1.8,np.maximum)):
             i=np.clip(np.round((X-u[1]*(f-e)-x0)/dx).astype(int),0,G.shape[1]-1);j=np.clip(np.round((Z+u[0]*(f-e)-z0)/dz).astype(int),0,G.shape[0]-1);G=np.where(m,g(G,G[j,i]),G)
+    G=replat_K(X,Z,replat_B(X,Z,G))
     return replat_V(X,Z,replat_S(X,Z,replat_P(X,Z,replat_E(X,Z,replat_I(X,Z,replat_C(X,Z,G))))))
 G=replat(G)
 def ecrit(G,n,u):
@@ -160,7 +187,7 @@ for k_,c in L.items():
     if k_[0]=='_':continue
     r=c['r'];r=[(r[i],r[i+1]) for i in range(0,len(r),2)] if not isinstance(r[0],list) else r
     I_=c.get('i') or []
-    if len(I_)==len(r) and max(I_)>1.2: # mur très en retrait sous son toit (309) : le pavage va jusqu'au mur
+    if len(I_)==len(r) and (max(I_)>1.2 or k_ in ('2400','316','816','2402','790','791','793','2312')): # mur très en retrait sous son toit (309) : le pavage va jusqu'au mur
         n=len(r);sg_=1 if sum(r[i][0]*r[(i+1)%n][1]-r[(i+1)%n][0]*r[i][1] for i in range(n))>0 else -1;D_=[]
         for i in range(n):
             (ax,az),(bx,bz)=r[i],r[(i+1)%n];q=math.hypot(bx-ax,bz-az);u=((bx-ax)/q,(bz-az)/q);D_.append((ax-u[1]*I_[i]*sg_,az+u[0]*I_[i]*sg_,*u))
@@ -231,6 +258,9 @@ print('pavé :',round(S.sum()*P*P),'m²')
 # vus a pied : Soleïaire pavé de mur à mur, ruelle du 2338 pavée jusqu'à la palissade, jardin en herbe derrière
 zone=lambda *p:red(poly(list(p),255))>127
 S|=libre&(zone((3172.3,-1336.3),(3182.2,-1331.0),(3183.4,-1329.6),(3183.0,-1327.8),(3181.8,-1324.5),(3174.3,-1326.9),(3172.4,-1327.5),(3173.8,-1332.0))|zone((3227.7,-1313.4),(3227.3,-1312.2),(3229.4,-1309.4),(3231.5,-1306.9),(3233.0,-1305.4),(3234.4,-1305.6),(3233.5,-1307.5),(3234.2,-1309.7),(3229.3,-1313.0)))
+S|=libre&zone((3140.2,-1354.4),(3144.4,-1354.8),(3144.5,-1349.2),(3143.2,-1346.5),(3141.8,-1343.5),(3139.6,-1343.8),(3132.6,-1347.0),(3129.2,-1347.6),(3129.2,-1351.0),(3136.9,-1350.3),(3139.9,-1352.7)) # pente de San-Bastia vers la ruelle
+# rue Napoléon III : pavée d'un mur à l'autre jusqu'au poteau de béton de l'ouest (vues à pied de 2015)
+S|=libre&zone((3094.3,-1367.2),(3096.9,-1371.2),(3098.3,-1369.6),(3102.2,-1366.6),(3103.6,-1366.2),(3106.2,-1365.1),(3107.6,-1364.4),(3118,-1361.1),(3118.5,-1360.4),(3128.4,-1360.6),(3133.3,-1360.4),(3139.3,-1359.2),(3142.2,-1358.4),(3142.6,-1355.2),(3136.6,-1355),(3129.4,-1356.1),(3118.6,-1356.6),(3116.4,-1356.9),(3111,-1357.6),(3106,-1358.8),(3106.8,-1360.6),(3101.2,-1362.7))
 S&=~zone((3227.2,-1312.0),(3229.3,-1309.25),(3231.4,-1306.75),(3232.9,-1305.2),(3232.6,-1303),(3224,-1303.6))
 # prolongé de 40 cm sous les murs pour ne laisser aucun liseré
 S2=S|PA_|(B&(dist(S)<.5))
@@ -295,7 +325,7 @@ v=np.zeros((mh,mw,3),np.uint8)+90;v[S2]=(225,205,170);v[B]=(60,60,75);v[(DA<.2)]
 # garde-corps : bord de ruelle sans maison où le sol tombe de plus de 90 cm à 1,4 m
 gz=lambda x,z:lis(R,np.float64(x),np.float64(z))
 gy,gx=np.gradient(flou(S.astype(float),6));c=S&~(np.roll(S,1,0)&np.roll(S,-1,0)&np.roll(S,1,1)&np.roll(S,-1,1))&(dB>.7)
-c&=~(zone((3171.5,-1333.5),(3176.5,-1333),(3185,-1328),(3182.5,-1323),(3171,-1326))|zone((3226,-1313.5),(3229,-1312),(3234,-1306.5),(3233.5,-1303.5),(3225,-1306)))
+c&=~(zone((3171.5,-1333.5),(3176.5,-1333),(3185,-1328),(3182.5,-1323),(3171,-1326))|zone((3226,-1313.5),(3229,-1312),(3234,-1306.5),(3233.5,-1303.5),(3225,-1306))|zone((3129,-1352),(3136,-1352),(3139,-1355),(3145,-1355),(3145,-1341),(3129,-1341)))
 pts=[]
 for j,i in zip(*np.nonzero(c)):
     n=math.hypot(gx[j,i],gy[j,i])

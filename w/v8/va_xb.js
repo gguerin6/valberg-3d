@@ -34,7 +34,7 @@ return{
  // ------------------------------------------------ 557, côté route de Péone : véranda fermée de panneaux blancs sur son socle de béton, mur blanc puis bardage brun (après vx_valbergan)
  xb_veranda(){graine(5571);const M=m(0),O=outils(K,M),A=10.35,b=1672.7,t=1675.12,n=8,w=A/n;
   O.b(-.1,12.4,0,.34,1672.36,b,CIMENT,'#d4d1c8');O.b(-.12,12.44,.0,.38,b-.1,b,CIMENT,'#dedbd3');neige(M,0,12.2,.05,.36,b,.05);
-  for(let i=0;i<n;i++){const u=i*w,v=i===1;O.b(u+.03,w-.06,.02,.05,b,1673.42,CREPI,O.va('#e3e0d9',.05));O.b(u+.03,w-.06,.02,.05,1673.5,t,v?METAL:CREPI,v?'#a9bdb5':O.va('#e6e3dc',.05));O.b(u,w,.02,.09,1673.41,1673.49,METAL,'#eceae4');O.b(u-.03,.06,.02,.09,b,t,METAL,'#eceae4');if(i%2===0||i===n-1)O.b(u+(i===n-1?w:0)-.05,.1,.03,.15,b,t+.05,BOIS,O.va(DB,.15))}
+  for(let i=0;i<n;i++){const u=i*w,v=i===1;M.b(u+.03,w-.06,.02,.05,b,1673.42,0,'#e6dccc');M.b(u+.03,w-.06,.02,.05,1673.5,t,0,v?'#a9bdb5':'#eae0d0');M.b(u,w,.02,.062,1673.41,1673.5,0,'#dcd2c2');M.b(u-.03,.06,.02,.062,b,t,0,'#dcd2c2');if(i%2===0||i===n-1)O.b(u+(i===n-1?w:0)-.05,.1,.03,.15,b,t+.05,BOIS,O.va(DB,.15))}
   O.b(-.15,A+1.3,.02,.24,t,t+.3,BOIS,O.va('#54342a',.1));O.b(-.15,A+1.3,.24,.27,t+.2,t+.34,BOIS,'#47291f');
   // volet roulant brun au bout de la véranda, muret dessous
   O.b(A+.12,1,.02,.06,1673.45,t,BOIS,DB);fin(()=>{for(let i=0;i<14;i++)O.b(A+.15,.94,.06,.075,1673.47+i*.117,1673.56+i*.117,METAL,O.va('#4b3129',.15))});
@@ -48,11 +48,11 @@ return{
   // [w au faîte, w en bas, altitude du faîte]
   const P=[[-.36,-4.5,1685.53],[-.36,2.39,1685.53],[8.07,2.41,1688.45],[8.07,11.85,1688.45],[15.66,11.88,1688.45],[15.66,19.4,1688.45],[23.18,19.44,1688.45]],V=(u,w,y)=>{const p=LW(u,w);return[p[0],y,p[1]]};
   const C=['#8d8c88','#97958f','#858481','#9d9b95','#8a8883'];
-  for(const[f,b,y]of P){const g=Math.sign(b-f),L=Math.abs(b-f),n=Math.max(1,Math.round(L/.335)),d=L/n,Z=(q,e)=>y-q+e;
-   const plan=(a,e,z,ha,hb,k,l)=>{const q=[V(a,f+g*z,Z(z,ha)),V(e,f+g*z,Z(z,ha)),V(e,f+g*(z-d),Z(z-d,hb)),V(a,f+g*(z-d),Z(z-d,hb))];const[A,B,,D]=q,h=(B[2]-A[2])*(D[0]-A[0])-(B[0]-A[0])*(D[2]-A[2]);K.quad(...(h>0?q:[q[1],q[0],q[3],q[2]]),11,k)};
-   for(let i=1;i<=n;i++){const z=i*d,k=lin(C[i*3%5]);let a=1.42;while(a<18.05){let e=a+3.2+2.4*rn();if(18.08-e<1.5)e=18.08;plan(a,e,z,.31,.23,sc(k,.86+.26*rn()),11);a=e}
+  for(const[f,b,y]of P){const g=Math.sign(b-f),L=Math.abs(b-f),n=Math.max(1,Math.round(L/.5)),d=L/n,Z=(q,e)=>y-q+e;
+   const plan=(a,e,z,ha,hb,k,l)=>{const q=[V(a,f+g*z,Z(z,ha)),V(e,f+g*z,Z(z,ha)),V(e,f+g*(z-d),Z(z-d,hb)),V(a,f+g*(z-d),Z(z-d,hb))];const[A,B,,D]=q,h=(B[2]-A[2])*(D[0]-A[0])-(B[0]-A[0])*(D[2]-A[2]);K.quad(...(h>0?q:[q[1],q[0],q[3],q[2]]),24,k)};
+   for(let i=1;i<=n;i++){const z=i*d,k=lin(C[i*3%5]);let a=1.42;while(a<18.05){let e=a+3.2+2.4*rn();if(18.08-e<1.5)e=18.08;plan(a,e,z,.285,.235,sc(k,1.02+.20*rn()),24);a=e}
     // chant de la rangée : ombre sous le bardeau
-    const q=[V(1.42,f+g*z,Z(z,.12)),V(18.08,f+g*z,Z(z,.12)),V(18.08,f+g*z,Z(z,.31)),V(1.42,f+g*z,Z(z,.31))];Q(...(g<0?[q[1],q[0],q[3],q[2]]:q),BOIS,lin('#33312e'))}}},
+    const q=[V(1.42,f+g*z,Z(z,i<n?.225:.10)),V(18.08,f+g*z,Z(z,i<n?.225:.10)),V(18.08,f+g*z,Z(z,.285)),V(1.42,f+g*z,Z(z,.285))];K.quad(...(g<0?[q[1],q[0],q[3],q[2]]:q),24,lin('#4b4742'))}}},
  // ------------------------------------------------ 728 : terrasse de rondins, rampe le long du mur ouest, massif fleuri et marches (après vs_poteaux)
  xb_terrasse(){graine(7281);const A=m(6),O=outils(K,A),t=1676.5,k1=5.2,C='#7b5b40',F='#5b4331',V=A.V,u0=-2.8,u1=13.6;
   const plancher=(u,w,a,b)=>{O.b(u,w,a,b,t-.09,t,BOIS,'#6d523e');pas(A,u,w,a,b,t);neige(A,u+.1,w-.2,Math.max(a,1.8)+.05,b-.1,t,.08);fin(()=>{const n=Math.round((b-a)/.32);for(let i=1;i<n;i++)O.b(u,w,a+(b-a)*i/n-.008,a+(b-a)*i/n+.008,t,t+.004,BOIS,'#3f2f24')})};

@@ -1,4 +1,4 @@
-import{LAMPES}from'./be_abords.js';import*as T from'three';import{REG}from'./reglages.js';import{sun,LUM,OMB,MOU,NEV,SAI,BRU,BRC,ETE,HAZE,VEN,DRI,OMN}from'./gfx.js';
+import{LAMPES}from'./be_abords.js';import*as T from'three';import{REG}from'./reglages.js';import{sun,LUM,OMB,MOU,NEV,SAI,BRU,BRC,ETE,HAZE,VEN,DRI,OMN,FOGS}from'./gfx.js';
 // Heure, soleil, lune, météo, saisons intermédiaires et éclairage de nuit
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),sm=(a,b,v)=>{v=cl((v-a)/(b-a),0,1);return v*v*(3-2*v)},FI=44.09*Math.PI/180,RAD=Math.PI/180,mel=(a,b,t)=>a+(b-a)*t;
 // déclinaison et heure solaire déduites des deux lumières d'origine : à l'heure par défaut l'image est exactement celle d'avant
@@ -10,8 +10,8 @@ const soleil=(d,H,o)=>{const y=Math.sin(FI)*Math.sin(d)+Math.cos(FI)*Math.cos(d)
 const masse=e=>{const g=Math.max(e,-1)/RAD;return 1/(Math.sin(Math.max(e,-.01))+.50572*Math.pow(Math.max(g,-1)+6.07995,-1.6364))};
 export const METEO=[{n:'beau temps',c:0,p:0,b:0,v:.1},{n:'nuageux',c:.72,p:0,b:.04,v:.25},{n:['neige','pluie'],c:.96,p:1,b:.42,v:.35},{n:'brouillard',c:.86,p:0,b:1,v:.05},{n:'vent fort',c:.25,p:0,b:.03,v:1}];
 export function makeTemps({sc,hl,dl,post,cam,O,S,mobile,RB,SN,surf,saison,tra,vie,nuitVers}){
- const L0=new T.Color(),C=new T.Color(),D=new T.Vector3(),M=new T.Vector3(.42,.62,-.66).normalize(),A={c:0,p:0,b:0,v:.1,mou:0,nei:0},Tm={h:null,nuit:0,meteo:0,A};let T0=0,tl=0,jv=1,tj=4;
- const base=[{hc:'#9db8e6',hg:'#c2c6cf',hi:1.0,dc:'#fff0dd',di:4.5},{hc:'#c4d6f0',hg:'#8b8b66',hi:1.80,dc:'#fff3e0',di:4.3}];
+ const L0=new T.Color(),C=new T.Color(),D=new T.Vector3(),M=new T.Vector3(.42,.62,-.66).normalize(),A={c:0,p:0,b:0,v:.1,mou:0,nei:0},Tm={h:null,nuit:0,meteo:0,A,loin:[38000,55000,120]};let T0=0,tl=0,jv=1,tj=4;
+ const base=[{hc:'#9db8e6',hg:'#c2c6cf',hi:1.0,dc:'#fff0dd',di:4.5},{hc:'#c4d6f0',hg:'#4f5a5c',hi:1.50,dc:'#fff3e0',di:4.3}];
  /* ---------- lampadaires : têtes et halos ---------- */
  const LP=RB.lamps.map(p=>[p[0]+Math.sin(p[3])*1.12,p[1]+6.66,p[2]+Math.cos(p[3])*1.12]).concat(LAMPES),gp=new T.BufferGeometry();gp.setAttribute('position',new T.Float32BufferAttribute(LP.flat(),3));
  const mp=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false,uniforms:{n:{value:0},h:{value:900},b:{value:0}},vertexShader:'uniform float h,n;varying float k;void main(){vec4 p=modelViewMatrix*vec4(position,1.);float d=length(p.xyz);k=n*(1.-smoothstep(2500.,9000.,d)*.6);gl_PointSize=n<.01?0.:clamp(h*1.5/d,2.2,h*.13);gl_Position=projectionMatrix*p;gl_Position.z-=.0006*gl_Position.w;}',fragmentShader:'varying float k;uniform float b;void main(){float r=length(gl_PointCoord-.5)*2.;float g=exp(-r*r*5.)*(.40+.5*b)+smoothstep(.22,.05,r)*2.2;gl_FragColor=vec4(vec3(1.,.70,.38)*g*k*(1.-smoothstep(.7,1.,r)),1.);}'}),PT=new T.Points(gp,mp);PT.frustumCulled=false;PT.visible=false;sc.add(PT);
@@ -29,7 +29,7 @@ export function makeTemps({sc,hl,dl,post,cam,O,S,mobile,RB,SN,surf,saison,tra,vi
   const tr=tra();if(tr){const c=cam.position;for(const a of tr.AU.filter(a=>a.on&&a.x!=null&&!(a.park>0)).map(a=>[(a.x-c.x)**2+(a.z-c.z)**2,a]).filter(a=>a[0]<140*140).sort((a,b)=>a[0]-b[0]).slice(0,mobile?1:4)){const q=a[1],f=[Math.sin(q.ya),Math.cos(q.ya)];L.push({x:q.x+f[0]*2.3,y:q.y+.75,z:q.z+f[1]*2.3,R:60,k:1.2,co:[1,.94,.82],d:[f[0],-.07,f[1]],an:.84,r:.005})}}
   if(O.engins)for(const q of O.engins)if(Math.hypot(q.x-cam.position.x,q.z-cam.position.z)<260)L.push({x:q.x+q.fx*2.4,y:q.y+2.8,z:q.z+q.fz*2.4,R:70,k:1.05,co:[1,.97,.90],d:[q.fx,-.16,q.fz],an:.70,r:.008},{x:q.x-q.fx*2,y:q.y+2.8,z:q.z-q.fz*2,R:26,k:.6,co:[1,.97,.90],d:[-q.fx,-.45,-q.fz],an:.5});
   post.lampes([...L,...pres.sort((a,b)=>a.dd-b.dd)].slice(0,NL),C.copy(hl.color).multiplyScalar(hl.intensity*.75).add(L0.copy(dl.color).multiplyScalar(dl.intensity*.35)).multiplyScalar(1/Math.PI),n,cam)};
- const fog0=new T.Color(HAZE),tmp=new T.Color();
+ const fog0=new T.Color(HAZE),AIR=new T.Color().setRGB(.119,.1765,.244),tmp=new T.Color();let tC=0,cvC=0,CV=0;const pC=new T.Vector3(1e9,0,0);
  Tm.heure=()=>Tm.h;Tm.texte=()=>{const h=Tm.h??HDEF[saison()],m=Math.floor(h*60+.5)%1440,s=saison(),n=METEO[REG.met].n;return`${Math.floor(m/60)} h ${String(m%60).padStart(2,'0')}, ${typeof n==='string'?n:n[s&&REG.sai!==2?1:0]}`};
  Tm.maj=dt=>{T0+=dt;const e=saison(),sa=e?REG.sai:0,de=HDEF[e];if(REG.tps&&!REG.pause){REG.heu=((REG.heu<0?de:REG.heu)+dt/150)%24}const h=REG.heu<0?de:REG.heu;Tm.h=O.heure=h;SAI.value=sa;
   const H=REF[e].H+(h-de)*15*RAD,di=e?DEC[sa+1]:DEC[0];soleil(di,H,D);const el=Math.asin(cl(D.y,-1,1)),ref=REF[e].e;
@@ -39,8 +39,9 @@ export function makeTemps({sc,hl,dl,post,cam,O,S,mobile,RB,SN,surf,saison,tra,vi
   const b=base[e],a=masse(el)-masse(ref),so=sm(-1.2*RAD,1.6*RAD,el),nb=1-A.c*.96;L0.set(b.dc);const ex=q=>Math.min(1.6,Math.exp(-q*a));
   if(so>0){LUM.copy(D);dl.color.setRGB(L0.r*ex(.055),L0.g*ex(.115),L0.b*ex(.24));dl.intensity=b.di*so*nb}else{LUM.copy(M);dl.color.set('#a9c0ee');dl.intensity=.42*sm(1.2*RAD,6*RAD,-el)*nb}
   hl.color.set(b.hc).lerp(tmp.set('#e4a98c'),cr*.35).lerp(tmp.set('#5f7fc4'),nu*.8).lerp(tmp.set('#c4ccd8'),A.c*.7*jour);hl.groundColor.set(b.hg).lerp(tmp.set('#39466a'),nu*.75);hl.intensity=b.hi*mel(.095,1,jour)*(1+A.c*.45*jour);
-  sc.fog.color.copy(fog0).lerp(tmp.set('#efb690'),cr*.55).lerp(tmp.set('#c3cad3'),A.c*.85).lerp(tmp.set('#0a1120'),nu*.97);const fb=A.b;sc.fog.near=mel(700,2,Math.min(1,fb*1.6));sc.fog.far=62000*Math.pow(fb>.5?.0036:.0036,Math.min(1,fb));BRU.value=sm(.03,.7,fb);BRC.value.copy(sc.fog.color);
-  OMB.value=Math.pow(cl(D.dot(M0[e])*.5+.5,0,1),60)*(1-nu)*(1-A.c);MOU.value=A.mou;NEV.value=A.nei;post.expo&&post.expo(1+cr*.40+nu*1.25,nu);
+  const kl=(1-sm(.03,.5,A.c))*(1-sm(.05,.4,A.b));sc.fog.color.copy(fog0).lerp(AIR,kl).lerp(tmp.set('#efb690'),cr*.55).lerp(tmp.set('#c3cad3'),A.c*.85).lerp(tmp.set('#0a1120'),nu*.97);const fb=A.b;sc.fog.near=mel(mel(700,Tm.loin[2],kl),2,Math.min(1,fb*1.6));{const q=Math.hypot(D.x,D.y*2.1,D.z);FOGS[0]=D.x/q;FOGS[1]=D.z/q}FOGS[2]=kl*(1-cr*.75)*(1-nu);FOGS[3]=kl;sc.fog.far=mel(62000,Tm.loin[1-e],kl)*Math.pow(fb>.5?.0036:.0036,Math.min(1,fb));BRU.value=sm(.03,.7,fb);BRC.value.copy(sc.fog.color);
+  if(post.ciel)post.ciel.maj(dt,cam.position,DRI.value,LUM,A.c);
+  OMB.value=Math.pow(cl(D.dot(M0[e])*.5+.5,0,1),60)*(1-nu)*(1-A.c);MOU.value=A.mou;NEV.value=A.nei;{const q=cam.position,loin=Math.hypot(q.x-pC.x,q.z-pC.z)>25;if((tC-=dt)<0||loin){tC=.25;cvC=O.couvert&&nu<.9?O.couvert(q.x,q.y,q.z):0;pC.copy(q)}CV+=(cvC-CV)*(loin?1:Math.min(1,dt/1.5))}post.expo&&post.expo((1+cr*.40+nu*1.25)*(1+(e?.25:.10)*CV*(1-nu)),nu);
   mp.uniforms.n.value=nu;mp.uniforms.b.value=fb;PT.visible=nu>.02;mp.uniforms.h.value=ub.h.value=innerHeight*(post.pr||1);Tm.ouvert=h>7.5&&h<22.5;const v=vie();if(v)v.mT.emissiveIntensity=nu>.05?(Tm.ouvert?mel(.16,.22,nu):.02):.16;
   eclaire(nu,dt);if(Math.abs(O.jr-jv)>.02||(tj-=dt)<0){jv=O.jr;tj=4;const k=mel(.05,1,jour);sc.traverse(m=>{const M=m.material;if(M&&!Array.isArray(M)&&(M.isLineBasicMaterial&&M.color.r<=1||M.userData.ter)){const c=M.userData.c0??=M.color.clone();M.color.copy(c).multiplyScalar(k)}})}
   const de_=S.on&&(S.piece||S.toit);ub.t.value=T0%3600;ub.c.value.copy(cam.position);ub.w.value.set(O.wx,0,O.wz);ub.f.value=A.p;ub.l.value=mel(.10,1,jour);nei.visible=neige&&A.p>.02&&!de_;plu.visible=!neige&&A.p>.02&&!de_;
@@ -49,4 +50,4 @@ export function makeTemps({sc,hl,dl,post,cam,O,S,mobile,RB,SN,surf,saison,tra,vi
  /* ---------- commandes ---------- */
  const $=i=>document.getElementById(i),aff=()=>{const h=Tm.h??HDEF[saison()];$('rheu').value=h;$('rheuv').textContent=Tm.texte().split(',')[0];$('bheu').textContent=Tm.texte();for(const b of $('rmet').children)b.setAttribute('aria-pressed',+b.dataset.v===REG.met);$('rmet').children[2].textContent=saison()&&REG.sai!==2?'Pluie':'Neige';for(const b of $('rsai').children)b.setAttribute('aria-pressed',+b.dataset.v===REG.sai);$('rtps').checked=!!REG.tps;$('rsaib').hidden=!saison()};
  $('rheu').oninput=e=>{REG.heu=+e.target.value;Tm.h=REG.heu;aff()};for(const b of $('rmom').children)b.onclick=()=>{REG.heu=+b.dataset.v;Tm.h=REG.heu<0?HDEF[saison()]:REG.heu;aff()};for(const b of $('rmet').children)b.onclick=()=>{REG.met=+b.dataset.v;aff()};for(const b of $('rsai').children)b.onclick=()=>{REG.sai=+b.dataset.v;aff()};$('rtps').onchange=e=>{REG.tps=e.target.checked?1:0};setInterval(aff,1000);Tm.aff=aff;aff();
- return Tm}
+ Tm.ciel=post.ciel;Tm.base=base;Tm.air=AIR;return Tm}

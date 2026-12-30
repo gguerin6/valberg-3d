@@ -1,0 +1,8 @@
+# trottoirs rouges sans barrières rue centrale ; bande rouge à plat au nord de la voie 104, trottoir au sud jusqu'au bac
+= 28 1 0-173 r
+= 28 -1 0-67 r
+= 104 1 0-22 r
+= 104 1 22-123 .
+= 104 -1 0-130 r
+= 104 -1 130-186 .
+L 104 0-46 0 00

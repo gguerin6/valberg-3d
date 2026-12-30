@@ -151,8 +151,8 @@ return{
   // terrasses latérales sur murs clairs
   for(const[a,b]of[[.1,16.6],[33.2,43.4]]){dalleF(W,a,b,g+3.08,g+3.38,.02,1.68,BL,'#cfcabd');const F=fil([M.at(a+.05,.02),M.at(a+.05,1.6),M.at(b-.05,1.6),M.at(b-.05,.02)]);garde(F,0,F.L,g+3.38,{c:BR,li:[[.94,.09],[.66,.14],[.4,.14],[.14,.14]],pot:2})}
   // muret de pierres sèches, enrochement
-  {const u0=10.6,u1=32.6;for(let u=u0;u<u1-.1;u+=1.1){const y=Math.min(sol(M,u,2),sol(M,u+1.1,2.4))-.5,h=g+1.75+.18*rn();K.box(M.at(u+1.1,1.95),[-M.D[0],-M.D[1]],M.o,1.1,.5,y,h,ST,va('#8f8d86',.12))}X.choc(M,[[u0,1.95],[u1,1.95],[u1,2.45],[u0,2.45]],g-.6,g+1.9)}
-  graine(2069);for(let i=0;i<34;i++){const u=36.1+6.6*rn(),k=.25+1.15*rn(),r=.35+.4*rn(),y=sol(M,u,k)+(1.5-k)*.95*rn(),a=rn()*3,c=M.at(u,k),q=va('#9a958a',.25);K.box0([c[0]-Math.cos(a)*r/2,c[1]-Math.sin(a)*r/2],[Math.cos(a),Math.sin(a)],[-Math.sin(a),Math.cos(a)],r*1.3,r,y-.5,y+r*.5,ST,q,y-.5,y+r*.8)}},
+  {const u0=10.6,u1=32.6;const n=10,w=(u1-u0)/n;for(let i=0;i<=n;i++){const a=u0+w*i,y=sol(M,Math.min(u1,a),2.3);M.b(a-.06,.12,2.1,2.22,y-.4,g+1.72,BOIS,'#3d2f27');if(i<n)for(let j=0;j<6;j++)M.b(a,w,2.05,2.1,g+.12+j*.26,g+.33+j*.26,BOIS,va('#544032',.2))}X.choc(M,[[u0,1.95],[u1,1.95],[u1,2.45],[u0,2.45]],g-.6,g+1.9)}
+  graine(2069);for(let j=0;j<4;j++)for(let i=0;i<10-j;i++){const u=36.3+.68*(i+.5*j)+.12*rn(),k=1.2-.27*j+.08*rn(),r=.5+.12*rn(),y=sol(M,u,1.1)+.14+j*.31*(.72+.05*i),a=rn()*3,c=M.at(u,k),q=va('#80796c',.2),t=1.618,V=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]].map(v=>{const f=r*.5*(.86+.24*rn()),X_=v[0]*f*1.35,Z_=v[2]*f;return[c[0]+X_*Math.cos(a)-Z_*Math.sin(a),y+r*.12+v[1]*f*.95,c[1]+X_*Math.sin(a)+Z_*Math.cos(a)]});for(const[i,j,l]of[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]])Q(V[i],V[j],V[l],V[l],PIERRE,sc(q,.92+.14*rn()))}},
  // 2067 : coursives de bois grisé sur la rue haute
  vu_coursive(){const M=m(11),g=1715.78,W=filDe([M]),P='#8f8674',BL='#e4dfd3';
   const cours=(a,b,y,d=1.3)=>{dalleF(W,a,b,g+y-.16,g+y,.02,d,'#9a917f','#8a7f6c',BOIS);const F=fil([M.at(a+.05,.02),M.at(a+.05,d-.05),M.at(b-.05,d-.05),M.at(b-.05,.02)]);garde(F,0,F.L,g+y,{c:P,p:.17,r:.8,pot:2.3,tete:.06});for(let u=a+.5;u<b;u+=2.3)M.b(u,.12,.02,d-.1,g+y-.36,g+y-.16,METAL,'#2c2a29',g+y-.2,g+y-.16)};
@@ -191,7 +191,7 @@ return{
   M.b(-.05,L+.1,-.3,.07,t-.02,t+.1,CIMENT,'#9b7f6e');
   {const F=fil([M.at(.2,-.12),M.at(24.8,-.12)]);garde(F,0,F.L,t+.1,{c:'#6d4a3c',l:METAL,h:.5,li:[[.42,.06]],pot:2.6})}
   M.b(25.1,4,0,.12,g+2.45,g+3,CREPI,'#ddd6c6');for(const u of[25.1,28.75])M.b(u,.35,0,.12,g-.6,g+2.45,CREPI,'#ddd6c6');M.b(25.45,3.3,.005,.03,g-.3,g+2.45,CIMENT,'#7d776c');roulant(o,26.6,2.1,g-.1,2.4,'#3d3a37',{k:.04});
-  for(const u of[8.6,17.4]){M.b(u,.75,.0,.05,g+1.15,g+2,METAL,'#8f9290');for(let i=0;i<7;i++)M.b(u+.05,.65,.05,.075,g+1.2+i*.11,g+1.26+i*.11,METAL,'#d2d3cf')}},
+  for(const u of[15.4]){M.b(u,.6,.0,.05,g+1.4,g+2.02,METAL,'#8f9290');for(let i=0;i<7;i++)M.b(u+.04,.52,.05,.075,g+1.44+i*.08,g+1.49+i*.08,METAL,'#d2d3cf')}},
  // 1153 : « Le Gypaète », bardage de bois sur socle noir, loggias en cadre de métal gris
  vu_gypaete(){const g=1698,A=m(1),B=m(3),S=m(2),GR='#66696b',NO='#2b2622',LA='#a5683c';
   const bandes=(M,L)=>{for(const y of L){const n=Math.ceil(M.L/1.5);let a=null;for(let i=0;i<=n;i++){const u=M.L*i/n,ok=i<n&&toitY(M,u+.4,-.1)>g+y+.5;if(ok&&a==null)a=u;if(!ok&&a!=null){M.b(a,u-a,0,.09,g+y,g+y+.14,BOIS,NO);a=null}}}};

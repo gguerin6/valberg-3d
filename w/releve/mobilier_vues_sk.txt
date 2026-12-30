@@ -1,0 +1,1 @@
+# Valberg, secteur K : mobilier posé en mètres (syntaxe de mobilier_vues.txt)

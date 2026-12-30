@@ -22,9 +22,14 @@ export function solsTex(ren,mobile){SE.ren=ren;SE.mob=mobile;if(TX)return TX;con
   h-=.05*smoothstep(.55,.72,fb(v,24.));gl_FragColor=vec4(h,t,0.,1.);}`,
   `void main(){vec2 r=vec2(.62+.05*fb(v,20.),0.);for(int k=0;k<4;k++){float c=float(k),d=k==3?-1.:1.;vec2 q=k==1?v.yx:v;for(int m=-1;m<2;m++){float n=10.,i=floor(q.y*n)+float(m),y=(i+.5)/n,w=6.28318*y,x=.17+.24*c+.05*sin(w+c*1.9)+.028*sin(2.*w+c*4.1),dx=.05*6.28318*cos(w+c*1.9)+.028*12.566*cos(2.*w+c*4.1);float sg=mod(i,2.)<.5?1.:-1.;vec2 t=normalize(vec2(dx,1.)),l=vec2(t.y,-t.x),o=q-vec2(x,y+(h1(vec2(mod(i,n),c))-.5)*.012);o.x-=floor(o.x+.5);o-=l*sg*.018;vec2 u=vec2(dot(o,l),dot(o,t)*d)*6.;float e=min(length(u/vec2(.052,.092)-vec2(0.,.52)),length(u/vec2(.040,.062)+vec2(0.,1.02))),a=smoothstep(1.25,.80,e),b=exp(-pow((e-1.55)/.32,2.));float g=.5+.5*sin(u.y*6.28318/.022);r.x=mix(r.x,.20+.06*g,a);r.x+=b*.10*(1.-a);r.y=max(r.y,a);}}gl_FragColor=vec4(r,0.,1.);}`,
   `void main(){float so=fb(v,6.);vec2 r=vec2(.22+.26*so+.05*nb(v,150.),.5*nb(v,64.)+.5*nb(v,220.));float dn=smoothstep(.36,.58,fb(v+.31,4.));pi(r,v,${mobile?'70.':'120.'},.30+.45*dn,.07,9.);pi(r,v,52.,.16+.40*dn,.13,23.);pi(r,v,21.,.06+.16*dn,.22,57.);gl_FragColor=vec4(r,so,1.);}`,
-  // fissures, 9 m de côté : distance (sur 16 cm) et tirage de l'arête, grand réseau puis faïençage
-  AR+`void main(){vec2 w=v+(vec2(fb(v,7.),fb(v+.37,7.))-.5)*.10,w2=v+(vec2(fb(v+.21,31.),fb(v+.63,31.))-.5)*.022,a=ar(w,6.,3.),b=ar(w2,34.,57.);gl_FragColor=vec4(clamp(a.x*9.375,0.,1.),a.y,clamp(b.x*1.6544,0.,1.),b.y);}`];
- const o=F.map((f,i)=>{const a=i<3&&rt(T.HalfFloatType),b=rt(T.UnsignedByteType,1),t0=ren.getRenderTarget(),au=ren.shadowMap.autoUpdate;ren.shadowMap.autoUpdate=false;q.material=new T.ShaderMaterial({vertexShader:V,fragmentShader:B+f,depthTest:false,depthWrite:false});ren.setRenderTarget(a||b);ren.render(s,cam);q.material.dispose();if(!a){ren.setRenderTarget(t0);ren.shadowMap.autoUpdate=au;return b.texture}
+  // fissures, 9 m de côté : distance à la ligne la plus proche (sur 16 cm) et son numéro (lignes dessinées ensuite, voir fentes), puis faïençage
+  AR+`void main(){vec2 w2=v+(vec2(fb(v+.21,31.),fb(v+.63,31.))-.5)*.022,b=ar(w2,34.,57.);gl_FragColor=vec4(1.,1.,clamp(b.x*1.6544,0.,1.),b.y);}`];
+ // lignes de fissures : longues (dans le sens de la voie), en travers, obliques ; elles errent, se cassent, se ramifient et meurent en pointe
+ const fentes=()=>{let e=4177;const r=()=>(e=(e*16807)%2147483647)/2147483647,P=[],A=[],I=[],K=.16/9,ligne=(x,y,a0,n,id,niv)=>{const p=[],f1=r()*6,f2=r()*6,m=(.030+.030*r())/9;let a=a0;for(let i=0;i<=n;i++){const u=i/n,po=Math.max(0,1-Math.min(u,niv?1:1-u,1)*5)*(niv?0:1)+Math.max(0,(u-.62)/.38)*(niv?1:0);p.push([x,y,Math.min(1,po)*.11+(r()<.05?.03:0)]);a=a0+.34*Math.sin(i*.13+f1)+.22*Math.sin(i*.047+f2)+(r()-.5)*1.15;x+=Math.cos(a)*m;y+=Math.sin(a)*m;if(niv<2&&i>4&&i<n-6&&r()<(niv?.020:.038))ligne(x,y,a0+(r()<.5?-1:1)*(.45+.85*r()),Math.round((niv?5:9)+(niv?14:34)*r()*r()),Math.min(.99,id+.03+.30*r()),niv+1)}
+   const b=P.length/3;p.forEach((c,i)=>{const q=p[Math.max(0,i-1)],o=p[Math.min(n,i+1)],L=Math.hypot(o[0]-q[0],o[1]-q[1])||1,X=-(o[1]-q[1])/L*K,Y=(o[0]-q[0])/L*K;P.push(c[0]+X,c[1]+Y,1,c[0],c[1],c[2],c[0]-X,c[1]-Y,1);A.push(id,id,id);if(i){const k=b+i*3;I.push(k-3,k-2,k,k,k-2,k+1,k-2,k-1,k+1,k+1,k-1,k+2)}})};
+  const N=17;for(let i=0;i<N;i++){const g=i%5,a=g<3?(r()-.5)*.26+(r()<.5?3.1416:0):g===3?1.5708+(r()-.5)*.5:(r()<.5?.75:-.75)+(r()-.5)*.4;ligne(r(),r(),a,Math.round(g<3?90+150*r():g===3?45+60*r():40+70*r()),((i*.618+.03)%1)*.92,0)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('a',new T.Float32BufferAttribute(A,1));g.setIndex(I);return g};
+ const o=F.map((f,i)=>{const a=i<3&&rt(T.HalfFloatType),b=rt(T.UnsignedByteType,1);if(i>2)b.depthBuffer=true;const t0=ren.getRenderTarget(),au=ren.shadowMap.autoUpdate;ren.shadowMap.autoUpdate=false;q.material=new T.ShaderMaterial({vertexShader:V,fragmentShader:B+f,depthTest:false,depthWrite:false});ren.setRenderTarget(a||b);ren.render(s,cam);q.material.dispose();if(!a){const g=fentes(),d={value:new T.Vector2()},m=new T.Mesh(g,new T.ShaderMaterial({uniforms:{d},side:T.DoubleSide,vertexShader:'attribute float a;varying float z,t;varying vec2 v;uniform vec2 d;void main(){z=position.z;t=a;v=position.xy+d;gl_Position=vec4(v*2.-1.,z*1.8-.9,1.);}',fragmentShader:'varying float z,t;'+B+AR+`void main(){vec2 q=fract(v),w2=q+(vec2(fb(q+.21,31.),fb(q+.63,31.))-.5)*.022,b=ar(w2,34.,57.);gl_FragColor=vec4(z,t,clamp(b.x*1.6544,0.,1.),b.y);}`})),s2=new T.Scene(),ac=ren.autoClear;m.frustumCulled=false;s2.add(m);ren.autoClear=false;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){d.value.set(i,j);ren.render(s2,cam)}ren.autoClear=ac;g.dispose();m.material.dispose();ren.setRenderTarget(t0);ren.shadowMap.autoUpdate=au;return b.texture}
   q.material=new T.ShaderMaterial({uniforms:{t:{value:a.texture}},vertexShader:V,fragmentShader:`varying vec2 v;uniform sampler2D t;void main(){float e=${(1/N).toFixed(8)};vec4 c=texture2D(t,v);vec2 g=vec2(texture2D(t,v+vec2(e,0.)).r-texture2D(t,v-vec2(e,0.)).r,texture2D(t,v+vec2(0.,e)).r-texture2D(t,v-vec2(0.,e)).r)*${([1.7,1.5,2.6][i]*N/512).toFixed(2)};gl_FragColor=vec4(clamp(.5+.5*g,0.,1.),c.r,c.g);}`,depthTest:false,depthWrite:false});ren.setRenderTarget(b);ren.render(s,cam);ren.setRenderTarget(t0);ren.shadowMap.autoUpdate=au;q.material.dispose();a.dispose();return b.texture});
  q.geometry.dispose();return TX={gou:o[0],pas:o[1],ter:o[2],fis:o[3]}}
 // bourgs : centre et rayon, pour les empreintes déjà là
@@ -42,16 +47,15 @@ vec3 goudC(vec2 p,float lat,float s,float hr,float ok,float lot,float dd,float a
  vec4 a=texture2D(tG,p/1.5);vec2 b=texture2D(tG,mat2(.8,.6,-.6,.8)*p/4.3+.37).ba;float al=abs(lat),ne=1.-smoothstep(-.55,-.45,ag+(n3.g-.5)*.12),vi=clamp(ag,0.,1.),px=max(dd*.0011,.0012),fp=fwidth(pi);hh=a.b;lis=0.;g=(a.rg-.5)*2.;
  // gris clair délavé, grandes plages, salissures ; bandes de roulement à peine lissées
  vec3 c=mix(mix(vec3(.177,.169,.158),vec3(.199,.190,.176),vi),vec3(.079,.077,.079),ne);c*=1.+((n1.r-.5)*.24+(m0.g-.5)*.20+(n2.g-.5)*.13)*mix(1.,.4,ne);
- c*=1.-(.07+.17*lot)*(1.-ne)*smoothstep(.66,.82,n2.r*.72+n3.r*.28);
+ c*=1.-(.06+.04*lot)*(1.-ne)*smoothstep(.52,.86,n2.r*.60+n1.g*.40);
  float two=smoothstep(2.,2.4,hr),q=al-two*hr*.5,x=abs(q)-.76,tr=exp(-x*x/.09)*ok*smoothstep(.15,.65,n2.r*.5+n1.g*.5);c*=1.+.060*tr-.075*two*ok*exp(-q*q/.07)*(1.-ne);
  // gravillons : teinte de chacun, creux un peu sombres
  float gr=mix(1.,.55,ne);c*=1.+(a.a-.5)*1.10*gr+(b.y-.5)*.15;c*=mix(vec3(1.),mix(vec3(.95,1.,1.07),vec3(1.04,1.,.945),a.a),.8*gr);c*=mix(1.,smoothstep(.14,.42,a.b),.34*gr);g*=.42*(1.-.3*tr);
  float fa=1.-smoothstep(60.,110.,dd);
- if(fa>0.&&ne<.99){vec4 f=texture2D(tF,(mat2(.92,.39,-.39,.92)*p+(m0.rg-.5)*3.)/9.);
-  // fissures de 2 à 6 mm : en réseau par plages, rares ailleurs ; sur les vieux enrobés, beaucoup sont comblées de poussière claire
-  float zo=smoothstep(.60,.72,m0.r*.8+n1.b*.2),th=(.03+.07*vi+zo*(.18+.56*vi)+lot*.07*vi)*(1.-ne),pr=smoothstep(0.,.05,th-f.g)*fa,d=f.r*.16,w=.0011+.0017*fract(f.g*17.)*(.5+vi),us=smoothstep(.10,.45,n3.r+.25*vi),l=(1.-smoothstep(w,w+px,d))*min(1.,w*1.8/px)*pr*us,ds=step(fract(f.g*29.),.8*vi);
-  c*=1.-mix(.62,.26,ds)*l;c=mix(c,vec3(.212,.190,.158)*(.72+.56*a.a),.62*ds*pr*us*(1.-smoothstep(.002,.015+px,d+(n3.b-.5)*.014))*min(1.,.014/px));c*=1.-.08*pr*(1.-ds)*(1.-smoothstep(.004,.035,d));
-  float po=step(.975,fract(f.g*41.))*pr*smoothstep(.15,.45,vi);if(po>0.){float k=(1.-smoothstep(.014,.017+px,d+(n3.b-.5)*.012))*po;c=mix(c,vec3(.072,.070,.069),k*.85);lis=max(lis,k*.6);g*=1.-.7*k;}
+ if(fa>0.&&ne<.99){vec4 f=texture2D(tF,(ok>.5&&lot<.5?mat2(.9925,.1219,-.1219,.9925)*vec2(s,lat)+(n1.rg-.5)*.5:mat2(.92,.39,-.39,.92)*p+(m0.rg-.5)*3.)/9.);
+  // fissures de 2 à 8 mm : nombreuses par plages, rares ailleurs ; gris foncé, à peine plus sombres que le bitume ; sur les vieux enrobés, une part est comblée de poussière claire
+  float zo=smoothstep(.60,.72,m0.r*.8+n1.b*.2),th=(.05+.13*vi+zo*(.18+.52*vi)+lot*.07*vi)*(1.-ne),pr=smoothstep(0.,.04,th-f.g)*fa,d=f.r*.16,w=(.0016+.0024*fract(f.g*17.))*(.6+.6*vi)*(.55+.9*n3.g),us=smoothstep(-.05,.30,n3.r+.25*vi),l=(1.-smoothstep(w,w+px,d))*min(1.,w*1.8/px)*pr*us,ds=step(fract(f.g*29.),.8*vi);
+  c*=1.-mix(.58,.26,ds)*l;c=mix(c,vec3(.212,.190,.158)*(.72+.56*a.a),.62*ds*pr*us*(1.-smoothstep(.002,.015+px,d+(n3.b-.5)*.014))*min(1.,.014/px));c*=1.-.08*pr*(1.-ds)*(1.-smoothstep(.004,.035,d));
   // faïençage des vieux enrobés
   float t2=vi*smoothstep(.60,.70,m0.g*.5+m0.r*.3+n1.g*.2);if(t2>0.){float w2=.0010+.0012*fract(f.a*23.),e=smoothstep(0.,.10,t2*1.5-f.a)*fa;c*=1.-.50*e*(1.-smoothstep(w2,w2+px,f.b*.16))*min(1.,w2*1.8/px);}
   // joint entre les deux bandes posées, par endroits
@@ -60,10 +64,10 @@ vec3 goudC(vec2 p,float lat,float s,float hr,float ok,float lot,float dd,float a
  c=mix(c,vec3(.225,.206,.178)*(.62+.76*a.a),smoothstep(hr-.75,hr+.05,al+(n2.g-.5)*.5)*.38*(1.-ne)*(1.-lot));
  // reprises : sciées, irrégulières ou en tranchée ; plus sombres, presque semblables ou plus claires
  if(pi>.5&&fp<.02&&dd<240.){int k=int(pi+.5)*2;vec4 A=texelFetch(tK,ivec2(k&255,k>>8),0),B=texelFetch(tK,ivec2((k+1)&255,k>>8),0);vec2 u=B.y>2.5?mat2(cos(B.w),-sin(B.w),sin(B.w),cos(B.w))*(p-A.xy):vec2(s-A.x,lat-A.y);
-  if(B.y>2.5||ok>.5){float e=fract(B.y*.5)>.4?(length(u/A.zw)-1.)*min(A.z,A.w)+(n2.r-.5)*.34*A.w+(n3.r-.5)*.10:max(abs(u.x)-A.z,abs(u.y)-A.w)+(n3.b-.5)*.012;
+  if(B.y>2.5||ok>.5){float e=fract(B.y*.5)>.4?(length(u/A.zw)-1.)*min(A.z,A.w)+(n2.r-.5)*.30*A.w+(n3.r-.5)*.16*min(1.,A.w*2.):max(abs(u.x)-A.z,abs(u.y)-A.w)+(n3.b-.5)*.012;
    float f=1.-smoothstep(-px,px,e),t=B.x;vec3 r=mix(vec3(.196,.189,.178),vec3(.196,.192,.188),smoothstep(.8,.6,t))*t;r*=1.+(n1.g-.5)*.16+(n2.g-.5)*.14;r*=1.+((a.a-.5)*.75+(b.y-.5)*.35)*smoothstep(.1,.9,t);c=mix(c,r,f*(1.-smoothstep(150.,240.,dd)));g*=1.-.35*f;
-   float j=abs(e);c*=1.-.45*fa*(1.-smoothstep(.0025,.0025+px,j))*min(1.,.0045/px)*smoothstep(.30,.60,n3.g+.2*B.z);
-   if(B.z>.66){float k=(1.-smoothstep(.020,.023+px,j+(n3.b-.5)*.016))*fa*smoothstep(.28,.40,n2.g+.1);c=mix(c,vec3(.050,.049,.050),k*.80);lis=max(lis,k*.7);g*=1.-.7*k;}}}
+   float j=abs(e);c*=1.-.32*fa*(1.-smoothstep(.0025,.0025+px,j))*min(1.,.0045/px)*smoothstep(.30,.60,n3.g+.2*B.z);
+   if(B.z>.93){float k=(1.-smoothstep(.010,.014+px,j+(n3.b-.5)*.014))*min(1.,.02/px)*fa*smoothstep(.30,.60,n2.g+.1);c=mix(c,vec3(.080,.078,.077),k*.55);lis=max(lis,k*.3);g*=1.-.5*k;}}}
  return c;}
 // peinture : axe et rives, tirets réglementaires (3 m puis 10 m ; rives 3 m puis 3,5 m), ligne continue dans les virages serrés
 // us : ce qui reste de peinture (0,3 presque rien, 0,75 neuve) ; de loin, la moyenne de ce qu'on verrait de près

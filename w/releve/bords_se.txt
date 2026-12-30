@@ -1,0 +1,3 @@
+# Valberg, secteur E : bords de route (syntaxe de bords.txt)
+# glissière au-dessus du mur du parking (photo de rue du carrefour)
+= 40 -1 678-702 m

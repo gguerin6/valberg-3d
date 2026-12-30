@@ -1,0 +1,14 @@
+# Valberg, secteur B : mobilier posé en mètres (syntaxe de mobilier_vues.txt)
+pose lpd -1615.8 -1658.5
+pose pel -1589.0 -1649.8 c=c
+pose hyd -1605.3 -1640.4
+pose arm -1607.0 -1640.6
+pose arm -1638.1 -1660.1
+pose jar -1602.7 -1637.0
+pose jar -1603.4 -1633.9
+pose jar -1604.1 -1631.2
+pose jar -1594.4 -1632.9
+pose jar -1526.1 -1532.3
+# barrières de bois le long de La Ruche (b9d00046)
+pose bar -1519.6 -1512.2 -1519.5 -1508.8
+pose bar -1519.5 -1506.8 -1519.3 -1503.4

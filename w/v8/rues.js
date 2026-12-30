@@ -1,6 +1,6 @@
 // Trottoirs des bourgs : là où les photos de rue en montrent (bords_data.js), sur le vrai bord de chaussée (contour IGN) ; enrobé ou pavé rouge, abaissés aux passages piétons
 import{PAS}from'./placebeuil.js';
-import*as T from'three';import{ETE,MOU,NEV,LUN,NEI,sun}from'./gfx.js';import{UNSOL,VIL}from'./sols.js';import{inQ}from'./zoneq.js';import{MOB}from'./mobilier.js';import{ESC,PAN}from'./rues_data.js';import{P as GPS}from'./data.js';import{bord,TROT}from'./bords.js';import{enRuelle}from'./ruelles.js';import{age}from'./rustines.js';import{PANN}from'./panneaux_data.js';
+import*as T from'three';import{ETE,MOU,NEV,LUN,NEI,sun}from'./gfx.js';import{UNSOL,VIL}from'./sols.js';import{inQ}from'./zoneq.js';import{MOB}from'./mobilier.js';import{ESC,PAN}from'./rues_data.js';import{P as GPS}from'./data.js';import{bord,TROT}from'./bords.js';import{enRuelle}from'./ruelles.js';import{age}from'./rustines.js';import{PANN}from'./panneaux_data.js';import{large,rue as rueD}from'./dome_sol.js';
 const B=[[-1470,-1480,470],[3135,-1390,235],[-3261,-3938,90]],cl=(v,a,b)=>v<a?a:v>b?b:v;
 // 1 dans un bourg à trottoirs, 0 dehors
 export const bourg=(x,z)=>{let m=0;for(const b of B)m=Math.max(m,cl((b[2]-Math.hypot(x-b[0],z-b[1]))/25,0,1));return m};
@@ -11,27 +11,27 @@ export function rues({q,O,hAt,bd,inP,shade,litAt,tx,LYR,W,H,mobile,NB,NZ,head,me
  const chaine=(p,L,len)=>{if(len<9||!p.some((c,i)=>{if(i%4)return false;const r=q(c[0],c[2]);return TROT.includes(bord(r.ch,r.s,r.c>0?1:-1)||'-')}))return;const n=Math.max(4,Math.round(len/PAS)),bo=Math.hypot(p[0][0]-p.at(-1)[0],p[0][2]-p.at(-1)[2])<.1,S=[];let k=0;
   for(let i=0;i<=n;i++){const d=len*i/n;while(k<p.length-2&&L[k+1]<d)k++;const f=(d-L[k])/Math.max(1e-6,L[k+1]-L[k]);S.push([p[k][0]+(p[k+1][0]-p[k][0])*f,p[k][2]+(p[k+1][2]-p[k][2])*f])}
   for(let g=0;g<3;g++){const o=S.map(c=>c.slice());for(let i=0;i<=n;i++){let a=i-1,b=i+1;if(a<0){if(!bo)continue;a=n-1}if(b>n){if(!bo)continue;b=1}for(const m of[0,1])S[i][m]=(o[a][m]+o[b][m]+2*o[i][m])/4}}
-  const E=S.map(([x,z],i)=>{const o={x,z,s:len*i/n,ok:0,W:1.6,cx:99};const a=S[Math.max(0,i-1)],b=S[Math.min(n,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;let gx=-(b[1]-a[1])/l,gz=(b[0]-a[0])/l;if(q(x+gx*.6,z+gz*.6).sd<q(x-gx*.6,z-gz*.6).sd){gx=-gx;gz=-gz}o.gx=gx;o.gz=gz;const r=q(x,z);o.y=r.y;const w=r.w,j=r.j,rx=r.dx,rz=r.dz,cd=bord(r.ch,r.s,r.c>0?1:-1);if(!cd||!TROT.includes(cd))return o;o.r='rRBq'.includes(cd)?age(r.ch,r.s)<-.5?1:2:cd==='T'&&r.ch==70?2:0;// 1 : enrobé rouge neuf de l'avenue Jean Ray ; 2 : rouge passé
+  const E=S.map(([x,z],i)=>{const o={x,z,s:len*i/n,ok:0,W:1.6,cx:99};const a=S[Math.max(0,i-1)],b=S[Math.min(n,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;let gx=-(b[1]-a[1])/l,gz=(b[0]-a[0])/l;if(q(x+gx*.6,z+gz*.6).sd<q(x-gx*.6,z-gz*.6).sd){gx=-gx;gz=-gz}o.gx=gx;o.gz=gz;const r=q(x,z);o.y=r.y;const w=r.w,j=r.j,rx=r.dx,rz=r.dz,cd=bord(r.ch,r.s,r.c>0?1:-1),lg=large(x,z,gx,gz);if(lg){o.r=1;o.W=o.l=lg;o.ok=1;o.e=Math.max(-.1,Math.min(.2,rueD(z+gz*lg)+.235-r.y-.165))}else{if(!cd||!TROT.includes(cd))return o;o.r='rRBq'.includes(cd)?age(r.ch,r.s)<-.5?1:2:cd==='T'&&r.ch==70?2:0;// 1 : enrobé rouge neuf de l'avenue Jean Ray ; 2 : rouge passé
    if(w<1||inQ(x,z,1.6))return o;if(q(x+gx*1.75,z+gz*1.75).sd<1.05||q(x+gx*.9,z+gz*.9).sd<.55)return o;
-   let D=bd(x+gx*.05,z+gz*.05);if(D<.95||bd(x+gx*.8,z+gz*.8)<.1)return o;o.W=D<2.5?D+.03:1.6;const h=hAt(x+gx*1.9,z+gz*1.9)-o.y;if(D>2.5&&(h>.9||h<-1.3))return o;o.ok=1;
+   let D=bd(x+gx*.05,z+gz*.05);if(D<.95||bd(x+gx*.8,z+gz*.8)<.1)return o;o.W=D<2.5?D+.03:1.6;const h=hAt(x+gx*1.9,z+gz*1.9)-o.y;if(D>2.5&&(h>.9||h<-1.3))return o;o.ok=1}
    for(const[a,b]of MOB.pa){const u=x-a,v=z-b;if(u*u+v*v<90&&Math.abs(u*rz-v*rx)<w+2.2){const c=u*rx+v*rz;if(Math.abs(c)<Math.abs(o.cx))o.cx=c}}return o});
   for(let i=0;i<=n;){let j=i;while(j<=n&&!E[j].ok===!E[i].ok)j++;if(E[i].ok&&(j-i)*PAS>=8)pose(E.slice(i,j),i===0&&j===n+1&&bo);else for(let k=i;k<j;k++)E[k].ok=0;i=j}
   return E};
  const OFF=[-.30,-.012,-.010,.018,.05,.16];
  const pose=(E,ferme)=>{const n=E.length,L0=E[0].s,L1=E[n-1].s;
-  {const w=E.map(o=>o.W);for(let i=0;i<n;i++){let a=0,c=0,m=9;for(let k=Math.max(0,i-2);k<=Math.min(n-1,i+2);k++){a+=w[k];c++;m=Math.min(m,w[k])}E[i].W=Math.min(w[i],a/c,m+.35)}const y=E.map(o=>o.y);for(let i=1;i<n-1;i++)E[i].y=(y[i-1]+2*y[i]+y[i+1])/4}
+  {const w=E.map(o=>o.W);for(let i=0;i<n;i++){let a=0,c=0,m=9;for(let k=Math.max(0,i-2);k<=Math.min(n-1,i+2);k++){a+=w[k];c++;m=Math.min(m,w[k])}E[i].W=E[i].l??Math.min(w[i],a/c,m+.35)}const y=E.map(o=>o.y);for(let i=1;i<n-1;i++)E[i].y=(y[i-1]+2*y[i]+y[i+1])/4}
   let pr=null;E.forEach((o,i)=>{const fin=ferme?1:ds(.1,1.5,Math.min(o.s-L0,L1-o.s)),ab=ds(1.7,2.9,Math.abs(o.cx)),K=.018+.127*Math.min(fin,ab),A=.03+.135*fin;o.K=K;o.A=A;
-   const u=[...OFF,o.W,o.W,o.W+.05],y=[.012,.008,.008,K*.88,K,K+.003,A,A,-.75],t0=Math.floor((o.z+H/2)/384)*99+Math.floor((o.x+W/2)/384),N=[0,0,-1,-1,0,0,0,1,1];
-   const ec=k=>{let t=TU.get(k);if(!t)TU.set(k,t={pos:[],nor:[],col:[],aR:[],idx:[]});const b=t.pos.length/3;u.forEach((v,m)=>{const X=o.x+o.gx*v,Z=o.z+o.gz*v;t.pos.push(X,o.y+y[m],Z);const s=N[m];t.nor.push(o.gx*s*.95,s?.31:1,o.gz*s*.95);t.col.push(...shade(litAt(X,Z)));t.aR.push(v,o.s,o.W,cl(o.cx,-9,9)+40*o.r)});return[t,b]};
+   const u=[...OFF,o.W,o.W,o.W+.05],y=[.012,.008,.008,K*.88,K,K+.003,A+(o.e||0),A+(o.e||0),-.75],t0=Math.floor((o.z+H/2)/384)*99+Math.floor((o.x+W/2)/384),N=[0,0,-1,-1,0,0,0,1,1];
+   const ec=k=>{let t=TU.get(k);if(!t)TU.set(k,t={pos:[],nor:[],col:[],aR:[],idx:[]});const b=t.pos.length/3;u.forEach((v,m)=>{const X=o.x+o.gx*v,Z=o.z+o.gz*v;t.pos.push(X,o.y+y[m],Z);const s=N[m];t.nor.push(o.gx*s*.95,s?.31:1,o.gz*s*.95);t.col.push(...shade(litAt(X,Z)));t.aR.push(v,o.s,o.W+(o.l?10:0),cl(o.cx,-9,9)+40*o.r)});return[t,b]};
    if(pr&&pr.k!==t0){const c=pr.ec(t0);pr={...pr,k:t0,b:c[1]}}const[t,b]=ec(t0);
    if(pr){const s=(o.x-pr.o.x)*o.gz-(o.z-pr.o.z)*o.gx;for(const m of[0,2,3,4,5,7]){const a=pr.b+m,c=b+m;s>0?t.idx.push(a,c,a+1,a+1,c,c+1):t.idx.push(a,a+1,c,a+1,c+1,c)}km+=PAS/1000}pr={k:t0,b,o,ec};
    const g=cle(o.x+o.gx*.8,o.z+o.gz*.8);let l=GR.get(g);if(!l)GR.set(g,l=[]);l.push(o)})};
  // hauteur du trottoir sous un point, ou null ; m : marge
- const rue=(x,z,m=0)=>{if(!GR.size)return null;let b=null,bd=(PAS*.75+m)**2;const I=Math.floor(x/C),J=Math.floor(z/C);for(let a=-1;a<2;a++)for(let c=-1;c<2;c++){const l=GR.get((I+a)*65536+J+c);if(l)for(const o of l){const u=x-o.x,v=z-o.z,la=u*o.gx+v*o.gz;if(la<-m||la>o.W+.04+m)continue;const t=u*o.gz-v*o.gx,d=t*t;if(d<bd){bd=d;b=o;b.la=la}}}return b&&b.y+(b.la<.16?b.K:b.K+(b.A-b.K)*cl((b.la-.16)/(b.W-.16),0,1))};
+ const rue=(x,z,m=0)=>{if(!GR.size)return null;let b=null,bd=(PAS*.75+m)**2;const I=Math.floor(x/C),J=Math.floor(z/C);for(let a=-1;a<2;a++)for(let c=-1;c<2;c++){const l=GR.get((I+a)*65536+J+c);if(l)for(const o of l){const u=x-o.x,v=z-o.z,la=u*o.gx+v*o.gz;if(la<-m||la>o.W+.04+m)continue;const t=u*o.gz-v*o.gx,d=t*t;if(d<bd){bd=d;b=o;b.la=la}}}return b&&b.y+(b.la<.16?b.K:b.K+(b.A+(b.e||0)-b.K)*cl((b.la-.16)/(b.W-.16),0,1))};
  const fini=()=>{const M=new T.MeshLambertMaterial({color:'#fff',vertexColors:true,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4,side:T.DoubleSide});M.customProgramCacheKey=()=>'trottoir';
   M.onBeforeCompile=s=>{Object.assign(s.uniforms,UNSOL(),{mn:LYR.mn,tr:NEI.tr,uT:NEI.uT,uVi:VIL,no:{value:tx.noise},sn:{value:tx.snow},sunD:{value:sun},ete:ETE,mou:MOU,nev:NEV});head(s);
    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vNw;uniform sampler2D tG,tF;float gNe;vec2 gGr;float hs(float a){return fract(sin(a*127.1)*43758.5453);}'+NZ+NB).replace('#include <map_fragment>',`
- float dd=length(vViewPosition),u=vR.x,S=vR.y,Wt=vR.z,px=max(dd*.0012,.002),pr=1.-smoothstep(22.,80.,dd);
+ float dd=length(vViewPosition),u=vR.x,S=vR.y,Wt=vR.z>9.?vR.z-10.:vR.z,px=max(dd*.0012,.002),pr=1.-smoothstep(22.,80.,dd);
  float fv=smoothstep(.35,.65,abs(normalize(vNw).y));vec2 pz=fv>.5?vP.xz:vec2(S,vP.y+S*.07);vec3 n1=texture2D(no,vP.xz/17.).rgb,n2=texture2D(no,vP.xz/4.7).rgb,n3=texture2D(no,pz/1.13).rgb,n4=texture2D(no,pz.yx/.31).rgb;vec4 gt=texture2D(tG,pz/1.5);vec3 c;gGr=(gt.rg-.5)*.62*fv;
  float jo=abs(fract(S+.5)-.5),id=floor(S+.5),rg=step(20.,vR.w),r2=step(60.,vR.w),nf=rg*(1.-r2),gc=1.+(gt.a-.5)*.52,joi=(1.-smoothstep(.004,.004+px,jo))*min(1.,.009/px);
  // béton des bordures : gris inégal d'un bloc à l'autre, jauni ; granit clair sur l'avenue refaite
@@ -46,7 +46,7 @@ export function rues({q,O,hAt,bd,inP,shade,litAt,tx,LYR,W,H,mobile,NB,NZ,head,me
   c=be;c*=1.-.52*joi;float ar=1.-smoothstep(.0,.030,abs(u-.024));c*=1.+ar*(.16*smoothstep(.45,.7,n3.r)-.34*smoothstep(.58,.74,n3.g*.7+n4.g*.3));
   c*=1.-.46*(1.-smoothstep(-.012,.045,u))*(.35+1.05*n3.r)*(1.-.4*nf);c*=1.-.42*(1.-smoothstep(.003,.003+px*1.5,abs(u-.16)))*pr;
  }else{ // enrobé clair, reprises de tranchée, tampons, bordurette arrière
-  float v=(u-.16)/(Wt-.16),cx=mix(1.,smoothstep(.14,.42,gt.b),.34),fi=0.;c=vec3(.203,.195,.183)*(1.+(n1.g-.5)*.22+(n2.r-.5)*.20)*(1.+(gt.a-.5)*1.05)*cx;
+  float v=vR.z>9.?.35:(u-.16)/(Wt-.16),cx=mix(1.,smoothstep(.14,.42,gt.b),.34),fi=0.;c=vec3(.203,.195,.183)*mix(1.,.80,ete)*(1.+(n1.g-.5)*.22+(n2.r-.5)*.20)*(1.+(gt.a-.5)*1.05)*cx;
   if(dd<60.){vec3 m0=textureLod(no,vP.xz/63.,3.).rgb;vec4 f=texture2D(tF,(mat2(.92,.39,-.39,.92)*vP.xz+(m0.rg-.5)*3.)/9.);float w=.0012+.0018*fract(f.g*17.);fi=(1.-smoothstep(w,w+px,f.r*.16))*min(1.,w*1.8/px)*smoothstep(0.,.07,.05+.30*smoothstep(.50,.80,m0.r)-f.g)*(1.-nf)*(1.-smoothstep(35.,60.,dd));}
   float ce=floor(S/21.),t0=S-ce*21.-4.-9.*hs(ce),lg=.35+2.6*hs(ce+7.)*hs(ce+7.),rp=step(.52,hs(ce+3.))*(1.-nf),tn=mix(.62,1.12,hs(ce+9.)),rd=abs(t0)-lg+(n3.b-.5)*.02,rf=rp*(1.-smoothstep(0.,px,rd)),rj=rp*(1.-smoothstep(.0035,.0035+px,abs(rd)))*min(1.,.006/px);
   c*=mix(1.,tn,rf)*(1.-.40*rj)*(1.-.58*fi*(1.-rf));
@@ -56,7 +56,7 @@ export function rues({q,O,hAt,bd,inP,shade,litAt,tx,LYR,W,H,mobile,NB,NZ,head,me
   // enrobé rouge : rose-brun passé, usé jusqu'aux gravillons gris ; bordeaux sur l'avenue refaite
   if(rg>.5&&tm<.5){float q=smoothstep(.30,.70,n1.g*.55+n2.r*.45),us=smoothstep(.52,.74,n2.g*.45+n1.r*.40+n3.r*.15);vec3 b=mix(mix(vec3(.118,.064,.059),vec3(.138,.078,.071),q),mix(vec3(.146,.107,.099),vec3(.176,.136,.126),q),r2);
    b=mix(b,mix(vec3(.140,.094,.086),vec3(.190,.163,.150),r2),us*.62);b=mix(b,vec3(dot(b,vec3(.33)))*1.12,smoothstep(.55,.85,gt.a)*.55*r2);b*=(1.+(gt.a-.5)*mix(.62,1.05,r2))*cx*(1.+(n3.r-.5)*.10);
-   b*=mix(1.,mix(.80,1.05,hs(ce+9.)),rf)*(1.-.40*rj)*(1.-.55*fi)*(1.-.22*smoothstep(.80,1.,v+(n3.g-.5)*.30));
+   b*=mix(1.,mix(.80,1.05,hs(ce+9.)),rf)*(1.-.40*rj)*(1.-.55*fi)*(1.-.22*smoothstep(.80,1.,v+(n3.g-.5)*.30))*mix(vec3(1.),vec3(.76,.82,.89),ete*r2);
    // vieux trottoirs : une ou deux fissures qui suivent la bordure
    if(dd<50.){float w=.0016+.0022*n3.b,k=(1.-smoothstep(w,w+px,abs(u-.44-(n2.g-.5)*.55-(n3.r-.5)*.10)))*smoothstep(.46,.60,n1.b*.4+n2.r*.6)+(1.-smoothstep(w,w+px,abs(u-.66-(n2.b-.5)*.7-(n3.g-.5)*.12)))*smoothstep(.52,.64,n1.r*.5+n2.r*.5);b*=1.-.55*r2*min(1.,k)*min(1.,.005/px)*(1.-smoothstep(30.,50.,dd));}
    c=mix(b,be*(1.-.52*joi),1.-smoothstep(.30,.30+px,u));}
@@ -66,7 +66,7 @@ export function rues({q,O,hAt,bd,inP,shade,litAt,tx,LYR,W,H,mobile,NB,NZ,head,me
  c*=1.-.36*mou;gWet=mou*.5;
  // hiver : passage déneigé et tassé au milieu, neige repoussée contre le mur et dans le caniveau
  vec3 u1=texture2D(no,vP.xz/190.).rgb,u2=texture2D(no,vP.xz/23.).rgb;vec3 Nb=normalize(vNw);if(Nb.y<0.)Nb=-Nb;gO=vec2(0.);gSh=gAo=1.;gCav=vec3(1.);gDa=0.;gNe=0.;
- if(ete<.5){c=mix(c,vec3(dot(c,vec3(.30,.55,.15))),.34)*mix(.50,.86,smoothstep(.34,.66,n2.g*.45+n1.r*.35+n3.r*.20));float v=(u-.16)/(Wt-.16),bo=max(smoothstep(.62,.95,v+(n3.g-.5)*.30),(1.-smoothstep(-.02,.30,u+(n3.r-.5)*.2))*.62),co=bo*.62+n2.g*.42+n1.r*.30+(n3.b-.5)*.22+nev*.25;gNe=smoothstep(.56,.72,co)*mix(.30,1.,fv);float sl=smoothstep(.44,.58,co);
+ if(ete<.5){c=mix(c,vec3(dot(c,vec3(.30,.55,.15))),.34-.22*rg)*mix(.50+.32*rg,.86+.16*rg,smoothstep(.34,.66,n2.g*.45+n1.r*.35+n3.r*.20));float v=(u-.16)/(Wt-.16),bo=max(smoothstep(.62,.95,v+(n3.g-.5)*.30),(1.-smoothstep(-.02,.30,u+(n3.r-.5)*.2))*.62),co=bo*.62+n2.g*.42+n1.r*.30+(n3.b-.5)*.22+nev*.25;gNe=smoothstep(.56,.72,co)*mix(.30,1.,fv);float sl=smoothstep(.44,.58,co);
   c=mix(c,vec3(.33,.33,.33)*(.7+.5*n3.g),sl*.75);neigeSol(vP.xz,dd,vec4(0.,.5,.5,0.),u1,u2,Nb);vec3 nc=mix(vec3(.60,.62,.66),vec3(.85,.88,.93),clamp(bo*.8+n3.r*.35,0.,1.));c=mix(c,nc*gCav*(.92+.14*n3.g),gNe);}
  diffuseColor.rgb=c;`)
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>

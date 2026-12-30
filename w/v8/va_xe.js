@@ -57,7 +57,7 @@ export const maisons=(K,X,m)=>{const{fin,tube}=X,W0={at:(x,z)=>[x,z]};
  const grille=(W,s0,s1,y,h=1.4,c='#2f6b4a')=>{const n=Math.max(1,Math.round((s1-s0)/2.6));for(let i=0;i<=n;i++){const s=s0+(s1-s0)*i/n;tube([W.V(s,y(s)-.2,-.2),W.V(s,y(s)+h,-.2)],.028,c,1,5)}for(const q of[0,s1-s0-1])if(q>=0)tube([W.V(s0+(q?s1-s0:0),y(s0+(q?s1-s0:0))+h*.8,-.2),W.V(s0+(q?s1-s0-1:1),y(s0+(q?s1-s0-1:1)),-.2)],.02,c,1,4);
   fin(()=>{const k=lin(c),r=.006,f=(a,b)=>{const u=(b[0]-a[0]),l=Math.hypot(u,b[1]-a[1]),dx=-(b[1]-a[1])/l*r,dy=u/l*r,V=(s,v)=>W.V(s,y(s)+v,-.2);Q(V(a[0]-dx,a[1]-dy),V(b[0]-dx,b[1]-dy),V(b[0]+dx,b[1]+dy),V(a[0]+dx,a[1]+dy),METAL,k)};for(const v of[.05,h/2,h-.03])for(let i=0;i<n;i++)f([s0+(s1-s0)*i/n,v],[s0+(s1-s0)*(i+1)/n,v]);
    for(let s=s0-h;s<s1;s+=.24)for(const d of[1,-1]){let a=d>0?[s,0]:[s,h],b=d>0?[s+h,h]:[s+h,0];const co=(p,q,x)=>{const t=(x-p[0])/(q[0]-p[0]);return[x,p[1]+(q[1]-p[1])*t]};if(a[0]<s0)a=co(a,b,s0);if(b[0]>s1)b=co(a,b,s1);if(b[0]-a[0]>.05)f(a,b)}})};
- const poteauB=(x,z,h,a=0)=>{const g=sol(x,z)-.4,c=lin('#a9a69d'),d=[Math.cos(a),Math.sin(a)],W=rep([x,z],d),V=(u,v,k)=>W.V(u,v,k),B=(u0,u1,k0,k1,y0,y1,r)=>{const q=[[u0,k1],[u1,k1],[u1,k0],[u0,k0]];for(let i=0;i<4;i++){const[a,b]=q[i],[e,f]=q[(i+1)%4];Q(V(a,y0,b),V(e,y0,f),V(e*r,y1,f*r),V(a*r,y1,b*r),CIMENT,sc(c,[1,.9,.95,.9][i]))}};B(-.17,.17,-.13,.13,g,g+h+.4,.62);fin(()=>{for(let i=0;i<5;i++)B(-.1,.1,.115-.012*i,.135-.012*i,g+1.4+i*1.35,g+1.42+i*1.35,1)});X.choc(W,[[-.18,0],[.18,0]],g,g+3);return g+h+.4};
+ const poteauB=(x,z,h,a=0)=>{const g=sol(x,z)-.4,c=lin('#bab5a9'),d=[Math.cos(a),Math.sin(a)],W=rep([x,z],d),V=(u,v,k)=>W.V(u,v,k),B=(u0,u1,k0,k1,y0,y1,r)=>{const q=[[u0,k1],[u1,k1],[u1,k0],[u0,k0]];for(let i=0;i<4;i++){const[a,b]=q[i],[e,f]=q[(i+1)%4];Q(V(a,y0,b),V(e,y0,f),V(e*r,y1,f*r),V(a*r,y1,b*r),CIMENT,sc(c,[1,.9,.95,.9][i]))}};for(const[u,v,k]of[[-.17,-.095,.13],[.095,.17,.13],[-.095,.095,.055]])B(u,v,-k,k,g,g+h+.4,.62);B(-.24,.24,-.2,.2,g-.1,g+.62,1);X.choc(W,[[-.18,0],[.18,0]],g,g+3);return g+h+.4};
 return{
  // ---------------------------------------- point 51 : parking de part et d'autre de la route, lisse de rondins, bordure et grillage
  xe_parking(){graine(5101);
@@ -71,10 +71,10 @@ return{
  // ---------------------------------------- points 54 et 60 : mur de moellons, grillage vert, garage et portillon du chalet
  xe_mur(){graine(5402);
   const L=long([[370.5,5.3,.5],[383,5.2,.55],[405,5.3,.6],[413,5.05,.6],[417.5,4.95,.7],[417.7,4.95,1.1],[423.6,4.8,1.25],[423.8,4.8,1.95],[429,4.78,2.05],[433,4.78,2.2],[437,4.78,2.5],[441,4.85,2.6],[444,5.2,2.7],[446.9,5.75,2.7],[449,6.2,2.45],[452,6.35,1.8],[455.6,5.95,1.05]]),W=L.W,b=s=>Math.min(sol(...W.at(s,.5)),yr(L.v(s)))-.35,sm=L.t,
-   pa=[L.s(390),L.s(394)],po=[L.s(433.3),L.s(434.3)],ga=[L.s(444.1),L.s(446.7)],J='#aaa494',CS=['#77736a','#858075','#696660','#928b7d','#7f7a70','#9a8f7a'],yg=yr(445.4)+.02,yp=yr(434)+.02;
+   pa=[L.s(390),L.s(394)],po=[L.s(433.3),L.s(434.3)],ga=[L.s(444.1),L.s(446.7)],J='#cfc9bb',CS=['#978d83','#a59b8e','#877e75','#b2a899','#93887c','#a6937f'],C2=['#77736a','#858075','#696660','#928b7d','#7f7a70','#9a8f7a'],yg=yr(445.4)+.02,yp=yr(434)+.02;
   const T=[[0,pa[0],b,sm],[pa[1],po[0],b,sm],[po[0],po[1],()=>yp+1.95,sm],[po[1],ga[0],b,sm],[ga[0],ga[1],()=>yg+2.05,sm],[ga[1],W.L,b,sm]];
   for(const[u,v,y0,y1]of T)if(y0===b&&u<L.s(423)&&v>L.s(424)){plein(W,u,L.s(423.7),b,sm,J);plein(W,L.s(423.7),v,b,sm,'#857f73')}else plein(W,u,v,y0,y1,u>L.s(423)?'#857f73':J);
-  fin(()=>{for(const[u,v,y0,y1]of T){if(y0===b)for(let a=u;a<v-.01;){const z=L.s(423.7);let e=Math.min(v,a+12);if(a<z-.1&&e>z)e=z;moellons(W,a,v-e<2?v:e,s=>Math.max(b(s)+.1,yr(L.v(s))-.25),s=>y1(s)-.05,a>L.s(423)?.31:.42,CS,{g:a>L.s(423)?.022:.035,e:.05});a=v-e<2?v:e}}
+  fin(()=>{for(const[u,v,y0,y1]of T){if(y0===b)for(let a=u;a<v-.01;){const z=L.s(423.7);let e=Math.min(v,a+12);if(a<z-.1&&e>z)e=z;moellons(W,a,v-e<2?v:e,s=>Math.max(b(s)+.1,yr(L.v(s))-.25),s=>y1(s)-.05,a>L.s(423)?.31:.42,a>L.s(423)?C2:CS,{g:a>L.s(423)?.022:.05,e:.045});a=v-e<2?v:e}}
    // linteaux, puis dalle du garage
    plein(W,ga[0]-.25,ga[1]+.25,()=>yg+2.05,()=>yg+2.3,'#9b968a',-.1,.05);plein(W,po[0]-.12,po[1]+.12,()=>yp+1.95,()=>yp+2.12,'#8b867b',-.1,.05)});
   plein(W,ga[0]-.7,ga[1]+.9,s=>sm(s),s=>sm(s)+.14,'#a5a094',-1.4,.12);
@@ -108,8 +108,8 @@ return{
  // ---------------------------------------- point 54, est : carrière à chevaux, soutènement de blocs clairs et garde-corps brun
  xe_carriere(){graine(5403);
   const p=[[-1886.8,-1250],[-1881.2,-1230.5],[-1879,-1229],[-1869.6,-1231.8],[-1868,-1236],[-1873.6,-1253.6]],W=chemin(p),y=1669.12,b=s=>sol(...W.at(s,.5))-.3,h=Math.max(...p.map(q=>sol(...q)));
-  const t=()=>Math.max(y,h-.1)+.08;plein(W,0,W.L,s=>Math.min(b(s),t()-.3),t,'#a8a398',-.4,0);
-  fin(()=>{const f={b,t};appareil(W,f,.62,.34,.05,['#b0aa9c','#bcb6a6','#a39d90','#aea68f']);plein(W,0,W.L,()=>t(),()=>t()+.1,'#c9c5ba',-.46,.06)});neige(W,()=>t()+.1,-.42,.02);
+  const t=()=>Math.max(y,h-.1)+.08;plein(W,0,W.L,s=>Math.min(b(s),t()-.3),t,'#c0bbaf',-.4,0);
+  fin(()=>{const f={b,t};appareil(W,f,.46,.29,.05,['#98928a','#8a857d','#a59f95','#908b84']);plein(W,0,W.L,()=>t()-.15,()=>t()+.1,'#e6e2d8',-.46,.075)});neige(W,()=>t()+.1,-.42,.02);
   const n=Math.round(W.L/2);for(let i=0;i<=n;i++){const s=.1+(W.L-.2)*i/n;tube([W.V(s,t()+.05,-.2),W.V(s,t()+1.15,-.2)],.04,'#6b5140',0,6);if(i<n)for(const v of[.45,.8,1.12]){const e=.1+(W.L-.2)*(i+1)/n;tube([W.V(s,t()+v,-.2),W.V(e,t()+v,-.2)],.035,'#6b5140',0,5)}}
   for(let i=1;i<p.length;i++)X.choc(W0,[p[i-1],p[i]],t()-1.6,t()+1.1);
   // sable
@@ -123,12 +123,12 @@ return{
    V=(s,h)=>W.V(s,sm(s)+h,e0-h*PE),n=Math.round(W.L/.62),d=W.L/n,terre='#3f3a2a';
   // terre du talus entre les jardinières
   for(let i=0;i<n;i+=3){const u=i*d,v=Math.min(W.L,(i+3)*d),a=hm(u),e=hm(v),m=Math.max(1,Math.ceil(Math.max(a,e)/1.4));for(let j=0;j<m;j++)if(a+e>.1)Q(V(u,a*j/m-.02),V(v,e*j/m-.02),V(v,e*(j+1)/m),V(u,a*(j+1)/m),CIMENT,sc(lin(j%2?terre:'#4a4a2c'),.8+.35*rn()))}
-  fin(()=>{const CS=['#7b7063','#887d6f','#6c6358','#756c61','#91877c'];for(let j=0;j<15;j++)for(let i=0;i<n;i++){if((i+j)%2)continue;const s=(i+.5)*d,h=j*pas;if(h+pas*.8>hm(s)||rn()<.05)continue;const r=d*.47,k=sc(lin(CS[rn()*5|0]),.8+.35*rn()),y=sm(s)+h+.02,e=e0-h*PE,H=pas*.84,D=.27+.05*rn(),P=[[-r,-.12],[-r*.62,D*.75],[r*.62,D*.75],[r,-.12]];
+  fin(()=>{const CS=['#59514a','#625a50','#4e473f','#554e46','#69615a'];for(let j=0;j<15;j++)for(let i=0;i<n;i++){if((i+j)%2)continue;const s=(i+.5)*d,h=j*pas;if(h+pas*.8>hm(s)||rn()<.05)continue;const r=d*.47,k=sc(lin(CS[rn()*5|0]),.8+.35*rn()),y=sm(s)+h+.02,e=e0-h*PE,H=pas*.84,D=.27+.05*rn(),P=[[-r,-.12],[-r*.62,D*.75],[r*.62,D*.75],[r,-.12]];
     // devant arrondi à trois pans, bord aminci, terre dedans
     P[1][1]=P[2][1]=D*.8;for(let q=0;q<3;q++){const[a,x]=P[q],[c,z]=P[q+1];Q(W.V(s+a*.94,y,e+x*.8),W.V(s+c*.94,y,e+z*.8),W.V(s+c,y+H,e+z),W.V(s+a,y+H,e+x),CIMENT,sc(k,q===1?1:.86))}
     Q(W.V(s+P[1][0],y+H-.03,e+P[1][1]-.01),W.V(s+P[2][0],y+H-.03,e+P[2][1]-.01),W.V(s+P[3][0],y+H-.03,e-.2),W.V(s+P[0][0],y+H-.03,e-.2),CIMENT,sc(lin(rn()<.6?'#55652f':'#4a3c2a'),.75+.5*rn()))}});
   // plantes qui débordent
-  for(let i=2;i<n;i+=2)for(let q=0;q<2;q++){const s=(i+rn())*d,h=rn()*(hm(s)-.3);if(h<.2)continue;const e=e0-h*PE+.16;X.pots(W,s,.3,e,sm(s)+h+.12,[.2+.22*rn(),.18+.16*rn(),[.40+.14*rn(),.52+.1*rn(),.26]])}
+  for(let i=2;i<n;i+=2)for(let q=0;q<1;q++){const s=(i+rn())*d,h=rn()*(hm(s)-.3);if(h<.2)continue;const e=e0-h*PE+.16;X.pots(W,s,.3,e,sm(s)+h+.12,[.16+.16*rn(),.16+.12*rn(),[.15+.06*rn(),.19+.05*rn(),.10]])}
   // pré derrière le sommet
   {const pr=[[0,0],[1.6,.55],[3.6,1.7],[5.6,2.7],[7.6,3.1],[10,3.2]],m=Math.round(W.L/1.8),k=lin('#5f7038'),P=(i,j)=>{const s=W.L*i/m,h=hm(s),f=Math.min(1,h/4.5),e=e0-h*PE-pr[j][0],y=sm(s)+h+pr[j][1]*f*(j<2?.8:1),q=W.at(s,e),g=sol(...q);return[q[0],Math.max(y,g-.05),q[1],y>g-.05]};
    for(let i=0;i<m;i++)for(let j=1;j<pr.length;j++){const p=[P(i,j-1),P(i+1,j-1),P(i+1,j),P(i,j)];if(p.some(q=>q[3]))K.quad(...p.map(q=>q.slice(0,3)),11,sc(k,.88+.24*rn()))}}},

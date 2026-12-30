@@ -60,7 +60,7 @@ def valberg():
      terrasse([(-1366,-1565),(-1362,-1565.8),(-1361,-1561),(-1365,-1560.2)],1723.9,'#b9b0a0'), # 2677, local en bord de parking
      terrasse([(-1219.2,-1240.4),(-1211.8,-1237.3),(-1213.4,-1233.4),(-1220.8,-1236.5)],1662.2,'#6f5a45')] # 2678, terrasse de bois du 2015
     for i,b in enumerate(N):R[str(2656+i)]=dict(b,x='')
-    dome_737(R);rue_e(R);R.update(saint_jean_f_neufs());R.update(saint_jean_b_neufs());R.update(neuve_z());R.update(chantaigle_w_neufs());R.update(wb_neufs());R.update(ud_neufs());R.update(grands_v_neufs());R.update(place_est_neufs());R.update(sports_w_neufs());R.update(ug_neufs());R.update(place_ginesy_neufs());R.update(adrech_n_neufs());R.update(saint_bernard_i_neufs());R.update(jean_mineur_neufs());return R
+    dome_737(R);rue_e(R);R.update(saint_jean_f_neufs());R.update(saint_jean_b_neufs());R.update(neuve_z());R.update(chantaigle_w_neufs());R.update(wb_neufs());R.update(ud_neufs());R.update(grands_v_neufs());R.update(place_est_neufs());R.update(sports_w_neufs());R.update(ug_neufs());R.update(place_ginesy_neufs());R.update(adrech_n_neufs());R.update(saint_bernard_i_neufs());R.update(jean_mineur_neufs());R.update(sect_neufs());return R
 def maison(mur,deb,t,plans,choix,col,ch):# mur : contour des murs ; deb : débord du toit côté par côté ; plans donnés à partir d'un point (x,z,pente x,pente z,altitude)
     m=np.array(mur,float);n=len(m);D=[];O=[]
     for i in range(n):
@@ -136,17 +136,37 @@ def place_beuil(T):# 2 place des Combattants en AFN (310), sa voisine (2389) et 
     garde_pans(T['800'],[(3260.89,-1294.81),(3269.0,-1292.86),(3267.48,-1286.52),(3259.37,-1288.47)]) # 0,8 m de moins au sud
     garde_pans(T['282'],[(3252.52,-1294.57),(3258.66,-1292.76),(3257.59,-1289.15),(3260.12,-1288.4),(3258.51,-1282.91),(3249.84,-1285.48)]) # idem
     garde_pans(T['2300'],[(3253.08, -1389.36), (3256.32, -1386.6), (3254.4, -1384.35), (3251.16, -1387.12)]) # cabane : débords du toit de bardeaux, murs inchangés
+    san_bastia(T);rue_napoleon(T)
 def recoupe(b,mur,deb):# nouveau contour, mêmes pans de toit (le plus bas l'emporte)
     t,u0,w0=b['T'][:3];c,s=math.cos(t),math.sin(t);m=np.array(mur,float);n=len(m);O=[]
     for i in range(n):e=m[(i+1)%n]-m[i];e/=np.hypot(*e);O.append(np.array([e[1],-e[0]]))
     q=[np.linalg.solve(np.array([O[i-1],O[i]]),[O[i-1]@m[i]+deb[i-1],O[i]@m[i]+deb[i]]) if abs(O[i-1][0]*O[i][1]-O[i-1][1]*O[i][0])>.05 else m[i]+O[i]*deb[i] for i in range(n)]
     P=[(a,e,k-a*u0-e*w0) for a,e,k in b['T'][8]];N=toit(q,t,P,lambda u,w:min(range(len(P)),key=lambda i:P[i][0]*u+P[i][1]*w+P[i][2]),b['pc'][0]);N.pop('ch');N['pc']=b['pc'];b.update(N)
+def san_bastia(T):# place San-Bastia et rue Napoléon III : murs mesurés sur les vues à pied de juillet 2015, toits au laser. Le relevé d'origine laissait des fentes entre 2309, 2310 et 2311, et entre 808 et 807
+    t=.11849;g=(-math.sin(t),math.cos(t));f=(3137.51,-1352.58);R=[(*f,.9507*g[0],.9507*g[1],1450.92),(*f,-.8647*g[0],-.8647*g[1],1450.92)]
+    T['2311'].update(maison([(3129.44,-1356.335),(3136.9,-1355.45),(3136.326,-1350.634),(3129.18,-1351.487)],[.6,.5,.8,0],t,R,lambda x,z:min((0,1),key=lambda i:R[i][4]+R[i][2]*(x-f[0])+R[i][3]*(z-f[1])),[T['2311']['pc'][0]]*2,T['2311']['ch']))
+    garde_pans(T['2310'],[(3123.62,-1357.44),(3129.48,-1357.16),(3129.0,-1348.06),(3123.3,-1348.35)]);garde_pans(T['2309'],[(3118.5,-1357.67),(3123.62,-1357.44),(3123.35,-1349.7),(3118.23,-1349.88)])
+    garde_pans(T['808'],[(3143.45,-1350.22),(3154.02,-1346.34),(3150.31,-1336.68),(3139.95,-1340.84)])
+def rue_napoleon(T):# rue Napoléon III : contours, faîtes et pentes au laser, murs calés sur les vues à pied de juillet 2015 (la rue était trop étroite d'un mètre). a, b : pentes de part et d'autre du faîte (côté des w croissants, puis décroissants)
+    def deux(k,q,cap,f,H,a,b,col,ch=None):
+        t=math.radians(cap);w0=-f[0]*math.sin(t)+f[1]*math.cos(t);n=toit(q,t,[(0,-a,H+a*w0),(0,b,H-b*w0)],lambda u,w:0 if w>w0 else 1,col);n['ch']=T[k]['ch'] if ch is None else ch;n['f']=T[k].get('f',[]);T[k].update(n)
+    deux('2400',[(3107.75,-1371.35),(3118.35,-1368.2),(3118.35,-1363.0),(3117.45,-1359.98),(3106.2,-1363.4)],103.4,(3112.64,-1365.7),1451.9,.65,.64,'#7f7d7a')
+    deux('316',[(3118.15,-1367.95),(3128.2,-1367.6),(3128.2,-1359.7),(3118.05,-1359.25)],0,(3123,-1363.7),1453.05,.91,.91,'#8d8e8d')
+    deux('816',[(3127.95,-1370.3),(3130.8,-1369.85),(3130.65,-1368.9),(3133.35,-1368.45),(3133.1,-1358.6),(3127.9,-1358.85)],8.9,(3130.6,-1363.67),1452.86,.38,.317,'#a39a90',[[3132.6,-1364.85,.8,1453.75]])
+    deux('2402',[(3133.15,-1366.7),(3141.0,-1365.6),(3139.6,-1357.78),(3132.9,-1358.93)],8,(3136.83,-1362.25),1452.43,.62,.71,'#a39a90')
+    deux('793',[(3111.0,-1358.3),(3116.45,-1357.55),(3115.05,-1347.9),(3109.95,-1348.6)],97.2,(3113.24,-1353.43),1445.65,1.1,1.21,'#6d7078')
+    deux('791',[(3105.95,-1359.75),(3111.05,-1358.4),(3109.6,-1351.3),(3104.1,-1352.7)],104.8,(3107.67,-1355.59),1445.65,.85,.82,'#a5a6a1')
+    deux('790',[(3100.68,-1363.4),(3106.8,-1360.78),(3103.87,-1353.88),(3097.75,-1356.57)],113.5,(3101.94,-1358.57),1449.15,.55,.55,'#77787a')
+    deux('2312',[(3094.2,-1367.25),(3101.2,-1363.2),(3096.05,-1353.95),(3088.75,-1358.25)],121.2,(3095.14,-1360.45),1446.24,.85,.85,'#6b645c')
+def san_bastia_neufs():# 2743 : petite aile au sud de la maison 2311, sous un toit plus plat ; son coin est reste ouvert
+    t=.11849;e=(math.cos(t),math.sin(t));g=(-e[1],e[0]);P=lambda u,w:(3136.9+e[0]*u+g[0]*w,-1355.45+e[1]*u+g[1]*w)
+    return{'2743':dict(maison([P(-7.198,4.862),P(-1.35,4.862),P(-1.35,6.9),P(-7.06,6.9)],[0,1.35,.2,0],t,[(*P(0,5.6),-.4*g[0],-.4*g[1],1448.42)],lambda x,z:0,['#5c5560'],[]),x='')}
 def beuil():return{'2679':dict(terrasse([(3203.1,-1390.95),(3202.35,-1391.1),(3201.75,-1396),(3205.4,-1396.3),(3206.9,-1393.3)],1461.05,'#8a7f6c'),x=''),
  # boulevard : avant-corps de 2381, terrasse au-dessus des boutiques de 2320, garage et remise de part et d'autre de la maison orange (2412)
  '2680':dict(terrasse([(3150.93,-1400.14),(3163.42,-1393.06),(3162.35,-1391.16),(3149.86,-1398.24)],1461.05,'#a3a19a'),x=''),
  '2681':dict(terrasse([(3118.72,-1435.07),(3139.18,-1427.55),(3137.83,-1423.89),(3117.37,-1431.41)],1457.72,'#a39a8c'),x=''),
  '2682':dict(terrasse([(3176.0,-1406.6),(3178.5,-1405.25),(3176.2,-1401.05),(3173.7,-1402.4)],1460.2,'#8f887c'),x=''),
- '2683':dict(terrasse([(3158.35,-1415.1),(3160.6,-1413.9),(3158.9,-1410.8),(3156.65,-1412.0)],1459.2,'#8f887c'),x=''),**genepi(),**ginette_neufs(),**grise_annexe(),**haut_comte(),**comte_neufs(),**bas_ouest_neufs(),**castel_neufs(),**nice_neufs(),**entree_neufs()}
+ '2683':dict(terrasse([(3158.35,-1415.1),(3160.6,-1413.9),(3158.9,-1410.8),(3156.65,-1412.0)],1459.2,'#8f887c'),x=''),**genepi(),**ginette_neufs(),**grise_annexe(),**haut_comte(),**comte_neufs(),**bas_ouest_neufs(),**castel_neufs(),**nice_neufs(),**entree_neufs(),**san_bastia_neufs()}
 # --- dans place_beuil(T), après le Génépi : crêperie Mémé Ginette (1370) et immeuble derrière elle, coupé en deux (797 ouest, 796 est) ---
 def ginette(T):
     F=(np.array([3102.94,-1431.83]),np.array([.94115,.33798]),np.array([-.33798,.94115]));P=pt_g(F);d,o=F[1],F[2];t=.34482
@@ -236,7 +256,7 @@ def corrige(z,T):
         t=T['1261']['T'];b,c=t[8][0][1:];T['1261'].update({k:v for k,v in toit([(-1270.4,-1470.9),(-1248.7,-1450.8),(-1258.5,-1440.2),(-1280.2,-1460.3)],t[0],[(0,b,c-b*t[2])],lambda u,w:0,T['1261']['pc'][0]).items() if k in('r','T','pt','pc')},ch=T['1261']['ch'][:5])
     corrige2(z,T)
     if z in('h3','h9'):ug_corrige(T)
-    if z=='valberg':saint_jean_a(T);saint_jean_f(T);saint_jean_b(T);grands_u(T);sports_w(T);est_t(T);av_chapelle(T);place_ginesy(T);barbier_k(T);rouya_p(T);combarionne(T);adrech_n(T);saint_bernard_i(T);lagas_p(T);rue_entasse(T);jean_mineur(T);place_est(T);tour_r(T);residence_r(T);centre_x(T);laisses_y(T);grands_v(T);centre_x(T);jonctions_e(T);wb_corrige(T);xc_corrige(T);xa_corrige(T);yc_corrige(T);ya_corrige(T);yd_corrige(T);yc_corrige(T);yb_corrige(T);ug_corrige(T);uc_corrige(T);ue_corrige(T);uf_corrige(T);ud_corrige(T);ua_corrige(T);ub_corrige(T);uh_corrige(T)
+    if z=='valberg':saint_jean_a(T);saint_jean_f(T);saint_jean_b(T);grands_u(T);sports_w(T);est_t(T);av_chapelle(T);place_ginesy(T);barbier_k(T);rouya_p(T);combarionne(T);adrech_n(T);saint_bernard_i(T);lagas_p(T);rue_entasse(T);jean_mineur(T);place_est(T);tour_r(T);residence_r(T);centre_x(T);laisses_y(T);grands_v(T);centre_x(T);jonctions_e(T);wb_corrige(T);xc_corrige(T);xa_corrige(T);yc_corrige(T);ya_corrige(T);yd_corrige(T);yc_corrige(T);yb_corrige(T);ug_corrige(T);uc_corrige(T);ue_corrige(T);uf_corrige(T);ud_corrige(T);ua_corrige(T);ub_corrige(T);uh_corrige(T);sect_corrige(T)
 def corrige2(z,T):# 982 : le relevé prenait la terrasse du rez-de-chaussée pour un pan de toit bas
     if z=='valberg' and '982' in T:
         t=T['982']['T'];L=np.frombuffer(base64.b64decode(t[7]),'u1').reshape(t[6],t[5]).copy()
@@ -1102,3 +1122,22 @@ def ug_neufs():
     m=rep((-697.26,-1770.01),(10.98,6.61))
     return{'2741':dict(terrasse([m(.2,-2.6),m(12.7,-2.6),m(12.7,.2),m(.2,.2)],1638.75,'#9a9186'),x=''), # terrasse devant le 1302, sur son mur
      '2742':dict(toit([m(12.75,-5.9),m(17.0,-5.9),m(17.0,.05),m(12.75,.05)],math.atan2(6.61,10.98),[(0,-.09,1639.45-.09*1161.25)],lambda u,w:0,'#c3bcb0'),x='')} # remise basse à l'est du 1302
+# --- Valberg rue par rue : chaque secteur a son fichier releve/ajouts_s?.py (neufs() et corrige(T)) et son relevé releve/facades_s?.txt. Un bâtiment neuf s'y appelle N1, N2… : il reçoit ici son numéro définitif, à la suite
+import glob,importlib,os,re,sys
+PREMIER=2744 # premier numéro libre
+def secteurs():
+    sys.path.insert(0,'releve');return[importlib.import_module(os.path.basename(f)[:-3]) for f in sorted(glob.glob('releve/ajouts_s?.py'))]
+def sect_neufs():
+    R={};n=PREMIER
+    for m in secteurs():
+        d=m.neufs();m.NUM={}
+        for k in sorted(d,key=lambda k:int(k[1:])):m.NUM[k]=str(n);R[str(n)]=d[k];n+=1
+    return R
+def sect_corrige(T):
+    for m in secteurs():m.corrige(T)
+def sect_releve():
+    L=[]
+    for m in secteurs():
+        f='releve/facades_s'+m.__name__[-1]+'.txt'
+        if os.path.exists(f):L+=[re.sub(r'^([~+]?)(N\d+)',lambda q:q[1]+m.NUM[q[2]],l.rstrip('\n')) for l in open(f,encoding='utf8')]
+    return L

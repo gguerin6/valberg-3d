@@ -1,0 +1,1 @@
+# Valberg, secteur K : relevé des façades (syntaxe en tête de w/batiments.py) ; N1, N2… : bâtiments neufs de ajouts_sk.py
