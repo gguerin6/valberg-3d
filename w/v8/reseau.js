@@ -11,6 +11,8 @@ export function reseau({RF,RN,bat=[],murs}){
  const CH=RF.CH.map(c=>c.p.map(p=>p.slice()));
  // rampe piétonne de l'entrée de Beuil : pas une rue ; la rue du haut finit en impasse (2,7 m au-dessus de l'avenue), le rond-point est refermé
  CH.slice().forEach((c,k)=>{if(!RF.CH[k].p.some(p=>p[3]<1.6&&surRampe(p[0],p[1])))return;const D=c.map(p=>p[0]>2903.5&&p[0]<2946.2&&p[1]>-1539&&p[1]<-1465),i=D.indexOf(true),j=D.lastIndexOf(true);if(i<1)return;const q=c.slice(j+1),m=q.length>>1;CH[k]=c.slice(0,i);if(q.length>5){const e=q.at(-2);CH.push([e.slice(),...q.slice(0,m+1).map(p=>p.slice())],q.slice(m,-1).map(p=>p.slice()))}});
+ // place Charles Ginésy, Valberg : piétonne ; la voie finit en impasse de chaque côté
+ {const c=CH[70],h=p=>p[0]>-1666&&p[0]<-1530&&p[1]>-1490&&p[1]<-1455,i=c?c.findIndex(h):-1;if(i>1){const q=c.slice(c.findLastIndex(h)+1);CH[70]=c.slice(0,i);if(q.length>5){const m=q.length>>1;CH.push(q.slice(0,m+1).map(p=>p.slice()),q.slice(m).map(p=>p.slice()))}}}
  // un bout qui touche presque une autre rue la rejoint ; sinon c'est une impasse
  const proj=(p,ci)=>{let b=null,bd=9;CH.forEach((c,k)=>{if(k===ci)return;for(let i=1;i<c.length;i++){const a=c[i-1],q=c[i],dx=q[0]-a[0],dz=q[1]-a[1],L=dx*dx+dz*dz||1,t=cl(((p[0]-a[0])*dx+(p[1]-a[1])*dz)/L,0,1),x=a[0]+dx*t,z=a[1]+dz*t,d=Math.hypot(p[0]-x,p[1]-z);if(d<bd){bd=d;b={k,i,x,z,y:a[2]+(q[2]-a[2])*t,w:a[3]}}}});return b};
  CH.forEach((c,ci)=>{for(const f of[0,1]){const p=f?c.at(-1):c[0];if(N.some(n=>Math.hypot(n.x-p[0],n.z-p[1])<1.4))continue;const b=proj(p,ci);if(b){noeud(b.x,b.z,2.5);const q=[b.x,b.z,b.y,p[3]];if(Math.hypot(b.x-p[0],b.z-p[1])>.3)f?c.push(q):c.unshift(q)}else noeud(p[0],p[1])}});

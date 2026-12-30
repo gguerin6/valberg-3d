@@ -26,7 +26,7 @@ def valberg():
     t=.516;R['1287']=toit(rect(t,-1761.6,-1756.8,-552.2,-547.2),t,[(.55,0,1690.3+.55*1759.2),(-.55,0,1690.3-.55*1759.2)],lambda u,w:int(u>-1759.2),'#2f5a4c')
     # garages sous un talus et terrasses au-dessus de locaux ; numéros à la suite des bâtiments ajoutés au plan
     R['1073']=terrasse([(-1125.4,-1355.6),(-1115.2,-1355.4),(-1115.3,-1349.7),(-1125.5,-1349.9)],1702.0,'#d9cdb8')
-    R['1047']=terrasse(rect(.299,-1800,-1789.7,-949.6,-943.3),1678.13)
+    R['1047']=terrasse([(-1441.0,-1439.2),(-1430.6,-1435.8),(-1432.5,-1429.4),(-1443.0,-1432.0)],1678.1)
     p=np.array([-852.73,-849.77]);e=np.array([-.5015,.8652]);o=np.array([.8652,.5015]);at=lambda a,k:tuple(p+e*a+o*k)
     N=[terrasse([at(-.3,-.8),at(-.3,12.6),at(7.5,12.6),at(7.5,-.8)],1633.6,'#8f887c'), # 1213, garages
      terrasse([(-1461.9,-1394.5),(-1446.6,-1381.5),(-1460.3,-1367.1),(-1471.5,-1377.4),(-1469,-1384.6)],1676.2), # terrasse du Blanche Neige, commerces dessous
@@ -40,9 +40,9 @@ def valberg():
     # avenue de Valberg : toits plats au niveau de la chaussée (herbe, gravier), relevés sur la photo aérienne et au laser
     R['1203']=terrasse([(-1127.85,-1015.92),(-1103.1,-994.88),(-1096.22,-1002.98),(-1087.87,-995.88),(-1100.56,-980.96),(-1133.66,-1009.08)],1645.1,'#69645a')
     R['1294']=terrasse([(-1133.3,-1008.3),(-1128.3,-1003.6),(-1136,-995.3),(-1141.1,-1000)],1645.0,'#b8ad99')
-    R['1043']=terrasse([(-1230.95,-1144.92),(-1226.85,-1146.66),(-1229.99,-1154.09),(-1208.68,-1163.1),(-1202.59,-1148.71),(-1228,-1137.96)],1654.35,'#6f7f4c')
-    R['975']=terrasse([(-1130.3,-1075.43),(-1125.85,-1071.41),(-1124.91,-1072.46),(-1111.9,-1060.72),(-1114.3,-1058.07),(-1113.09,-1056.98),(-1117.65,-1051.94),(-1136.3,-1068.77)],1655.2,'#6f7a4c')
-    R['1227']=terrasse([(-1161.97,-1106.97),(-1158.13,-1109.13),(-1154.59,-1102.84),(-1158.43,-1100.68)],1653.75,'#6f7a4c')
+    R['1043']=terrasse([(-1230.95,-1144.92),(-1226.85,-1146.66),(-1229.99,-1154.09),(-1208.68,-1163.1),(-1202.59,-1148.71),(-1228,-1137.96)],1654.35,'#565c3c')
+    R['975']=terrasse([(-1130.3,-1075.43),(-1125.85,-1071.41),(-1124.91,-1072.46),(-1111.9,-1060.72),(-1114.3,-1058.07),(-1113.09,-1056.98),(-1117.65,-1051.94),(-1136.3,-1068.77)],1655.2,'#4a5038')
+    R['1227']=terrasse([(-1161.97,-1106.97),(-1158.13,-1109.13),(-1154.59,-1102.84),(-1158.43,-1100.68)],1653.75,'#4a5038')
     # terrasses et garages en bord d'avenue, devant leur bâtiment ; bande(a,b,p) : le long du mur a-b, p mètres vers la rue
     def bande(a,b,p,rentre=0):a,b=np.array(a,float),np.array(b,float);d=(b-a)/np.hypot(*(b-a));o=np.array([d[1],-d[0]]);return[tuple(a-o*rentre),tuple(b-o*rentre),tuple(b+o*p),tuple(a+o*p)]
     N+=[terrasse([(-1174.8,-1152),(-1171.5,-1137),(-1163,-1139),(-1162.1,-1146),(-1167.9,-1157.2)],1656.75,'#a39d92'), # 2242, garages
@@ -60,7 +60,7 @@ def valberg():
      terrasse([(-1366,-1565),(-1362,-1565.8),(-1361,-1561),(-1365,-1560.2)],1723.9,'#b9b0a0'), # 2677, local en bord de parking
      terrasse([(-1219.2,-1240.4),(-1211.8,-1237.3),(-1213.4,-1233.4),(-1220.8,-1236.5)],1662.2,'#6f5a45')] # 2678, terrasse de bois du 2015
     for i,b in enumerate(N):R[str(2656+i)]=dict(b,x='')
-    return R
+    dome_737(R);rue_e(R);R.update(saint_jean_f_neufs());R.update(saint_jean_b_neufs());R.update(neuve_z());R.update(chantaigle_w_neufs());R.update(wb_neufs());R.update(ud_neufs());R.update(grands_v_neufs());R.update(place_est_neufs());R.update(sports_w_neufs());R.update(ug_neufs());R.update(place_ginesy_neufs());R.update(adrech_n_neufs());R.update(saint_bernard_i_neufs());R.update(jean_mineur_neufs());return R
 def maison(mur,deb,t,plans,choix,col,ch):# mur : contour des murs ; deb : débord du toit côté par côté ; plans donnés à partir d'un point (x,z,pente x,pente z,altitude)
     m=np.array(mur,float);n=len(m);D=[];O=[]
     for i in range(n):
@@ -235,11 +235,17 @@ def corrige(z,T):
     if z=='valberg' and '1261' in T:# le jardin en pente devant l'immeuble était pris pour un pan de toit
         t=T['1261']['T'];b,c=t[8][0][1:];T['1261'].update({k:v for k,v in toit([(-1270.4,-1470.9),(-1248.7,-1450.8),(-1258.5,-1440.2),(-1280.2,-1460.3)],t[0],[(0,b,c-b*t[2])],lambda u,w:0,T['1261']['pc'][0]).items() if k in('r','T','pt','pc')},ch=T['1261']['ch'][:5])
     corrige2(z,T)
+    if z in('h3','h9'):ug_corrige(T)
+    if z=='valberg':saint_jean_a(T);saint_jean_f(T);saint_jean_b(T);grands_u(T);sports_w(T);est_t(T);av_chapelle(T);place_ginesy(T);barbier_k(T);rouya_p(T);combarionne(T);adrech_n(T);saint_bernard_i(T);lagas_p(T);rue_entasse(T);jean_mineur(T);place_est(T);tour_r(T);residence_r(T);centre_x(T);laisses_y(T);grands_v(T);centre_x(T);jonctions_e(T);wb_corrige(T);xc_corrige(T);xa_corrige(T);yc_corrige(T);ya_corrige(T);yd_corrige(T);yc_corrige(T);yb_corrige(T);ug_corrige(T);uc_corrige(T);ue_corrige(T);uf_corrige(T);ud_corrige(T);ua_corrige(T);ub_corrige(T);uh_corrige(T)
 def corrige2(z,T):# 982 : le relevé prenait la terrasse du rez-de-chaussée pour un pan de toit bas
     if z=='valberg' and '982' in T:
         t=T['982']['T'];L=np.frombuffer(base64.b64decode(t[7]),'u1').reshape(t[6],t[5]).copy()
         for j in range(1,t[6]):L[j]=np.where(L[j]==2,L[j-1],L[j])
         t[7]=base64.b64encode(L.tobytes()).decode()
+    if z=='valberg' and '676' in T:
+        t=T['676']['T'];U=t[5]*t[3];P=[t[8][0],t[8][1],[-.78,0.,round(1695.2+.78*U,3)],[.8724,0.,1695.3467]]
+        L=bytes(min(range(4),key=lambda i:P[i][0]*(a+.5)*t[3]+P[i][1]*(b+.5)*t[4]+P[i][2]) for b in range(t[6]) for a in range(t[5]))
+        t[7]=base64.b64encode(L).decode();t[8]=P
 def haut_comte(T=None):# haut de l'avenue du Comté de Beuil, derrière la mairie (laser) : 818, 317, 1398, salle des fêtes 2415. T : relevé des toits, modifié sur place ; rend les bâtiments nouveaux
     L=math.hypot(.697,.717);A,d=np.array([3201.54,-1431.76]),np.array([.697,.717])/L;o=np.array([-d[1],d[0]]);t=math.atan2(d[1],d[0]);W=lambda u,k:tuple(A+d*u+o*k);G='#4b4e50'
     pk=lambda k,y,p:(*W(0,k),p*o[0],p*o[1],1400+y);pu=lambda u,y,p:(*W(u,0),p*d[0],p*d[1],1400+y)# plan montant vers k (p>0) ou vers u, passant par y
@@ -347,3 +353,752 @@ def entree_neufs():# à ajouter au dictionnaire rendu par beuil() : **entree_neu
 def castel_neufs():# à ajouter au dictionnaire rendu par beuil() : **castel_neufs()
     d=np.array([-.99953,.03067]);F=(np.array([3320.59,-1344.65]),d,np.array([-.03067,-.99953]));P=pt_g(F);a,d,o=F;f=P(1.1,0);t=math.atan2(d[1],d[0])
     return{'2696':dict(maison([P(1.1,-1.35),P(-.15,-1.35),P(-.15,-5.35),P(1.1,-5.35)],[.06,.08,.06,0],t,[(*f,.4*d[0],.4*d[1],1478.25)],lambda x,z:0,['#8b8f90'],[]),x='')} # petite tour carrée collée au pignon est
+def saint_jean_a(T):# rue Saint-Jean, secteur A : 541 et 1938 = un seul immeuble (deux pans, avant-toit droit plus avancé de 1,2 m), contour et pans au laser ; à appeler dans corrige() pour z=='valberg'
+    if '541' not in T or '1938' not in T:return
+    t=-.72182;b=toit(uw(t,[(-214.6,-2434.2),(-228.6,-2434.2),(-228.6,-2449.8),(-226.3,-2449.8),(-226.3,-2457.6),(-213.35,-2457.6),(-213.35,-2444.2),(-214.6,-2444.2)]),t,[(0,.3969,2665.79),(0,-.3877,748.93)],lambda u,w:int(w>-2443.1),['#a79f92','#d3cabb'])
+    f=T['541'].get('f',[])+T['1938'].get('f',[]);T['541'].update(b,ch=T['541']['ch'],f=[x for x in f if x!='1938']+['1938']);T.pop('1938')
+# --- rue Saint-Jean, secteur E : à coller dans ajouts.py ; dans valberg(), avant « return R » : rue_e(R) ; N1 à N4 : quatre numéros neufs, contigus
+def rue_e(R):
+    # 2136 : la maison seule (le relevé la confondait avec sa plate-forme) ; faîtage nord-sud, grand avant-toit au sud
+    g=lambda x,z:(x+1654.8)*.9197+(z+1823.3)*.3926;f=(-1654.8,-1823.3)
+    R['2136']=maison([(-1653.5,-1842.9),(-1641.8,-1837.9),(-1648.45,-1821.35),(-1660.15,-1826.35)],[0]*4,.40338,[(*f,.61*.9197,.61*.3926,1737.1),(*f,-.584*.9197,-.584*.3926,1737.1)],lambda x,z:int(g(x,z)>0),['#a39d94','#8d8880'],[[-1652.66,-1827.49,1.5,1738.21]])
+    N={'2703':terrasse([(-1657.2,-1834.3),(-1660,-1834.75),(-1664.55,-1824),(-1664.05,-1823.5),(-1648.35,-1817),(-1645.5,-1823)],1725.85,'#4a5038'), # herbe au-dessus du mur de gros blocs
+     '2704':terrasse([(-1646.35,-1814.95),(-1641.75,-1813.05),(-1643.6,-1817.4),(-1648.15,-1816.8)],1725.35,'#8f887c'), # terrasse au store
+     '2705':terrasse([(-1684.4,-1838.65),(-1671.1,-1829.25),(-1666.7,-1834.2),(-1669.2,-1837),(-1680.8,-1842.4)],1725.05,'#4a5038'), # garage blanc sous la pelouse du 1959
+     '2706':terrasse([(-1513.9,-1795.2),(-1506.75,-1794.6),(-1507.3,-1802.2),(-1514.3,-1802.8)],1728.35,'#a39d92')} # garages du 673
+    for k,b in N.items():R[k]=dict(b,x='')
+    # 1689 : chalet bâti après le laser (il n'en a vu que la dalle) ; contour et faîtage sur la photo aérienne, HAUTEURS SUPPOSÉES
+    R['1689']=toit([(-1561.8,-1828),(-1549,-1828),(-1549,-1816),(-1561.8,-1816)],0,[(.42,0,1747.2+.42*1555.5),(-.42,0,1747.2-.42*1555.5)],lambda u,w:int(u>-1555.5),['#77777a','#b5b0a6'])
+# Rue Saint-Jean, secteur F : à coller dans w/ajouts.py ; saint_jean_f(T) à appeler dans corrige2 (z=='valberg'), **saint_jean_f_neufs() à ajouter au dictionnaire rendu par valberg()
+def saint_jean_f(T):
+    # 717 : le relevé prenait la terrasse du coin nord pour un pan de toit ; 716 : corps au rectangle, façade reculée de 1,6 m, garage à part (N1)
+    if '717' in T:garde_pans(T['717'],[(-1828.85,-2038.87),(-1820.62,-2044.09),(-1813.46,-2032.81),(-1821.71,-2027.58)])
+    if '716' in T:
+        b=T['716'];t=b['T'];P=t[8][:2];L=lambda u,w:int(P[0][1]*(w-t[2])+P[0][2]>P[1][1]*(w-t[2])+P[1][2]) # deux pans : le plus bas l'emporte
+        n=toit([(-1794.08,-2079.45),(-1788.76,-2083.86),(-1781.09,-2074.61),(-1786.41,-2070.21)],t[0],[(a,e,k-a*t[1]-e*t[2]) for a,e,k in P],L,'#a5a196');n.pop('ch');b.update(n)
+    # 671 et 769 : une seule villa sous un seul toit à une pente
+    if '671' in T:garde_pans(T['671'],[(-1839.74,-2139.55),(-1832.39,-2144.18),(-1833.06,-2145.51),(-1830.96,-2146.57),(-1832.57,-2149.76),(-1827.6,-2152.27),(-1820.57,-2138.31),(-1834.76,-2131.17)]);T['671']['f']=T['671'].get('f',[])+['769'];T.pop('769',None)
+def saint_jean_f_neufs():# N1 : garage de pierre devant le 716, dalle à 1713,95
+    return{'2702':dict(terrasse([(-1792.66,-2069.69),(-1789.93,-2071.95),(-1787.64,-2069.19),(-1790.37,-2066.93)],1713.8,'#97928a'),x='')}
+def dome_737(R):# Maison Valbergane (737), rénovée avec le Dôme : faîtes au laser, égouts d'après les photos de 2026
+    t=.36756;U0,W0=-2196.919,-931.364;F=[(-.36,1685.53),(8.07,1688.45),(15.66,1688.45),(23.18,1688.45)] # faîtes : w, altitude ; pans à 45°, vers le nord puis vers le sud
+    P7=[p for w,y in F for p in((0,1,y-(w+W0)),(0,-1,y+(w+W0)))]
+    def ch7(u,w):
+        w-=W0;i=max(range(4),key=lambda i:F[i][1]-abs(w-F[i][0]));return 2*i+int(w>F[i][0])
+    R['737']=toit(uw(t,[(U0+1.5,W0-4.5),(U0+18,W0-4.5),(U0+18,W0+32),(U0+1.5,W0+32)]),t,P7,ch7,['#8f8b85']*7+['#7e868a'],0,.25)
+# Secteur B, rue Saint-Jean : à coller dans ajouts.py ; appeler saint_jean_b(T) dans corrige() quand z=='valberg',
+# et ajouter **saint_jean_b_neufs() au dictionnaire rendu par valberg() (remplacer '2707' par le prochain numéro libre).
+def saint_jean_b(T):
+    bas=lambda R:lambda x,z:min(range(len(R)),key=lambda i:R[i][4]+R[i][2]*(x-R[i][0])+R[i][3]*(z-R[i][1]))
+    # 1042 : corps principal en rectangle entier (le contour du plan était entamé au nord), pentes et faîte au laser
+    P=_p1042;w=_w1042;f=P(5.4,7.1);R=[(*f,.47*w[0],.47*w[1],1727.35),(*f,-.44*w[0],-.44*w[1],1727.35)];T['1042'].update(maison([P(.62,.62),P(10.2,.62),P(10.2,13.2),P(.62,13.2)],[.62]*4,-.579,R,bas(R),['#a39e97']*2,T['1042']['ch']))
+    # 729 : corps central, 60 cm plus large à l'ouest ; faîte et pentes au laser
+    f0=list(T['729']['f']);f=(-1584,-1683.5);R=[(*f,0,.5,1695.2),(*f,0,-.62,1695.2)];T['729'].update(maison([(-1586.15,-1688.0),(-1581.7,-1688.0),(-1581.7,-1679.6),(-1586.15,-1679.6)],[.3,.1,.5,0],0.,R,bas(R),['#cbcabd']*2,[]))
+    T['729']['f']=f0+['691','1048'] # fondus : sinon ils reviendraient du plan IGN
+    for k in('691','1048'):T.pop(k,None) # balcons du 729 et auvent du 1646, pris pour des maisons : dessinés par va_b.js
+    recoupe(T['1670'],[(-1625.3,-1621.9),(-1613.4,-1619),(-1616.7,-1605.5),(-1619.4,-1604.2),(-1622.2,-1604.3),(-1625.4,-1605.7),(-1628.6,-1608.5)],[0]*7) # bout sud arrondi, vu sur la photo aérienne
+    a=np.array(T['538']['r']).reshape(-1,2);b=np.array(T['1935']['r']).reshape(-1,2);recoupe(T['1935'],[a[1],b[1],b[2],a[2]],[0]*4) # 538 et 1935 : une seule maison, les deux moitiés se touchent au faîte (70 cm d'écart avant)
+_w1042=(-math.sin(-.579),math.cos(-.579))
+def _p1042(u,w):c,s=math.cos(-.579),math.sin(-.579);u-=264.71;w-=2203.56;return(u*c-w*s,u*s+w*c)
+def saint_jean_b_neufs():# N1 : porche d'entrée à pignon du 1042, au nord-est
+    P=_p1042;w=_w1042;f=P(12,4.3);R=[(*f,.45*w[0],.45*w[1],1723.2),(*f,-.45*w[0],-.45*w[1],1723.2)]
+    return{'2707':dict(maison([P(10.2,1.3),P(12.7,1.3),P(12.7,7.3),P(10.2,7.3)],[.5,.5,.5,0],-.579,R,lambda x,z:min((0,1),key=lambda i:R[i][4]+R[i][2]*(x-R[i][0])+R[i][3]*(z-R[i][1])),['#a39e97']*2,[]),x='')}
+# Route de Péone et rue Jean Mineur (secteur J) : jean_mineur(T) à appeler dans corrige() pour z=='valberg' ; **jean_mineur_neufs() à ajouter au dictionnaire rendu par valberg()
+def rep_j(x,z,t):e,o=np.array([math.cos(t),math.sin(t)]),np.array([-math.sin(t),math.cos(t)]);A=np.array([x,z]);return(lambda u,k:tuple(A+e*u+o*k)),e,o # u vers l'est, k vers le sud
+def jean_mineur(T):
+    # 528 : corps principal seul (deux pans et pignon au sud) ; annexes de l'ouest et du nord-est à part (2708, 2709). Laser.
+    if '528' in T:
+        P,e,o=rep_j(-1719,-1504.3,.108);pk=lambda k,y,p:(*P(0,k),p*o[0],p*o[1],y);pu=lambda u,y,p:(*P(u,0),p*e[0],p*e[1],y);R=[pk(-7,1685.65,-.455),pk(-7,1685.65,.455),pu(9.2,1685.75,.93),pu(9.2,1685.75,-.93)]
+        def ch(x,z):h=[y+a*(x-X)+b*(z-Z) for X,Z,a,b,y in R];m=min(h[:2]);g=min(h[2:]);k=(np.array([x,z])-P(0,0))@o;return h.index(g if k>-7 and g>m else m)
+        T['528'].update(maison([P(17.7,-1.2),P(.95,-1.2),P(.95,-12.2),P(17.7,-12.2)],[1.5,2.5,1.1,1.25],.108,R,ch,['#c8c5b8']*4,[c for c in T['528']['ch'][:4]]))
+    # 532 : trois couvertures ; la terrasse au-dessus des vitrines est à part (2710)
+    if '532' in T:
+        P,e,o=rep_j(-1692.9,-1495.3,.115);pk=lambda k,y,p:(*P(0,k),p*o[0],p*o[1],y);R=[pk(-2.6,1682.55,.238),pk(-14,1678.95,.21),(*P(10,0),-.26*e[0],-.26*e[1],1683.65)]
+        def ch(x,z):d=np.array([x,z])-P(0,0);u,k=d@e,d@o;return 2 if u>9.35 and k>-16.5 else 0 if k>-13.4 else 1
+        T['532'].update(maison([P(15.7,-4.1),P(.6,-4.1),P(.6,-19.7),P(9.8,-19.7),P(9.8,-15.9),P(15.7,-15.9)],[1.55,.6,.6,.5,.5,.6],.115,R,ch,['#c5c5c1','#b1ab9f','#c5c5c1'],[c for c in T['532']['ch'] if c[3]>1682.4]))
+    # 699 : entrée du parking souterrain ; bloc plat seul, l'auvent de l'entrée et la tour ronde sont dessinés par va_j.js
+    if '699' in T:
+        P,e,o=rep_j(-1700.3,-1567.8,.154);T['699'].update(maison([P(16.6,-1.9),P(14.6,-1.9),P(14.6,.1),P(.1,.1),P(.1,-7.9),P(16.6,-7.9)],[0]*6,.154,[(*P(0,0),0,0,1678.15)],lambda x,z:0,['#a89f93'],[]));T['699']['pt']=[1]
+def jean_mineur_neufs():
+    P=rep_j(-1719,-1504.3,.108)[0];Q=rep_j(-1692.9,-1495.3,.115)[0]
+    return{'2708':dict(terrasse([P(0,2),P(-8.3,2),P(-8.3,-6.5),P(-4.5,-6.5),P(-4.5,-17.4),P(5.8,-17.4),P(5.8,-12.3),P(1.05,-12.3),P(1.05,-1.3),P(0,-1.3)],1675.5,'#9f998e'),x=''), # annexe ouest de La Résidence
+     '2709':dict(terrasse([P(18.1,-12.3),P(10,-12.3),P(10,-17.3),P(18.1,-17.3)],1675.65,'#9f998e'),x=''), # annexe nord-est, terrasse dessus
+     '2710':dict(terrasse([Q(15.7,.15),Q(.3,.15),Q(.3,-4.2),Q(15.7,-4.2)],1675.8,'#a99e99'),x='')} # vitrines de la pharmacie et du Schuss, terrasse dessus
+# Rue de l'Entasse, secteur L : à coller dans w/ajouts.py ; rue_entasse(T) à appeler dans corrige() pour z=='valberg'
+def rue_entasse(T):
+    # 2021, 1269, 1145 : le relevé prolongeait le toit sur l'auvent d'entrée, le porche ou le mur du jardin ; corps au rectangle, deux pans (auvents dessinés par va_l.js)
+    for k,q in(('2021',[(-1233.38,-1646.09),(-1226.83,-1652.52),(-1219.79,-1645.35),(-1226.34,-1638.91)]),('1269',[(-1196.87,-1620.89),(-1189.92,-1627.84),(-1182.72,-1620.64),(-1189.65,-1613.65)]),('1145',[(-1154.0,-1574.2),(-1146.56,-1578.47),(-1141.69,-1569.99),(-1149.05,-1565.76)])):
+        if k in T:
+            b=T[k];b['T'][8]=b['T'][8][:2];b['pc']=b['pc'][:2];recoupe(b,q,[0]*4);b['pt']=b['pt'][:2]
+# Route du Lagas, rue des Prés (secteur P) : à coller dans w/ajouts.py ; lagas_p(T) à appeler dans corrige2 (z=='valberg')
+def pousse_p(b,dep):# avance des côtés du contour (numéro : mètres), pans de toit prolongés
+    q=np.array(b['r'],float).reshape(-1,2);n=len(q);D=[(q[(i+1)%n]-q[i])/np.hypot(*(q[(i+1)%n]-q[i])) for i in range(n)];O=[np.array([d[1],-d[0]]) for d in D]
+    garde_pans(b,[tuple(np.linalg.solve(np.array([O[i-1],O[i]]),[O[i-1]@q[i]+dep.get((i-1)%n,0),O[i]@q[i]+dep.get(i,0)])) for i in range(n)])
+def lagas_p(T):# le laser a laissé un vide de 60 à 90 cm entre les deux moitiés d'un même bâtiment : 984 et 2181 (ferme), 1150 et 2169 (chalet rouge), 1160 et 946 (grange)
+    for k,d in(('984',{3:.42}),('2181',{1:.42}),('1150',{0:.78,1:.78,2:.76,3:.9,4:.27}),('946',{2:.68})):
+        if k in T:pousse_p(T[k],d)
+    # 970 : terrasse de bois du 2174 (le laser y avait pris un arbre pour un toit)
+    if '970' in T:T['970'].update(terrasse(np.array(T['970']['r']).reshape(-1,2),1681.15,'#8a7260'))
+    # 1226 : petit chalet à deux pans très raides (le laser avait mêlé un sapin au toit) ; faîtage à 1680,6
+    if '1226' in T:
+        n=np.array([.671,.741]);d=np.array([.741,-.671]);c=np.array([-529.,-788.9])-n*0;e=c+d*float((np.array([-529.1,-787.7])-c)@d);P=lambda a,b:tuple(e+d*a+n*b);T['1226'].update(maison([P(-5.7,-3.35),P(5.7,-3.35),P(5.7,3.35),P(-5.7,3.35)],[0]*4,math.atan2(d[1],d[0]),[(*c,*(1.8*n),1680.6),(*c,*(-1.8*n),1680.6)],lambda x,z:int((np.array([x,z])-c)@n>0),['#4a4c4e']*2,[]))
+# Avenue Saint-Bernard, secteur I : à coller dans w/ajouts.py ; saint_bernard_i(T) à appeler dans corrige2 (z=='valberg'), **saint_bernard_i_neufs() à ajouter au dictionnaire rendu par valberg()
+def saint_bernard_i(T):
+    I2=lambda a,u,b,v:(lambda s:(a[0]+u[0]*s,a[1]+u[1]*s))(float(np.linalg.solve(np.array([[u[0],-v[0]],[u[1],-v[1]]]),[b[0]-a[0],b[1]-a[1]])[0]))
+    # 1068 : la dalle de parking côté rue n'est pas un toit de la maison (2711) ; mur nord droit d'un bout à l'autre ; pignon de l'entrée et quatre lucarnes sud, au laser et sur la photo aérienne
+    if '1068' in T:
+        b=T['1068'];o=b['T'];t,u0,w0,du,dw,nu,nw=o[:7];L=np.frombuffer(base64.b64decode(o[7]),'u1').reshape(nw,nu);q=np.array(b['r']).reshape(-1,2);a=q[0];d=(q[1]-q[0])/np.hypot(*(q[1]-q[0]))
+        E=I2(a,d,q[7],q[8]-q[7]);N=np.vstack([a,E,q[8:]]);P=[(p,e,k-p*u0-e*w0) for p,e,k in o[8]];c,s=math.cos(t),math.sin(t);ua=a[0]*c+a[1]*s;G=[(ua+x,z,m,n) for x,z,m,n in((21.3,1693.5,.68,0),(4.3,1693.6,1.5,2),(13.9,1693.6,1.5,2),(29.8,1693.6,1.5,2),(39.,1693.6,1.5,2))]
+        for x,z,m,n in G:P+=[(m,0,z-m*x),(-m,0,z+m*x)]
+        def ch(u,w):
+            l=int(L[max(0,min(nw-1,int((w-w0)/dw))),max(0,min(nu-1,int((u-u0)/du)))]);h=lambda i:P[i][0]*u+P[i][1]*w+P[i][2]
+            if l==1:return 1
+            for i,(x,z,m,n) in enumerate(G):
+                j=3+2*i+int(u>x)
+                if n==l and h(j)>h(l) and abs(u-x)<3.5:l=j
+            return l
+        n=toit([tuple(p) for p in N],t,P,ch,['#a9a49b','#8f8c86','#a9a49b']+['#a9a49b']*10);n.pop('ch');f=b.get('f',[]);b.update(n);b['pt']=[0,1]+[0]*11;b['f']=f
+    # 2058 : toit rectangle, l'avant est un abri ouvert (mur en retrait de 5,2 m, voir r=)
+    if '2058' in T:
+        q=np.array(T['2058']['r']).reshape(-1,2);garde_pans(T['2058'],[I2(q[2],q[3]-q[2],q[5],q[0]-q[5]),tuple(q[3]),tuple(q[4]),tuple(q[5])])
+def saint_bernard_i_neufs():
+    D,V=(.829,.559),(.559,-.829);F=(-1295.2,-1366.1);p=lambda s,m:(F[0]+D[0]*s+V[0]*m,F[1]+D[1]*s+V[1]*m);A,B=p(7.9,0),p(-5.25,0);t=math.atan2(D[1],D[0])
+    G=lambda c,k,h:[(*c,k*D[0],k*D[1],h),(*c,-k*D[0],-k*D[1],h)];s=lambda x,z:(x-F[0])*D[0]+(z-F[1])*D[1]
+    def ch(x,z):
+        u=s(x,z);v=(x-F[0])*V[0]+(z-F[1])*V[1];return int(u>-5.25) if u<0 and (v>6.6 or u<-.6) else 2+int(u>7.9)
+    return{
+     '2711':dict(terrasse([(-1161.2,-1301.55),(-1160.16,-1306.07),(-1146.4,-1302.87),(-1145.38,-1307.28),(-1137.43,-1305.43),(-1138.51,-1300.79),(-1134.51,-1299.86),(-1133.7,-1295.3)],1688.02,'#6f6b69'),x=''), # dalle de parking du 1068
+     '2712':dict(terrasse([(-1279.2,-1353.6),(-1273.3,-1350.7),(-1271.5,-1354.5),(-1277.5,-1357.5)],1686.2,'#a39d92'),x=''), # garage crépi du 1022
+     # immeuble neuf à droite de la chapelle, en chantier en juillet 2026, absent du plan et du laser : place et hauteurs recoupées sur deux photos (à 1,5 m près), arrière supposé
+     '2713':dict(maison([p(-10.5,16.5),p(15.8,16.5),p(15.8,1.7),p(0,1.7),p(0,6.9),p(-10.5,6.9)][::1],[.5,.7,1.5,.5,1.4,.7],t,G(B,.5,1700.2)+G(A,.4,1698.8),ch,['#8b8d90']*4,[]),x=''),
+     '2714':dict(terrasse([p(0,0),p(15.8,0),p(15.8,1.7),p(0,1.7)],1688.45,'#b5b1a8'),x='')}
+# Route de l'Adrech, secteur N : à coller dans w/ajouts.py ; adrech_n(T) à appeler dans corrige2 (z=='valberg'),
+# **adrech_n_neufs() à ajouter au dictionnaire rendu par valberg() ; 2715, 2716 : deux numéros neufs, contigus.
+def adrech_n(T):
+    # 992 : la rangée de garages finit 2,5 m plus loin au sud-est et commence après l'escalier (photo de la route Saint-Jean)
+    b=T['992'];recoupe(b,[(-727.23,-771.02),(-722.03,-774.29),(-715.08,-763.27),(-720.28,-760.0)],[0]*4);b['pc']=['#6d6a48']
+def adrech_n_neufs():
+    # 2715 : chalet neuf, absent du laser et de la photo aérienne ; place par recoupement de trois photos (à 1 m près environ), hauteurs approchées
+    e=(-.712,-.703);w=(-.712,.703) # e : le long du pignon, vers le nord-ouest ; w : vers le sud-ouest
+    E=(-568.9,-830.1);A=lambda s,t:(E[0]+e[0]*s+w[0]*t,E[1]+e[1]*s+w[1]*t)
+    F=(*A(4.7,0),);p=.46;R=[(*F,-p*e[0],-p*e[1],1673.1),(*F,p*e[0],p*e[1],1673.1)]
+    c=toit([A(0,0),A(11.9,0),A(11.9,10.6),A(0,10.6)],0.,[(0,0,0)],lambda x,z:0,'#8d8a86') # sens des sommets
+    t=math.atan2(e[1],e[0]);k=lambda r:(lambda a,b:(a*math.cos(t)+b*math.sin(t),-a*math.sin(t)+b*math.cos(t),r[4]-a*r[0]-b*r[1]))(r[2],r[3])
+    N=toit([A(0,0),A(11.9,0),A(11.9,10.6),A(0,10.6)],t,[k(R[0]),k(R[1])],lambda u,v:int((u*math.cos(t)-v*math.sin(t)-F[0])*e[0]+(u*math.sin(t)+v*math.cos(t)-F[1])*e[1]<0),'#8d8a86')
+    N['ch']=[[*[round(v,2) for v in A(3.5,8.4)],.8,1674.2]]
+    # 2716 : cour remblayée entre la route et le chalet
+    return{'2715':dict(N,x=''),'2716':dict(terrasse([(-569.6,-830.2),(-565.3,-826.0),(-560.3,-822.6),(-559.7,-831.5),(-562.6,-838.8),(-568.5,-845.5),(-577.9,-839.0)],1666.75,'#8b8781'),x='')}
+# Route de Combarionne (secteur O) : combarionne(T) à appeler dans corrige() pour z=='valberg'
+def combarionne(T):# rangée du pré, au laser. 2185 : l'appentis de planches (toit à 1636) était pris pour le bord du grand toit, mur du pré reculé de 1,4 m (l'appentis est dessiné par va_o.js) ; 2185 et 2184 allongés d'un mètre jusqu'au 1215 : les toits se touchent
+    for k,P in(('2185',((0,-.95),(6.6,-.95),(6.6,13.6),(0,13.6))),('2184',((0,0),(7.8,0),(7.8,9.4),(0,9.4)))):
+        if k in T:b=T[k];o=b['T'];garde_pans(b,uw(o[0],[(o[1]+u,o[2]+w) for u,w in P]))
+# secteur Q : à appeler à la fin de corrige2 (ou de corrige) quand z=='valberg'
+def rouya_p(T):
+    # le porche de la caserne était un bâtiment à murs pleins : il est dessiné avec le 1223
+    if '991' in T:T.pop('991');T['1223'].setdefault('f',[]).append('991')
+    # 1148 : tôle blanche au nord, vieilles planches au sud
+    T['1148']['pc']=['#d9dbda','#6d665c','#6d665c']
+# Rue Georges Barbier, secteur K : à coller dans ajouts.py ; appeler barbier_k(T) dans corrige() quand z=='valberg'. Aucun numéro neuf.
+def barbier_k(T):
+    def refait(k,P,deux=None):# P : coins (u,w) comptés depuis l'origine de la grille du laser ; deux : garder seulement ces pans, le plus bas l'emporte
+        if k not in T:return
+        b=T[k];t,u0,w0=b['T'][:3];q=uw(t,[(u0+u,w0+w) for u,w in P])
+        if not deux:garde_pans(b,q);return
+        L=[b['T'][8][i] for i in deux];R=[(a,e,c-a*u0-e*w0) for a,e,c in L];n=toit(q,t,R,lambda u,w:min(range(len(R)),key=lambda i:R[i][0]*u+R[i][1]*w+R[i][2]),b['pc'][0]);n.pop('ch');n['f']=b.get('f',[]);b.update(n)
+    refait('2130',[(0,0),(16.9,0),(16.9,5.3),(14.5,5.3),(14.5,8.4),(0,8.4)],(0,1)) # la terrasse sur garages était prise pour un pan de toit : dessinée par va_k.js
+    refait('578',[(0,0),(15.3,0),(15.3,11.5),(0,11.5)],(0,1)) # balcon au sud-ouest pris pour un pan
+    refait('1637',[(3.75,0),(19.8,0),(19.8,11.4),(3.75,11.4)],(0,1)) # garage et terrasse à l'ouest : dessinés
+    refait('720',[(0,0),(11.6,0),(11.6,9.5),(0,9.5)],(0,1)) # terrasse au sud : dessinée
+    b=T.get('719')
+    if b:# porche du nord : pignon bas à part, dessiné
+        r=np.array(b['r']).reshape(-1,2);refait_=[tuple(r[i]) for i in(0,5,6,7)];t,u0,w0=b['T'][:3];c,s=math.cos(t),math.sin(t);refait('719',[(x*c+z*s-u0,-x*s+z*c-w0) for x,z in refait_],(0,1))
+    b=T.get('1961')
+    if b:# remise du nord-est : à part, dessinée
+        r=np.array(b['r']).reshape(-1,2);t,u0,w0=b['T'][:3];c,s=math.cos(t),math.sin(t);refait('1961',[(x*c+z*s-u0,-x*s+z*c-w0) for x,z in(r[0],r[1],r[6],r[7])],(0,1))
+    if '2131' in T:refait('2131',[(0,0),(14.9,0),(14.9,9.4),(0,9.4)],(0,1))
+    # 1954 : le toit file d'un bout à l'autre au-dessus des paliers ; 566 : la tour ne fait que 3,1 m de large, le reste du contour est le portique et la passerelle (dessinés)
+    if '1954' in T:garde_pans(T['1954'],[(-1842.2,-1853.1),(-1815.6,-1837.0),(-1821.7,-1826.7),(-1848.4,-1842.7)])
+    if '566' in T:
+        A,d,o=(-1824.3,-1845.9),(-.859,-.512),(.515,-.857);p=lambda u,k:(A[0]+d[0]*u+o[0]*k,A[1]+d[1]*u+o[1]*k);garde_pans(T['566'],[p(3.76,0),p(.62,0),p(.62,-3.75),p(3.76,-3.75)])
+# Place Charles Ginésy, secteur H : à coller dans w/ajouts.py ; place_ginesy(T) à appeler dans corrige2 (z=='valberg'), **place_ginesy_neufs() à ajouter au dictionnaire rendu par valberg()
+_pg=lambda o,a:(lambda c,s:lambda u,b:(o[0]+c*u-s*b,o[1]+s*u+c*b))(math.cos(a),math.sin(a))
+_pgs=lambda u,k:(-1526-.725*u+.689*k,-1577.3-.689*u-.725*k) # « Cœur de station » : u depuis le bout sud-est le long de la route, k vers la route
+def place_ginesy(T):
+    # immeuble de bardage brun : 2017, 2016 et 692 se chevauchaient ; un seul bâtiment, toits au laser
+    if '2017' in T:
+        P=_pg((-1568,-1517.6),.1274);inv=lambda x,z:((x+1568)*.9919+(z+1517.6)*.1271,-(x+1568)*.1271+(z+1517.6)*.9919);e,s=(.9919,.1271),(-.1271,.9919)
+        G=lambda u,b,pu,pb,h:(*P(u,b),pu*e[0]+pb*s[0],pu*e[1]+pb*s[1],h)
+        R=[G(0,8,-.15,0,1688.5),G(14,.6,0,-.1,1688.5),G(24,1.2,0,-.12,1687.1),G(15,14,0,0,1686.85)]
+        def ch(x,z):
+            u,b=inv(x,z)
+            return 0 if u<8 else 2 if u>21.5 else 1 if b<9 else 3
+        T['2017'].update(maison([P(0,0),P(0,23.6),P(14.5,23.6),P(14.5,17),P(22.5,17),P(22.5,11.5),P(27.2,11.5),P(27.2,1.2),P(21.5,1.2),P(21.5,.6),P(8,.6),P(8,0)][::-1],[0]*12,.1274,R,ch,['#b9ab9a']*4,[]))
+        f=T['2017'].setdefault('f',[])
+        for k in('2016','692'):
+            f+=T.get(k,{}).get('f',[])+[k];T.pop(k,None)
+    # 688 : bloc nord-est en retrait, bloc central en avant, toit à une seule pente
+    if '688' in T:garde_pans(T['688'],[(-1575.3,-1451.6),(-1567.2,-1450.7),(-1567,-1452.9),(-1550.1,-1451.1),(-1550.4,-1448.6),(-1542.9,-1447.8),(-1544.8,-1435.3),(-1576.7,-1438.9)])
+    # 1650 : la moitié nord est une aile basse (2723), le corps à deux pans s'arrête à z -1486
+    if '1650' in T:garde_pans(T['1650'],[(-1549.5,-1486.8),(-1535.8,-1485.4),(-1536.9,-1474.7),(-1550.6,-1476.1)])
+def place_ginesy_neufs():
+    p=_pgs;t=math.atan2(.689,.725);d=(-.725,-.689);n=(.689,-.725)
+    G=lambda u,k,pu,pk,h:(*p(u,k),pu*d[0]+pk*n[0],pu*d[1]+pk*n[1],h);U=lambda x,z:((x+1526)*-.725+(z+1577.3)*-.689,(x+1526)*.689+(z+1577.3)*-.725)
+    def bloc(u0,u1,k0,k1,R,ch,col):return dict(maison([p(u0,k1),p(u1,k1),p(u1,k0),p(u0,k0)][::-1],[0]*4,t,R,ch,col,[]),x='')
+    Z='#8e9192'
+    return{
+     '2717':bloc(-.62,10.02,-12,.62,[G(0,.8,.075,0,1680.35),G(4,-3,0,.06,1683.3)],lambda x,z:int(U(x,z)[1]<-2.8 and U(x,z)[0]>1.5),['#7f8385']*2), # « Cœur de station », bloc bas de bois
+     '2718':bloc(8.78,30.12,-13,2.35,[G(20,2.3,0,.07,1685.75)],lambda x,z:0,[Z]), # aile à deux étages de balcons
+     '2719':bloc(28.88,44.62,-13,.62,[G(34,0,0,.07,1685.5),G(40,0,0,0,1682.1)],lambda x,z:int(U(x,z)[0]>34.4 and U(x,z)[1]>-4.6),[Z,'#8f8a82']), # tour de bois et terrasse sur mur de pierre
+     '2720':bloc(43.38,73.12,-13,2.35,[G(50,2.3,0,.08,1685.3)],lambda x,z:0,[Z]), # aile à un étage de balcons
+     '2721':bloc(71.88,83.8,-14,1.8,[G(83.8,1.8,.09,.1,1687.4)],lambda x,z:0,[Z]), # corps du supermarché
+     '2722':dict(terrasse([p(80.4,.12),p(84.12,.12),p(84.12,-14),p(80.4,-14)],1681.35,'#8f8a82'),x=''), # son avancée de pierre, terrasse au-dessus
+     '2723':dict(toit([(-1548.9,-1492.4),(-1535.2,-1491),(-1535.8,-1485.4),(-1549.5,-1486.8)],.1018,[(0,.355,2147.18)],lambda u,w:0,'#a59a8a'),x=''), # aile basse du 1650
+     '2724':dict(terrasse([(-1578.5,-1452),(-1576,-1451.7),(-1576.6,-1443.3),(-1579.1,-1443.6)],1677,'#9a968e'),x='')} # appentis du 688
+# Avenue Tanguy de Poulpiquet, secteur M : à coller dans w/ajouts.py ; av_chapelle(T) à appeler dans corrige() pour z=='valberg'
+def av_chapelle(T):
+    # 1091 et 1228 : le relevé prolongeait le toit sur le grand balcon ou la terrasse (laser : l'égout est en retrait) ; 2581 : corps au rectangle
+    for k,deb,n in(('1091',[0,0,-2.2,0],2),('1228',[0,0,-1.4,0],9),('2581',[0]*4,9),('2566',[0,.42,0,0],9),('1167',[0,0,0,.42],9)): # 2566 et 1167 : même chalet, les deux moitiés se touchent sous le faîte
+        if k in T:
+            b=T[k];q=np.array(b['r'] if 'r' in b else b['q'],float).reshape(-1,2)
+            if k=='2581':
+                X=lambda a,b_,c,d:(lambda M,v:a+(b_-a)*np.linalg.solve(M,v)[0])(np.array([b_-a,c-d]).T,c-a)
+                q=np.array([q[0],q[1],q[2],X(q[2],q[3],q[5],q[0])])
+            P=b['T'][8]
+            if len(P)>n:b['T'][8]=P[:n];b['pc']=b['pc'][:n]
+            recoupe(b,q,deb)
+            if len(b.get('pt') or[])>n:b['pt']=b['pt'][:n]
+    if '973' in T:T.pop('973');T['2576'].setdefault('f',[]).append('973') # abri à voitures ouvert, dessiné par va_m.js
+# Valberg est, secteur T : à coller dans ajouts.py ; appeler est_t(T) dans corrige2() quand z=='valberg' ; ajouter **est_t_neufs() au dictionnaire rendu par valberg(). 2725 : numéro neuf
+def rep_t(x,z,dx,dz):# u le long de la façade, v vers la rue
+    l=math.hypot(dx,dz);a,e,o=np.array([x,z]),np.array([dx,dz])/l,np.array([-dz,dx])/l;return lambda u,v:tuple(a+e*u+o*v)
+def est_t(T):
+    # 1025 et 2007 : un seul immeuble de 73 m, toit en dents de scie, deux cours ouvertes sur le parking ; tout au laser. Le mur est au fond des loges, le reste est dessiné par va_t.js
+    if '1025' in T:
+        p=rep_t(-1355.48,-1351.21,.756,.655);t=math.atan2(.655,.756);O=uw(-t,[(-1355.48,-1351.21)])[0]
+        q=[p(*c) for c in[(.3,-17.6),(73.3,-17.6),(73.3,-2.3),(64.4,-2.3),(64.4,-4.5),(59.4,-4.5),(59.4,-2.3),(24.2,-2.3),(24.2,-4.5),(20.7,-4.5),(20.7,-2.3),(12.4,-2.3),(12.4,-4.5),(9.7,-4.5),(9.7,-2.3),(.3,-2.3)]]
+        s=.272;loc=[(0,.19,82.4+.19*17),(0,-.165,84.12-.165*13.4)]+[(g*s,0,h-g*s*c) for g,c,h in[(1,9.6,84.25),(-1,12.4,84.25),(1,31.2,84.2),(-1,31.2,84.2),(1,43.4,84.2),(-1,43.4,84.2),(1,59,84.2),(-1,64.5,84.2)]]+[(0,0,81.4),(0,0,81.85)]
+        P=[(a,b,1600+c-a*O[0]-b*O[1]) for a,b,c in loc]
+        def ch(U,W):
+            u,v=U-O[0],W-O[1]
+            if v<-14.2:return 0
+            g=2 if u<9.7 else 3 if u<20 else 4 if u<31.2 else 5 if u<37.4 else 6 if u<43.4 else 7 if u<50.8 else 8 if u<59.4 else 9
+            if v<-9.6:
+                r=max((g,1),key=lambda i:loc[i][0]*u+loc[i][1]*v+loc[i][2]);return r
+            if 9.7<u<12.4 or 59.4<u<64.4:return 11
+            if u<2.4 or 19.6<u<24.2 or 49.5<u<52.4 or u>71.4:return 10
+            return g
+        n=toit(q,t,P,ch,'#6f6863');n['pt']=[0]*10+[1]*2;n['pc']=['#6f6863']*10+['#a39d92']*2
+        C=[(6.3,-15.2,85.2),(18.4,-15.2,85.2),(31,-15,85),(43.6,-15,85.2),(55.6,-15.2,85.1),(67.7,-16.2,85.2),(12.8,-11.9,85),(25,-12.2,85.1),(37.3,-12.3,84.9),(49.7,-12.1,85.1),(62,-12.1,85.1),(31.6,-9,85),(43.3,-9,85.5)]
+        n['ch']=[[*[round(float(v),2) for v in p(u,v)],1.05,1600+h] for u,v,h in C];n['f']=T['1025'].get('f',[])+['2007'];T.pop('2007',None);T['1025'].update(n)
+    # 1067 : le bord du toit est au-dessus des balcons, pas devant eux
+    if '1067' in T:
+        r=np.array(T['1067']['r']).reshape(-1,2);o=np.array([-.561,.828]);r[8]-=o*1.4;r[9]-=o*1.4;garde_pans(T['1067'],[tuple(c) for c in r])
+    # 1154 : la passerelle rouge et le porche de pierre étaient pris pour un morceau de la maison (dessinés par va_t.js)
+    if '1154' in T:
+        p=rep_t(-1106.4,-1298.1,.7105,.7037);garde_pans(T['1154'],[p(*c) for c in[(0,0),(15.3,0),(15.3,2.2),(20.5,2.2),(20.5,.7),(32.2,.7),(32.2,15.3),(0,15.1)]])
+# Complexe sportif, secteur W : à coller dans w/ajouts.py ; sports_w(T) à appeler dans corrige2 (z=='valberg'), R.update(sports_w_neufs()) à la fin de valberg()
+def _sens_w(m,*a):
+    try:return maison(m,*a)
+    except AssertionError:return maison(m[::-1],*a)
+def sports_w(T):
+    # 1279, Espace Mounier : le grand mur nord est un pan de tôle penché (dessiné par va_w.js), le mur droit recule donc de 2,5 m ; l'édicule 1044 est le bout de l'annexe est
+    if '1279' in T:
+        garde_pans(T['1279'],[(-1274.17,-1126.85),(-1240.59,-1140.86),(-1237.2,-1132.75),(-1230.8,-1135.42),(-1225.06,-1121.67),(-1231.47,-1118.99),(-1230.28,-1116.16),(-1234.4,-1114.44),(-1233.78,-1112.98),(-1236.04,-1112.04),(-1236.74,-1113.69),(-1252.63,-1107.06),(-1255.11,-1112.99),(-1266.42,-1108.27)])
+        T['1279'].setdefault('f',[]).extend(T.get('1044',{}).get('f',[])+['1044']);T.pop('1044',None)
+    # 2469, piscine : seulement la grande verrière ; coque pleine sous les panneaux dessinés, en cordes de l'arc relevé au laser. Le rond (W1), le passage (W2) et l'annexe blanche (W3) sont à part
+    if '2469' in T:
+        P=lambda a,b:(-1242.46+.9769*a+.2138*b,-1074.9-.2138*a+.9769*b);H=[(0,56),(3,55.7),(6,54.6),(8,53.5),(9,52.6),(9.9,49.8)];R=[]
+        for (d0,h0),(d1,h1) in zip(H,H[1:]):
+            for s in(1,-1):
+                g=(h1-h0)/(d1-d0);x,z=P(10.25+s*d0,0);R.append((x,z,g*s*.9769,-g*s*.2138,1599.65+h0))
+        q=[P(.3,.35),P(20.2,.35),P(20.2,35.3),P(.3,35.3)]
+        T['2469'].update(_sens_w(q,[0]*4,-.21552,R,lambda x,z:min(range(10),key=lambda i:R[i][4]+R[i][2]*(x-R[i][0])+R[i][3]*(z-R[i][1])),['#8f9a9e']*10,[]))
+def sports_w_neufs():
+    rd=[(-1203+10.8*math.cos(math.pi*(2*i+1)/16),-1067.7+10.8*math.sin(math.pi*(2*i+1)/16)) for i in range(16)]
+    def plat(q,h,c):return dict(toit(q,0,[(0,0,h)],lambda u,w:0,c,1),x='')
+    return{'2725':plat(rd,1652.62,'#9b968b'), # bâtiment rond, sous son auvent de béton
+     '2726':plat([(-1221.8,-1073.8),(-1213,-1075.7),(-1210.6,-1065),(-1219.5,-1063.1)],1652.6,'#8d8980'), # passage entre le rond et le bassin
+     '2727':plat([(-1250.6,-1057.8),(-1241.4,-1059.9),(-1237.4,-1040.7),(-1246.6,-1038.7)],1652.95,'#dedbd3')} # annexe blanche, bâtie après le laser : hauteur supposée
+# Secteur U : à coller dans w/ajouts.py ; appeler grands_u(T) dans corrige() quand z=='valberg'
+def grands_u(T):
+    # 1305 : résidence en arc ; contour de toit lissé au laser (les décrochements du plan de l'IGN n'existent pas), mêmes pans
+    if '1305' in T:garde_pans(T['1305'],[(-1188.0,-1436.2),(-1176.0,-1429.4),(-1168.0,-1427.2),(-1151.0,-1425.6),(-1144.0,-1430.6),(-1137.0,-1430.6),(-1128.2,-1438.9),(-1123.0,-1449.2),(-1112.0,-1444.3),(-1114.6,-1436.2),(-1118.4,-1429.4),(-1126.5,-1421.0),(-1139.0,-1414.9),(-1151.4,-1412.5),(-1165.0,-1412.3),(-1178.3,-1415.2),(-1193.4,-1424.0)])
+    # 1153 « Le Gypaète » : deux corps francs (laser et photos), sans les redents du plan ; l'appentis bas à l'ouest n'est pas gardé
+    if '1153' in T:
+        t=T['1153']['T'];L=np.frombuffer(base64.b64decode(t[7]),'u1').reshape(t[6],t[5]).copy()
+        for j in range(t[6]):
+            h=[t[8][L[j,i]][0]*(i+.5)*t[3]+t[8][L[j,i]][1]*(j+.5)*t[4]+t[8][L[j,i]][2] for i in range(t[5])];ok=[i for i in range(t[5]) if h[i]>1706]
+            if ok:L[j]=[L[j,i] if h[i]>1706 else L[j,min(ok,key=lambda k:abs(k-i))] for i in range(t[5])]
+        t[7]=base64.b64encode(L.tobytes()).decode()
+        garde_pans(T['1153'],[(-1086.3,-1408.6),(-1074.6,-1416.3),(-1065.2,-1401.7),(-1067.4,-1400.3),(-1064.4,-1382.6),(-1078.6,-1382.0),(-1080.6,-1392.0),(-1077.3,-1393.9)])
+# ligne d’essai, à ne pas coller :
+# Secteur R : tour (1056 + 743), barre (2022 + 740 + 741) et leur lien bas ; à coller dans ajouts.py ; appeler tour_r(T);residence_r(T) dans corrige() quand z=='valberg'.
+# Aucun numéro neuf : le 743 devient le lien bas entre la tour et le 701 ; 740 et 741 rejoignent le 2022. (Retirer l'ancien bloc « 1056 » de place_ginesy.)
+def tour_r(T):
+    A,d,o=np.array([-1662.06,-1566.]),np.array([-.1211,.9926]),np.array([-.9926,-.1211]);P=lambda u,k:tuple(A+d*u+o*k);t=math.atan2(-d[0],d[1]);I=lambda x,z:((x-A[0])*d[0]+(z-A[1])*d[1],(x-A[0])*o[0]+(z-A[1])*o[1])
+    U=lambda u,y,p:(*P(u,-6),p*d[0],p*d[1],1600+y);V=lambda k,y,p:(*P(-12,k),p*o[0],p*o[1],1600+y) # plans montant vers u (sud) ou vers k (ouest)
+    def fait(k,Q,R,ch,col,abs_=(),chem=()):
+        if k not in T:return
+        q=[P(*a) for a in Q];f=T[k].get('f',[])
+        b=maison(q[::-1],[0]*len(q),t,R,lambda x,z:ch(*I(x,z)),col,[list(c) for c in chem]);T[k].update(b);T[k]['f']=f
+        for a in abs_:
+            if a in T:T[k]['f']=T[k]['f']+T[a].get('f',[])+[a];T.pop(a)
+    # tour : deux pentes opposées, faîte à l'est pour la moitié nord, à l'ouest pour la moitié sud
+    fait('1056',[(-22.85,.95),(-1.65,.95),(-1.65,-20.1),(-22.85,-20.1)],[V(-10,104.11,-.287),V(-9.07,103.94,.274)],lambda u,k:int(u>-10.8),['#a3a7a9']*2,(),[(-1654,-1580,1.4,1705.4),(-1654,-1576.4,1.6,1704.6)])
+    # barre : pans en accordéon, faîtes à u 15,4 (décrochement), 28 et 40,9, noues à 22 et 34,3
+    R=[U(0,88.5,0),U(8.97,90.7,.27),U(18.4,90.34,-.254),U(25.1,90.32,.289),U(30.56,90.45,-.279),U(36.77,90.13,.284),U(45.2,90.15,-.27),U(52,88.1,0),U(4.2,89.41,-.27),U(51.2,88.53,.27)]
+    def ch(u,k):
+        if u<4.2 and k>-1:return 8
+        if u>50.6 and k<-3:return 7
+        if u>51.2:return 9
+        for i,l in enumerate((.82,15.4,22,28,34.26,40.9)):
+            if u<l:return i
+        return 6
+    fait('2022',[(-1.9,1.5),(10.65,1.5),(10.65,.3),(40.8,.3),(40.8,-.3),(53.2,-.3),(53.2,-16.95),(40.8,-16.95),(40.8,-16.25),(10,-16.25),(10,-15.1),(-1.9,-15.1)],R,ch,['#a3a7a9']*10,('740','741'),[(-1660,-1552.6,1.6,1693.4),(-1662,-1522,1.4,1692.6),(-1657,-1518,1,1690.7)])
+    if '743' in T:
+        f=T['743'].get('f',[]);T['743']=terrasse([P(-21.4,-20.2),P(-21.4,-22.6),P(-2,-22.6),P(-2,-20.2)],1684.7,'#8d8f8e');T['743']['f']=f
+def residence_r(T): # 1942 : la croupe sud s'arrêtait 5 m trop loin (rotonde basse prise pour le grand pignon) ; aile basse à l'ouest
+    if '1942' not in T:return
+    P=lambda e,s:(-1771.5+.9917*e-.1286*s,-1495.3+.1286*e+.9917*s);I=lambda x,z:((x+1771.5)*.9917+(z+1495.3)*.1286,-(x+1771.5)*.1286+(z+1495.3)*.9917);O=P(0,0)
+    A=lambda y,p:(*O,p*.9917,p*.1286,1600+y);B=lambda y,p:(*O,-p*.1286,p*.9917,1600+y) # pentes selon e (est), selon s (sud)
+    R=[B(86.44,.542),B(92.715,-.513),A(95.439,-.451),A(84.066,.436),B(80.432,.503),B(86.987,-.561)]
+    def ch(x,z):
+        e,s=I(x,z)
+        if e<5.35:return 4 if s<6.16 else 5
+        if s<5.95:return 0
+        c=min(95.439-.451*e,84.066+.436*e);return 1 if e>19.2 or 92.715-.513*s>c else 2 if e>12.82 else 3
+    f=T['1942'].get('f',[]);T['1942'].update(maison([P(*q) for q in[(0,0),(47.5,0),(47.5,14.1),(19.2,14.1),(19.2,18.1),(6,18.1),(6,11.5),(0,11.5)]],[0]*8,.12913,R,ch,['#75797b']*6,[]));T['1942']['f']=f
+# Place Charles Ginésy côté est et nord, secteur S : à coller dans w/ajouts.py ; place_est(T) à appeler dans corrige2 (z=='valberg'), **place_est_neufs() à ajouter au dictionnaire rendu par valberg()
+def place_est(T):
+    # 1662 : corps central de pierre en avant, deux bouts en retrait sous le même toit à deux pans (faîte en travers), débords inégaux ; mesuré au laser et sur deux photos
+    if '1662' in T:
+        A,d,o=(-1481.65,-1416.11),(-.7581,-.6521),(.6521,-.7581);p=lambda u,k:(A[0]+d[0]*u+o[0]*k,A[1]+d[1]*u+o[1]*k);ch=T['1662'].get('ch',[])
+        m=[p(5.7,0),p(5.7,-2.8),p(-1.62,-2.8),p(-1.62,-10.34),p(57.37,-10.34),p(57.37,-2.5),p(38.3,-2.5),p(38.3,0)]
+        G=lambda g:(*p(23.2,0),g*d[0],g*d[1],1689.8)
+        T['1662'].update(maison(m,[1,1.2,.62,.95,.62,1.85,3.6,.62],.7104,[G(.354),G(-.345)],lambda x,z:int((x-A[0])*d[0]+(z-A[1])*d[1]>23.2),['#7f888b','#a3a8a8'],[]))
+    # 730 : façade droite, un peu de biais, 2,4 m plus au sud que le plan ; garage et terrasse bas à part (2729)
+    if '730' in T:
+        b=T['730'];ch=b.get('ch',[]);R=[(-1535,-1536.6,.004,.138,1690.75)]
+        b.update(maison([(-1551,-1539.6),(-1520.0,-1536.3),(-1520.4,-1549.5),(-1545,-1550.9),(-1557.9,-1545),(-1557.9,-1541.3)][::-1],[.4,.4,.4,.4,1.05,1.05],.105,R,lambda x,z:0,['#b9b3a6'],ch))
+def place_est_neufs():
+    return{
+     '2728':dict(terrasse([(-1424.9,-1364.4),(-1416.9,-1357.5),(-1413.1,-1354.4),(-1410,-1349.4),(-1408.4,-1343.1),(-1408.75,-1336.9),(-1412.4,-1337.2),(-1410.95,-1346.55),(-1420.8,-1360.1),(-1428.95,-1354.2),(-1432.8,-1356.2),(-1429.9,-1361)],1675.5,'#b9b5ab'),x=''), # commerces sous la terrasse courbe du 742
+     '2729':dict(terrasse([(-1520.2,-1558.4),(-1520.2,-1553.1),(-1526.2,-1552.9),(-1526.2,-1556.6)],1679.6,'#a5a096'),x='')} # garage bas au nord du 730
+# À placer dans ajouts.py ; appeler centre_x(T) à la fin de corrige(), après residence_r(T)
+def centre_x(T):
+    # 743 : la liaison de la tour se prolonge au nord (travée vitrée vue sur e008fe3d, bord au laser) ; toit plat sans garde-corps
+    if '743' in T:
+        O,d=(-1662.06,-1566.),(-.1211,.9926);P=lambda u,k:(O[0]+d[0]*u-d[1]*k,O[1]+d[1]*u+d[0]*k)
+        f=T['743'].get('f',[]);b=terrasse([P(-24.1,-20.2),P(-24.1,-23.5),P(-20.5,-23.5),P(-20.5,-22.6),P(-2,-22.6),P(-2,-20.2)],1684.95,'#8d8f8e');b.pop('te');b['f']=f;T['743']=b
+    # 2126 : versant brun très raide au-dessus des balcons (photos 53f180f1, 4020825f), sur 1,4 m derrière le bord
+    if '2126' in T:
+        b=T['2126'];t=b['T'];c,s=math.cos(t[0]),math.sin(t[0]);q=np.array(b['r'],float).reshape(-1,2);L=np.frombuffer(base64.b64decode(t[7]),'u1').reshape(t[6],t[5]).copy();N=len(q);P=list(t[8])
+        for i in(19,21,23,24,26,28,30):
+            a,e=q[i],q[(i+1)%N];l=math.hypot(*(e-a));dx,dz=(e-a)/l;ix,iz=-dz,dx # vers l'intérieur
+            g=2.45/1.4;gx,gz=ix*g,iz*g;A,B=gx*c+gz*s,-gx*s+gz*c;y=77.95+1600-gx*a[0]-gz*a[1]
+            P.append([round(A,4),round(B,4),round(y+A*t[1]+B*t[2],3)]);k=len(P)-1
+            for j in range(t[6]):
+                for m in range(t[5]):
+                    u,w=t[1]+(m+.5)*t[3],t[2]+(j+.5)*t[4];x,z=u*c-w*s-a[0],u*s+w*c-a[1];p=x*dx+z*dz;h=x*ix+z*iz
+                    if -.3<p<l+.3 and -.4<h<1.4:L[j,m]=k
+        n=len(P)-len(t[8]);t[8]=P;t[7]=base64.b64encode(L.tobytes()).decode();b['pc']=list(b['pc'])+['#4f342b']*n;b['pt']=list(b['pt'])+[0]*n
+# Secteur Y : à coller dans w/ajouts.py ; appeler laisses_y(T) à la fin de la ligne « valberg » de corrige()
+def laisses_y(T):
+    # 1257, 1027 et 2008 : un seul immeuble de 34 m, deux toits à une pente vers l'arrière, décrochés de 1,1 m (laser)
+    if '1257' in T:
+        a,d=(-1311.63,-1637.5),(-.6335,.7737);p=rep_t(*a,*d);t=math.atan2(d[1],d[0]);c,s=math.cos(t),math.sin(t);o=(-d[1],d[0]);g=.2375
+        P=[(g*(o[0]*c+o[1]*s),g*(-o[0]*s+o[1]*c),h-g*(o[0]*a[0]+o[1]*a[1])) for h in(1736.35,1735.25)];u0=a[0]*c+a[1]*s
+        N=toit([p(25.3,-1.1),p(-8.7,-1.1),p(-8.7,-13.2),p(25.3,-13.2)],t,P,lambda u,w:int(u-u0>9.1),T['1257']['pc'][0])
+        N['ch']=[h for k in('1257','1027','2008') if k in T for h in T[k].get('ch',[])];N['f']=list(T['1257']['f'])
+        for k in('1027','2008'):
+            if k in T:N['f']+=[k]+list(T.pop(k)['f'])
+        T['1257'].update(N)
+# Secteur V : à coller dans w/ajouts.py ; appeler grands_v(T) en fin de corrige() quand z=='valberg', et ajouter R.update(grands_v_neufs()) avant « return R » de valberg()
+def _rep_v(a,b):# u depuis b vers a (gauche du dehors), k vers le dehors : repère d'un côté a->b du contour
+    a,b=np.array(a,float),np.array(b,float);d=(a-b)/np.hypot(*(a-b));o=np.array([-d[1],d[0]]);return lambda u,k:tuple(b+d*u+o*k)
+def grands_v(T):
+    if '982' in T:# le contour prenait la terrasse au-dessus des commerces ; corps au laser
+        p=_rep_v((-1042.33,-991.26),(-1067.32,-1007.2));garde_pans(T['982'],[p(2.3,-3.2),p(31.5,-3.2),p(32.3,-24.7),p(17.7,-24.7),p(17.7,-14.7),p(2.3,-14.7)]);T['982']['ch']=[c for c in T['982']['ch'] if c[3]>1655]
+    if '2666' in T:# deux terrasses en gradins, bord bas arrondi ; la basse est dessinée par va_v.js
+        p=_rep_v((-1042.33,-991.26),(-1067.32,-1007.2));T['2666'].update(terrasse([p(-.2,.2),p(30.4,.2),p(30.4,-3.5),p(-.2,-3.5)],1649.9,'#b5b0a6'))
+    if '1180' in T:# annexe basse de l'est sortie du corps
+        p=_rep_v((-891.97,-856.6),(-914.36,-869.85));garde_pans(T['1180'],[p(0,-.2),p(25.8,-.2),p(25.8,-17.2),p(1.6,-17.2),p(1.6,-13.3),p(0,-13.3)])
+    if '1322' in T:# chalet neuf : faîte remonté d'après photo, second pignon plus bas vers la route (porche)
+        t=.779;q=[(-609,-765.4),(-606.8,-767.4),(-597.3,-757.5),(-603.9,-750.9),(-606.4,-753),(-609.2,-750),(-615.6,-755.9),(-614.6,-757),(-620.5,-762.8),(-613.5,-769.9)]
+        T['1322'].update({k:v for k,v in toit(q,t,[(.42,0,1657.2+.42*970.4),(-.42,0,1657.2-.42*970.4),(.38,0,1655.45+.38*966.3)],lambda u,w:0 if u<-970.4 and not(w<-115.2 and u>-971.6 and u<-966.3 and w<-116.9) else 2 if w<-115.2 and u<-966.3 else 1,'#6f4a42').items() if k in('r','T','pt','pc')})
+def grands_v_neufs(n=2730):
+    p=_rep_v((-891.97,-856.6),(-914.36,-869.85));q=_rep_v((-920.6,-956.1),(-929.3,-959.9))
+    N=[terrasse([p(25.0,-6.6),p(30.1,-6.6),p(30.1,-12),p(25.0,-12)],1638.55,'#cfcac0'), # 2730 : annexe basse à l'est du 1180
+     terrasse([q(-1.6,-1.6),q(0,0),q(9.4,0),q(10.2,-7.4),q(-.2,-6.6)],1659.05,'#8d877c'), # 2731 : garages sous le pavillon de bois, à l'ouest du 2662
+     terrasse([_rep_v((-1042.33,-991.26),(-1067.32,-1007.2))(u,k) for u,k in((-.2,0),(-.2,3.1),(5.0,3.5),(5.1,5.2),(13.3,5.2),(14.0,3.9),(26.3,3.5),(28.6,2.6),(29.6,.9),(29.6,0))],1646.85,'#b5b0a6')] # 2732 : terrasse basse du 982, bord arrondi à l'est
+    return{str(n+i):dict(b,x='') for i,b in enumerate(N)}
+def neuve_z():# 2733 : maison finie après le laser ; contour du plan IGN prolongé jusqu'à la charpente vue sur la photo aérienne, hauteurs mesurées sur la photo 0a69f762
+    q=[(-1232.4,-1301.6),(-1238.9,-1289.3),(-1246.9,-1293.7),(-1240.4,-1306)];x,z=-1239.65,-1297.65;R=[(x,z,-.0895,.1677,1686.5),(x,z,.0895,-.1677,1686.5)]
+    return{'2733':dict(maison(q,[.5]*4,math.atan2(-.47,-.883),R,lambda X,Z:0 if (X-x)*-.0895+(Z-z)*.1677<0 else 1,['#7b7068','#7b7068'],[]),x='')}
+# Secteur wA : voie 27
+def chantaigle_w_neufs(n=2734):# voie 27 : deux maisons neuves, absentes du laser ; places et hauteurs calées sur quatre photos et la photo aérienne
+    bas=lambda *P:lambda x,z:min(range(len(P)),key=lambda i:P[i][4]+P[i][2]*(x-P[i][0])+P[i][3]*(z-P[i][1]))
+    def pignon(x,z,t,w,l,g,f,deb,col):# x,z : coin gauche du pignon vu de face ; t : direction de la façade ; largeur, profondeur, égout, faîte
+        c,s=math.cos(t),math.sin(t);V=lambda u,k:(x+c*u+s*k,z+s*u-c*k);p=2*(f-g)/w;m=V(w/2,0);P=[(*m,p*c,p*s,f),(*m,-p*c,-p*s,f)]
+        return maison([V(w,0),V(0,0),V(0,l),V(w,l)],[deb]*4,t,P,bas(*P),col,[])
+    N=[pignon(-1434.88,-1761.22,.35,9.49,10.25,1731.9,1734.9,.14,['#777b7e','#777b7e']), # N1 : maison de bois à la grande baie
+     terrasse([(-1441.79,-1760.95),(-1434.43,-1758.21),(-1434.33,-1758.49),(-1429.80,-1756.81),(-1429.91,-1756.52),(-1428.85,-1756.13),(-1428.52,-1757.02),(-1426.92,-1756.43),(-1427.26,-1755.54),(-1425.92,-1755.04),(-1419.40,-1769.60),(-1431.60,-1774.60),(-1438.40,-1770.40)],1725.8,'#a8a296'), # N2 : terrasse sur le garage, porte et garage en retrait
+     pignon(-1416.56,-1751.05,.554,8.66,13.54,1731.72,1734.35,.06,['#777b7e','#777b7e'])] # N3 : maison au cadre gris
+    return{str(n+i):dict(b,x='') for i,b in enumerate(N)}
+# Secteur wB (Valberg ouest) : à coller dans w/ajouts.py ; wb_corrige(T) à la fin de la ligne « valberg » de corrige(), R.update(wb_neufs()) avant « return R » de valberg(). n : premier numéro libre
+def _wb(x,z,ux,uz):return lambda u,n:(x+u*ux-n*uz,z+u*uz+n*ux)
+def wb_corrige(T):
+    # 684 et 2194 : une seule maison, deux pans raides et une annexe basse derrière (laser et photo f0f7738f)
+    if '684' in T:
+        H=_wb(-1707,-1958.5,.923,.385);o=H(0,0)
+        P=[(*o,1.03*-.385,1.03*.923,1730.8),(*o,.92*.385,-.92*.923,1730.8),(*o,0,0,1726.45)]
+        def ch(x,z):
+            u=(x-o[0])*.923+(z-o[1])*.385;n=-(x-o[0])*.385+(z-o[1])*.923
+            return 2 if u>4.15 else int(n>0)
+        c=[h for k in('684','2194') if k in T for h in T[k].get('ch',[]) if h[3]>1729];f=list(T['684']['f'])
+        T['684'].update(maison([H(*p) for p in[(-3.8,-3),(3.6,-3),(3.6,-1.1),(6.6,-1.1),(6.6,2.4),(3.6,2.4),(3.6,3.45),(-3.8,3.45)]],[.4,.55,.2,.2,.2,.55,.5,1.2],math.atan2(.385,.923),P,ch,['#a9a8a4','#a9a8a4','#a09c94'],c[:1]))
+        if '2194' in T:f+=['2194']+list(T.pop('2194')['f'])
+        T['684']['f']=f
+    # 2129 : la façade en gradins était prise pour un pan très raide ; deux décrochés dans le corps ouest, comme le laser les montre dans le corps est, et porche sorti du contour
+    if '2129' in T:
+        b=T['2129'];t,u0,w0,du,dw,nu,nw,l,Pl=b['T'];L=np.frombuffer(base64.b64decode(l),'u1').reshape(nw,nu);k0=len(Pl);P=[(a,e,k-a*u0-e*w0) for a,e,k in Pl]+[(0,-.36,1697.9+.36*(w0+16.8)),(0,-.38,1695.0+.38*(w0+18.2))]
+        def cg(u,w):
+            U,W=u-u0,w-w0;v=int(L[max(0,min(nw-1,int(W/dw))),max(0,min(nu-1,int(U/du)))])
+            return (k0 if W<18.2 else k0+1) if U<16.6 and W>16.8 else 2 if v==4 and W>16.8 else v
+        N=toit([(u*math.cos(t)-w*math.sin(t),u*math.sin(t)+w*math.cos(t)) for u,w in((u0+a,w0+c) for a,c in[(0,3),(12.6,3),(12.6,0),(17.5,0),(17.5,8.1),(31.7,8.1),(31.7,22.2),(30.3,22.2),(30.3,26.6),(16.6,26.6),(16.6,21.9),(0,21.9)])],t,P,cg,b['pc'][0]);b.update({k:N[k] for k in('r','T','pc','pt')})
+    def bloc(a,autres,t,q,plans,choix,col,ch):# réunit plusieurs morceaux d'une même maison ; q et plans dans les axes du toit
+        c,s=math.cos(t),math.sin(t);f=list(T[a]['f'])
+        for k in autres:
+            if k in T:f+=[k]+list(T.pop(k)['f'])
+        N=toit([(u*c-w*s,u*s+w*c) for u,w in q],t,plans,choix,col);N['ch']=[[round(u*c-w*s,2),round(u*s+w*c,2),l,y] for u,w,l,y in ch];N['f']=f;T[a].update(N)
+    bas=lambda P:lambda u,w:min(range(len(P)),key=lambda i:P[i][0]*u+P[i][1]*w+P[i][2])
+    if '2006' in T:# 2006 et 681 : une seule maison à deux pans
+        w0=-2725.1;P=[(0,.4629,1725.48-.4629*w0),(0,-.5900,1729.55+.59*w0)]
+        bloc('2006',['681'],-.7227,[(48.4,w0),(57.4,w0),(57.4,-2714.7),(48.4,-2714.7)],P,bas(P),'#b9b7ae',[(53.4,-2719.7,.75,1728.4)])
+    if '574' in T:# 574 et 575 : une seule maison, pignon vers le sud-ouest
+        P=[(.55,0,1695.8+.55*2480.4),(-.45,0,1695.8-.45*2480.4),(-.2,.15,1694.95-.2*2477.2+.15*407.5)]
+        bloc('574',['575'],.62,[(-2486.2,-411.8),(-2474.0,-411.8),(-2474.0,-401.0),(-2486.2,-401.0)],P,lambda u,w:0 if u<-2480.4 else 2 if u>-2477.4 and w<-404.4 else 1,'#d2c9be',T['574']['ch'] and [(-2478.6,-408.6,.76,1696.2)])
+    if '713' in T:# 713, 1638 et 715 : une seule maison à quatre pans, jumelle du 674
+        t=.5577;c,s=math.cos(t),math.sin(t);V=[(x*c+z*s,-x*s+z*c) for k in('713','1638','715') if k in T for x,z in np.array(T[k]['r']).reshape(-1,2)]
+        a,b=min(v[0] for v in V),max(v[0] for v in V);e,f=min(v[1] for v in V),max(v[1] for v in V);P=[]
+        for k,i,g in(('1638',0,(0,.7139)),('713',0,(0,-.6961)),('713',1,(1.064,0)),('715',0,(-.9035,0))):
+            if k not in T:continue
+            t0,u0,w0,du,dw,nu,nw,l,Q=T[k]['T'];L=np.frombuffer(base64.b64decode(l),'u1').reshape(nw,nu);j,m=[r.mean()+.5 for r in np.nonzero(L==i)];y=Q[i][0]*m*du+Q[i][1]*j*dw+Q[i][2];U,W=u0+m*du,w0+j*dw;x,z=U*math.cos(t0)-W*math.sin(t0),U*math.sin(t0)+W*math.cos(t0);P.append((*g,y-g[0]*(x*c+z*s)-g[1]*(-x*s+z*c)))
+        bloc('713',['1638','715'],t,[(a,e),(b,e),(b,f),(a,f)],P,bas(P),'#a9a698',[(-1860.1*c-1942.28*s,1860.1*s-1942.28*c,1.5,1702.8)])
+def wb_neufs(n=2737):
+    C=_wb(-1721.7,-1946.1,.8833,.4688);G=_wb(-1721.2,-1956.4,.923,.385);o=C(0,3.5)
+    P=[(*o,.35*-.4688,.35*.8833,1727.4),(*o,.35*.4688,-.35*.8833,1727.4)]
+    N=[maison([C(1.1,-.65),C(8.4,-.65),C(8.4,8.5),C(1.1,8.5)],[.8,.8,.7,1.4],math.atan2(.4688,.8833),P,lambda x,z:int(-(x-o[0])*.4688+(z-o[1])*.8833>0),['#5f6062','#5f6062'],[]), # N1 : chalet miel, bâti après le laser ; contour du plan IGN, hauteurs d'après photo
+       terrasse([G(.03,-3.82),G(5.02,-3.82),G(5.02,.12),G(.03,.12)],1719.05,'#a9a59c')] # N2 : garage du 684
+    return{str(n+i):dict(b,x='') for i,b in enumerate(N)}
+
+# Jonctions (secteur wE) : à coller à la fin de w/ajouts.py ; appeler jonctions_e(T) en DERNIER sur la ligne « if z=='valberg': » de corrige()
+def jonctions_e(T):
+    def fond(k,n):# morceau du laser en double : fondu dans son voisin
+        if n in T and k in T:T[k].setdefault('f',[]).extend(T[n].get('f',[])+[n]);T.pop(n)
+    fond('1042','723') # le porche du chalet est déjà le 2707 : rien d'autre sur la photo b9b6b240
+    fond('1287','1288') # un seul cabanon au-dessus du garage (photo c675e0e0)
+    if '1287' in T:# cabanon de bois à deux pans, pignon vers la rue
+        a,d,o=np.array([-1262.2,-1345.1]),np.array([4.1,2.3])/math.hypot(4.1,2.3),np.array([-2.3,4.1])/math.hypot(4.1,2.3);P=lambda u,k:tuple(a+d*u+o*k);c=P(2.35,-2.4);f=T['1287'].get('f',[])
+        T['1287'].update(maison([P(.15,-4.7),P(4.55,-4.7),P(4.55,-.25),P(.15,-.25)],[.25,.3,.35,.3],math.atan2(d[1],d[0]),[(*c,.65*d[0],.65*d[1],1691.1),(*c,-.65*d[0],-.65*d[1],1691.1)],lambda x,z:int((x-c[0])*d[0]+(z-c[1])*d[1]>0),['#4d6a5c']*2,[]));T['1287']['f']=f
+    if '1281' in T:# bords en dents de scie du laser remis droits ; le 1283 est la bande de balcons du même toit
+        q=np.array(T['1281']['r'],float).reshape(-1,2)
+        garde_pans(T['1281'],[tuple(q[i]) for i in(0,1,2,3)]+[(-1281.0,-1161.0),(-1289.5,-1151.7),(-1303.55,-1162.6),tuple(q[25])]);fond('1281','1283')
+    if '1303' in T:# façade nord : deux longs murs droits, pas de dents (plan et laser)
+        q=np.array(T['1303']['r'],float).reshape(-1,2);garde_pans(T['1303'],[(-828.75,-1666.35),(-798.9,-1661.2),tuple(q[17]),(-778.95,-1657.7),(-749.35,-1652.1),tuple(q[35])])
+    if '1300' in T:# le petit bras bas à l'ouest est une cour, pas une aile
+        q=np.array(T['1300']['r'],float).reshape(-1,2);garde_pans(T['1300'],[(-830.35,-1671.65)]+[tuple(q[i]) for i in(6,7,8,9,10)])
+    if '2716' in T:T['2716'].update({k:v for k,v in terrasse([(-569.6,-830.2),(-565.3,-826.0),(-560.8,-822.9),(-560.2,-831.5),(-563.0,-838.6),(-568.7,-845.1),(-577.9,-839.0)],1666.75,'#8b8781').items()}) # 40 cm de moins au bord de la voie 69
+    if '2067' in T:# bout nord : le laser et la photo aérienne montrent le mur collé au 1289, sans les redents
+        q=np.array(T['2067']['r'],float).reshape(-1,2)
+        for i in range(5,10):q[i][1]=-1578.92+(q[i][0]+1371.6)*.2035
+        garde_pans(T['2067'],[tuple(c) for c in q])
+# agent xC : à mettre dans ajouts.py, xc_corrige(T) appelée à la fin de corrige() pour z=='valberg' (après les autres)
+def xc_corrige(T):# 1274 et 2233 : la bande de loggias, à l'ouest de 1274, portait le toit de 2233 (1,7 m trop haut) ; elle revient à 1274, toits au laser
+    import math
+    if '1274' in T and '2233' in T:
+        def rep(o,d,e):return lambda k,s:(o[0]+d[0]*k+e[0]*s,o[1]+d[1]*k+e[1]*s)
+        P=rep((-1265.91,-1633.86),(.9591,.2831),(-.2831,.9591));Q=rep((-1275.33,-1620.42),(.9654,.2607),(-.2607,.9654))
+        A,B=Q(0,0),Q(12.2,0);g=lambda k:(lambda p,v:(lambda t:(p[0]+v[0]*t,p[1]+v[1]*t))(((A[0]-p[0])*(B[1]-A[1])-(A[1]-p[1])*(B[0]-A[0]))/(v[0]*(B[1]-A[1])-v[1]*(B[0]-A[0]))))(P(k,0),(-.2831,.9591)) # rencontre avec le mur nord de 2233
+        T['1274'].update(maison([P(-1.85,0),P(8.8,0),g(8.8),g(-1.85)],[.05,.62,0,.85],math.atan2(.2831,.9591),[(*P(0,0),-.15*.9591,-.15*.2831,1738.1)],lambda x,z:0,['#a39e97'],T['1274']['ch']))
+        T['2233'].update(maison([Q(.85,0),Q(11.5,0),Q(11.5,13.28),Q(.85,13.28)],[.05,.62,.62,.85],math.atan2(.2607,.9654),[(*Q(0,0),-.1717*.9654,-.1717*.2607,1740.35)],lambda x,z:0,['#a39e97'],T['2233']['ch']))
+# Secteur xA (centre) : à coller dans w/ajouts.py ; xa_corrige(T) à la fin de la ligne « valberg » de corrige()
+def xa_corrige(T):
+    # 689 : les murs de la chapelle commencent derrière le porche ouvert ; l'avant du toit est dessiné par va_xa.js. Le toit (T) ne change pas
+    if '689' in T:
+        r=T['689']['r']
+        for i in(0,22):r[i]=round(r[i]+2.85*.9463,2);r[i+1]=round(r[i+1]+2.85*.3232,2)
+# --- secteur yA
+def ya_toit(b,plans,choix,col=None):# même contour, nouveaux pans
+    o=b['T'];q=[(b['r'][i],b['r'][i+1]) for i in range(0,len(b['r']),2)];N=toit(q,o[0],plans,choix,col or b['pc'][0]);b.update({k:v for k,v in N.items() if k in('T','pt','pc')})
+def ya_corrige(T):
+    if '2226' in T:# l'aile ouest a son propre toit à deux pans, plus bas (laser)
+        u0,w0=-1962.63,-1309.095
+        ya_toit(T['2226'],[(.4073,0,1683.337-.4073*u0),(-.4028,0,1691.669+.4028*u0),(0,.36,1684.3-.36*(w0+3.2)),(0,-.36,1684.3+.36*(w0+3.2))],lambda u,w:(2 if w-w0<3.2 else 3) if u-u0<4.4 else int(u-u0>10.3))
+    if '2059' in T:# deux grands pignons, aile basse à l'ouest, petit pignon au sud (laser)
+        u0,w0=-2221.63,-859.96;P=lambda a,b,x,z:(a,b,z-a*(u0+x)-b*(w0+x))
+        def ch(u,w):
+            u-=u0;w-=w0
+            if 8.9<=u<=16 and w>(11.5 if u<13.4 else 10.9):return 7+int(u>11.7)
+            if u<3.4:return 6 if w>9.2 else 4+int(w>4.9)
+            return int(u>9.05) if u<13.6 else 2+int(u>18.1)
+        ya_toit(T['2059'],[P(.45,0,9.05,1697.85),P(-.45,0,9.05,1697.85),P(.45,0,18.1,1698.25),P(-.45,0,18.1,1698.25),P(0,.44,4.9,1694.65),P(0,-.44,4.9,1694.65),P(0,-.4,9.2,1690.7),P(.45,0,11.7,1694.),P(-.45,0,11.7,1694.)],ch)
+    if '1049' in T:# appentis à deux pans, faîte nord-sud (laser) ; le reste du contour du plan était un vide au pied du 1653
+        a,b=(-1643.26,-1633.07),(-1650.35,-1634.1);n=(.1438*3.6,-.9896*3.6);q=[a,b,(b[0]+n[0],b[1]+n[1]),(a[0]+n[0],a[1]+n[1])];t=math.atan2(1.03,7.09);c,s=math.cos(t),math.sin(t);uf=a[0]*c+a[1]*s-4.75
+        N=toit(q,t,[(.42,0,1680.5-.42*uf),(-.34,0,1680.5+.34*uf)],lambda u,w:int(u>uf),'#a9adb0');T['1049'].update({k:N[k] for k in('r','T','pt','pc','ch')})
+# Secteur yD (est) : à coller dans w/ajouts.py ; yd_corrige(T) à la fin de la ligne « valberg » de corrige()
+def yd_corrige(T):
+    # 2577 : remise à deux pans égaux (laser : faîte 1640,35, pente .55) ; 2179 : appentis collé contre elle
+    if '2577' in T:
+        n,d=np.array([.826,.5638]),np.array([-.5638,.826]);o=np.array([-930.97,-883.47])
+        q=[o+n*a+d*b for a,b in[(.3,.2),(3.65,.2),(3.65,5.85),(.3,5.85)]];f=o+n*1.95
+        T['2577'].update(maison([tuple(p) for p in q],[.2,.35,.5,.3],math.atan2(n[1],n[0]),[(*f,.55*n[0],.55*n[1],1640.35),(*f,-.55*n[0],-.55*n[1],1640.35)],lambda x,z:int((x-f[0])*n[0]+(z-f[1])*n[1]>0),['#b9b6b0','#b9b6b0'],[]))
+    if '2179' in T:
+        r=T['2179']['r']
+        for i in(0,6):r[i]=round(r[i]-.5*.826,2);r[i+1]=round(r[i+1]-.5*.5638,2)
+    # 1206 : deux pans raides (laser : faîte 1687,25, bords 1685,4)
+    if '1206' in T:
+        n,d=np.array([.8367,.5477]),np.array([-.5477,.8367]);o=np.array([-856.52,-1053.62]);f=o+n*1.94
+        q=[o+n*a+d*b for a,b in[(.2,.2),(3.74,.2),(3.74,5.7),(.2,5.7)]]
+        T['1206'].update(maison([tuple(p) for p in q],[.2]*4,math.atan2(n[1],n[0]),[(*f,.95*n[0],.95*n[1],1687.25),(*f,-.95*n[0],-.95*n[1],1687.25)],lambda x,z:int((x-f[0])*n[0]+(z-f[1])*n[1]>0),['#80503f','#80503f'],[]))
+    # 1020 : la dalle s'arrête derrière les glissières stockées (bande de 2,4 m à l'ouest à ciel ouvert)
+    if '1020' in T:
+        r=T['1020']['r']
+        for i in(0,10):r[i]=round(r[i]+2.09,2);r[i+1]=round(r[i+1]+1.18,2)
+    # 1281 : souche blanche adossée à la façade est (laser : 1668,2 en -1288.8,-1168.9)
+    if '1281' in T:T['1281']['ch'].append([-1288.8,-1168.9,.95,1668.3])
+def yc_neufs():return{}
+def yc_corrige(T):# toits relus au laser : 2219 (tôle à deux pans, relevé plat à tort), 1943, 1946
+    if '2219' in T:
+        P=T['2219'];r=np.array(P['r']).reshape(-1,2);t=P['T'][0]
+        P.update({k:v for k,v in toit([tuple(x) for x in r],t,[(.2,0,1673.85+.2*2270.4),(-.19,0,1673.85-.19*2270.4)],lambda u,w:int(u>-2270.4),['#8f98a3','#8f98a3']).items() if k in('T','pt','pc')},ch=[])
+    # 1943 et 1946 : pavillons bas à quatre pans, faîtes et pentes relevés au laser (les anciens plans étaient plats et déchiquetés)
+    def pav(n,zones,col):# zones : (condition(a,b), plans (pente a, pente b, altitude à a=b=0)) ; a, b depuis le coin de la boîte du toit ; le plan le plus bas l'emporte
+        if n not in T:return
+        P=T[n];r=np.array(P['r']).reshape(-1,2);t=P['T'][0];c,s=math.cos(t),math.sin(t);u0=(r[:,0]*c+r[:,1]*s).min();w0=(-r[:,0]*s+r[:,1]*c).min();pl=[];id=[]
+        for f,p in zones:id.append((f,list(range(len(pl),len(pl)+len(p)))));pl+=[(x,y,z-x*u0-y*w0) for x,y,z in p]
+        def ch(u,w):
+            for f,i in id:
+                if f(u-u0,w-w0):return min(i,key=lambda j:pl[j][0]*u+pl[j][1]*w+pl[j][2])
+        P.update({k:v for k,v in toit([tuple(x) for x in r],t,pl,ch,[col]*len(pl)).items() if k in('T','pt','pc')})
+    cr=lambda a,b,h,p,q:[(p,0,h-p*a),(-p,0,h+p*a),(0,q,h-q*b),(0,-q,h+q*b)]
+    pav('1943',[(lambda a,b:a<16.8 and b>14,[(0,0,1685.8)]),(lambda a,b:a<8.4,[(.24,0,1687.3-.24*4.9),(-.24,0,1687.3+.24*4.9)]),
+        (lambda a,b:a<16.6,[(.2,0,1686.2-.2*8.6),(-.2,0,1687-.05+.2*13.7),(0,-.25,1689.17)]),(lambda a,b:b>13,cr(22.4,17.2,1687.1,.22,.2)),
+        (lambda a,b:a<18.4 or b>11.6 and a<22.6,[(0,0,1685.75)]),(lambda a,b:True,cr(23.6,6.3,1687.2,.2,.18))],'#b3aba2')
+    pav('1946',[(lambda a,b:a<2.5,[(0,.3,1684.95)]),(lambda a,b:True,cr(6.9,4.1,1688.4,.2,.2))],'#b5b0a6')
+# Secteur yB (centre de Valberg) : à coller à la fin de w/ajouts.py ; yb_corrige(T) à la fin de la ligne « valberg » de corrige()
+def yb_corrige(T):
+    # 1651 (Hôtel Les Mélèzes) : la bosse de 2 m devant la façade sud était le store de la terrasse, pas un mur ; toit inchangé
+    if '1651' in T:
+        q=np.array(T['1651']['r'],float).reshape(-1,2)
+        if len(q)==10:garde_pans(T['1651'],[tuple(q[i]) for i in range(5)]+[(-1638.36,-1485.56)]+[tuple(q[i]) for i in(8,9)])
+    # 2729 : portique du parking, 7,7 m de front (laser et photo da688ea2)
+    if '2729' in T:T['2729'].update(terrasse([(-1519.5,-1559.8),(-1519.5,-1552.1),(-1526.2,-1552.3),(-1526.2,-1557.0)],1679.6,'#a5a096'))
+# Secteur uE (Valberg, haut du versant est) : à coller à la fin de w/ajouts.py ; ue_corrige(T) à la fin de la ligne « valberg » de corrige()
+def ue_corrige(T):
+    # 2068 : le décroché de la façade ouest est à 3,9 m de l'angle sud, pas à 9,8 m (laser et photo 3eb786a1) ; toit inchangé
+    if '2068' in T:
+        q=np.array(T['2068']['r'],float).reshape(-1,2)
+        if len(q)==12:garde_pans(T['2068'],[tuple(q[i]) for i in range(10)]+[(-1368.69,-1421.64),(-1370.02,-1422.43)])
+    # 2013 : pignon collé au mur de 1270, comme avant le dessin (une façade mb= ne pivote plus dans mitoyens.py, tout le décor glissait de 1,1 m)
+    if '2013' in T:
+        q=np.array(T['2013']['r'],float).reshape(-1,2)
+        if len(q)==8:garde_pans(T['2013'],[(-1343.06,-1554.3),(-1332.07,-1556.57)]+[tuple(q[i]) for i in range(2,8)])
+    # souches redessinées par va_ue.js (mêmes places, laser) : 1267, 1268, deux de 1278 ; la troisième de 1278 est la tour d'enduit ; 2020 : les « souches » étaient le grand toit de la maison
+    for n in('1267','1268','2020'):
+        if n in T:T[n]['ch']=[]
+    if '1278' in T:T['1278']['ch']=[c for c in T['1278']['ch'] if abs(c[0]+1345.27)<.5]
+    # 1285 : toit de tôle sombre à faible pente, pas une toiture-terrasse
+    if '1285' in T:T['1285']['pt'][0]=0
+# Secteur uF (versant est de Valberg, partie basse) : à coller à la fin de w/ajouts.py ; uf_corrige(T) à la fin de la ligne « valberg » de corrige()
+def uf_corrige(T):
+    # 1321 : la photo aérienne et les photos de rue montrent un auvent sur poteaux et un chalet au dernier niveau, bâtis après le laser ; s le long de la façade depuis l'angle ouest, k vers la rue
+    if '1321' in T:
+        W=np.array([-1209.84,-1237.71]);d=np.array([.8128,.5826]);o=np.array([-.5826,.8128]);at=lambda s,k:tuple(W+d*s+o*k)
+        pl=lambda s,k,ps,pk,h:(*at(s,k),*(d*ps+o*pk),h)
+        P=[pl(0,-6,0,0,1671.75),pl(6.2,-12,.4,0,1677.6),pl(6.2,-12,-.4,0,1677.6),pl(20,-10,0,0,1672.1),pl(20,.3,0,-.37,1671.8),pl(13.1,0,.6,0,1673.4),pl(13.1,0,-.6,0,1673.4)]
+        def choix(x,z):
+            q=np.array([x,z])-W;s=float(q@d);k=float(q@o)
+            if k>-4.1 and 4.1<s<23.75:return 4 if 1673.4-.6*abs(s-13.1)<1671.8+.37*(.3-k) else 5+int(s>13.1)
+            if k<-10 and s<12:return 1+int(s>6.2)
+            return 0 if s<13.4 else 3
+        b=maison([at(*p) for p in((0,-18),(28.4,-18),(28.4,-2.4),(23.7,-2.4),(23.7,-2),(4.2,-2),(4.2,-2.4),(0,-2.4))],[.1,.1,.1,.1,2.4,.1,.1,.1],math.atan2(d[1],d[0]),P,choix,['#d9d4cc','#857d76','#a39b93','#c9c2b9','#8d857d','#8d857d','#a8a098'],[[*map(lambda v:round(float(v),2),at(3.7,-12)),.9,1678.2],[-1192.0,-1238.5,1.05,1673.45],[-1182.6,-1231.4,1.05,1673.37]])
+        b['pt']=[1,0,0,1,0,0,0];T['1321'].update(b)
+    # 1301 : ailes décalées relevées au laser (le plan simplifiait en un rectangle à une encoche) ; u depuis l'angle nord-est vers l'ouest, v vers le fond
+    if '1301' in T:
+        A=np.array([-1248.78,-1316.05]);d=np.array([-.892,-.452]);n=np.array([-.454,.891]);at=lambda u,v:tuple(A+d*u+n*v)
+        P=[(*at(3.75,5),*(d*.52),1687.6),(*at(3.75,5),*(d*-.52),1687.6)]
+        T['1301'].update(maison([at(*p) for p in((8.4,0),(0,0),(0,3.94),(-2.7,3.94),(-2.7,10.2),(1.2,10.2),(1.2,12.9),(10.4,12.9),(10.4,3.3),(8.4,3.3))],[0]*10,math.atan2(.452,.892),P,lambda x,z:int(float((np.array([x,z])-A)@d)>3.75),'#8b8a86',[[-1256.65,-1314.08,.36,1687.75]]))
+    # 1271 : le mur côté 1318 va jusqu'à la voisine (photo de rue) ; une grande souche blanche, l'autre n'est qu'un évent
+    if '1271' in T:
+        b=toit([(-1213.37,-1394.61),(-1205.12,-1402.23),(-1196.1,-1392.48),(-1203.32,-1383.73)],-.74589,[(-.1494,0,1726.038)],lambda u,w:0,'#dce0e1')
+        T['1271'].update({k:b[k] for k in('r','T','pc','pt')});T['1271']['ch']=[[-1210.65,-1395.67,1.0,1719.33],[-1204.38,-1392.66,.36,1718.3]]
+    # 2678 : terrasse du 2015, contour lu sur la photo aérienne
+    if '2678' in T:T['2678'].update(terrasse([(-1222.8,-1242.0),(-1225.1,-1236.5),(-1219.5,-1233.1),(-1216.6,-1236.8),(-1215.9,-1239.15)],1662.2,'#b5a08a'))
+# Descente vers Beuil, secteur uD : à coller à la fin de w/ajouts.py ; ud_corrige(T) à la fin de la ligne « valberg » de corrige() ; R.update(ud_neufs()) avant « return R » de valberg(). n : premier numéro libre (N1, N2)
+def ud_pans(b,q,I=None):# nouveau contour (ou le même), pans I de l'ancien toit prolongés, le plus bas l'emporte ; faîte posé entre deux cases
+    o=b['T'];t,u0,w0=o[:3];I=list(I if I is not None else range(len(o[8])));q=q or [(b['r'][i],b['r'][i+1]) for i in range(0,len(b['r']),2)];Q=np.array(q,float);c,s=math.cos(t),math.sin(t)
+    P=[(o[8][i][0],o[8][i][1],o[8][i][2]-o[8][i][0]*u0-o[8][i][1]*w0) for i in I];f=lambda u,w:min(range(len(P)),key=lambda j:P[j][0]*u+P[j][1]*w+P[j][2]);pas=.5
+    if len(P)==2:# pas ajusté pour que le faîte tombe sur un bord de case
+        k=0 if abs(P[0][0]-P[1][0])>abs(P[0][1]-P[1][1]) else 1;v=(Q[:,0]*c+Q[:,1]*s) if k==0 else (-Q[:,0]*s+Q[:,1]*c);d=(P[1][2]-P[0][2])/(P[0][k]-P[1][k]);L=v.max()-v.min();best=9
+        for n in range(max(4,int(L/.6)),int(L/.28)+2):
+            e=abs((d-v.min())/(L/n)-round((d-v.min())/(L/n)))*L/n
+            if e<best-.02:best=e;pas=L/n
+    N=toit(q,t,P,f,'#000000',0,pas);b.update({k:N[k] for k in('r','T','pt')},pc=[b['pc'][i] for i in I])
+def ud_sapet(s,t):return(-705.83+.683*s-.7305*t,-643.32+.7305*s+.683*t)# caisse de la Tête du Sapet : s le long de la route depuis le coin nord, t vers l'arrière
+def ud_pl(k,x,z,a,b,h):c,s=math.cos(k),math.sin(k);return(a*c+b*s,-a*s+b*c,h-a*x-b*z)# pan donné par un point, ses pentes en x et z et son altitude
+def ud_corrige(T):
+    A=ud_sapet
+    if '1132' in T:# caisse : un seul pan montant vers l'arrière ; tour et abri à part (N1, N2), avant-toit devant la tour
+        b=T['1132'];b.update({k:v for k,v in toit([A(.25,.06),A(3.4,.06),A(3.4,0),A(16.53,0),A(16.53,8),A(3.32,8),A(3.32,5),A(.25,5)],-.752,[ud_pl(-.752,*A(0,0),.206*-.7305,.206*.683,1622.92)],lambda u,w:0,'#aaa59d').items() if k in('r','T','pt','pc')},ch=[],f=[])
+    if '2048' in T:# le relevé prenait le grand balcon pour un volume couvert
+        ud_pans(T['2048'],[(-635.61,-652.84),(-628.88,-657.73),(-620.87,-646.7),(-627.61,-641.8)],[0,1])
+    if '2554' in T:# le pan sud descend 1,6 m plus bas au-dessus de la loge (laser, photo aérienne)
+        ud_pans(T['2554'],[(-692.62,-683.39),(-682.69,-688.57),(-680.62,-684.61),(-679.06,-685.42),(-676.96,-681.41),(-678.23,-680.74),(-676.35,-677.13),(-680.37,-675.03),(-679.63,-673.61),(-685.83,-670.38)],[0,1])
+    if '912' in T:# ancien hôtel : un seul grand pan montant vers le sud ; terrasses ouvertes retirées des volumes
+        f=lambda P:[(u*.99305-w*.11773,u*.11773+w*.99305) for u,w in P]
+        ud_pans(T['912'],f([(-896.27,-573.35),(-879.83,-573.35),(-879.83,-562.4),(-890.6,-562.4),(-890.6,-566.7),(-896.27,-566.7)]),[0])
+        ud_pans(T['2557'],f([(-879.83,-573.2),(-874.1,-573.2),(-874.1,-562.3),(-879.83,-562.3)]),[0])
+        b=T['1316'];b.update({k:v for k,v in terrasse([(-818.1,-661.75),(-809.46,-660.75),(-809.75,-658.25),(-818.4,-659.25)],1631.05,'#cfccc4').items() if k in('r','T','pt','pc','te')},ch=[],f=[])
+    if '1171' in T:# le pan de bardeaux monte jusqu'au faîte du 969 : plus de vide entre les deux toits
+        b=T['1171'];o=b['T'];b['T']=[*o[:7],base64.b64encode(bytes(o[5]*o[6])).decode(),[[1.6,0.,1636.35]]];b['pt']=[0];b['pc']=b['pc'][:1]
+    if '987' in T:# le laser arrête le toit 1,3 m plus tôt au-dessus de la terrasse ; souche oubliée
+        p=lambda u,n:(-836.7+.862*u-.507*n,-831.0+.507*u+.862*n);b=T['987'];q=[(b['r'][i],b['r'][i+1]) for i in range(0,len(b['r']),2)]
+        ud_pans(b,[(x-.507*-1.28*(k>.2),z+.862*-1.28*(k>.2)) for x,z in q for k in[(x+836.7)*-.507+(z+831.0)*.862]],None);b['ch']=[[-829.2,-837.45,1.2,1643.7]]
+        if '2667' in T:# terrasse sur garages : du mur du chalet au bord relevé par le laser, 11 m
+            b=T['2667'];b.update({k:v for k,v in terrasse([p(-.5,.97),p(-.5,-1.95),p(10.6,-1.95),p(10.6,.97)],1633.83,'#a39d92').items() if k in('r','T','pt','pc','te')},f=[])
+    for n in('1226','2172'):# faîte en dents de scie : deux pans francs
+        if n in T:ud_pans(T[n],None)
+    if '1226' in T:# faîte décalé de 50 cm vers l'est, comme le laser
+        b=T['1226'];b['T'][8]=[[x[0],x[1],x[2]+(-.45 if x[0]*math.cos(b['T'][0])-x[1]*math.sin(b['T'][0])>0 else .85)] for x in b['T'][8]];ud_pans(b,None)
+    for n,c in(('1311',[[-874.7,-657.2,.9,1635.68],[-871.8,-656.9,1.2,1636.73]]),('1306',[[-937.5,-688.0,.9,1653.09],[-935.0,-688.8,.9,1653.11]]),('2569',[[-467.6,-770.7,1.2,1685.17]])):# souches vues au laser, absentes du relevé
+        if n in T:T[n]['ch']=[*T[n].get('ch',[]),*c]
+    if '954' in T and '2172' in T:# 954 prolonge le toit du 2172
+        b=T['954'];q=[(b['r'][i],b['r'][i+1]) for i in range(0,len(b['r']),2)];K=dict(T=T['2172']['T'],r=b['r'],pc=T['2172']['pc'],pt=[0,0]);ud_pans(K,q);b.update({k:K[k] for k in('r','T','pt')},pc=b['pc'])
+def ud_neufs(n=2739):# N1 : tour de la Tête du Sapet ; N2 : abri de lames à l'arrière de la caisse
+    A=ud_sapet;q=[A(0,1.85),A(3.5,1.85),A(3.5,5.56),A(0,5.56)];k=-.752;g=(-.7305,.683);pl=lambda *a:ud_pl(k,*a)
+    t1=toit(q,k,[pl(*A(0,1.85),-.19*g[0],-.19*g[1],1628.65)],lambda u,w:0,'#8f8b86')
+    s=(.683,.7305);P=[pl(*A(10.48,8),-.19*g[0],-.19*g[1],1623.95),pl(*A(16.55,11.73),-.3*s[0],-.3*s[1],1623.24)]
+    t2=toit([A(10.48,8.02),A(16.55,8.02),A(16.55,11.73),A(10.48,11.73)],k,P,lambda u,w:min((0,1),key=lambda j:P[j][0]*u+P[j][1]*w+P[j][2]),['#8b918f','#9aa09c'],0,.4)
+    return{str(n+i):dict(b,x='') for i,b in enumerate((t1,t2))}
+# --- secteur centre (uA) : à coller à la fin de ajouts.py ; dans corrige(), pour z=='valberg', après les autres : ua_corrige(T)
+def ua_corrige(T):
+    # 2214 : façade nord-est en ligne brisée, aile est à angle rentrant, loge ouverte à l'angle sud-est (laser et photos c0b26d9d, e17a89b2, 581f5289)
+    if '2214' in T:garde_pans(T['2214'],[(-1611.75,-1562.8),(-1604.97,-1555.60),(-1604.83,-1555.74),(-1600.53,-1551.27),(-1600.8,-1549.1),(-1595.2,-1548.0),(-1595.55,-1543.4),(-1596.1,-1543.5),(-1597.185,-1535.7),(-1602.13,-1536.44),(-1602.145,-1536.34),(-1614.5,-1538.2)]);T['2214']['ch'][0]=[-1602.1,-1551.12,1.25,1686.1]
+    # 1051 : loges d'angle de 1,75 m au pignon ouest, sous le même toit (e008fe3d, 42175254) ; deux côtés de plus : 3 à 7 deviennent 5 à 9
+    if '1051' in T:garde_pans(T['1051'],[(-1613.07,-1597.04),(-1608.92,-1601.12),(-1610.45,-1602.68),(-1608.76,-1604.34),(-1608.83,-1604.41),(-1603.07,-1610.07),(-1559.5,-1565.75),(-1569.55,-1555.86),(-1572.2,-1558.55),(-1573.74,-1557.04)])
+    # 1661 : le corps haut avance de 2,6 m au nord-est, au-dessus du toit de 1662
+    if '1661' in T:garde_pans(T['1661'],[(-1494.71,-1415.92),(-1485.14,-1407.68),(-1496.25,-1395.24),(-1505.64,-1403.69)])
+    # 689 : une seule souche, petite, près du faîte est ; 731 : la souche du milieu est l'édicule du toit, déjà dans les pans (couverture brun rose)
+    if '689' in T:T['689']['ch']=[[-1453.6,-1435.0,1.0,1682.8]]
+    if '731' in T:
+        T['731']['ch']=[c for c in T['731'].get('ch',[]) if math.hypot(c[0]+1530.62,c[1]+1506.89)>.5]
+        if len(T['731'].get('pc',[]))>1:T['731']['pc'][1]='#a5604e'
+    # 1645 : deux souches hautes et étroites au fond du toit (2dc63903)
+    if '1645' in T:T['1645']['ch']=[[-1540.98,-1429.34,1.05,1682.1],[-1543.36,-1429.62,1.05,1682.1]]
+# --- secteur uB : nord et haut de Valberg. À coller dans w/ajouts.py ; ub_corrige(T) à la fin de la ligne « valberg » de corrige()
+def ub_boite(t,u0,u1,w0,w1,deb,plans,col,ch=(),faite='w',f=None):# murs dans les axes du toit ; deb : débords (w0,u1,w1,u0) ; plans (pente u, pente w, altitude) comptés depuis (f sur l'axe, 0)
+    c,s=math.cos(t),math.sin(t);m=[(u0,w0),(u1,w0),(u1,w1),(u0,w1)];q=uw(t,[(u0-deb[3],w0-deb[0]),(u1+deb[1],w0-deb[0]),(u1+deb[1],w1+deb[2]),(u0-deb[3],w1+deb[2])])
+    P=[(a,b,h-(a*f if faite=='u' else b*f)) for a,b,h in plans]
+    return dict(toit(q,t,P,(lambda u,w:int(u>f)) if faite=='u' else (lambda u,w:int(w>f)),col),ch=[list(x) for x in ch])
+def ub_corrige(T):
+    def met(k,N):T[k].update({a:N[a] for a in('r','T','pt','pc','ch')})
+    # 767 : chalet au grand pignon sur la route ; le laser, gêné par les mélèzes, avait découpé le contour ; pans au laser, longueur d'après photos et plan
+    if '767' in T:t=-.4333;met('767',ub_boite(t,-717.5,-710.1,-2538.05,-2528.3,(1.,.6,1.,.4),[(0,.53,1727.5),(0,-.53,1727.5)],'#a89a88',[[-1709.5,-1998.5,1.25,1728.1]],'w',-2533.6))
+    # 561 : carré du plan, deux pans raides au laser (faîte 1731,75)
+    if '561' in T:t=-.7423;met('561',ub_boite(t,10.6,18.8,-2554.2,-2546.3,(.95,.95,1.1,.8),[(0,.975,1731.75),(0,-.93,1731.75)],T['561']['pc'][0],T['561']['ch'][:1],'w',-2550.37))
+    # 683 : deux pans ; le balcon sud avait été pris pour un pan bas
+    if '683' in T:t=.4181;met('683',ub_boite(t,-2238.1,-2228.1,-1022.3,-1013.9,(.7,.75,.95,.75),[(.47,0,1744.65),(-.52,0,1744.65)],T['683']['pc'][0],T['683']['ch'],'u',-2232.55))
+    # 675 : rectangle du laser, sans les échancrures dues aux arbres
+    if '675' in T:t=-.5003;met('675',ub_boite(t,-598.65,-592.4,-2507.9,-2497.7,(.6,.6,.7,.62),[(0,.532,1730.92),(0,-.635,1730.92)],T['675']['pc'][0],T['675']['ch'],'w',-2502.58))
+    # 1962 : garage sous dalle au bord de la route, entrée du laser et du plan
+    if '1962' in T:t=-.6301;met('1962',dict(toit(uw(t,[(-284.1,-2512.9),(-279.2,-2512.9),(-279.2,-2507.6),(-284.1,-2507.6)]),t,[(0,0,1722.7)],lambda u,w:0,'#8f8b84',1)))
+    # 1689 : chalet fini après le relevé laser ; contour du plan de 2024, hauteurs d'après photo
+    if '1689' in T:
+        t=-.112;H,f,g,p=1747.2,-1341.7,-1337.5,.33;q=uw(t,[(-1348.1,-1990.4),(-1341.4,-1990.4),(-1341.4,-1997.2),(-1333.6,-1997.2),(-1333.6,-1988.7),(-1335.4,-1988.7),(-1335.4,-1978.8),(-1348.1,-1978.8)])
+        met('1689',toit(q,t,[(p,0,H-p*f),(-p,0,H+p*f),(p,0,H-.9-p*g),(-p,0,H-.9+p*g)],lambda u,w:int(u>f) if w>-1989.6 else 2+int(u>g),'#77777a'))
+def uh_corrige(T):# ouest et sud de Valberg
+    # 560 : débords réels au laser, avancée et loge des balcons ; petit pan nord du pignon de devant dans va_uh.js
+    if '560' in T:
+        P=lambda s,w:(-1898.36-.431*s+.902*w,-1683.3-.902*s-.431*w)
+        garde_pans(T['560'],[P(11.7,1.76),P(11.7,6.75),P(13.9,6.75),P(13.9,12.24),P(.6,12.24),P(.6,1.2),P(4.4,1.2),P(4.4,1.7),P(6.2,1.7),P(6.2,1.76)])
+    # 539 : rive sud d'un seul trait, cachée par les épicéas au laser (mesurée sur deux photos)
+    if '539' in T:garde_pans(T['539'],[(-1852.02,-1660.04),(-1842.11,-1666.4),(-1836.93,-1658.32),(-1846.84,-1651.97)])
+    # 685 : façade sud d'un seul alignement, faîtage sans le pan parasite
+    if '685' in T:
+        b=T['685'];garde_pans(b,[(-1609.18,-1148.04),(-1588.05,-1147.46),(-1587.97,-1150.66),(-1577.0,-1150.36),(-1577.43,-1134.03),(-1609.53,-1134.9)])
+        o=list(b['T']);nu,nw=o[5:7];M=np.frombuffer(base64.b64decode(o[7]),'u1').reshape(nw,nu).copy();h=lambda q,i,j:q[0]*(i+.5)*o[3]+q[1]*(j+.5)*o[4]+q[2]
+        for j in range(nw):
+            for i in range(nu):
+                if M[j,i]==4:M[j,i]=0 if h(o[8][0],i,j)<h(o[8][1],i,j) else 1
+        o[7]=base64.b64encode(M.tobytes()).decode();b['T']=o
+    # 2661 : le bord du parking est un peu de biais par rapport au plan (laser)
+    if '2661' in T:garde_pans(T['2661'],[(-1435.74,-1327.27),(-1428.61,-1331.91),(-1416.09,-1308.85),(-1421.46,-1305.35)])
+def uc_corrige(T):# secteur est : maisons du plan qui n'en font qu'une au laser, cheminées dessinées à part
+    import math
+    def fond(a,b,n):f=T[a].get('f',[])+T[b].get('f',[])+[b];T[a].update(n);T[a]['f']=f;T.pop(b)
+    def cadre(o,n):d=(-n[1],n[0]);return lambda a,b:(round(o[0]+n[0]*a+d[0]*b,2),round(o[1]+n[1]*a+d[1]*b,2))
+    # 1160 et 946 : une seule grange, un faîte ; l'appentis de tôle du coin sud-est est dessiné par va_uc.js
+    n=(.9395,.3427);P=cadre((-716.07,-992.23),n);f=P(2.765,0)
+    fond('1160','946',maison([P(.3,.2),P(6.03,.2),P(6.03,14.39),P(.3,14.39)],[.2,.3,.2,.3],math.atan2(n[1],n[0]),[(*f,n[0],n[1],1686.6),(*f,-n[0],-n[1],1686.6)],lambda x,z:int((x-f[0])*n[0]+(z-f[1])*n[1]>0),'#b8ad98',[]))
+    # 1191 et 1192 : une maison à deux pans, sans marche au faîte
+    n2=(.9716,.2368);P2=cadre((-596.06,-732.78),n2);g=P2(3.78,0)
+    fond('1191','1192',maison([P2(.45,.45),P2(7.15,.45),P2(7.15,11.1),P2(.45,11.1)],[.45]*4,math.atan2(n2[1],n2[0]),[(*g,n2[0]*.62,n2[1]*.62,1658.0),(*g,-n2[0]*.62,-n2[1]*.62,1658.0)],lambda x,z:int((x-g[0])*n2[0]+(z-g[1])*n2[1]>0),'#978d87',[[-592.75,-727.96,.76,1658.6]]))
+    # 1036 et 1035 : un seul pan qui descend vers l'est
+    fond('1036','1035',dict(toit([(-1373.7,-1627.0),(-1360.3,-1624.81),(-1360.74,-1622.25),(-1363.38,-1622.7),(-1365.67,-1609.54),(-1376.0,-1611.4)],.17257,[(-.152,0,1475.52)],lambda u,w:0,'#6d6761'),ch=[]))
+    T['1041']['ch']=[];T['2647']['pc']=['#9f9a90']*len(T['2647']['pc'])
+    T['2583'].update(ch=[],te=1) # fausse cheminée : poteau de la clôture
+# Secteur uG (Valberg, nord-est) : à coller à la fin de w/ajouts.py ; ug_corrige(T) à la fin de la ligne « valberg » de corrige() ; **ug_neufs() dans le dictionnaire rendu par valberg()
+def ug_corrige(T):
+    def pts(k):return[(T[k]['r'][i],T[k]['r'][i+1]) for i in range(0,len(T[k]['r']),2)]
+    def rep(a,d):d=np.array(d,float)/np.hypot(*d);a=np.array(a,float);return lambda u,k:tuple(a+d*u+np.array([-d[1],d[0]])*k)
+    def pousse(k,dep):# côté : déplacement vers le dehors, en mètres ; mêmes pans
+        q=np.array(pts(k),float);n=len(q);D_=np.roll(q,-1,0)-q;D_/=np.hypot(*D_.T)[:,None];O=np.stack([D_[:,1],-D_[:,0]],1);r=[]
+        for i in range(n):
+            a,b=O[i-1],O[i];A=np.array([a,b]);v=np.array([a@q[i]+dep.get((i-1)%n,0),b@q[i]+dep.get(i,0)]);r.append(tuple(np.linalg.solve(A,v)) if abs(np.linalg.det(A))>.05 else tuple(q[i]+b*dep.get(i,0)))
+        garde_pans(T[k],r)
+    def etiq(b,f,plan,col,plat=0):# pan de plus, là où f(x,z)
+        o=b['T'];t,u0,w0,du,dw,nu,nw=o[:7];L=bytearray(base64.b64decode(o[7]));c,s=math.cos(t),math.sin(t);n=len(o[8])
+        for j in range(nw):
+            for i in range(nu):
+                u,w=u0+(i+.5)*du,w0+(j+.5)*dw
+                if f(u*c-w*s,u*s+w*c):L[j*nu+i]=n
+        gx,gz,h=plan;o[7]=base64.b64encode(bytes(L)).decode();o[8]=list(o[8])+[[round(gx*c+gz*s,4),round(-gx*s+gz*c,4),round(h+gx*(u0*c-w0*s)+gz*(u0*s+w0*c),3)]];b['pc']=list(b['pc'])+[col];b['pt']=list(b['pt'])+[plat]
+    if '1303' in T:# école de neige : le losange nord porte un petit toit à deux pans, faîte à plat, au lieu du prolongement du grand pan
+        b=T['1303'];t=b['T'][0];c,s=math.cos(t),math.sin(t);a0,w0=b['T'][1],b['T'][2];p=b['T'][8][0];G=(p[0],p[1],p[2]-p[0]*a0-p[1]*w0);N,F,g,d=[(x*c+z*s,-x*s+z*c) for x,z in((-787.1,-1669.35),(-788.95,-1658.75),(-793.7,-1664.6),(-782.6,-1663))]
+        def par(q):
+            A=np.array([[*N,1],[*F,1],[*q,1]]);return tuple(np.linalg.solve(A,[1651.5,1651.5,G[0]*q[0]+G[1]*q[1]+G[2]]))
+        P=[G,par(g),par(d)];cote=lambda u,w:(F[0]-N[0])*(w-N[1])-(F[1]-N[1])*(u-N[0]);sg=cote(*g)>0
+        def choix(u,w):
+            k=1 if (cote(u,w)>0)==sg else 2;x,z=u*c-w*s,u*s+w*c
+            return k if z<-1658.4 and -797<x<-779 and P[k][0]*u+P[k][1]*w+P[k][2]>G[0]*u+G[1]*w+G[2] else 0
+        ya_toit(b,P,choix,'#baada4')
+    if '1302' in T:# la terrasse et la remise basse (côtés 2 à 6) étaient prises pour le grand toit
+        m=rep((-697.26,-1770.01),(10.98,6.61));garde_pans(T['1302'],[m(0,-8.44),m(14.03,-8.44),m(14.03,-1.75),m(0,-1.75)])
+    if '1244' in T:# le grand pan sud descend 1,8 m plus bas, jusqu'au toit bas du 1243 ; plus d'aile à l'est
+        m=rep((-618,-1701.2),(9.2,3.6));garde_pans(T['1244'],[m(-.27,-5.36),m(14.44,-5.1),m(14.3,.8),m(-.4,.75)])
+        o=T['1244']['T'];o[8]=o[8][:2];o[7]=base64.b64encode(bytes(int(o[8][1][0]*u+o[8][1][1]*w+o[8][1][2]<o[8][0][0]*u+o[8][0][1]*w+o[8][0][2]) for w in[(j+.5)*o[4] for j in range(o[6])] for u in[(i+.5)*o[3] for i in range(o[5])])).decode();T['1244'].update(pc=['#a89f95']*2,pt=[0,0])
+    for k,dep in(('1238',{5:-1.45}),('1236',{3:-1.35}),('1240',{4:-1.0}),('1999',{7:-1.2})):# bords de toit trop larges au laser
+        if k in T:pousse(k,dep)
+    if '1004' in T:q=pts('1004');garde_pans(T['1004'],[(-919.17,-2189.79),q[3],q[4],q[5]]) # l'annexe nord-ouest est une terrasse au ras du sol
+    if '996' in T:q=pts('996');garde_pans(T['996'],q[:4]+[(-1125.75,-1951.69),(-1128.3,-1953.94),(-1129.49,-1952.59),q[5],q[6],q[7]])
+    if '1006' in T:garde_pans(T['1006'],[(-944.9,-2047.9),(-939.6,-2048.25),(-939.3,-2043.95),(-944.6,-2043.55)])
+    if '1999' in T:etiq(T['1999'],lambda x,z:z>-2045.75+(x+936.8)*.133,(0,0,1666.95),'#b9b1a4',1) # terrasse sud, à plat, sous l'avant-toit
+    if '1005' in T:etiq(T['1005'],lambda x,z:z>-2048.95 and x<-944.3,(0,0,1666.7),'#a9a7a2',1)
+    # teintes : un pan photographié à l'ombre avait gardé la couleur de l'ombre ; ici celle du pan éclairé, ou celle vue sur les photos de rue de 2026
+    for k,c in{'2000':'#b3aaa1','2071':'#a59c90','1242':'#c4c4c0','996':'#c6c6c2','1996':'#c6c6c2','1006':'#b7b3ac','1069':'#a8abaa','1004':'#c5bdb2','2190':'#94705f','1088':'#bbb5aa','1302':'#bdb6ac','770':'#94705f','2239':'#bbb1a5'}.items():
+        if k in T:T[k]['pc']=[c]*len(T[k]['pc'])
+    if '770' in T:# un mètre du versant ouest dépassait derrière le pignon nord
+        T['770']['pc'][0]='#a8aaab';o=T['770']['T'];L=bytearray(base64.b64decode(o[7]))
+        for j in(6,7):
+            for i in range(11,19):L[j*o[5]+i]=3 if i<15 else 0
+        o[7]=base64.b64encode(bytes(L)).decode()
+    for k,c in{'2000':[[-861.5,-1819.2,1.15,1640]],'2190':[],'1088':[[-700.2,-1778.5,1.15,1640]]}.items():# souches : photo de 2026 (une seule au 2000 ; celle du 2190 est dessinée par va_ug.js)
+        if k in T:T[k]['ch']=c
+    if '2239' in T:T['2239']['pc'][2]='#8f8e8a'
+    if '2000' in T:T['2000']['pc'][2]='#aaa297'
+def ug_neufs():
+    def rep(a,d):d=np.array(d,float)/np.hypot(*d);a=np.array(a,float);return lambda u,k:tuple(a+d*u+np.array([-d[1],d[0]])*k)
+    m=rep((-697.26,-1770.01),(10.98,6.61))
+    return{'2741':dict(terrasse([m(.2,-2.6),m(12.7,-2.6),m(12.7,.2),m(.2,.2)],1638.75,'#9a9186'),x=''), # terrasse devant le 1302, sur son mur
+     '2742':dict(toit([m(12.75,-5.9),m(17.0,-5.9),m(17.0,.05),m(12.75,.05)],math.atan2(6.61,10.98),[(0,-.09,1639.45-.09*1161.25)],lambda u,w:0,'#c3bcb0'),x='')} # remise basse à l'est du 1302

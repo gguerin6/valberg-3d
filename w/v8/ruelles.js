@@ -1,5 +1,5 @@
 // Ruelles et places pavées du vieux Beuil : posées sur le relief laser de 0,83 m, tracé tiré d'OpenStreetMap et des murs relevés (w/ruelles.py)
-import{surRampe}from'./rampe.js';import*as T from'three';import{ETE,MOU,NEV,LUN,NEI,sun}from'./gfx.js';import{UNSOL,VIL}from'./sols.js';import{RU}from'./ruelles_data.js';
+import{surDome}from'./dome_sol.js';import{surRampe}from'./rampe.js';import*as T from'three';import{ETE,MOU,NEV,LUN,NEI,sun}from'./gfx.js';import{UNSOL,VIL}from'./sols.js';import{RU}from'./ruelles_data.js';
 const cl=(v,a,b)=>v<a?a:v>b?b:v;let D=null;
 export const prepRuelles=i=>{D=i.d};
 const pic=(i,j,b)=>D[(b*RU.h+j)*RU.w+i];
@@ -11,7 +11,8 @@ const PLJ=[[3207,-1375.6],[3203.3,-1369.6],[3205.2,-1367.6],[3201,-1359.2],[3212
 // place San-Bastia : pavée elle aussi (vues à pied de 2015), limite ouest supposée
 const PSB=[[3139.5,-1358],[3150,-1358],[3158,-1357.5],[3157,-1347],[3150,-1345],[3139.5,-1349.5]];
 const dansP=(P,x,z)=>{let c=0;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>z)!==(P[j][1]>z)&&x<(P[j][0]-P[i][0])*(z-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c^=1;return c};
-export const surPlace=(x,z)=>dansP(PLJ,x,z)||dansP(PSB,x,z)||surRampe(x,z);
+const COURS=[[[-1514.1,-1795.1],[-1506.6,-1794.5],[-1505.2,-1793.2],[-1507.5,-1791.6],[-1515.5,-1792.6]],[[-1438.9,-1759.7],[-1426.2,-1755.0],[-1426.0,-1746.6],[-1428.4,-1745.0],[-1434.5,-1750.2],[-1440,-1754.9],[-1443.5,-1758]],[[-1424.2,-1746.9],[-1419.4,-1748.3],[-1416.6,-1750.8],[-1409.3,-1746.3],[-1411.8,-1740.3],[-1413.9,-1737.4],[-1414.5,-1734.2],[-1417.3,-1735],[-1422.3,-1739.2],[-1426.5,-1743.2]]];// devant les garages du 673 et cours des deux maisons neuves de la voie 27 : ni bas-côté, ni voiture garée, ni lampadaire
+export const surPlace=(x,z)=>x<-1400&&z<-1730&&COURS.some(p=>dansP(p,x,z))||dansP(PLJ,x,z)||dansP(PSB,x,z)||surRampe(x,z)||surDome(x,z);
 // hauteur des pavés : au-dessus de la chaussée là où le plan en met une, fondu d'un mètre autour
 let PLH=null;const solP=(x,z,y)=>PLH?PLH(x,z,y):y;
 export function ruelles({PA,hAt,shade,litAt,tx,LYR,NB,NZ,head,mesh,O,q,sc}){

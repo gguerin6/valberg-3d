@@ -1,9 +1,9 @@
 # Positions lues sur les vues aériennes IGN (BD ORTHO, Licence Ouverte 2.0), 500 px = 66 m, centrées sur la photo.
 # vue n° x z du centre | types de cette photo remplacés, puis : type px py [px2 py2] [c=]
 vue 5 -1070.5 -1561.0 | ig
-ig 229 279 c=j
-ig 239 263 c=j
-ig 250 253 c=v
+ig 234.1 244.7 c=v
+ig 224.2 253 c=j
+ig 215.2 261.4 c=b
 vue 10 -1053.5 -1302.4 | cg
 cg 190 283
 cg 198 293
@@ -37,11 +37,14 @@ bar 229 294 247 308
 bar 250 311 310 359
 vue 47 -1443.8 -1400.1 | bar
 bar 229 299 243 302
-vue 48 -1406.1 -1371.4 | bar,jap
+vue 48 -1406.1 -1371.4 | bar,jap,cp,ig
 bar 172 259 196 273
 bar 208 291 224 308
-jap 310 357
-jap 295 387 c=s
+cp 363 415 c=j
+cp 369 426 c=v
+cp 379 435
+cp 392 445
+ig 355 428 c=v
 vue 20 -1344.9 -1635.0 | ig
 vue 60 -1666.5 -1585.9 | jap
 vue 58 -1671.6 -1530.2 | 
@@ -108,3 +111,290 @@ tap 206 315
 tap 236 321
 tap 177 328
 vue 260 1600.3 -976.1 | cg,cp
+# rue Saint-Jean, à ajouter à la fin de mobilier_vues.txt (centres choisis à la main, pas de type remplacé)
+vue 34 -1737.7 -1697
+jar 242.4 251.5
+jar 257.6 250
+vue 29 -1853.5 -2141.6
+cad 250 250
+# bacs de bois plantés d’un petit sapin, route de Combarionne face au 979 (Panoramax 2026, à 1,5 m près ; numéro libre)
+vue 979 -948.9 -816.1
+jar 264.4 268.9
+jar 250 250
+jar 230.3 238.6
+vue 111 -1896.7 -1324.2 | tri
+tri 250 250
+# Valberg, relevé de décembre 2026 (photos de rue IGN 2026, ombres et têtes lues sur la photo aérienne) : lampadaires et mobilier, positions en mètres
+# pose type x z [x2 z2] [c=variante] ; lpd = lampadaire : (vide) crosse à cloche, d double, k mât droit à tête ovale, l tête plate, g vieille crosse, y/z lyre grise/noire, c mât brun du centre, b sur poteau de bois
+# v27 n0 n1 n219
+pose lpd -1076.6 -1349.1
+pose lpd -1099.0 -1349.0
+pose lpd -1155.3 -1353.2
+# v27 ombre, n3 n5
+pose lpd -1193.7 -1363.4
+pose lpd -1220.5 -1389.2
+pose lpd -1240.0 -1413.1
+pose lpd -1262.6 -1436.0
+pose lpd -1286.6 -1457.0
+pose lpd -1306.5 -1479.6
+pose lpd -1323.7 -1504.4
+pose lpd -1342.0 -1534.0
+pose lpd -1352.5 -1559.4
+pose lpd -1350.6 -1589.4
+# v27 n7 n8 n205
+pose lpd -1342.4 -1626.6 c=d
+# v27 ombre, n10-n25
+pose lpd -1379.9 -1718.6 c=k
+pose lpd -1460.9 -1771.4 c=k
+pose lpd -1496.3 -1789.1 c=k
+pose lpd -1536.3 -1792.1 c=k
+pose lpd -1570.1 -1788.3 c=k
+pose lpd -1605.9 -1795.1 c=k
+pose lpd -1639.4 -1806.5 c=k
+pose lpd -1667.6 -1825.9 c=k
+pose lpd -1694.4 -1843.6 c=k
+pose lpd -1718.9 -1868.0 c=k
+pose lpd -1748.5 -1896.4 c=k
+pose lpd -1726.4 -1936.8 c=k
+pose lpd -1717.0 -1972.4 c=k
+pose lpd -1739.8 -2010.0 c=k
+# v27 ombre, n26-n40
+pose lpd -1811.4 -2085.2 c=k
+pose lpd -1830.2 -2112.5 c=k
+pose lpd -1841.9 -2114.9 c=k
+pose lpd -1807.9 -2049.0 c=k
+pose lpd -1794.2 -2023.1 c=k
+pose lpd -1788.8 -1986.1 c=k
+pose lpd -1813.4 -1964.5 c=k
+pose lpd -1834.6 -1949.1 c=k
+pose lpd -1851.0 -1925.2 c=k
+pose lpd -1865.5 -1893.2 c=k
+pose lpd -1864.9 -1850.3 c=k
+pose lpd -1851.0 -1825.8 c=k
+pose lpd -1833.0 -1801.6 c=k
+pose lpd -1813.5 -1777.7 c=k
+pose lpd -1794.6 -1753.4 c=k
+pose lpd -1775.5 -1729.2 c=k
+pose lpd -1756.1 -1711.2 c=k
+pose lpd -1728.8 -1689.2 c=k
+# v27 ombre, n42-n95
+pose lpd -1637.4 -1659.5
+pose lpd -1586.5 -1647.9
+pose lpd -1565.8 -1632.1
+pose lpd -1549.0 -1615.8
+pose lpd -1533.6 -1600.2
+pose lpd -1517.4 -1584.0
+pose lpd -1507.5 -1559.0
+pose lpd -1507.1 -1533.4
+pose lpd -1509.1 -1511.0
+pose lpd -1465.1 -1424.7
+pose lpd -1441.8 -1404.5
+pose lpd -1418.4 -1386.2
+pose lpd -1386.5 -1363.2
+pose lpd -1363.2 -1345.5
+pose lpd -1339.4 -1325.8
+pose lpd -1316.8 -1306.1
+pose lpd -1294.9 -1287.1
+pose lpd -1271.5 -1267.3
+pose lpd -1248.8 -1249.4
+pose lpd -1224.9 -1230.4
+pose lpd -1199.5 -1205.1
+pose lpd -1184.6 -1173.9
+pose lpd -1177.5 -1140.9
+pose lpd -1168.4 -1109.4
+pose lpd -1152.3 -1082.1
+pose lpd -1130.4 -1057.0
+pose lpd -1106.3 -1035.5
+pose lpd -1086.4 -1018.7
+pose lpd -1062.4 -997.3
+pose lpd -1036.9 -974.4
+pose lpd -1015.4 -951.7
+pose lpd -995.8 -931.8
+pose lpd -974.0 -910.3
+pose lpd -950.3 -889.9
+pose lpd -919.2 -869.2
+pose lpd -891.2 -852.6
+pose lpd -860.5 -836.3
+pose lpd -832.5 -819.1
+pose lpd -805.3 -799.5
+# v64 ombre, n250-n256
+pose lpd -726.7 -723.9 c=k
+pose lpd -708.5 -691.6 c=k
+pose lpd -691.6 -661.2 c=k
+pose lpd -662.8 -629.1 c=k
+# v70 n190
+pose lpd -1049.3 -1270.5 c=k
+# v70 ombre, n139-n149
+pose lpd -1081.5 -1307.5
+pose lpd -1168.1 -1322.0
+pose lpd -1211.4 -1321.0
+pose lpd -1285.0 -1352.7
+pose lpd -1317.2 -1377.1
+pose lpd -1348.0 -1396.1
+pose lpd -1379.8 -1416.9
+pose lpd -1416.9 -1440.9
+pose lpd -1470.1 -1463.4
+pose lpd -1496.2 -1471.1
+# v70 ombre, n153-n160
+pose lpd -1776.8 -1513.9 c=k
+pose lpd -1794.7 -1533.1 c=k
+pose lpd -1817.3 -1561.7 c=k
+pose lpd -1832.7 -1590.5 c=k
+pose lpd -1839.9 -1626.5 c=k
+pose lpd -1865.7 -1651.9 c=k
+pose lpd -1892.9 -1670.1 c=k
+pose lpd -1918.7 -1686.7 c=k
+pose lpd -1946.1 -1704.3 c=k
+pose lpd -1981.5 -1701.0 c=k
+pose lpd -2012.7 -1708.1 c=k
+pose lpd -2022.7 -1718.2 c=k
+# v70 n160
+pose lpd -2035.8 -1744.6 c=b
+# v24 n185
+pose lpd -1008.8 -1385.0 c=b
+# v26 ombre, n228-n232
+pose lpd -775.8 -1019.1 c=l
+pose lpd -743.3 -999.9 c=l
+pose lpd -622.2 -968.3 c=l
+pose lpd -596.7 -952.4 c=l
+pose lpd -571.6 -926.2 c=l
+# v103 ombre, n311 n312
+pose lpd -870.1 -1070.0 c=l
+pose lpd -839.7 -1052.6 c=l
+pose lpd -809.4 -1035.5 c=l
+# v29 ombre seule
+pose lpd -1421.5 -1859.5 c=k
+# v33 ombre seule
+pose lpd -1663.4 -1780.4 c=k
+pose lpd -1595.3 -1751.6 c=k
+# v66 ombre seule, forme supposée
+pose lpd -962.2 -984.1 c=k
+pose lpd -919.4 -953.2 c=k
+pose lpd -873.4 -923.5 c=k
+pose lpd -836.6 -896.1 c=k
+pose lpd -798.0 -868.8 c=k
+pose lpd -760.2 -839.0 c=k
+# v66 n306 n307
+pose lpd -691.1 -789.6 c=b
+# v40 n215
+pose lpd -1085.0 -1482.3 c=y
+# v40 n218 n219
+pose lpd -1068.6 -1367.5 c=k
+# v40 n0 n1 n219 n220
+pose lpd -1066.9 -1325.7
+# v32 ombre, n191 n193 n203
+pose lpd -1262.1 -1652.4
+pose lpd -1277.1 -1620.1
+pose lpd -1283.0 -1590.1
+pose lpd -1278.7 -1561.0
+pose lpd -1251.8 -1528.0
+pose lpd -1226.7 -1500.5
+pose lpd -1197.7 -1464.2
+pose lpd -1179.7 -1444.2
+# v32 n193 n195 n197
+pose lpd -1154.1 -1426.0 c=g
+pose lpd -1145.0 -1478.7 c=g
+pose lpd -1154.6 -1511.1 c=g
+# v32 n197-n205
+pose lpd -1154.7 -1541.8
+pose lpd -1177.1 -1576.5
+pose lpd -1203.3 -1605.2
+pose lpd -1237.0 -1633.2
+pose lpd -1292.8 -1669.6
+pose lpd -1311.7 -1647.7
+# v69 n273-n279
+pose lpd -622.7 -786.7 c=b
+pose lpd -585.2 -755.4 c=b
+pose lpd -573.0 -719.1 c=b
+pose lpd -553.2 -829.4 c=b
+pose lpd -568.7 -855.3 c=b
+# v28 n238 n240, ombre
+pose lpd -1669.9 -1497.3 c=c
+pose lpd -1655.7 -1604.4 c=c
+# v23 n284 n286 n288
+pose lpd -1074.0 -1562.3 c=y
+# v23 n286 n288, a 4 m pres
+pose lpd -1057.6 -1575.2 c=z
+# n0
+pose cg -1094.3 -1333.6
+pose cp -1092.1 -1333.1 c=v
+pose cp -1090.4 -1332.8 c=j
+# n30 n31
+pose cp -1792.3 -1974.8
+pose cp -1793.2 -1972.8 c=v
+pose cp -1794.8 -1970.4
+pose cp -1795.3 -1969.1
+# n36
+pose pan -1796.0 -1767.5
+# n12 n13 n14
+pose tro -1427.3 -1734.7
+# n27
+pose tro -1843.4 -2137.9
+# n68
+pose arm -1272.6 -1268.5 c=b
+# n108
+pose arm -1765.6 -1449.0
+pose arm -1769.6 -1447.1
+# n97 n99 n238
+pose bus -1683.5 -1470.0
+# n250
+pose bus -727.8 -726.9 c=u
+# n256
+pose bus -668.5 -610.0
+pose bus -640.5 -604.6
+# n228
+pose bus -774.5 -1016.7
+# n298
+pose mat -1576.8 -1648.9
+# n301
+pose mat -1349.7 -1831.6
+# n253
+pose mat -694.6 -633.4
+# n190 n223
+pose dir -1041.8 -1273.8 -1042.2 -1272.8
+# n168 n169
+pose edn -793.4 -1567.7 -792.6 -1567.3
+# n250
+pose pnm -735.1 -739.6 -734.1 -739.4
+# n102 n104 n106
+pose bam -1700.8 -1467.3
+pose bam -1710.8 -1466.1
+pose bam -1721.7 -1464.7
+pose bam -1730.5 -1463.7
+pose bam -1740.1 -1462.2
+pose bam -1744.5 -1461.1
+# n112
+pose bev -1785.9 -1442.4
+# n102 n106
+pose bar -1722.0 -1474.4 -1724.6 -1474.1
+pose bar -1739.3 -1472.3 -1741.8 -1471.7
+pose bar -1759.5 -1466.3 -1762.1 -1465.1
+# n108
+pose bar -1759.3 -1453.8 -1761.6 -1452.7
+pose bar -1767.0 -1450.1 -1769.4 -1449.0
+# n121 n122
+pose tri -1892.0 -1341.0
+# n25
+pose pel -1787.4 -2062.8 c=b
+# n37
+pose pel -1787.1 -1730.1 c=b
+# n218
+pose pel -1052.6 -1380.2 c=b
+# n126 n129
+pose pel -1893.0 -1263.0 c=c
+# n129 n131
+pose pel -1888.0 -1233.0 c=c
+# n131
+pose pel -1877.0 -1208.0 c=c
+# n258
+pose pel -629.5 -577.6 c=c
+# n45 n46
+pose pel -1620.0 -1663.0 c=b
+# n30 n31
+pose ris -1806.2 -1991.7 -1805.6 -1992.5
+# n250
+pose lbl -741.5 -743.1 -740.5 -743.0
+# n47 n48
+pose dpr -1606.1 -1639.7 -1607.1 -1640.1
+# n207
+pose esp -1402.4 -1732.2 -1400.7 -1736.3

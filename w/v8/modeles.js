@@ -32,7 +32,8 @@ Om=texture2D(om,vMapUv).rgb;`).replace('#include <color_fragment>',`${V?`#ifdef 
 {float pe=smoothstep(.72,.95,Om.b);diffuseColor.rgb=mix(diffuseColor.rgb,min(diffuseColor.rgb*${F==='w'?'1.62':'2.15'},vec3(1.))*vColor.rgb,pe);${F==='w'?'if(vP>8.5)diffuseColor.rgb*=.62;':''}}
 #endif`:F==='s'?`#ifdef USE_COLOR
 if(vP>6.5)diffuseColor.rgb=vColor.rgb*(.35+.75*dot(diffuseColor.rgb,vec3(.333)));
-#endif`:F==='h'?`#ifdef USE_COLOR
+#endif`:F==='g'?`{float x_=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b));if(diffuseColor.b<x_*.72&&diffuseColor.g>x_*.52)diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3333))),diffuseColor.rgb,.34)*vec3(.80,.77,.74);} // rondins grisés par le temps
+`:F==='h'?`#ifdef USE_COLOR
 if(vMapUv.x<.752&&vColor.r<.995)diffuseColor.rgb=vColor.rgb*dot(diffuseColor.rgb,vec3(.3333))*2.2;
 else if(vMapUv.x>.752&&vMapUv.x<.873&&vMapUv.y>.745)diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3333))),diffuseColor.rgb,.55)*1.1; // bouts de bûches moins orange
 #endif`:F==='k'?`#ifdef USE_COLOR

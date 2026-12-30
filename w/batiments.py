@@ -127,7 +127,9 @@ def releve():
         comp=l[0]=='~';a=l.lstrip('~').split('|');k=a[0].split()[0];o=dict(x.split('=') for x in a[0].split()[1:]);e={}
         for c in filter(str.strip,a[2:]):
             j,_,w=c.partition(':');e.update({int(q):w.split() for q in j.split(',')})
-        if comp:o['~']=1
+        if comp:
+            o['~']=1
+            if k in REV and '~' in REV[k][2]:e={**REV[k][1],**e} # relevés partiels successifs : ils s'ajoutent
         REV[k]=(a[1].split(),e,o)
     return REV
 def retraits(o,ins):# « r=4:1.7,6:1.5 » : murs en retrait sous le toit, derrière leurs balcons
@@ -199,7 +201,7 @@ def anciens():
             v['w'][e]=[[t,u,f[2]+y,a,hh,*k] for t,u,y,a,hh,*k in f[4]];v['me'][e]=f[3];v['gb'][e]=f[2];v['zo'][e]=f[5] if len(f)>5 else []
         V[str(i)]=v
     return V
-EXCLU='9 1734 1735 2506 1743 1744 1772 2522 2523 45 1761 124 2518 75 1816 2607 329 1419 1420 1422 330 1423 1698'.split() # déjà modélisés à la main : place des Launes, 1798, Ars
+EXCLU='9 1734 1735 2506 1743 1744 1772 2522 2523 1331 45 1761 124 2518 75 1816 2607 329 1419 1420 1422 330 1423 1698 1052 1164 2122'.split() # déjà modélisés à la main : place des Launes, 1798, Ars
 out={};stat=[0,0,0];NEUF=[];FOND=[]
 def secteur(z):
     charge(z);REV=releve();V=V1 if z=='launes' else ANC
@@ -214,7 +216,7 @@ def secteur(z):
         src=[x for x in [v]+[V[f] for f in t['f']] if x['a']];G=[min(sol(*(p+d*l*f+o*.5)) for f in np.linspace(0,1,9))-.1 for p,r,l,d,o in C]
         d=dict(s=v['s'],r=t['r'],k=4,t=t['T'][0],z=R_(max(TT.y(*p) for p in q)),p=0,o=0,T=t['T'],pc=t['pc'],pt=t['pt'],ch=t['ch'],**({'te':1} if 'te' in t else {}))
         if k in REV and '~' not in REV[k][2]:
-            m,e,o=REV[k];d['m']=matieres(m);ins=retraits(o,[float(o.get('i',base))]*n);W=regle(k,v,q,ins,TT,A,o.get('t'));poser(z,d,W,q,C,G,ins,TT,e,o)
+            m,e,o=REV[k];d['m']=matieres(m);[t_.__setitem__(2,R_(max(0,t_[2]+float(o['alt'])-min(G)))) for t_ in d['m'] if o.get('alt','').isdigit() and t_[2] and min(G)+t_[2]>float(d['z'])];ins=retraits(o,[float(o.get('i',base))]*n);W=regle(k,v,q,ins,TT,A,o.get('t'));poser(z,d,W,q,C,G,ins,TT,e,o)
             d['sh']=o.get('v','#4a3022');stat[0]+=1;d['a']=2 if z in('beuil','valberg') else 1
         elif src and any(map(len,src[0]['w'])):
             W,ins,nb,ME=reprise(src,q,ins);d['m']=src[0]['m'];d['sh']=src[0]['sh'];stat[1]+=1;d['a']=1
@@ -238,6 +240,7 @@ def secteur(z):
             poser(z,d,W,q,C,G,ins,TT,e,o);d['sh']=o.get('v',d['sh']);d['a']=1
         if k in REV and 'toit' in REV[k][2]:v=dict(v,rf=int(REV[k][2]['toit']))
         if k in REV:d.update({n_:REV[k][2][c_] for n_,c_ in(('rv','rive'),('rs','ress'),('mb','mb')) if c_ in REV[k][2]})
+        if k in REV and 'tc' in REV[k][2] and v['rf']:d['tb']=REV[k][2]['tc'] # bardeaux teintés
         if k in REV and 'tc' in REV[k][2]:d['pc']=[c if p else REV[k][2]['tc'] for c,p in zip(t['pc'],t.get('pt') or [0]*len(t['pc']))] # tc= teinte de la tôle du toit
         d.update(i=[R_(x) for x in ins],w=W,g=[R_(g) for g in G],A=round(A),c=t['pc'][0][1:],rf=v['rf'],q=v['q']);out[k]=d
 def vif(c):v=[int(c[i:i+2],16) for i in(1,3,5)];return max(v)-min(v)>52 # couleur propre à une maison
@@ -284,5 +287,7 @@ if __name__=='__main__':
         for k,b in I[t].items():
             if k not in out and k not in EXCLU:out[k]=dict(**b,**n,a=0,s=b['g'],z=b['g']+2)
     FOND.extend(k for k in I['retire'] if str(k) not in out);print(len(I['ruines']),'ruines',len(I['serres']),'serres',len(I['retire']),'retirés')
+    FOND.append(1052) # ancien édicule de la place du Dôme
+    FOND.extend([2122,1164,2186,540,735,1331,980,1202,1205,1319,1956,2232,1071,1314,1320,2235]) # Valberg : formes génériques en double, disparues ou refaites (va_z, va_wa, va_wb)
     out['_f']=[int(f) for f in FOND] # bâtiments fondus dans un voisin : même toit
     json.dump(out,open('v8/site/d/launes.json','w'),separators=(',',':'));print(len(out),'bâtiments ;',os.path.getsize('v8/site/d/launes.json')//1000,'Ko')

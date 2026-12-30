@@ -1,4 +1,4 @@
-import*as T from'three';import{sun,NEI,JR}from'./gfx.js';
+import*as T from'three';import{sun,NEI,JR}from'./gfx.js';import{ESC}from'./rues_data.js';import{P as GPS}from'./data.js';
 // Neige vivante : carte de déformation autour du joueur (creux et bourrelets) et projections éclairées
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 export function makeNeige({ren,sc,mobile,planche,surf}){
@@ -44,3 +44,70 @@ export function makeNeige({ren,sc,mobile,planche,surf}){
    const r=p.ty===0?p.r*(.35+1.9*Math.sqrt(a)):p.ty===2?p.r*(.5+1.3*a):p.r,al=p.al*(p.ty===0?Math.min(1,a*9)*(1-a)**1.5:p.ty===2?Math.min(1,a*12)*(1-a)**1.2:p.ty===1?1-a*a:Math.min(1,p.v*3)),i=k*4;A[i]=p.x;A[i+1]=p.y+(p.ty===0?r*.25:0);A[i+2]=p.z;A[i+3]=r;B[i]=p.vx;B[i+1]=p.vy;B[i+2]=p.vz;B[i+3]=p.ty;C[i]=al;C[i+1]=p.ty===0?p.im+Math.min(3,a*4|0):p.im;C[i+2]=p.g;C[i+3]=p.h;k++}
   q.instanceCount=k;pmh.visible=k>0;for(const n of['iA','iB','iC']){const a=q.attributes[n];a.clearUpdateRanges();a.addUpdateRange(0,k*4);a.needsUpdate=true}};
  return Object.assign(O,{jet,pas,teinte(v){pm.uniforms.te.value=v},lum(v){pm.uniforms.lum.value+=(v-pm.uniforms.lum.value)*.08},efface(){for(const p of st)p.v=0;q.instanceCount=0;pmh.visible=false},pm,k:mobile?.42:1})}
+// ---------- tuiles de neige calculées au démarrage par la carte graphique ----------
+// pente (x, z) × gain codée dans rg, hauteur dans b, masque dans a. 6 grain et croûte (2,2 m), 1 ondes du vent (13,7 m), 4 velours de dameuse (1,28 m, 28 sillons), 7 neige piétinée (5,6 m)
+export const TUIN=[[6,2.2,2.,-.006,.012],[1,13.7,3.,-.10,.10],[4,1.28,1.15,-.002,.013],[7,5.6,1.6,-.045,.02]];
+/** lance la compilation (la carte graphique y travaille pendant le reste du démarrage) ; rend la fonction qui calcule les tuiles de N points et les donne à pose(couche, octets) */
+export function tuilesNeige(gl){
+ const B=`#version 300 es
+precision highp float;precision highp int;in vec2 v;out vec4 o;
+float h1(ivec2 c,int s){uint x=uint(c.x)*0x8da6b343u^uint(c.y)*0xd8163841u^uint(s)*0xcb1ab31fu;x^=x>>13;x*=0x5bd1e995u;x^=x>>15;x*=0x27d4eb2du;x^=x>>13;return float(x&0xffffffu)/16777216.;}
+ivec2 md(ivec2 c,ivec2 n){return((c%n)+n)%n;}
+float gr(ivec2 c,ivec2 n,int s,vec2 f){float a=h1(md(c,n),s)*6.28318;return dot(vec2(cos(a),sin(a)),f);}
+float pq(vec2 p,ivec2 n,int s){p*=vec2(n);vec2 i=floor(p),f=p-i;ivec2 c=ivec2(i);vec2 u=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(gr(c,n,s,f),gr(c+ivec2(1,0),n,s,f-vec2(1.,0.)),u.x),mix(gr(c+ivec2(0,1),n,s,f-vec2(0.,1.)),gr(c+1,n,s,f-1.),u.x),u.y);}
+float pn(vec2 p,int n,int s){return pq(p,ivec2(n),s);}
+// boulettes : demi-sphères posées sur une part des cellules, hauteur en cellules
+float bou(vec2 p,int n,float part,int s){p*=float(n);vec2 i=floor(p),f=p-i;float h=0.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){ivec2 c=md(ivec2(i)+ivec2(x,y),ivec2(n));if(h1(c,s)>part)continue;vec2 q=vec2(x,y)+.2+.6*vec2(h1(c,s+1),h1(c,s+2))-f;float r=.14+.26*h1(c,s+3)*h1(c,s+4),a=h1(c,s+5)*6.28,d=dot(q,q)/(r*r)*(1.+.9*pow(abs(cos(a)*q.x+sin(a)*q.y)/r,2.));if(d<1.)h=max(h,r*pow(1.-d,.7)*(.6+.4*h1(c,s+6)));}return h;}
+`,F=[`void main(){float k=smoothstep(.02,.30,pn(v,4,41)+.4*pn(v,9,42)),h=.0042*pn(v,22,1)+.0017*pn(v,55,2)+.00080*pn(v,130,3)+.00036*pn(v,300,4);
+ float e=pn(v,7,51)+.42*pn(v,17,52)+.16*pn(v,43,53);h+=.0020*smoothstep(-.03,.03,e)*smoothstep(-.05,.25,pn(v,5,54));
+ h+=bou(v,52,.09*k,61)*.0423*.5+bou(v,140,.04+.16*k,71)*.0157*.6;o=vec4(h,k,0.,1.);}`,
+`void main(){float w=pn(v,3,11)*1.9+pn(v,8,12)*.62+pn(v,19,13)*.20,ph=v.y*17.+w,s=fract(ph),i=floor(ph);
+ float c=smoothstep(0.,.70,s)*(1.-smoothstep(.70,1.,s)),en=smoothstep(-.06,.30,pn(v,3,21)+.55*pn(v,7,22));
+ float lo=smoothstep(-.30,.22,pq(v+vec2(0.,w/17.),ivec2(9,17),23));
+ float h=.17*pn(v,3,31)+.070*pn(v,7,32)+.026*pn(v,15,33)+.0066*pn(v,37,34)+.0024*pn(v,83,35)+.0010*pn(v,190,36)+.026*c*en*lo;o=vec4(h,en*lo*c,0.,1.);}`,
+`void main(){float x=v.x*28.+.16*pq(v,ivec2(3,2),5)+.05*pq(v,ivec2(14,9),6),s=fract(x),r=smoothstep(0.,.36,s)*(1.-smoothstep(.64,1.,s)),ca=smoothstep(.27,.50,pq(v,ivec2(28,13),7)+.35*pn(v,61,8));
+ float h=.0088*r*(1.-.62*ca)*(.9+.35*pn(v,11,9))+.0011*pn(v,64,2)+.00065*pn(v,150,3)+.0003*pn(v,320,4)+bou(v,58,.10+.10*ca,81)*.022*.5;o=vec4(h,ca,0.,1.);}`,
+`void main(){vec2 w=v+.0045*vec2(pn(v,31,21),pn(v,31,22));float h=.012*pn(v,6,1)+.008*pn(v,15,2)+.0045*pn(v,38,3)+.0016*pn(v,100,4)+.0006*pn(v,260,5),m=.25;
+ for(int k=0;k<3;k++){int n=k==0?11:k==1?13:15;vec2 p=w*float(n),i=floor(p),f=p-i;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){ivec2 c=md(ivec2(i)+ivec2(x,y),ivec2(n));int g=100+k*10;
+  vec2 q=(f-vec2(x,y)-.12-.76*vec2(h1(c,g+1),h1(c,g+2)))*5.6/float(n);float a=h1(c,g+3)*6.28318,co=cos(a),si=sin(a);vec2 u=vec2(co*q.x+si*q.y,-si*q.x+co*q.y);if(dot(u,u)>.075)continue;
+  float ne=step(k<2?1.75:2.35,float(k)+h1(c,g+4)),t=.92+.3*h1(c,g+5),e=min(length((u-vec2(0.,.050))/vec2(.056,.096))/t,length((u+vec2(.004,.078))/vec2(.046,.064))/t),z=1.-smoothstep(mix(.30,.78,ne),mix(1.55,1.16,ne),e),d=.010+.020*h1(c,g+6);
+  h=mix(h,h*.35-d,z);h+=ne*z*.0013*smoothstep(-.2,.6,sin(u.y*6.28318/.021))+.0040*exp(-pow((e-1.45)/.30,2.))*(1.-z);m=mix(m,.35+.65*h1(c,g+7),z);}}
+ h+=bou(v,120,.10,91)*.0467*.35;o=vec4(h,m,0.,1.);}`];
+ const sh=(t,s)=>{const q=gl.createShader(t);gl.shaderSource(q,s);gl.compileShader(q);return q},pr=f=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'#version 300 es\nout vec2 v;void main(){v=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;gl_Position=vec4(v*2.-1.,0.,1.);}'));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);return p};
+ const p2=pr(`#version 300 es
+precision highp float;uniform sampler2D t;uniform vec4 g;out vec4 o;void main(){ivec2 c=ivec2(gl_FragCoord.xy),n=textureSize(t,0);
+#define H(a,b) texelFetch(t,(c+ivec2(a,b)+n)%n,0).r
+ vec4 q=texelFetch(t,c,0);vec2 s=vec2(H(-1,0)-H(1,0),H(0,-1)-H(0,1))*g.x;float d=fract(sin(dot(vec2(c),vec2(12.9898,78.233)))*43758.5453)-.5;o=vec4(clamp(.5+.5*s+d/255.,0.,1.),clamp((q.r-g.y)/(g.z-g.y),0.,1.),q.g);}`);
+ const P=F.map(f=>pr(B+f));P.push(p2);
+ return(N,pose)=>{for(const p of P)if(!gl.getProgramParameter(p,gl.LINK_STATUS))console.error('tuiles de neige',gl.getProgramInfoLog(p),...gl.getAttachedShaders(p).map(q=>gl.getShaderInfoLog(q)));
+ const tx=f=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texStorage2D(gl.TEXTURE_2D,1,f,N,N);for(const[k,w]of[[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST]])gl.texParameteri(gl.TEXTURE_2D,k,w);return t};
+ gl.activeTexture(gl.TEXTURE0);const va=gl.createVertexArray(),fb=gl.createFramebuffer(),A=tx(gl.RGBA32F),C=tx(gl.RGBA8),tire=(p,t)=>{gl.useProgram(p);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.drawArrays(gl.TRIANGLES,0,3)};
+ gl.bindVertexArray(va);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,N,N);for(const k of[gl.BLEND,gl.DEPTH_TEST,gl.SCISSOR_TEST,gl.CULL_FACE,gl.STENCIL_TEST])gl.disable(k);gl.colorMask(true,true,true,true);gl.pixelStorei(gl.PACK_ALIGNMENT,4);
+ TUIN.forEach(([l,m,g,a,b],i)=>{const p=P[i];gl.bindTexture(gl.TEXTURE_2D,null);tire(p,A);gl.useProgram(p2);gl.uniform4f(gl.getUniformLocation(p2,'g'),g*N/(2*m),a,b,0);gl.bindTexture(gl.TEXTURE_2D,A);tire(p2,C);const d=new Uint8Array(N*N*4);gl.readPixels(0,0,N,N,gl.RGBA,gl.UNSIGNED_BYTE,d);pose(l,d)});
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindVertexArray(null);gl.bindTexture(gl.TEXTURE_2D,null);for(const p of P)gl.deleteProgram(p);gl.deleteTexture(A);gl.deleteTexture(C);gl.deleteFramebuffer(fb);gl.deleteVertexArray(va)}}
+/** usure des pistes selon l'heure : damées la nuit, tracées l'après-midi */
+export const usure=h=>h==null?.5:h<8.7?0:h<16.8?(h-8.7)/8.1:h<19?1:Math.max(0,1-(h-19)/2.5);
+// ---------- passages à pied dans les bourgs ----------
+// masque d'un point par mètre : r neige tassée (de chaque porte à la rue, places, chemins de l'IGN, bas des remontées), g sous les bords de toit. [x0,z0,u,v,largeur,hauteur], mêmes cadres que passe() dans patch63.py
+const ZP=[[-2060,-2220,0,0,1320,1536],[2740,-1780,1320,0,600,640],[960,-1290,1320,640,900,896]];
+export function passages(){const W=2304,H=1536,mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d',{willReadFrequently:true})]},tex=new T.CanvasTexture(mk(2,2)[0]);Object.assign(tex,{flipY:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter,anisotropy:4});
+ return{tex,dessine({LA,sd,O,chem,places=[]}){const[c,g]=mk(W,H),[m,h]=mk(W,H);for(const q of[g,h]){q.fillStyle='#000';q.fillRect(0,0,W,H)}
+  const zones=(G,f)=>{for(const[x,z,u,v,w,t]of ZP){G.save();G.beginPath();G.rect(u,v,w,t);G.clip();G.translate(u-x,v-z);f(x,z,w,t);G.restore()}},bats=Object.values(LA).filter(b=>b&&b.r&&!b.ru),contour=(G,r)=>{G.beginPath();for(let i=0;i<r.length;i+=2)G.lineTo(r[i],r[i+1]);G.closePath()},pres=(r,x,z,w,t)=>r[0]>x-60&&r[0]<x+w+60&&r[1]>z-60&&r[1]<z+t+60;
+  zones(h,(x,z,w,t)=>{h.fillStyle='#fff';for(const b of bats)if(pres(b.r,x,z,w,t)){contour(h,b.r);h.fill()}});const M=h.getImageData(0,0,W,H).data;
+  const dans=(x,z)=>{for(const[a,b,u,v,w,t]of ZP)if(x>=a&&x<a+w&&z>=b&&z<b+t)return M[((z-b+v|0)*W+(x-a+u|0))*4]>150;return false};
+  // de la porte à la rue : on descend vers la chaussée la plus proche en contournant les maisons
+  const L=[],fins=[],rue=[];let gr=7;const al=()=>(gr=gr*16807%2147483647)/2147483647;
+  const va=(x,z,nx,nz,l,a)=>{const P=[[x-nx*.3,z-nz*.3],[x+nx*1.1,z+nz*1.1]];let[px,pz]=P[1],dx=nx,dz=nz;if(dans(px+nx*.6,pz+nz*.6))return;for(let i=0;i<30;i++){const s=sd(px,pz);if(s<-.3)break;const gx=sd(px+1,pz)-sd(px-1,pz),gz=sd(px,pz+1)-sd(px,pz-1),k=Math.hypot(gx,gz)||1;dx=dx*.55-gx/k*.45+(al()-.5)*.25;dz=dz*.55-gz/k*.45+(al()-.5)*.25;let n=Math.hypot(dx,dz)||1;dx/=n;dz/=n;let ok=0;for(const t of[0,.6,-.6,1.2,-1.2,1.8,-1.8]){const c_=Math.cos(t),s_=Math.sin(t),ex=dx*c_-dz*s_,ez=dx*s_+dz*c_;if(!dans(px+ex*1.4,pz+ez*1.4)){dx=ex;dz=ez;ok=1;break}}if(!ok)break;px+=dx*1.2;pz+=dz*1.2;P.push([px,pz])}L.push([P,l,a]);P.forEach((q,i)=>{if(i<2||sd(q[0],q[1])<5.5)fins.push([q[0],q[1],l+.5])})};
+  for(const b of bats){const r=b.r,n=r.length/2;if(!ZP.some(q=>pres(r,q[0],q[1],q[4],q[5])))continue;let cx=0,cz=0;for(let i=0;i<r.length;i+=2){cx+=r[i]/n;cz+=r[i+1]/n}rue.push([r,Math.max(0,1-Math.max(0,sd(cx,cz)-14)/22)]);(b.w||[]).forEach((s,i)=>{let np=0;for(const e of s){if(!'dgv'.includes(e[0])||np++>3)continue;const x0=r[i*2],z0=r[i*2+1],j=(i+1)%n,ex=r[j*2]-x0,ez=r[j*2+1]-z0,l=Math.hypot(ex,ez)||1,u=(e[1]+e[3]/2)/l;va(x0+ex*u,z0+ez*u,ez/l,-ex/l,e[0]==='g'?e[3]+.4:e[0]==='v'?2.2:1.1+al()*.9,1)}})}
+  for(const c of chem||[])for(const p of[c.l[0],c.l.at(-1)])if(sd(p[0],p[1])<5)fins.push([p[0],p[1],c.w+2.4]);const esc=ESC.map(e=>e[1].map(p=>GPS(p[0],p[1])));for(const l of esc)for(const p of[l[0],l.at(-1)])if(sd(p[0],p[1])<4)fins.push([p[0],p[1],3.4]);
+  g.lineCap=g.lineJoin='round';const trait=(P,l,a)=>{g.strokeStyle=`rgba(255,0,0,${a})`;g.lineWidth=l;g.beginPath();for(const p of P)g.lineTo(p[0],p[1]);g.stroke()};
+  zones(g,(x,z,w,t)=>{const ici=p=>p[0]>x-90&&p[0]<x+w+90&&p[1]>z-90&&p[1]<z+t+90;
+   for(const[r,k]of rue)if(k>.05&&pres(r,x,z,w,t)){contour(g,r);for(const[l,a]of[[17,.20],[9,.22]]){g.lineWidth=l;g.strokeStyle=`rgba(255,0,0,${a*k})`;g.stroke()}}
+   for(const p of places){g.fillStyle='rgba(255,0,0,.66)';g.beginPath();for(const q of p)g.lineTo(q[0],q[1]);g.fill()}
+   for(const l of O.lifts||[])for(const p of l.l?[l.l[0],l.l[l.l.length-1]]:[])if(ici(p)){const d=g.createRadialGradient(p[0],p[1],3,p[0],p[1],24);d.addColorStop(0,'rgba(255,0,0,.85)');d.addColorStop(.5,'rgba(255,0,0,.62)');d.addColorStop(1,'rgba(255,0,0,0)');g.fillStyle=d;g.fillRect(p[0]-25,p[1]-25,50,50)}
+   for(const q of chem||[])if(q.l.some(ici))trait(q.l,Math.min(2.4,Math.max(1.1,q.w)),.8);
+   for(const l of esc)if(l.some(ici))trait(l,2.2,.9);
+   for(const[P,l,a]of L)if(ici(P[0]))trait(P,l,a);
+   // bords de toit : neige tombée, à 0,5–2 m des murs
+   g.globalCompositeOperation='lighter';g.strokeStyle='rgb(0,255,0)';g.lineWidth=3.4;for(const b of bats)if(!b.te&&pres(b.r,x,z,w,t)){contour(g,b.r);g.stroke()}g.globalCompositeOperation='source-over'});
+  h.filter='blur(.8px)';h.drawImage(c,0,0);c.width=c.height=0;tex.dispose();tex.image=m;tex.needsUpdate=true;tex.onUpdate=()=>{m.width=m.height=1;tex.onUpdate=null};return{portes:L.length,dans,fins}}}}

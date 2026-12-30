@@ -1,4 +1,5 @@
-import*as T from'three';
+import*as T from'three';import{majPeaux}from'./immeuble.js';
+let REN=null;
 // Allègement : ce qui est hors champ n'est plus envoyé, ce qui est loin est simplifié sous le pixel, la mémoire vive est rendue après l'envoi à la carte graphique.
 const SUI=['material','castShadow','receiveShadow','customDepthMaterial','renderOrder'];
 const suit=(ch,m)=>{let l=m.userData.suite;if(!l){l=m.userData.suite=[];for(const k of SUI){let v=m[k];Object.defineProperty(m,k,{get:()=>v,set(x){v=x;for(const c of l)c[k]=x},configurable:true,enumerable:true})}}for(const k of SUI)ch[k]=m[k];l.push(ch);ch.matrixAutoUpdate=false;ch.userData.dalle=1};
@@ -29,7 +30,7 @@ export function zones(m,{max=16000,min=60,det=.10,garde=0}={}){const g=m.geometr
  m.layers.set(31);return L.length}
 // chaque image : détail selon la distance, rien sous 1 pixel
 const W_=new T.Vector3();/** change quand une dalle passe de la version de loin à celle de près */export const DET={n:0};
-export function majZones(cam,hp){const F=hp/(2*Math.tan(cam.fov*Math.PI/360));
+export function majZones(cam,hp){majPeaux(cam.position,REN);const F=hp/(2*Math.tan(cam.fov*Math.PI/360));
  for(const z of Ld){const l=F*.07/Math.max(1,z.c.distanceTo(cam.position)-z.r)<(z.l?.62:.55),g=l?(F*z.lt<.8*(z.c.distanceTo(cam.position)-z.r)?z.tl:z.loin):z.pres;if(l!==z.l){z.l=l;if(z.ids)DET.n++}z.q.setDrawRange(g[0],g[1])}
  for(const z of Lz){if(!z.m.visible)continue;const d=Math.max(1,W_.copy(z.s.center).applyMatrix4(z.m.matrixWorld).distanceTo(cam.position)-z.s.radius),px=2*z.r*F/d,v=px>1.1||!!z.garde,l=z.d&&z.det*F/d<.75;z.e.visible=v&&!l;if(z.d)z.d.visible=v&&!!l}}
 /* ---------- mémoire ---------- */
@@ -52,7 +53,7 @@ export function fige(L){for(const g of L){g.updateMatrixWorld(true);g.traverse(o
 /* ---------- programmes de la carte graphique lancés d'avance, tous ensemble ---------- */
 const genre=o=>o.material.id+'_'+(o.isInstancedMesh?1:0)+(o.instanceColor?2:0)+(o.receiveShadow?4:0),lot=(ren,sc,cam,cible,L)=>{const r=ren.getRenderTarget();ren.setRenderTarget(cible);ren.compile({traverse:f=>L.forEach(f),traverseVisible(){}},cam,sc);ren.setRenderTarget(r)};
 const FAITS=new Set(),neufs=(sc,k)=>{const L=[];sc[k](o=>{if(!(o.isMesh||o.isPoints||o.isLine)||!o.material||Array.isArray(o.material))return;const g=genre(o);if(!FAITS.has(g)){FAITS.add(g);L.push(o)}});return L};
-export const prechauffe=(ren,sc,cam,cible,plus=[])=>{const L=[...plus.flatMap(q=>q?neufs(q,'traverse'):[]),...neufs(sc,'traverseVisible')];if(L.length)lot(ren,sc,cam,cible,L);return L.length};
+export const prechauffe=(ren,sc,cam,cible,plus=[])=>{REN=ren;const L=[...plus.flatMap(q=>q?neufs(q,'traverse'):[]),...neufs(sc,'traverseVisible')];if(L.length)lot(ren,sc,cam,cible,L);return L.length};
 export const attends=async(ren,max)=>{const t=performance.now();while(performance.now()-t<max&&ren.info.programs.some(p=>!p.isReady()))await new Promise(r=>setTimeout(r,12));ren.info.attente=[Math.round(t),Math.round(performance.now()-t),ren.info.programs.filter(p=>!p.isReady()).length]};
 // le reste (été, objets cachés) ensuite, par petits paquets pendant les temps morts
 export const plusTard=(ren,sc,cam,cible)=>{const at=f=>(window.requestIdleCallback||(g=>setTimeout(g,60)))(f,{timeout:900});setTimeout(()=>{const L=neufs(sc,'traverse'),pas=()=>{if(!L.length)return;if(!ren.info.programs.some(p=>!p.isReady()))lot(ren,sc,cam,cible,L.splice(0,2));at(pas)};at(pas)},2500)};

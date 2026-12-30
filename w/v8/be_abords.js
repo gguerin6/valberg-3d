@@ -33,4 +33,5 @@ export const abords=(K,X,m)=>{const{tube,fin}=X,h=(x,z)=>K.hAt(x,z),A={X:[3047.5
    fin(()=>{const N=Math.round(w/.135);for(let t=1;t<N;t++){const f=t/N;if(pq&&Math.abs(f-.5)*w<.38)continue;const c=y(f);bo(u+w*f-.007,.014,.014,c+.22,c+.94,c+.22,c+.94,ME,FE)}})}}
  X.choc?.({at:(u,k)=>[u,k]},GC,h(...GC[0])-3,h(...GC[0])+9)};
 // à moins de 14 m d'une ligne relevée : le jeu n'y ajoute ni poteau ni lampadaire automatique (roadmesh.js)
-export const releve=(x,z)=>Math.hypot(x-2994.5,z+1358.5)<7||CA.some(([a,b])=>{const p=PO[a],q=PO[b]||[3047.5,-1450.9],u=q[0]-p[0],v=q[1]-p[1],t=Math.max(0,Math.min(1,((x-p[0])*u+(z-p[1])*v)/(u*u+v*v)));return Math.hypot(p[0]+u*t-x,p[1]+v*t-z)<14});
+// Valberg entier : lampadaires relevés un par un (mobilier_vues.txt, type lpd), aucun semis automatique
+export const releve=(x,z)=>x>-2750&&x<-250&&z>-2750&&z<-400||Math.hypot(x-2994.5,z+1358.5)<7||x<-1360&&(Math.hypot(x+1661,z+1607)<7||Math.hypot(x+1511,z+1793)<11||Math.hypot(x+1592,z+1794)<9||Math.hypot(x+1370,z+1755)<14||Math.hypot(x+1418,z+1745)<16||Math.hypot(x+1376,z+1771)<8)||CA.some(([a,b])=>{const p=PO[a],q=PO[b]||[3047.5,-1450.9],u=q[0]-p[0],v=q[1]-p[1],t=Math.max(0,Math.min(1,((x-p[0])*u+(z-p[1])*v)/(u*u+v*v)));return Math.hypot(p[0]+u*t-x,p[1]+v*t-z)<14});

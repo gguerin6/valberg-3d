@@ -1,8 +1,8 @@
 // Place des Combattants en AFN, Beuil : murs et menuiseries propres aux trois maisons 310, 2389 et 2437.
 // Tout est dessiné ici d'après ce qui se voit sur les vues de rue (2024, regard seulement) : aucune image n'en est reprise.
 // Un mur est une « peau » percée de ses ouvertures : couleur peinte en mètres dans une planche commune, grain donné par des tuiles.
-import*as T from'three';import{sun,SKY}from'./gfx.js';import{Tas}from'./tas.js';
-export const COTES={afn:[1,3],voisine:[1,3],pomme:[0,1,3],orange:[1,2],tour:[0],ginette:[0],mairie:[1],ginouest:[0,2],ginest:[0,2],escapade:[0,1,3],grise:[1,2],
+import*as T from'three';import{sun,SKY,ETE}from'./gfx.js';import{Tas}from'./tas.js';
+export const COTES={ug_ecole:[],ug_cour:[],ug_abri:[],ug_672:[],ug_2000:[],ug_770:[],ug_2190:[],ug_1302:[],ug_1236:[],ug_1999:[],ug_1328:[],uc_rangee:[],uc_cheminees:[],uc_grange:[],uh_560:[],uh_2121:[],uh_539:[],uh_1933:[],uh_687:[],uh_685:[],uh_704:[],uh_724:[],uh_2661:[],ub_767:[],ub_683:[],ub_561:[],ub_674:[],ub_713:[],ub_1689:[],ub_1962:[],ub_1952:[],ub_680:[],ua_2214:[],ua_731:[],ua_1047:[],ua_1645:[],ud_sapet:[],ud_tour:[],ud_abri:[],ud_rond:[],ud_rondins:[],ud_arches:[],ud_balustres:[],ud_terrasse:[],ud_balcon:[],ud_cabane:[],ud_hotel:[],ud_enseigne:[],uf_2061:[],uf_2064:[],uf_2015:[],uf_1321:[],uf_1156:[],uf_1271:[],uf_986:[],uf_2205:[],uf_2200:[],uf_1301:[],uf_2027:[],uf_1199:[],uf_1313:[],uf_2660:[],ue_2068:[],ue_1268:[],ue_1267:[],ue_1278:[],ue_1285:[],ue_2013:[],ue_1053:[],ue_2009:[],ue_2020:[],ue_ter:[],yb_melezes:[],yb_esf:[],yb_bouquet:[],yb_brun:[],yb_734:[],yb_garage:[],yc_haut:[],yc_bas:[],yc_tour:[],yc_abri:[],yd_beton:[],yd_remise:[],yd_caisse:[],yd_soleil:[],ya_2226:[],ya_2014:[],ya_2059:[],ya_1655:[],ya_2063:[],ya_1647:[],ya_1049:[],ya_2214:[],ya_2208:[],xa_casino:[],xe_766:[],xe_2115:[],xb_556:[],xb_veranda:[],xb_bardeaux:[],xb_terrasse:[],xc_lames:[],xc_escalier:[],xc_creme:[],xd_jaune:[],afn:[1,3],voisine:[1,3],pomme:[0,1,3],orange:[1,2],tour:[0],ginette:[0],mairie:[1],ginouest:[0,2],ginest:[0,2],escapade:[0,1,3],grise:[1,2],
  e818:[1,2,6],e818g:[2],e818a:[1,2],e317:[1,2],e317o:[2,3],e1398:[2],
  f2306:[0,1],f2305:[0,3],f2303:[0,1,2,3],f1397:[0,1,2,3],f822:[0,3],f321:[0,1],
  g_creme:[0,1,2,3,4,5],g_cabanon:[1,2,3],g_resto:[0,1,2,3],g_rouge:[0,1],
@@ -11,6 +11,30 @@ export const COTES={afn:[1,3],voisine:[1,3],pomme:[0,1,3],orange:[1,2],tour:[0],
  kmerc:[1,4],kcoin:[1,2],kgarage:[9],koffice:[3,4],kterrasse:[7],kpost:[3],kpierre:[2,3],kroute:[0,1],kbleue:[0,1,2],
  ze_placette:[0],ze_bordeaux:[1],ze_demilune:[2],ze_troisbaies:[2],ze_perron:[2],ze_volutes:[2],ze_soleiaire:[2],ze_vert:[2],ze_pignon:[0,1],ze_grise:[2,3],ze_conduit:[1],ze_arc:[0],ze_moellons:[2],
  zc_788:[0,1,2,3],zc_pignon:[2],zc_blanche:[4,6],zc_brune:[1,2],
+ vb_568:[1,2],vb_1934:[1,2],vb_1935:[0,1],vb_538:[0,3],vb_545:[],vb_1653:[],vb_698:[1,2],vb_696:[2],vb_729:[2],vb_1646:[4],vb_1042:[0,1],vb_1670:[],
+ vd_valbergane:[],va_hotel:[],va_clos:[],va_2212:[],
+ vc_menthe:[0,1],vc_bois:[1,2,3,4,5],vc_rouge:[0,1,3],vc_ubagon:[1,2],vc_sapin:[0,1,2],vc_balcons:[3,4,5],vc_gentianes:[0],
+ vf_gite:[],vf_gites3:[],vf_brun:[1],vf_arches:[3],vf_garage:[],vf_miel:[3],vf_garages:[2],vf_villa:[7],vf_cubes:[],
+ ve_porche:[],ve_galeries:[],ve_blanc:[],ve_balcons:[],ve_piliers:[],ve_garage:[],ve_sapins:[],ve_rustique:[],ve_miel:[],
+ vj_residence:[],vj_annexe:[],vj_annexe2:[],vj_schuss:[],vj_vitrines:[],vj_pente:[],vj_parking:[],vj_miel:[],vj_blanc:[],vj_rouge:[],vj_noir:[],
+ vl_chalet7:[1,4,5],vl_auvent:[2,3],vl_sombre:[3],vl_miel:[1,2],vl_porche:[3],vl_noir:[2,3],vl_chantier:[3],vl_bleu:[3],vl_garages:[1],vl_verre:[1],vl_plate:[],
+ vp_lagas:[],vp_mono:[],vp_veranda:[],vp_grange:[],vp_turquoise:[],vp_miel:[],vp_ferme_a:[],vp_ferme_b:[],vp_1211:[],vp_pentu:[],vp_rouge_a:[],vp_rouge_b:[],vp_1169:[],vp_955:[],vp_1309:[],vp_2174:[],vp_962:[],
+ vi_chapelle:[],vi_garage:[],vi_carport:[],vi_rampe:[],vi_residence:[],vi_mur:[],vi_neuf:[],
+ vn_arcades:[],vn_grand:[],vn_ocre:[],vn_jaune:[],vn_boxes:[],vn_dalles:[],vn_terrasse:[],vn_brun:[],vn_prune:[],vn_loges:[],vn_pierres:[],vn_auvent:[],vn_tole:[],vn_vitrages:[],vn_beton:[],vn_cadre:[],vn_miel:[],
+ vo_979:[0,1,2,3],vo_2580:[0,1],vo_1215:[1],vo_2184:[1],vo_2185:[1],
+ vq_escalier:[],vq_blanc:[],vq_abri:[],vq_lagopede:[],vq_garages:[],vq_remise:[],vq_caserne:[],vq_eau:[],vq_blanc2:[],vq_planche:[],vq_tole:[],vq_poste:[],
+ vk_blanche:[],vk_pente:[],vk_coursive:[],vk_rondins:[],vk_etages:[],vk_mosaique:[],vk_azur:[],vk_terrasse:[],vk_miel:[],vk_porche:[],vk_loggia:[],vk_sombre:[],vk_petit:[],vk_bas:[],vk_paliers:[],vk_tour:[],
+ vh_verts:[],vh_station:[],vh_balcons:[],vh_lien:[],vh_galerie:[],vh_utile:[],vh_brun:[],vh_sapet:[],vh_sporting:[],vh_suisse:[],
+ vm_coeurs:[],vm_lisses:[],vm_grilles:[],vm_orange:[],vm_loggia:[],vm_arcades:[],vm_skis:[],vm_refends:[],vm_passerelle:[],vm_balustres:[],vm_quatre:[],vm_miel:[],vm_brun:[],vm_brun2:[],vm_verre:[],vm_petit:[],vm_palis:[],vm_madriers:[],vm_mur:[],vm_poteaux:[],vm_barre:[],vm_coursives:[],vm_rouge:[],
+ vt_genhome:[],vt_galeries:[],vt_panneaux:[],vt_schiste:[],vt_passerelle:[],vt_fit:[],vt_refuge:[],vt_bains:[],
+ vw_salle:[],vw_piscine:[],vw_rond:[],vw_passage:[],vw_annexe:[],vw_pelouse:[],
+ vu_arc:[],vu_atelier:[],vu_azur:[],vu_coursive:[],vu_etages:[],vu_terrasses:[],vu_soubassement:[],vu_gypaete:[],
+ vr_tour:[],vr_barre:[],vr_angle:[],vr_residence:[],
+ vs_long:[],vs_poteaux:[],vs_authentique:[],vs_chapelle:[],vs_neige:[],vs_precision:[],vs_sport:[],
+ vx_pied:[],vx_lien:[],vx_voiles:[],vx_lauze:[],vx_valbergan:[],
+ vz_neuve:[],wc_ruche:[],wa_bois:[],wa_terrasse:[],wa_cadre:[],wa_abri:[],wa_poste:[],wb_brun:[],wb_miel:[],wb_garage:[],wb_grad20:[],wb_grad29:[],wb_2006:[],wb_574:[],vz_parking:[],
+ vy_long:[],vy_chalet:[],vy_dore:[],vy_eden:[],vy_loges:[],vy_creme:[],vy_brun:[],
+ vv_oculus:[],vv_socle:[],vv_terrasse:[],vv_moellons:[],vv_hotel:[],vv_aiglon:[],vv_filants:[],vv_garages:[],vv_gradins:[],vv_pans:[],vv_clins:[],vv_rondins:[],vv_garage:[],vv_pavillon:[],vv_claustra:[],
  zi_2276:[0,3],zi_2293:[0,3],
  zb_313:[1,2,3],zb_312:[1],zb_2393:[3],zb_2275:[3],zb_2429:[0,2,3],zb_2436:[1,2],zb_1393:[],
  zg_creme:[4],zg_brise:[2],zg_galeries:[2],zg_parapet:[4,5],zg_recoin:[2],zg_loge:[3,4],zg_planches:[2],zg_vitree:[2],zg_cabane:[2,3],
@@ -22,7 +46,7 @@ const A={P:new Tas(Float32Array),N:new Tas(Int8Array),D:new Tas(Int8Array),C:new
 const oc=v=>Math.min(255,Math.round(Math.sqrt(Math.max(0,v))*255));
 // quadrilatère a b c d, matière l, couleur k ; uv en mètres (v suit le fil du bois), at : place dans la planche
 export const QUI={mb:''};
-const Q=(a,b,c,d,l,k,uv,at,k2,nn)=>{if(!isFinite(a[0]+a[1]+a[2]+b[0]+b[1]+b[2]+c[0]+c[1]+c[2]+d[0]+d[1]+d[2])){if(window.__verif)(window.__nan??={})[QUI.mb]=[(window.__nan[QUI.mb]?.[0]??0)+1,new Error().stack.split('\n').slice(2,6).join(' ')];return}const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],X=d[0]-a[0],Y=d[1]-a[1],Z=d[2]-a[2],lx=Math.hypot(x,y,z)||1e-6,ly=Math.hypot(X,Y,Z)||1e-6;let i=y*(c[2]-a[2])-z*(c[1]-a[1]),j=z*(c[0]-a[0])-x*(c[2]-a[2]),e=x*(c[1]-a[1])-y*(c[0]-a[0]);const m=Math.hypot(i,j,e)||1;i/=m;j/=m;e/=m;
+const Q=(a,b,c,d,l,k,uv,at,k2,nn)=>{if(!isFinite(a[0]+a[1]+a[2]+b[0]+b[1]+b[2]+c[0]+c[1]+c[2]+d[0]+d[1]+d[2])){if(window.__verif)(window.__nan??={})[QUI.mb]=[(window.__nan[QUI.mb]?.[0]??0)+1,new Error().stack.split('\n').slice(2,6).join(' ')];return}if(outil.ete){outil.ete.push([a,b,c,d,k]);return}const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],X=d[0]-a[0],Y=d[1]-a[1],Z=d[2]-a[2],lx=Math.hypot(x,y,z)||1e-6,ly=Math.hypot(X,Y,Z)||1e-6;let i=y*(c[2]-a[2])-z*(c[1]-a[1]),j=z*(c[0]-a[0])-x*(c[2]-a[2]),e=x*(c[1]-a[1])-y*(c[0]-a[0]);const m=Math.hypot(i,j,e)||1;i/=m;j/=m;e/=m;
  let t=[x/lx,y/lx,z/lx];if(!uv){const o=l===BOIS?rn()*9:0;if(l===BOIS&&lx>ly){uv=[[o,o],[o,o+lx],[o+ly,o+lx],[o+ly,o]];t=[X/ly,Y/ly,Z/ly]}else{const h=Math.abs(y)<.5*lx&&Math.abs(Y)>.5*ly,p=h?a[0]*t[0]+a[2]*t[2]:(a[0]*x+a[2]*z)/lx+o,q=h?a[1]:o+(a[0]*X+a[2]*Z)/ly;uv=[[p,q],[p+lx,q],[p+lx,q+ly],[p,q+ly]]}}
  at??=[[0,0],[0,0],[0,0],[0,0]];k2??=k;const p=[a,b,c,d];for(const s of c===d?[0,1,2]:[0,1,2,0,2,3]){const g=s<2?k:k2;A.P.p3(...p[s]);if(nn)A.N.p3(...nn[s].map(v=>Math.round(v*127)));else A.N.p3(Math.round(i*127),Math.round(j*127),Math.round(e*127));A.D.p3(Math.round(t[0]*127),Math.round(t[1]*127),Math.round(t[2]*127));A.C.p3(oc(g[0]),oc(g[1]),oc(g[2]));A.U.p2(...uv[s]);A.V.p2(...at[s]);A.L.p1(l);n0++}};
 const boite=(o,u,w,L,D,y0,y1,l,k,y0b,y1b)=>{y0b??=y0;y1b??=y1;const p=(a,b,y)=>[o[0]+u[0]*a+w[0]*b,y,o[1]+u[1]*a+w[1]*b],B=p(L,0,y0b),C=p(L,D,y0b),E=p(0,D,y0),F=p(0,0,y0),a=p(0,0,y1),b=p(L,0,y1b),c=p(L,D,y1b),e=p(0,D,y1);Q(E,C,c,e,l,k);Q(B,F,a,b,l,k);Q(F,E,e,a,l,k);Q(C,B,b,c,l,k);Q(e,c,b,a,l,k);Q(F,B,C,E,l,sc(k,.8))};
@@ -33,7 +57,7 @@ export const branche=K=>{let dt=0,f=null;const M=[CREPI,-1,BOIS,BOIS,METAL,-1,BO
 export const TUI={value:null}; // tuiles de grain, reprises par chalet.js pour les murs du vieux Beuil
 const MU=[];// à dessiner dans la planche
 // peau : ho = ouvertures {u,w,y,h,d profondeur,c teinte du tableau}
-const peau=(M,o)=>{const{u0,u1,y0,top,ho=[],s,dessin,ret}=o,V=M.V,y1=Math.max(...[...Array(41)].map((_,i)=>top(u0+(u1-u0)*i/40)))+.05,W=Math.ceil((u1-u0)*s)+4,H=Math.ceil((y1-y0)*s)+4,R={W,H,s,u0,y0,y1,dessin};MU.push(R);const q=[];
+const peau=(M,o)=>{const{u0,u1,y0,top,ho=[],s,dessin,ret}=o,V=M.V,y1=Math.max(...[...Array(41)].map((_,i)=>top(u0+(u1-u0)*i/40)))+.05,W=Math.ceil((u1-u0)*s)+4,H=Math.ceil((y1-y0)*s)+4,mi=V((u0+u1)/2,y0),R={W,H,s,u0,y0,y1,dessin,x:mi[0],z:mi[2]};MU.push(R);const q=[];
  const us=new Set([u0,u1]);for(const h of ho){us.add(h.u);us.add(h.u+h.w)}for(let u=u0+.6;u<u1;u+=.6)us.add(u);{let m=u0;for(let i=0;i<=200;i++){const u=u0+(u1-u0)*i/200;if(top(u)>top(m))m=u}us.add(m)}const U=[...us].sort((a,b)=>a-b).filter((v,i,t)=>!i||v-t[i-1]>.004);
  for(let i=1;i<U.length;i++){const a=U[i-1],b=U[i],m=(a+b)/2,c=ho.filter(h=>h.u<m&&h.u+h.w>m).sort((x,y)=>x.y-y.y);let y=y0;for(const h of c){if(h.y>y)q.push([a,b,y,y,h.y,h.y]);y=h.y+h.h}q.push([a,b,y,y,Math.max(y,top(a)),Math.max(y,top(b))])}
  R.pose=(X,Y,TW,TH)=>{const p=(u,y)=>[(X+2+(u-u0)*s)/TW,1-(Y+2+(y1-y)*s)/TH];for(const[a,b,ya,yb,yd,yc]of q)Q(V(a,ya),V(b,yb),V(b,yc),V(a,yd),PEAU,[1,1,1],[[a,ya],[b,yb],[b,yc],[a,yd]],[p(a,ya),p(b,yb),p(b,yc),p(a,yd)])};
@@ -96,21 +120,38 @@ const TA=[.8,1.5,.8,1,1.1,1.3],tuiles=()=>{const S=512,D=new Uint8Array(S*S*6*4)
  {const G=[];for(let j=0;j<9;j++)for(let i=0;i<6;i++)G.push([(i+(j%2)*.5+(rn()-.5)*.55)/6,(j+(rn()-.5)*.5)/9,.55+.7*rn(),rn()]);ch((n,u,v)=>{const U=u+.03*(fb(u,v,9,9,3,41)-.5),W=v+.03*(fb(u,v,9,9,3,51)-.5);let a=9,b=9,g=null;for(const o of G){let x=Math.abs(U-o[0]),y=Math.abs(W-o[1]);x=Math.min(x,1-x)*6;y=Math.min(y,1-y)*9;const d=Math.hypot(x,y);if(d<a){b=a;a=d;g=o}else if(d<b)b=d}const e=(b-a)-.20*g[2]+.10*(fb(u,v,14,14,3,61)-.5),t=Math.max(0,Math.min(1,e/.16)),f=fb(u,v,22,22,4,71),p=t*t*(3-2*t);const q=fb(u,v,48,48,3,81);h[n]=.24*f+.10*q+p*(.13+.12*g[3]);c[n]=(1-p)*(.72+.34*f)+p*(.60+.28*g[3]+.55*(f-.5))+.22*(q-.5)})}ecrit(5,h,c,4.6);
  const t=new T.DataArrayTexture(D,S,S,6);t.wrapS=t.wrapT=T.RepeatWrapping;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.needsUpdate=true;t.onUpdate=()=>{t.image.data=null;t.onUpdate=null};return t};
 export function peaux(G){if(!n0&&!MU.length)return;
- // planche : rangées de hauteur décroissante
- const TW=3328;MU.sort((a,b)=>b.H-a.H);let x=0,y=0,h=0;for(const r of MU){if(x+r.W>TW){x=0;y+=h;h=0}r.X=x;r.Y=y;x+=r.W;h=Math.max(h,r.H)}const TH=y+h,c=document.createElement('canvas'),m=document.createElement('canvas');c.width=TW;c.height=TH;m.width=TW/2;m.height=TH/2;const g=c.getContext('2d'),e=m.getContext('2d');e.fillStyle='#f00';e.fillRect(0,0,TW,TH);
- for(const r of MU){for(const[q,f]of[[g,1],[e,.5]]){q.save();q.setTransform(1,0,0,1,0,0);q.beginPath();q.rect(r.X*f,r.Y*f,r.W*f,r.H*f);q.clip();q.setTransform(r.s*f,0,0,-r.s*f,(r.X+2-r.u0*r.s)*f,(r.Y+2+r.y1*r.s)*f)}graine(r.W);r.dessin(pinceau(g,e),r);g.restore();e.restore();r.pose(r.X,r.Y,TW,TH)}
- const tx=(k,s)=>{const t=new T.CanvasTexture(k);if(s)t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.onUpdate=()=>{k.width=k.height=1;t.onUpdate=null};return t},U={at:{value:tx(c,1)},mk:{value:tx(m)},ti:(TUI.value??=tuiles(),TUI),sunD:{value:sun}};
- const mt=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,shadowSide:T.DoubleSide});mt.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
+ // planche commune au tiers de la finesse, un étage par quartier de 110 m ; la planche fine d'un quartier est repeinte à l'approche (majPeaux) et rendue en s'éloignant
+ const TW=3328,CL=new Map();for(const r of MU){const k=Math.round(r.x/110)+'|'+Math.round(r.z/110);(CL.get(k)||CL.set(k,{mu:[],x0:1e9,x1:-1e9,z0:1e9,z1:-1e9,e:0}).get(k)).mu.push(r)}
+ let TH=0;for(const c of CL.values()){c.Y0=TH;let x=0,y=0,h=0;c.mu.sort((a,b)=>b.H-a.H);for(const r of c.mu){if(x+r.W>TW){x=0;y+=h;h=0}r.X=x;r.Y=TH+y;x+=r.W;h=Math.max(h,r.H);c.x0=Math.min(c.x0,r.x);c.x1=Math.max(c.x1,r.x);c.z0=Math.min(c.z0,r.z);c.z1=Math.max(c.z1,r.z)}c.H=y+h;TH+=c.H}
+ const f0=Math.min(.34,8192/TH),B=toiles(TW,TH,f0);for(const c of CL.values())for(const r of c.mu){peint1(B,r,0);r.pose(r.X,r.Y,TW,TH)}
+ const bat=tx(B.c,1),bmk=tx(B.m);TUI.value??=tuiles();
+ for(const c of CL.values()){c.TW=TW;c.base=[bat,bmk];c.U={at:{value:bat},mk:{value:bmk},zo:{value:new T.Vector2(1,0)},ti:TUI,sunD:{value:sun}};c.fin=[TH/c.H,1-TH/c.H+c.Y0/c.H];QUA.push(c)}
+ if(window.__verif)window.__peaux={TH,q:QUA.map(c=>[Math.round(c.x0),Math.round(c.z0),c.H,c.mu.length])};
+ const matiere=U=>{const mt=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,shadowSide:T.DoubleSide});mt.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.uniforms.ete=ETE;
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 ta;attribute vec2 um,ua;attribute float lay;varying vec3 vP,vTa;varying vec2 vM,vA;varying float vL;').replace('#include <begin_vertex>','#include <begin_vertex>\nvP=position;vL=lay;vM=um;vA=ua;vTa=normalMatrix*ta;').replace('#include <color_vertex>','vColor=color*color;');
   s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-precision highp sampler2DArray;varying vec3 vP,vTa;varying vec2 vM,vA;varying float vL;uniform sampler2D at,mk;uniform sampler2DArray ti;uniform vec3 sunD;float gS;vec2 gN;${SKY}`)
-  .replace('#include <map_fragment>',`int L=int(vL+.5);vec4 d;float dd=length(vViewPosition),k=1.;gS=.02;if(L==5){float g=texture2D(mk,vA).r;diffuseColor.rgb=texture2D(at,vA).rgb;d=mix(texture(ti,vec3(vM/1.5,1.)),texture(ti,vec3(vM/.8,0.)),g);k=mix(.7,.72,g);diffuseColor.rgb*=.86+.24*texture(ti,vec3(vM/6.3,1.)).b*1.7*.6+.06;}
+precision highp sampler2DArray;varying vec3 vP,vTa;varying vec2 vM,vA;varying float vL;uniform sampler2D at,mk;uniform vec2 zo;uniform sampler2DArray ti;uniform vec3 sunD;uniform float ete;float gS;vec2 gN;${SKY}`)
+  .replace('#include <map_fragment>',`int L=int(vL+.5);vec4 d;float dd=length(vViewPosition),k=1.;gS=.02;if(L==5){vec2 vB=vec2(vA.x,vA.y*zo.x+zo.y);float g=texture2D(mk,vB).r;diffuseColor.rgb=texture2D(at,vB).rgb;d=mix(texture(ti,vec3(vM/1.5,1.)),texture(ti,vec3(vM/.8,0.)),g);k=mix(.7,.72,g);diffuseColor.rgb*=.86+.24*texture(ti,vec3(vM/6.3,1.)).b*1.7*.6+.06;}
  else{float e=L==0?.8:L==1?1.5:L==2?.8:L==3?1.:L==6?1.3:1.1;d=texture(ti,vec3(vM/e,float(L==6?5:L)));k=L==3?.35:L==2?.8:L==0?.72:1.;gS=L==3?.07:L==2?.045:.02;}
  // la courbe d'image finale pousse les couleurs : on les rentre avant
  diffuseColor.rgb*=d.b*1.7;gN=(d.rg*2.-1.)*k*(1.-smoothstep(25.,110.,dd));`)
-  .replace('#include <normal_fragment_maps>','{vec3 t=normalize(vTa-normal*dot(vTa,normal)),b=cross(normal,t);if(!gl_FrontFacing)b=-b;normal=normalize(normal+t*gN.x+b*gN.y);}')
+  .replace('#include <normal_fragment_maps>','{vec3 t=normalize(vTa-normal*dot(vTa,normal)),b=cross(normal,t);if(!gl_FrontFacing)b=-b;normal=normalize(normal+t*gN.x+b*gN.y);}if(L==4&&vA.x>5.&&ete<.5){float y=normalize((vec4(normal,0.)*viewMatrix).xyz).y;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.84,.90),smoothstep(.52,.74,y+(d.b-.5)*.35));}')
   .replace('#include <color_fragment>',`#include <color_fragment>
- {vec3 q=diffuseColor.rgb;float l=dot(q,vec3(.3,.59,.11));diffuseColor.rgb=L==2?mix(vec3(l),q,.80)*mix(vec3(1.),vec3(.95,1.08,.72),smoothstep(.45,.85,1.-q.b/max(q.r,.001))):L==3?mix(vec3(l),q,.8):L==6?mix(vec3(l),q,.62):mix(vec3(l),q,.80)*vec3(1.05,.985,.94);}`)
+ {vec3 q=diffuseColor.rgb;float l=dot(q,vec3(.3,.59,.11));diffuseColor.rgb=L==2?mix(vec3(l),q,.80)*mix(vec3(1.),(vP.x<0.?vec3(1.,.90,.86):vec3(.95,1.08,.72)),smoothstep(.45,.85,1.-q.b/max(q.r,.001))):L==3?mix(vec3(l),q,.8):L==6?mix(vec3(l),q,.62):mix(vec3(l),q,.80)*vec3(1.05,.985,.94);}`)
   .replace('#include <opaque_fragment>',`{vec3 V=normalize(cameraPosition-vP),w=normalize((vec4(normal,0.)*viewMatrix).xyz),R=reflect(-V,w),H=normalize(V+sunD);float F=pow(1.-max(dot(V,w),0.),5.),li=clamp(reflectedLight.directDiffuse.g/max(diffuseColor.g,.02),0.,1.);vec3 sk=R.y>0.?skyCol(R,sunD):vec3(.36,.36,.36)*jrF(sunD);outgoingLight+=sk*gS*(.35+1.4*F)+vec3(1.,.93,.82)*pow(max(dot(w,H),0.),L==3?60.:28.)*li*gS*4.;outgoingLight+=diffuseColor.rgb*vec3(.115,.120,.130)*jrF(sunD);}
- #include <opaque_fragment>`)};
- const ge=new T.BufferGeometry(),at=(n,k,s,z)=>ge.setAttribute(n,new T.BufferAttribute(A[k].fin(),s,z));at('position','P',3);at('normal','N',3,true);at('ta','D',3,true);at('color','C',3,true);at('um','U',2);at('ua','V',2);at('lay','L',1);const o=new T.Mesh(ge,mt);o.castShadow=o.receiveShadow=true;{const l=ge.attributes.lay.array;o.userData.det=Uint8Array.from({length:l.length/3},(_,t)=>l[t*3]===4?1:0)}o.name='immeuble';G.add(o);MU.length=0;n0=0}
+ #include <opaque_fragment>`)};return mt};
+ // un maillage par quartier, mêmes sommets
+ const AT={},at=(n,k,s,z)=>AT[n]=new T.BufferAttribute(A[k].fin(),s,z);at('position','P',3);at('normal','N',3,true);at('ta','D',3,true);at('color','C',3,true);at('um','U',2);at('ua','V',2);at('lay','L',1);
+ const l=AT.lay.array,P=AT.position.array,V=AT.ua.array,nt=l.length/3,I=QUA.map(()=>[]),memo=new Map();for(let t=0;t<nt;t++){const x=P[t*9],z=P[t*9+2];let q;if(l[t*3]===PEAU){const y=(1-(V[t*6+1]+V[t*6+3]+V[t*6+5])/3)*TH;q=QUA.findIndex(c=>y>=c.Y0&&y<c.Y0+c.H)}else{const k=Math.round(x/4)*1e5+Math.round(z/4);q=memo.get(k);if(q==null){let b=1e18;QUA.forEach((c,i)=>{const d=(x-(c.x0+c.x1)/2)**2+(z-(c.z0+c.z1)/2)**2;if(d<b){b=d;q=i}});memo.set(k,q)}}I[Math.max(0,q)].push(t)}
+ QUA.forEach((c,i)=>{if(!I[i].length)return;const ge=new T.BufferGeometry(),ix=new Uint32Array(I[i].length*3);for(const n in AT)ge.setAttribute(n,AT[n]);I[i].forEach((t,j)=>{ix[j*3]=t*3;ix[j*3+1]=t*3+1;ix[j*3+2]=t*3+2});ge.setIndex(new T.BufferAttribute(ix,1));const o=new T.Mesh(ge,matiere(c.U));o.castShadow=o.receiveShadow=true;o.userData.det=Uint8Array.from(I[i],t=>l[t*3]===4&&V[t*6]<5?1:0);o.name='immeuble';G.add(o)});MU.length=0;n0=0}
+// --- planches des murs peints ---
+const QUA=[],toiles=(W,H,f)=>{const c=document.createElement('canvas'),m=document.createElement('canvas');c.width=Math.ceil(W*f);c.height=Math.ceil(H*f);m.width=Math.ceil(W*f/2);m.height=Math.ceil(H*f/2);const g=c.getContext('2d'),e=m.getContext('2d');e.fillStyle='#f00';e.fillRect(0,0,m.width,m.height);return{c,m,g,e,fx:c.width/W,fy:c.height/H,mx:m.width/W,my:m.height/H}},
+ peint1=(B,r,Y0)=>{const Y=r.Y-Y0;for(const[q,x,y]of[[B.g,B.fx,B.fy],[B.e,B.mx,B.my]]){q.save();q.setTransform(1,0,0,1,0,0);q.beginPath();q.rect(r.X*x,Y*y,r.W*x,r.H*y);q.clip();q.setTransform(r.s*x,0,0,-r.s*y,(r.X+2-r.u0*r.s)*x,(Y+2+r.y1*r.s)*y)}graine(r.W);r.dessin(pinceau(B.g,B.e),r);B.g.restore();B.e.restore()},
+ tx=(k,s)=>{const t=new T.CanvasTexture(k);if(s)t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.onUpdate=()=>{k.width=k.height=1;t.onUpdate=null};return t};
+let cours=null;const FINE=typeof innerWidth==='number'&&innerWidth<900?.5:1;
+/** chaque image : planche fine des quartiers proches, peinte par petits morceaux de 4 ms */
+export function majPeaux(p,ren){if(!QUA.length)return;const D=c=>Math.hypot(Math.max(c.x0-p.x,0,p.x-c.x1),Math.max(c.z0-p.z,0,p.z-c.z1),Math.max(0,p.y-1800)*.5);
+ if(!cours){let b=null,d=150;for(const c of QUA){const q=D(c);if(c.e===0&&q<d){d=q;b=c}else if(c.e===2&&q>260){c.U.at.value=c.base[0];c.U.mk.value=c.base[1];c.U.zo.value.set(1,0);c.T.forEach(t=>t.dispose());c.T=null;c.e=0}}if(b){b.e=1;cours={c:b,i:0,B:toiles(b.TW,b.H,Math.min(FINE,16384/b.H))}}return}
+ const{c,B}=cours,t=performance.now();if(cours.i<c.mu.length){do peint1(B,c.mu[cours.i++],c.Y0);while(cours.i<c.mu.length&&performance.now()-t<4);return}
+ if(!cours.T){cours.T=[tx(B.c,1),tx(B.m)];return}if(cours.k==null){cours.k=1;ren&&ren.initTexture(cours.T[0]);return}if(cours.k===1){cours.k=2;ren&&ren.initTexture(cours.T[1]);return}
+ c.T=cours.T;c.U.at.value=c.T[0];c.U.mk.value=c.T[1];c.U.zo.value.set(...c.fin);c.e=2;cours=null}
